@@ -1,0 +1,174 @@
+{% extends "base.html" %}
+{% block title %}JAC Delhi 2027 Analytics · DTU, NSUT, IIIT-Delhi, IGDTUW &amp; DSEU Closing Ranks &amp; College Predictor · EduAakashaA{% endblock %}
+{% block meta_description %}<meta name="description" content="JAC Delhi 2027 for B.Tech at DTU, NSUT, IIIT-Delhi, IGDTUW and DSEU: JEE Main and counselling dates, the 85% Delhi and 15% outside Delhi split, eligibility, categories, fees, a Delhi campus map, the top 20 courses, branch selection, official closing ranks for 2024 to 2026 and a college predictor.">{% endblock %}
+{% block head %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/jac_delhi.css') }}">
+{% endblock %}
+
+{% block content %}
+<div class="jd" id="top" data-no-rail>
+  <a class="jd-banner" href="#predict" data-goto-tab="predict" aria-label="Open the JAC Delhi 2027 college predictor">
+    <img src="{{ url_for('static', filename='img/jac-delhi-banner.webp') }}" width="1920" height="1230" fetchpriority="high"
+         alt="JAC Delhi 2027 Delhi Engineering Analytics &amp; College Predictor: official closing ranks 2024–2026, DTU, NSUT, IIIT-D, IGDTUW and DSEU, 85% Delhi and 15% outside Delhi seats. Admission through JEE Main 2027 rank.">
+  </a>
+  <header class="jd-hero">
+    <div class="jd-wrap">
+      <div class="jd-eyebrow">Delhi · B.Tech <span class="jd-chip">Official JAC Delhi closing ranks 2024–2026 · checked {{ data.verified }}</span></div>
+      <h1>JAC Delhi 2027 Analytics &amp; College Predictor</h1>
+      <p class="jd-lead">One counselling for five Delhi universities: DTU, NSUT, IIIT-Delhi, IGDTUW and DSEU. JEE Main and counselling dates, the 85% Delhi and 15% outside-Delhi split, eligibility, categories and fees, every campus on the Delhi map, the top 20 courses, how branches compare, and the official closing ranks of {{ data.n_rows }} courses from 2024 to 2026 behind a predictor for your JEE Main rank.</p>
+      <div class="jd-kpis" id="kpis"></div>
+    </div>
+  </header>
+
+  <div class="jd-bar"><div class="jd-wrap">
+    <nav class="jd-tabs" id="tabs" role="tablist" aria-label="Sections">
+      <button role="tab" data-tab="overview" aria-selected="true"><span class="jd-ti" aria-hidden="true">🗓️</span>Overview &amp; dates</button>
+      <button role="tab" data-tab="map" aria-selected="false"><span class="jd-ti" aria-hidden="true">🗺️</span>Campus map</button>
+      <button role="tab" data-tab="elig" aria-selected="false"><span class="jd-ti" aria-hidden="true">✅</span>Eligibility &amp; categories</button>
+      <button role="tab" data-tab="top" aria-selected="false"><span class="jd-ti" aria-hidden="true">🏆</span>Universities &amp; top 20</button>
+      <button role="tab" data-tab="branch" aria-selected="false"><span class="jd-ti" aria-hidden="true">🔀</span>Branch selection</button>
+      <button role="tab" data-tab="calc" aria-selected="false"><span class="jd-ti" aria-hidden="true">🧮</span>Rank check</button>
+      <button role="tab" data-tab="trend" aria-selected="false"><span class="jd-ti" aria-hidden="true">📈</span>Closing-rank analytics</button>
+      <button role="tab" data-tab="predict" aria-selected="false"><span class="jd-ti" aria-hidden="true">🎯</span>College predictor</button>
+    </nav>
+  </div></div>
+
+  <main class="jd-wrap jd-main">
+
+    <section class="jd-panel" id="p-overview">
+      <div class="jd-quick" aria-label="Where to start">
+        <button data-goto-tab="predict"><span>🎯</span><b>I know my JEE rank</b><small>See Safe, Likely and Reach courses</small></button>
+        <button data-goto-tab="calc"><span>🧮</span><b>Check one course</b><small>Closing ranks for every category and round</small></button>
+        <button data-goto-tab="top"><span>🏛️</span><b>Compare the universities</b><small>DTU, NSUT, IIIT-D, IGDTUW, DSEU</small></button>
+        <button data-goto-tab="branch"><span>🔀</span><b>Choose a branch</b><small>Best course for each branch at your rank</small></button>
+      </div>
+      <div class="jd-grid2">
+        <div class="jd-card"><h2>2027 admission calendar</h2><p class="jd-sub">JEE Main 2027, the CBSE board exams and JAC Delhi counselling. JAC rows follow the official 2026 schedule until JAC Delhi publishes the 2027 one.</p><div class="jd-gaplist" id="dates"></div>
+          <div class="jd-form" style="margin-top:10px"><button class="jd-btn" id="ics">Add these dates to my calendar (.ics)</button></div></div>
+        <div>
+          <div class="jd-card"><h2>How JAC Delhi works</h2><div id="pattern"></div></div>
+          <div class="jd-card"><h2>Seats: 85% Delhi, 15% outside</h2><p class="jd-sub">Where your Class 12 school is decides your region, and you compete only within it.</p><div class="jd-chart" style="height:190px"><canvas id="cSplit"></canvas></div></div>
+        </div>
+      </div>
+      <div class="jd-card"><h2>What the numbers say</h2><ul class="jd-points" id="insights"></ul></div>
+      <div class="jd-card jd-note"><strong>About the data.</strong> Closing ranks are the official category closing ranks each university published on the JAC Delhi <a href="{{ data.src.orcr }}" target="_blank" rel="noopener">OR-CR page</a>: 2026 Rounds 1 to 4, 2025 Rounds 1 and 5 and 2024 Round 5, read in full for {{ data.n_rows }} courses. Ranks are JEE Main Common Rank List (CRL) ranks; for IIIT-Delhi they are the JEE ranks in its "Without Bonus" table. DSEU did not publish its 2025 sheets there, and IIIT-Delhi's Round 1 sheets (2025, 2026) are laid out so their numbers cannot be read reliably, so those are left blank. Fees and rules: JAC Delhi 2026 <a href="{{ data.src.brochure }}" target="_blank" rel="noopener">brochure</a>; dates: the 2026 <a href="{{ data.src.schedule }}" target="_blank" rel="noopener">schedule</a>. NIRF: India Rankings 2025, Engineering. Always confirm on jacdelhi.admissions.nic.in.</div>
+    </section>
+
+    <section class="jd-panel" id="p-map" hidden>
+      <div class="jd-card">
+        <h2>Where the JAC Delhi campuses are</h2>
+        <p class="jd-sub">Fifteen campuses of five universities. Districts are shaded by the number of JAC courses taught there; hover a pin for the campus, click a district or pin for its courses.</p>
+        <div class="jd-filters"><span class="jd-flabel">Show</span>
+          <div class="jd-seg" id="mFilter" role="group" aria-label="Which university"><button data-v="all" aria-pressed="true">All</button><button data-v="DTU" aria-pressed="false">DTU</button><button data-v="NSUT" aria-pressed="false">NSUT</button><button data-v="IIITD" aria-pressed="false">IIIT-D</button><button data-v="IGDTUW" aria-pressed="false">IGDTUW</button><button data-v="DSEU" aria-pressed="false">DSEU</button></div></div>
+        <div class="jd-mapgrid">
+          <div class="jd-mapbox"><svg id="dlMap" viewBox="0 0 520 600" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Map of Delhi districts with JAC Delhi campus pins"></svg><div class="jd-tip" id="mapTip" hidden></div><div class="jd-legend" id="mapLegend"></div></div>
+          <div class="jd-side" id="mapSide"></div>
+        </div>
+        <div class="jd-ukey" id="ukey"></div>
+        <p class="jd-sub" style="margin-top:8px">Pins show approximate campus locations. District boundaries are from the 2014 district map file and are shown for orientation.</p>
+      </div>
+      <div class="jd-grid3">
+        <div class="jd-card"><h2>Courses by university</h2><p class="jd-sub">B.Tech courses with a 2026 Round 4 closing rank.</p><div class="jd-chart"><canvas id="cUniv"></canvas></div></div>
+        <div class="jd-card"><h2>First-year fees</h2><p class="jd-sub">Total fee for year 1 (brochure 2026), ₹.</p><div class="jd-chart"><canvas id="cFee"></canvas></div></div>
+        <div class="jd-card"><h2>How hard are the seats?</h2><p class="jd-sub">2026 Round 4 courses by Delhi General closing rank.</p><div class="jd-chart"><canvas id="cHist"></canvas></div></div>
+      </div>
+      <div class="jd-card"><h2>Campuses at a glance</h2><div class="jd-tablewrap"><table class="jd-table" id="campTbl"><thead><tr><th>Campus</th><th>University</th><th>District</th><th class="n">Courses</th><th>Hardest course (Delhi General, 2026 R4)</th></tr></thead><tbody></tbody></table></div></div>
+    </section>
+
+    <section class="jd-panel" id="p-elig" hidden>
+      <div class="jd-grid2">
+        <div class="jd-card"><h2>Who can take a seat through JAC Delhi</h2><p class="jd-sub">From the JAC Delhi 2026 brochure (chapter 2); read the 2027 brochure when it is out.</p><div class="jd-gaplist" id="elig"></div></div>
+        <div>
+          <div class="jd-card"><h2>Check your eligibility</h2>
+            <div class="jd-form"><label>Physics, Chemistry and Mathematics together (%)<input type="number" id="eP" min="0" max="100" step="0.1" value="72"></label>
+              <label>Mathematics (%)<input type="number" id="eM" min="0" max="100" step="0.1" value="75"></label>
+              <label>Best five subjects (%)<input type="number" id="eB" min="0" max="100" step="0.1" value="78"></label>
+              <label>Category<select id="eC"><option value="GN">General</option><option value="EW">EWS</option><option value="OB">OBC-NCL</option><option value="SC">SC</option><option value="ST">ST</option></select></label></div>
+            <div id="eOut" class="jd-gaplist"></div></div>
+          <div class="jd-card"><h2>Fees</h2><p class="jd-sub">Seat acceptance fee ₹{{ '{:,}'.format(data.seatFee) }} at allotment; the balance is paid at the university.</p><div class="jd-gaplist" id="fees"></div></div>
+        </div>
+      </div>
+      <div class="jd-card"><h2>Categories and reservation</h2><p class="jd-sub" id="catNote"></p><div class="jd-gaplist" id="resv" style="margin-bottom:10px"></div>
+        <div class="jd-tablewrap"><table class="jd-table" id="catTbl"><thead><tr><th>Category</th><th class="n">Delhi, gender-neutral</th><th class="n">Delhi, girls (GL)</th><th class="n">Outside Delhi</th><th class="n">Outside, girls (GL)</th></tr></thead><tbody></tbody></table></div>
+        <p class="jd-sub" style="margin-top:6px">DTU Computer Science and Engineering, 2026 Round 4 closing ranks.</p></div>
+    </section>
+
+    <section class="jd-panel" id="p-top" hidden>
+      <div class="jd-card"><h2>The five universities</h2><p class="jd-sub">Best and median Delhi General closing rank in 2026 Round 4, with NIRF 2025 engineering rank and first-year fee.</p><div class="jd-ucards" id="ucards"></div></div>
+      <div class="jd-card"><h2>Top 20 courses by 2026 Round 4 closing rank</h2><p class="jd-sub">Delhi General (GNGND) and outside Delhi General (GNGNO) closing ranks. Click a course for all categories and rounds.</p>
+        <div class="jd-tablewrap"><table class="jd-table" id="topTbl"><thead><tr><th>#</th><th>Course</th><th>University</th><th class="n">2024 R5</th><th class="n">2025 R5</th><th class="n">2026 R1</th><th class="n">2026 R4</th><th class="n">Outside Delhi 2026 R4</th></tr></thead><tbody></tbody></table></div></div>
+      <div class="jd-card" id="topDetail" hidden></div>
+      <div class="jd-card"><h2>NIRF and Delhi</h2><p class="jd-sub">NIRF India Rankings 2025, Engineering. Ranked Delhi institutes that admit through other routes:</p><div class="jd-gaplist" id="nirf"></div></div>
+    </section>
+
+    <section class="jd-panel" id="p-branch" hidden>
+      <div class="jd-grid2">
+        <div class="jd-card"><h2>Closing rank by branch group</h2><p class="jd-sub">Best and median Delhi General closing rank in each branch group, 2026 Round 4 (a smaller bar is harder).</p><div class="jd-chart jd-tall"><canvas id="cFam"></canvas></div></div>
+        <div class="jd-card"><h2>Round 1 to Round 4: how far ranks move</h2><p class="jd-sub">Median Delhi General closing rank in each branch group, 2026 Round 1 and Round 4.</p><div class="jd-chart jd-tall"><canvas id="cMove"></canvas></div></div>
+      </div>
+      <div class="jd-card"><h2>Branch or university? The same rank, two choices</h2><p class="jd-sub">Enter your rank, region and category to see the hardest course you could get in each branch group (2026 Round 4).</p>
+        <div class="jd-form"><label>Your JEE Main CRL rank<input type="number" id="bR" min="1" value="25000"></label><label>Region<select id="bG"><option value="D">Delhi</option><option value="O">Outside Delhi</option></select></label></div>
+        <div class="jd-tablewrap"><table class="jd-table" id="bTbl"><thead><tr><th>Branch group</th><th>Hardest course within reach</th><th class="n">Closing rank</th><th class="n">Courses within reach</th></tr></thead><tbody></tbody></table></div></div>
+      <div class="jd-card"><h2>How to choose a branch</h2><div class="jd-gaplist" id="guide"></div></div>
+    </section>
+
+    <section class="jd-panel" id="p-calc" hidden>
+      <div class="jd-calc">
+        <div class="jd-card"><h2>1 · Your rank against the courses</h2><p class="jd-sub">How many courses closed at or after your rank in 2026 Round 4 (General seats).</p>
+          <div class="jd-form"><label>Your JEE Main CRL rank<input type="number" id="cR" min="1" value="25000"></label><label>Region<select id="cG"><option value="D">Delhi</option><option value="O">Outside Delhi</option></select></label></div>
+          <div class="jd-big" id="cPos"></div><p class="jd-sub" id="cPosN"></p></div>
+        <div class="jd-card"><h2>2 · Delhi or outside?</h2><p class="jd-sub">Median General closing rank in 2026 Round 4: outside-Delhi seats are fewer, so they close much earlier.</p><div id="cReg"></div></div>
+        <div class="jd-card"><h2>3 · Round 1 to Round 4</h2><p class="jd-sub">Median rise in the Delhi General closing rank from Round 1 to Round 4, 2026:</p><div id="cMove2"></div></div>
+      </div>
+      <div class="jd-card"><h2>Closing ranks for one course</h2><p class="jd-sub">Pick a university and course to see the closing rank in every category and round.</p>
+        <div class="jd-form"><label>University<select id="cI"></select></label><label>Course<select id="cB"></select></label></div><div id="cNeed"></div></div>
+    </section>
+
+    <section class="jd-panel" id="p-trend" hidden>
+      <div class="jd-card"><h2>Heatmap: universities by branch group, 2026 Round 4</h2><p class="jd-sub">Smallest Delhi General closing rank of each branch group at each university. Darker is harder to get.</p><div class="jd-tablewrap" style="background:transparent;border:0"><table class="jd-heat" id="heat"></table></div></div>
+      <div class="jd-card"><h2>Explore every course</h2><p class="jd-sub">All {{ data.n_rows }} courses. Choose a category to see its closing ranks.</p>
+        <div class="jd-filters">
+          <input type="search" id="tQ" placeholder="Search course or campus" aria-label="Search">
+          <select id="tU" aria-label="University"><option value="">All universities</option></select>
+          <select id="tF" aria-label="Branch"><option value="">All branches</option></select>
+          <select id="tCat" aria-label="Category"></select>
+          <select id="tS" aria-label="Sort"><option value="rank">Sort: hardest first (2026 R4)</option><option value="up">Got harder 2025→2026</option><option value="down">Got easier 2025→2026</option><option value="name">University and course</option></select>
+          <span class="jd-count" id="tCount">Loading the official tables…</span>
+        </div>
+        <div class="jd-tablewrap"><table class="jd-table" id="tTbl"><thead><tr id="tHead"></tr></thead><tbody></tbody></table></div>
+        <p class="jd-sub" style="margin-top:8px">A dash means no closing rank was printed for that category and round. The change column compares 2026 Round 4 with 2025 Round 5; a negative change means the course got harder.</p></div>
+      <div class="jd-card"><h2>Trend for one course</h2><div class="jd-form"><label>University<select id="gI"></select></label><label>Course<select id="gB"></select></label></div><div class="jd-chart"><canvas id="cTrend"></canvas></div></div>
+    </section>
+
+    <section class="jd-panel" id="p-predict" hidden>
+      <div class="jd-card"><h2>JAC Delhi college predictor</h2><p class="jd-sub">Compares your JEE Main CRL rank with the official closing ranks for General and your category, in your region. Saved only in this browser.</p>
+        <div class="jd-form">
+          <label>Your JEE Main CRL rank<input type="number" id="pR" min="1" value="30000"></label>
+          <label>Region<select id="pG"><option value="D">Delhi (Class 12 in Delhi)</option><option value="O">Outside Delhi</option></select></label>
+          <label>Category<select id="pC"><option value="GN">General</option><option value="EW">EWS</option><option value="OB">OBC-NCL</option><option value="SC">SC</option><option value="ST">ST</option></select></label>
+          <label>Gender<select id="pS"><option value="M">Male</option><option value="F">Female</option></select></label>
+          <label>University<select id="pU"><option value="">All universities</option></select></label>
+          <label>Branch<select id="pF"><option value="">All branches</option></select></label>
+          <label>Based on<select id="pY"></select></label>
+        </div>
+        <div class="jd-form"><button class="jd-btn" id="pGo">Predict my colleges</button></div>
+        <div id="pOut" hidden>
+          <div class="jd-res"><div class="s"><b id="nS">0</b>Safe</div><div class="l"><b id="nL">0</b>Likely</div><div class="r"><b id="nRe">0</b>Reach</div></div>
+          <p class="jd-sub" id="pSum"></p>
+          <div class="jd-filters"><div class="jd-seg" id="pShow" role="group" aria-label="Show"><button data-v="all" aria-pressed="true">All</button><button data-v="Safe" aria-pressed="false">Safe</button><button data-v="Likely" aria-pressed="false">Likely</button><button data-v="Reach" aria-pressed="false">Reach</button></div><span class="jd-count" id="pCount"></span></div>
+          <div class="jd-tablewrap"><table class="jd-table" id="pTbl"><thead><tr><th>Chance</th><th>Course</th><th>University</th><th>Seat used</th><th class="n">Closing rank</th><th class="n">Other round</th></tr></thead><tbody></tbody></table></div>
+        </div>
+      </div>
+      <div class="jd-card jd-note"><strong>How the chances are worked out.</strong> For each course the predictor looks at the General seat of your region, your category seat and, for female candidates, the girl (GL) seats: all are listed by JEE Main CRL rank; it keeps the seat that gives you the best chance. <b>Safe</b>: your rank is at least 20% smaller than the closing rank. <b>Likely</b>: within it. <b>Reach</b>: up to 25% beyond it, seats that often open in later rounds. IGDTUW is shown only for female candidates. It leaves out Defence, PwD, Kashmiri Migrant and Single Girl Child seats, and IIIT-Delhi bonus points. Closing ranks change every year: use this as a guide, not a promise of a seat.</div>
+    </section>
+
+  </main>
+</div>
+<script>window.EA_JAC = {{ data|tojson }}; window.EA_JAC_URL = "{{ url_for('main.jac_delhi_cutoffs_json') }}"; window.EA_DL_GEO = "{{ url_for('static', filename='data/delhi-districts.geojson') }}";</script>
+{% endblock %}
+
+{% block scripts %}
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/d3@7.8.5/dist/d3.min.js"></script>
+<script src="{{ url_for('static', filename='js/jac_delhi.js') }}"></script>
+{% endblock %}

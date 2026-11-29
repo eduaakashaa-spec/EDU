@@ -140,6 +140,21 @@ def nirf_architecture():
     return render_template('nirf_arch.html')
 
 
+@main_bp.route('/jac-delhi-analytics')
+def jac_delhi_analytics():
+    # public page: JAC Delhi 2027 (DTU, NSUT, IIIT-D, IGDTUW, DSEU): dates, eligibility, categories, fees, campus map, top courses, branches, official closing ranks, predictor
+    from app.services import jac_delhi
+    return render_template('jac_delhi.html', data=jac_delhi.payload())
+
+
+@main_bp.route('/jac-delhi-analytics/cutoffs.json')
+def jac_delhi_cutoffs_json():
+    # official JAC Delhi closing ranks (2024 R5, 2025 R1 and R5, 2026 R1-R4) for the predictor and analytics tabs
+    from flask import send_file
+    from app.services import jac_delhi
+    return send_file(jac_delhi.CUTOFFS, mimetype='application/json', max_age=86400)
+
+
 @main_bp.route('/tnea-analytics')
 def tnea_analytics():
     # public page: TNEA 2027 (Tamil Nadu B.E./B.Tech): dates, cut-off formula, eligibility, communities, colleges map, top 20, branches, official 2026 closing marks, predictor
