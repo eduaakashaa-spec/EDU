@@ -67,6 +67,7 @@ COVERED_BLUEPRINTS = {
 }
 
 CHANGELOG = [
+    ('2026-11-30', 'Asia Admissions Atlas now has a banner designed in Canva and an illustration for each of the 14 universities, shown on the university cards and at the top of each profile. The pictures are AI-made illustrations, not campus photographs, and the page says so.'),
     ('2026-11-30', 'New members page Asia Admissions Atlas (Member Home, Gulf and NRI Routes): 14 universities in Singapore, Hong Kong, Japan, South Korea, China, Malaysia and Taiwan for engineering and computing after Class 12, 2027 intake. The same layout as the Europe atlas: a map with flags, comparison table, cost in US dollars with a return calculator, admission calendar, tests, visa, work and permanent residence, an NRI family guide, and a profile for each university.'),
     ('2026-11-30', 'New public page Engineering Career Explorer (School menu under Class 11-12, DASA / NRI menu, and on the School page): for Class 12 students and NRI families. Thirteen views: start, branches, careers, skills, projects, AI impact, technology waves, pathways, the world and Gulf job market, insights, a branch-fit quiz, ROI and questions to ask.'),
     ('2026-11-29', 'Menu: Europe Admissions Atlas moved from the Premium Membership menu to the Study Abroad menu. It is still a Premium page (lock icon) and its Member Home tile is unchanged.'),

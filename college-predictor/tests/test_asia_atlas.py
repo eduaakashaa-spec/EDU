@@ -28,6 +28,10 @@ for group in data['cfg']['fit']:
     assert set(group[1]) <= keys, group
 for row in data['cfg']['urgent']:
     assert row[2] in keys, row
+assert data['img'] == '/static/img/asia/'
+for name in ['banner'] + sorted(keys):
+    f = os.path.join(ROOT, 'app', 'static', 'img', 'asia', name + '.jpg')
+    assert os.path.exists(f) and open(f, 'rb').read(2) == b'\xff\xd8' and os.path.getsize(f) < 150000, name
 for banned in ('+971', 'gmail.com'):
     assert banned not in page, banned                                                      # India-only contact details
 
@@ -54,7 +58,7 @@ for url in ('/asia-admissions-atlas', '/asia-admissions-atlas/report'):
 with app.app_context():
     c = login('m@x.com')
     r = c.get('/asia-admissions-atlas')
-    assert r.status_code == 200 and '/asia-admissions-atlas/report' in r.get_data(as_text=True)
+    assert r.status_code == 200 and '/asia-admissions-atlas/report' in r.get_data(as_text=True) and 'img/asia/banner.jpg' in r.get_data(as_text=True)
     r = c.get('/asia-admissions-atlas/report')
     assert r.status_code == 200 and r.headers['Content-Security-Policy'].startswith('sandbox ') and 'allow-same-origin' not in r.headers['Content-Security-Policy']
     r.close()

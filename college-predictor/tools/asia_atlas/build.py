@@ -220,7 +220,7 @@ CFG = dict(
     fxText='European Central Bank reference rates of %s (1 SGD = US$ %.3f, 1 HKD = US$ %.3f, 100 JPY = US$ %.3f, 1,000 KRW = US$ %.3f, 1 CNY = US$ %.3f, 1 MYR = US$ %.3f); Taiwan dollar from Taiwan\'s central bank (1 TWD = US$ %.4f)'
            % (CT['fx']['date'], FX['SGD'], FX['HKD'], FX['JPY'] * 100, FX['KRW'] * 1000, FX['CNY'], FX['MYR'], FX['TWD']))
 
-data = dict(unis=unis, countries=countries, fx=FX, fxdate=CT['fx']['date'], fxurl=CT['fx']['url'], inr=round(INR_PER_USD, 2), checked='2026-11-30', img=None, cfg=CFG)
+data = dict(unis=unis, countries=countries, fx=FX, fxdate=CT['fx']['date'], fxurl=CT['fx']['url'], inr=round(INR_PER_USD, 2), checked='2026-11-30', img='/static/img/asia/', cfg=CFG)   # Canva illustrations, one per university key
 blob = json.dumps(data, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
 frag = open(os.path.join(HERE, 'template.html'), encoding='utf-8').read().replace('/*DATA*/null', blob)
 head, body = frag.split('</style>', 1)
