@@ -786,6 +786,40 @@ def elite_mentorship():
     return render_template('elite_mentorship.html')
 
 
+@main_bp.route('/cbse-class-12-boards-2027')
+def cbse12_boards():
+    # public page (School menu): CBSE Class 12 2027 date sheet, road map, calendar, syllabus gap finder, study planner and PDF reports
+    return render_template('cbse12_boards.html')
+
+
+_CBSE12_ASSETS = {'jspdf.umd.min.js': 'text/javascript'}
+
+
+@main_bp.route('/cbse-class-12-boards-2027/tool/')
+@main_bp.route('/cbse-class-12-boards-2027/tool/<path:filename>')
+def cbse12_boards_tool(filename='index.html'):
+    """The self-contained planner (app/data/cbse12, the owner's published page) and its fonts and PDF library. The page is sandboxed: it runs in
+    its own opaque origin, so its scripts cannot read this site's cookies or pages. Fonts and the library are public files, so they allow any origin."""
+    import os
+    import re
+    from flask import abort, current_app, send_file
+    base = os.path.join(current_app.root_path, 'data', 'cbse12')
+    if filename == 'index.html':
+        resp = send_file(os.path.join(base, 'index.html'), mimetype='text/html', max_age=0)
+        resp.headers['Content-Security-Policy'] = 'sandbox allow-scripts allow-popups allow-popups-to-escape-sandbox allow-downloads allow-forms'
+        resp.headers['Cache-Control'] = 'public, no-cache'
+    elif filename in _CBSE12_ASSETS or re.fullmatch(r'fonts/[A-Za-z0-9-]+\.ttf', filename):
+        path = os.path.join(base, *filename.split('/'))
+        if not os.path.isfile(path):
+            abort(404)
+        resp = send_file(path, mimetype=_CBSE12_ASSETS.get(filename, 'font/ttf'), max_age=86400)
+        resp.headers['Access-Control-Allow-Origin'] = '*'
+    else:
+        abort(404)
+    resp.headers['X-Content-Type-Options'] = 'nosniff'
+    return resp
+
+
 @main_bp.route('/olympiad-exam-guide')
 def olympiad_exam():
     # public page: Indian Olympiads (IOQM, RMO, INMO, NSE, INO) stages, 2026-27 dates, eligibility, format, selection, practice, free sample questions, read from official pages; data in app/data/olympiad_exam.py

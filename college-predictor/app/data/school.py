@@ -23,6 +23,7 @@ STAGES = [
      'cards': [
          ('Free', 'Class 12 PCM Analytics', 'The hub: four tools and a quick study plan counted back from your first paper.', 'pcm12.hub', ''),
          ('Free', 'Eligibility Gap Closer', 'Enter your marks, see the gap for every route, and a plan to close it.', 'pcm12.eligibility', ''),
+         ('Free', 'CBSE Class 12 Boards 2027 planner', 'The 2027 date sheet, a road map, a syllabus gap finder and a self-study planner, with PDF reports.', 'main.cbse12_boards', ''),
          ('Free', 'Board Score Playbook', 'What to study first at your level, chapter focus by marks and the 2026-27 calendar.', 'pcm12.board_playbook', ''),
          ('Free', 'Thumb Rules Handbook', 'Rules, memory hooks and traps for 37 chapters, with flashcards.', 'pcm12.thumb_rules', ''),
          ('Free', 'Answer Sheet Lab', 'The same question answered three ways, with the examiner\'s marks.', 'pcm12.answer_lab', ''),
@@ -39,6 +40,7 @@ STAGES = [
      'cards': [
          ('Free', 'Class 12 PCB Analytics', 'The hub: eligibility check, board playbook, thumb rules for 37 chapters, answer lab and study plan.', 'pcb12.hub', ''),
          ('Members', 'My PCB dashboard', 'Marks, test log, chapter ratings and a week-by-week plan saved to your account.', 'pcb12.dashboard', ''),
+         ('Free', 'CBSE Class 12 Boards 2027 planner', 'The 2027 date sheet, a road map, a syllabus gap finder and a self-study planner, with PDF reports.', 'main.cbse12_boards', ''),
          ('Free', 'NEET 2027 guide', 'What the National Testing Agency has announced, pattern, eligibility and counselling.', 'main.neet_2027', ''),
          ('Free', 'Medicine exams', 'NEET and the other medicine entrance exams in one place.', 'main.medicine', ''),
          ('Guide', 'NEET papers analysed', 'Nine papers, 2018 to 2026: questions by year, subject and topic, with free questions.', 'main.neet_exam', ''),

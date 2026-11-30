@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}CBSE Class 12 Board Exams 2027: date sheet, gap finder and study planner · EduAakashaA{% endblock %}
+{% block meta_description %}<meta name="description" content="CBSE Class 12 2027 date sheet for every subject, PCM and PCB road map and calendar, a syllabus gap finder, a self-study planner and PDF reports to download. Free for students and parents.">{% endblock %}
+{% block premium_notice %}{% endblock %}
+{% block head %}
+<style>
+  .cb { max-width: 1480px; width: 94%; margin: 0 auto; padding: 16px 0 36px; }
+  .cb-top { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+  .cb-top h1 { font-family: 'Fraunces', serif; font-size: clamp(1.25rem, 2.4vw, 1.8rem); margin: 0; color: #0E3A8A; }
+  .cb-top p { margin: 2px 0 0; color: #5A6278; font-size: .92rem; max-width: 70ch; }
+  .cb-links { display: flex; gap: 8px; flex-wrap: wrap; }
+  .cb-links a { text-decoration: none; padding: 8px 14px; border-radius: 999px; font-weight: 600; font-size: .88rem; border: 1.5px solid #0E3A8A; color: #0E3A8A; background: #fff; }
+  .cb-links a.p { background: #FF6B0A; border-color: #FF6B0A; color: #fff; }
+  .cb-frame { width: 100%; height: calc(100vh - 70px); min-height: 680px; border: 1px solid #E8DFC8; border-radius: 16px; background: #FBF7EE; box-shadow: 0 10px 30px rgba(7,26,68,.10); }
+  .cb-note { font-size: .82rem; color: #5A6278; margin-top: 10px; }
+  [data-theme="dark"] .cb-top h1 { color: #A9C2F7; }
+  [data-theme="dark"] .cb-top p, [data-theme="dark"] .cb-note { color: #B6C0DA; }
+  @media (max-width: 760px) { .cb { width: 100%; padding: 12px 10px 28px; } .cb-frame { height: calc(100vh - 40px); border-radius: 12px; } }
+</style>
+{% endblock %}
+{% block content %}
+<div class="cb" data-no-rail>
+  <div class="cb-top">
+    <div><h1>CBSE Class 12 Board Exams 2027</h1><p>Your date sheet, a road map to the first paper, a syllabus gap finder and a self-study planner. Pick PCM or PCB, rate each chapter, and download your plan as a PDF.</p></div>
+    <div class="cb-links">
+      <a class="p" href="{{ url_for('main.cbse12_boards_tool') }}" target="_blank" rel="noopener">Open full screen ↗</a>
+      <a href="{{ url_for('pcm12.hub') }}">Class 12 PCM Analytics</a>
+      <a href="{{ url_for('pcb12.hub') }}">Class 12 PCB Analytics</a>
+      <a href="{{ url_for('main.school') }}">← School</a>
+    </div>
+  </div>
+  <!-- sandboxing comes from the Content-Security-Policy header on the tool response (opaque origin: no access to this site's cookies or pages) -->
+  <iframe class="cb-frame" src="{{ url_for('main.cbse12_boards_tool') }}" title="CBSE Class 12 Board Exams 2027 planner" loading="eager"></iframe>
+  <p class="cb-note">A planning aid made by EduAakashaA, not a CBSE document. Confirm every date on cbse.gov.in and cbseacademic.nic.in. Your ratings and plan stay in your browser; open the page full screen if a PDF does not download here.</p>
+</div>
+{% endblock %}
