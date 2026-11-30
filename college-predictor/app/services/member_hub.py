@@ -111,6 +111,7 @@ CATEGORIES = [
          {'title': 'Architecture and Planning analytics', 'desc': 'NIRF 2025 scores, JoSAA 2026 round-by-round ranks, DASA 2025 vs 2026 and a rank finder.', 'icon': '📊', 'endpoint': 'main.architecture_analytics', 'access': 'free'},
          {'title': 'NRI admission guide', 'desc': 'DASA, CIWG and NRI routes.', 'icon': '🌍', 'endpoint': 'main.nri_guide', 'access': 'free'},
          {'title': 'Europe Admissions Atlas', 'desc': '18 universities in 11 countries on a map: fees in US$, tests, deadlines, scholarships, visas, work and PR, 2027 intake.', 'icon': '🇪🇺', 'endpoint': 'main.europe_atlas', 'access': 'premium'},
+         {'title': 'Asia Admissions Atlas', 'desc': '14 universities in Singapore, Hong Kong, Japan, Korea, China, Malaysia and Taiwan on a map: fees in US$, tests, deadlines, visas, work and PR.', 'icon': '🌏', 'endpoint': 'main.asia_atlas', 'access': 'premium'},
      ]},
     {'key': 'tools', 'title': 'Choice-Filling Tools', 'icon': '🛠️', 'color': '#059669', 'tint': '#E3F7EF',
      'blurb': 'Simulate and personalise your choice list.',

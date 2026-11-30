@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Engineering Career Explorer for Class 12 & NRI Families — EduAakashaa</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>:root{--navy:#0E3A8A;--navy2:#0a2a66;--navy3:#e8eefb;--or:#FF6B0A;--or2:#fff0e6;--cream:#FBF7EE;--ink:#14213d;--mut:#5b6785;--line:#e8e1d0;--card:#fff;--ok:#1a8f5a;--warn:#b7791f;--bad:#c2410c;--vio:#6d3fd1;--vio2:#f1ebff;--r:16px}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:var(--cream);color:var(--ink);line-height:1.5;font-size:15px;-webkit-text-size-adjust:100%}
+h1,h2,h3,h4{font-family:'Fraunces',Georgia,serif;line-height:1.15;letter-spacing:-.01em}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+a{color:var(--navy)}
+.mono{font-family:'JetBrains Mono',monospace}
+/* top nav */
+.top{position:sticky;top:0;z-index:30;background:rgba(251,247,238,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top-in{max-width:1180px;margin:0 auto;padding:8px 14px;display:flex;align-items:center;gap:12px}
+.brand{font-family:'Fraunces',serif;font-weight:600;font-size:19px;white-space:nowrap;color:var(--navy)}
+.brand b{color:var(--or)}
+.tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;flex:1;padding:2px;-webkit-overflow-scrolling:touch}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:0 0 auto;padding:7px 12px;border-radius:99px;font-weight:600;font-size:13px;color:var(--mut);border:1px solid transparent;white-space:nowrap}
+.tab:hover{background:var(--navy3);color:var(--navy)}
+.tab.on{background:var(--navy);color:#fff}
+.tab .n{opacity:.55;margin-right:4px;font-family:'JetBrains Mono',monospace;font-size:11px}
+.prog{height:3px;background:var(--line)}
+.prog i{display:block;height:100%;background:linear-gradient(90deg,var(--navy),var(--or));width:0;transition:width .4s}
+main{max-width:1180px;margin:0 auto;padding:20px 14px 90px}
+.view{display:none;animation:fade .35s}
+.view.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+/* hero */
+.hero{background:linear-gradient(135deg,var(--navy) 0%,#1650c0 60%,#2a6be0 100%);color:#fff;border-radius:24px;padding:34px 26px;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;right:-60px;top:-60px;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,rgba(255,107,10,.55),transparent 65%)}
+.eyebrow{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--or);font-weight:600}
+.hero .eyebrow{color:#ffb98a}
+.hero h1{font-size:clamp(28px,5.4vw,46px);margin:8px 0 12px;max-width:760px;position:relative;z-index:1}
+.hero p{max-width:640px;opacity:.92;position:relative;z-index:1}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px;position:relative;z-index:1}
+.btn{padding:11px 18px;border-radius:12px;font-weight:700;font-size:14px;display:inline-flex;align-items:center;gap:6px}
+.btn.p{background:var(--or);color:#fff}.btn.p:hover{background:#e85d00}
+.btn.s{background:#fff;color:var(--navy)}
+.btn.g{background:var(--navy3);color:var(--navy)}
+.btn.o{border:1.5px solid var(--navy);color:var(--navy)}
+.btn.sm{padding:7px 12px;font-size:12.5px;border-radius:10px}
+h2.sec{font-size:clamp(22px,3.6vw,30px);margin:30px 0 6px}
+.lead{color:var(--mut);max-width:760px;margin-bottom:14px}
+h3{font-size:19px;margin:0 0 8px}
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}
+.g4{grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px}
+.card.nav{background:var(--navy);color:#fff;border-color:var(--navy)}
+.card.or{background:var(--or2);border-color:#ffd2b3}
+.card.vio{background:var(--vio2);border-color:#d9c9ff}
+.stat{font-family:'Fraunces',serif;font-size:32px;color:var(--navy);line-height:1}
+.stat small{font-family:'Plus Jakarta Sans';font-size:12px;color:var(--mut);display:block;margin-top:6px;font-weight:500;line-height:1.35}
+.note{font-size:12px;color:var(--mut);margin-top:8px}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin:8px 0 12px}
+.chip{padding:6px 12px;border-radius:99px;border:1.5px solid var(--line);background:#fff;font-weight:600;font-size:12.5px;color:var(--mut)}
+.chip:hover{border-color:var(--navy);color:var(--navy)}
+.chip.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.chip.or.on{background:var(--or);border-color:var(--or)}
+.chip.vio.on{background:var(--vio);border-color:var(--vio)}
+.badge{display:inline-block;padding:2px 8px;border-radius:99px;font-size:11px;font-weight:700;font-family:'JetBrains Mono',monospace;letter-spacing:.02em}
+.b-f{background:var(--vio);color:#fff}.b-n{background:var(--or);color:#fff}.b-s{background:var(--navy3);color:var(--navy)}.b-g{background:#dff5ea;color:var(--ok)}.b-r{background:#fde4d6;color:var(--bad)}
+.dots{display:inline-flex;gap:3px;vertical-align:middle}.dots i{width:9px;height:9px;border-radius:50%;background:var(--line)}.dots i.f{background:var(--navy)}.dots.or i.f{background:var(--or)}.dots.g i.f{background:var(--ok)}
+/* heat table */
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r);background:#fff}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{padding:8px 9px;text-align:center;border-bottom:1px solid #f1ecdf}
+th{font-size:11.5px;color:var(--mut);font-weight:700;background:#faf6ec;position:sticky;top:0}
+td.l,th.l{text-align:left;font-weight:600;white-space:nowrap}
+td.h{cursor:pointer;font-weight:700;font-family:'JetBrains Mono',monospace;font-size:12.5px;transition:transform .12s}
+td.h:hover{outline:2px solid var(--or);outline-offset:-2px}
+td.h.sel{outline:3px solid var(--or);outline-offset:-3px}
+th.cl{cursor:pointer}th.cl:hover{color:var(--or)}
+/* branch cards */
+.bc{cursor:pointer;transition:transform .15s,box-shadow .15s;text-align:left;display:block;width:100%}
+.bc:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(14,58,138,.12);border-color:var(--navy)}
+.bc .ic{font-size:30px}
+.bc h3{margin:6px 0 2px;font-size:17px}
+.bc p{font-size:13px;color:var(--mut)}
+.mini{display:flex;justify-content:space-between;gap:8px;margin-top:10px;font-size:12px;color:var(--mut);align-items:center;flex-wrap:wrap}
+.mini b{color:var(--ink)}
+.bar{height:8px;border-radius:9px;background:#eee7d6;overflow:hidden;display:flex}
+.bar i{display:block;height:100%}
+.stk{height:26px;border-radius:9px;overflow:hidden;display:flex;font-size:11px;font-weight:700;color:#fff}
+.stk i{display:flex;align-items:center;justify-content:center;font-style:normal;min-width:0;overflow:hidden}
+.c-auto{background:#c2410c}.c-ast{background:var(--or)}.c-hum{background:var(--navy)}
+.sub{display:flex;gap:4px;overflow-x:auto;border-bottom:2px solid var(--line);margin:14px 0;scrollbar-width:none}
+.sub::-webkit-scrollbar{display:none}
+.st{padding:9px 14px;font-weight:700;font-size:13.5px;color:var(--mut);border-bottom:3px solid transparent;margin-bottom:-2px;white-space:nowrap}
+.st.on{color:var(--navy);border-color:var(--or)}
+.back{font-weight:700;color:var(--navy);margin-bottom:10px;display:inline-flex;gap:6px}
+.yr{border-left:4px solid var(--or);padding:2px 0 2px 12px;margin-bottom:12px}
+.yr h4{font-size:14px;color:var(--navy)}
+.yr ul{padding-left:18px;font-size:13.5px}
+ul.tight{padding-left:18px}ul.tight li{margin:3px 0}
+.tag{display:inline-block;background:var(--navy3);color:var(--navy);border-radius:8px;padding:3px 9px;font-size:12px;font-weight:600;margin:2px 3px 2px 0}
+.tag.or{background:var(--or2);color:#b34700}.tag.v{background:var(--vio2);color:var(--vio)}
+.role{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px dashed var(--line)}
+.role:last-child{border:0}
+.role .t{font-weight:700;font-size:14px}
+.role .m{font-size:12px;color:var(--mut)}
+.fcard{position:relative}
+.fcard h4{font-size:16px;margin:6px 0}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:3px 12px;font-size:12.5px;margin-top:8px}
+.kv span:nth-child(odd){color:var(--mut)}
+select,input[type=number],input[type=range]{font:inherit}
+select,input[type=number]{padding:8px 10px;border:1.5px solid var(--line);border-radius:10px;background:#fff;width:100%;color:var(--ink)}
+input[type=range]{width:100%;accent-color:var(--or)}
+label.f{display:block;font-size:12px;font-weight:700;color:var(--mut);margin-bottom:10px}
+label.f span.v{float:right;color:var(--navy);font-family:'JetBrains Mono',monospace}
+.scn{border-top:5px solid var(--navy)}
+.scn.s1{border-top-color:var(--or)}.scn.s2{border-top-color:var(--vio)}
+.res{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:10px}
+.res div{background:#faf6ec;border-radius:10px;padding:8px 10px;font-size:11.5px;color:var(--mut)}
+.res b{display:block;font-size:17px;color:var(--ink);font-family:'Fraunces',serif}
+.opt{display:flex;gap:8px;align-items:center;padding:8px 10px;border:1.5px solid var(--line);border-radius:10px;background:#fff;margin:5px 0;font-size:13px;text-align:left;width:100%}
+.opt.on{border-color:var(--navy);background:var(--navy3)}
+.opt .bx{width:18px;height:18px;border-radius:5px;border:2px solid var(--line);flex:0 0 18px;display:grid;place-items:center;font-size:12px;color:#fff}
+.opt.on .bx{background:var(--navy);border-color:var(--navy)}
+.likert{display:flex;gap:6px;margin-top:8px}
+.likert button{flex:1;padding:10px 0;border-radius:10px;border:1.5px solid var(--line);background:#fff;font-weight:700;font-size:12px;color:var(--mut)}
+.likert button.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.likert-l{display:flex;justify-content:space-between;font-size:10.5px;color:var(--mut);margin-top:3px}
+.q{padding:14px;border:1px solid var(--line);border-radius:14px;background:#fff;margin-bottom:10px}
+.q .qn{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--or);font-weight:700}
+.q p{font-weight:600}
+.fit{display:flex;align-items:center;gap:10px;margin:8px 0;cursor:pointer;width:100%;text-align:left}
+.fit .nm{width:150px;font-weight:700;font-size:13px;flex:0 0 150px}
+.fit .bar{flex:1;height:14px}
+.fit .pc{width:38px;font-family:'JetBrains Mono';font-size:12px;font-weight:700;text-align:right}
+.tl{position:relative;padding-left:26px}
+.tl:before{content:"";position:absolute;left:8px;top:6px;bottom:6px;width:3px;background:linear-gradient(var(--navy),var(--or));border-radius:3px}
+.ms{position:relative;margin-bottom:14px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.ms:before{content:"";position:absolute;left:-26px;top:16px;width:15px;height:15px;border-radius:50%;background:#fff;border:4px solid var(--or)}
+.ms .age{font-family:'JetBrains Mono';font-size:11px;color:var(--or);font-weight:700}
+.ms h4{font-size:16px;margin:2px 0}
+.ms .pay{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.chk{display:flex;gap:10px;padding:11px 12px;border:1px solid var(--line);border-radius:12px;background:#fff;margin-bottom:8px;cursor:pointer;width:100%;text-align:left}
+.chk .bx{width:22px;height:22px;border-radius:7px;border:2px solid var(--line);flex:0 0 22px;display:grid;place-items:center;color:#fff;font-size:13px;margin-top:2px}
+.chk.on{background:#eef9f3;border-color:#b9e4cd}.chk.on .bx{background:var(--ok);border-color:var(--ok)}
+.chk b{display:block;font-size:14px}.chk span{font-size:12.5px;color:var(--mut)}
+.ring{--p:0;width:78px;height:78px;border-radius:50%;background:conic-gradient(var(--or) calc(var(--p)*1%),var(--line) 0);display:grid;place-items:center;flex:0 0 78px}
+.ring i{width:60px;height:60px;border-radius:50%;background:#fff;display:grid;place-items:center;font-style:normal;font-weight:800;font-family:'JetBrains Mono';font-size:14px}
+.pager{display:flex;justify-content:space-between;gap:10px;margin-top:30px;padding-top:16px;border-top:1px solid var(--line)}
+.foot{margin-top:30px;font-size:12px;color:var(--mut);border-top:1px solid var(--line);padding-top:14px}
+.foot a{color:var(--navy)}
+.hl{background:linear-gradient(transparent 60%,#ffd9bd 60%)}
+.warn{background:#fff7e0;border:1px solid #f0d98a;border-radius:12px;padding:10px 12px;font-size:12.5px;color:#6b5200;margin:10px 0}
+svg text{font-family:'Plus Jakarta Sans',sans-serif}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--mut);margin:6px 0}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+@media(max-width:640px){.hero{padding:26px 18px;border-radius:18px}.fit .nm{width:104px;flex-basis:104px;font-size:12px}.brand{font-size:16px}.res b{font-size:15px}}
+</style></head>
+<body>
+<header class="top"><div class="top-in"><div class="brand">Edu<b>Aakashaa</b></div><nav class="tabs" id="tabs" aria-label="Sections"></nav></div><div class="prog"><i id="pg"></i></div></header>
+<main>
+<section class="view" id="v-start"></section><section class="view" id="v-branches"></section><section class="view" id="v-careers"></section><section class="view" id="v-roi"></section><section class="view" id="v-ai"></section><section class="view" id="v-insights"></section><section class="view" id="v-waves"></section><section class="view" id="v-skills"></section><section class="view" id="v-world"></section><section class="view" id="v-paths"></section><section class="view" id="v-projects"></section><section class="view" id="v-quiz"></section><section class="view" id="v-ask"></section>
+</main>
+<script>/* ===== DATA (indicative, compiled from public 2024-26 reports + editorial judgement) ===== */
+const TR=['Maths & modelling','Coding & data','Electronics & signals','Mechanics & design','Chemistry & materials','Biology & health','Field & systems'];
+const FX={aed:23,usd:88};
+const TIERS=[
+ {id:0,n:'Tier 1',d:'IITs, IIIT-H/D/A-type, BITS-type flagships',p:[.92,.8,.78]},
+ {id:1,n:'Tier 2',d:'NITs, IIITs, top GFTIs, strongest private/state universities',p:[.82,.7,.65]},
+ {id:2,n:'Tier 3',d:'Good state & private colleges with real recruiters',p:[.62,.5,.45]},
+ {id:3,n:'Tier 4',d:'Average colleges with thin placements',p:[.4,.32,.28]}];
+const TF=[1.12,1,.88,.75];                 // gulf/west salary access factor by tier
+const COSTD=[10,9,15,11];                  // default 4-yr cost, lakh
+const DEST=[['in','India'],['gulf','Gulf (UAE/KSA/Qatar)'],['west','West / Singapore (after MS)']];
+const SAVE={in:.3,gulf:.45,west:.3};
+const GROUPS=[['all','All'],['sw','Software & data'],['hw','Electronics & hardware'],['mach','Machines & design'],['proc','Process, energy & materials'],['infra','Infrastructure'],['life','Life sciences']];
+const SEC={IT:['IT & software services','tech'],PROD:['Product companies & startups','tech'],CONS:['Consulting, BFSI & analytics','corp'],SEMI:['Semiconductors & electronics','core'],MFG:['Manufacturing, auto & automation','core'],ENR:['Energy, oil & gas, utilities','core'],INFRA:['Infrastructure & construction','core'],AERO:['Aerospace, defence & space','core'],HEALTH:['Healthcare, pharma & biotech','core'],TEL:['Telecom & networks','core'],GOV:['Government, PSU & research','pub']};
+const SECK=Object.keys(SEC);
+const SGRP=[['all','All sectors'],['tech','IT & tech'],['corp','Corporate & services'],['core','Core industry'],['pub','Public & research']];
+const Y1=['Engineering Maths I & II','Physics / Chemistry','Programming (Python/C)','Engineering Graphics & CAD basics','Basic Electrical & Mechanical','Communication skills'];
+
+const BR=[
+{id:'cse',n:'Computer Science & Engineering',s:'CSE',ic:'💻',gr:['sw'],tag:'Build the software that runs everything — and now the AI inside it.',
+ tr:[4,5,2,1,1,1,1],sal:[28,18,7,3.8],g:.13,gulf:10,west:100,dm:5,cp:5,sens:1.2,ai:[35,40,25],val:{sal:.95,stab:.5,ai:.45,glob:.95,imp:.5},
+ who:'Logical thinkers who enjoy building, debugging and learning new tools weekly.',watch:'Most crowded branch. Entry-level coding & testing work is where AI bites first — mid-tier colleges struggle most.',
+ day:'Design an API, review AI-generated code, fix a production bug, plan a release with a product team.',
+ y:[['Data Structures & Algorithms','Discrete Maths','Computer Organisation','OOP','Probability & Statistics'],['Operating Systems','DBMS','Computer Networks','Theory of Computation','Software Engineering'],['Distributed Systems & Cloud','Cyber Security','Machine Learning','Compilers','Capstone + internship']],
+ hard:['Algorithms & problem solving','System design','Databases & cloud','Security basics','ML literacy'],tools:['Python','Java/Go','Git & CI/CD','Docker/Kubernetes','SQL','LLM APIs'],
+ a:['Boilerplate code, unit-test writing, simple scripts, tier-1 support tickets','Debugging, code review, documentation, data wrangling','System design, security, product judgement, domain depth, client trust'],
+ fut:'Become the engineer who directs AI tools: architecture, evaluation, security and one domain (finance, health, industry).',
+ roles:[['Software / Full-stack Engineer','IT',3,0],['Cloud & DevOps Engineer','IT',2,0],['Product Engineer (SaaS, startups)','PROD',2,0],['AI / LLM Application Engineer','PROD',2,1],['Data Engineer','CONS',2,0],['Cybersecurity Analyst','CONS',1,1],['Quant / FinTech Developer','CONS',2,0],['Embedded / Firmware Engineer','SEMI',1,0],['Digital-health Engineer','HEALTH',2,0],['5G core software Engineer','TEL',2,0],['Scientist (ISRO, DRDO, C-DAC)','GOV',1,0]]},
+{id:'aids',n:'AI & Data Science',s:'AI&DS',ic:'🤖',gr:['sw'],tag:'Teach machines to see, read, predict and decide.',
+ tr:[5,5,2,1,1,2,1],sal:[26,16,6.5,3.8],g:.13,gulf:11,west:105,dm:5,cp:5,sens:1.2,ai:[30,42,28],val:{sal:.95,stab:.45,ai:.5,glob:.95,imp:.6},
+ who:'Maths-loving coders who like patterns, experiments and ethics debates.',watch:'Newer programme — curriculum quality varies hugely. Check for real maths depth, not just tool tutorials.',
+ day:'Clean a messy dataset, train and evaluate a model, explain results to a non-technical manager.',
+ y:[['Linear Algebra','Probability & Statistics','DSA','DBMS','Python for Data Science'],['Machine Learning','Deep Learning','Data Mining','Big Data Systems','Optimisation'],['NLP & Generative AI','Computer Vision','MLOps','AI Ethics & Governance','Capstone']],
+ hard:['Applied maths & statistics','Model building & evaluation','Data engineering','MLOps','Responsible AI'],tools:['Python','PyTorch','SQL & Spark','Cloud ML','Vector DBs','Notebooks'],
+ a:['Routine dashboards, basic model tuning, standard data cleaning','Feature engineering, experiment design, coding, literature search','Problem framing, causal thinking, domain judgement, governance, trust'],
+ fut:'The winners combine strong maths with a domain (health, finance, climate) and can ship models safely.',
+ roles:[['ML Engineer','PROD',2,1],['Data Scientist / Analyst','CONS',3,0],['LLM / Agent Engineer','PROD',2,1],['MLOps Engineer','IT',2,1],['AI Governance & Risk Specialist','CONS',1,1],['Computer-vision Engineer','HEALTH',2,1],['Applied Research Scientist','GOV',1,1],['AI Product Manager','PROD',1,1]]},
+{id:'ece',n:'Electronics & Communication',s:'ECE',ic:'📡',gr:['hw','sw'],tag:'Chips, signals, sensors and wireless — the hardware under every device.',
+ tr:[4,4,5,2,1,1,2],sal:[18,11,5,3.5],g:.11,gulf:8,west:90,dm:4,cp:4,sens:1.05,ai:[20,40,40],val:{sal:.75,stab:.6,ai:.65,glob:.8,imp:.55},
+ who:'Curious tinkerers who like both maths and hands-on circuits; flexible between hardware and code.',watch:'Needs real lab time. Without projects it drifts into generic IT roles — fine, but plan it.',
+ day:'Simulate a circuit, debug a board with an oscilloscope, write embedded firmware, test a radio link.',
+ y:[['Network Analysis','Analog Electronics','Digital Design','Signals & Systems','EM Fields'],['Communications','Microprocessors & Embedded','VLSI Design','Control Systems','Digital Signal Processing'],['Wireless 5G/6G','IoT & Edge-AI','RF & Antennas','Chip-design electives','Capstone']],
+ hard:['Analog/digital design','Embedded C','VLSI & HDL','Signal processing','RF basics'],tools:['Verilog/VHDL','MATLAB','Cadence/Synopsys (academic)','Arduino/STM32','Python','Oscilloscope & lab kits'],
+ a:['Schematic checks, basic scripting, report generation','Simulation set-up, test-bench writing, code for firmware','Chip architecture, debugging real hardware, RF intuition, system integration'],
+ fut:'Semiconductor, edge-AI and wireless demand is rising — hardware talent is scarcer than software talent.',
+ roles:[['VLSI Design / Verification Engineer','SEMI',1,1],['Embedded Systems Engineer','SEMI',2,0],['RF & Wireless (5G/6G) Engineer','TEL',1,0],['IoT / Edge-AI Engineer','PROD',2,1],['Test & Validation Engineer','MFG',2,0],['Defence Electronics Scientist (DRDO, BEL)','GOV',1,0],['Software Engineer (with coding)','IT',3,0],['Medical Electronics Engineer','HEALTH',1,0]]},
+{id:'eee',n:'Electrical & Electronics',s:'EEE',ic:'⚡',gr:['hw','proc'],tag:'Power grids, EVs, motors and automation — electrify everything.',
+ tr:[4,3,5,3,1,1,3],sal:[14,9,4.5,3.3],g:.09,gulf:8.5,west:80,dm:4,cp:3,sens:.95,ai:[15,35,50],val:{sal:.55,stab:.85,ai:.8,glob:.65,imp:.8},
+ who:'Systems thinkers who like power, machines and real-world infrastructure.',watch:'Slower salary start, steady career. Add power-electronics or data skills for the best upside.',
+ day:'Model a grid fault, size an EV charger, commission a substation, tune a motor drive.',
+ y:[['Circuit Theory','Electrical Machines','Analog & Digital Electronics','EM Fields','Signals'],['Power Systems','Power Electronics','Control Systems','Microcontrollers','Measurements'],['Smart Grid','EV drives & Renewables','High-voltage Engineering','Protection & Switchgear','Capstone']],
+ hard:['Power systems analysis','Power electronics','Control systems','Electrical design','Protection'],tools:['MATLAB/Simulink','ETAP/PSCAD','AutoCAD Electrical','PLC/SCADA','Python','Hardware lab'],
+ a:['Drawing checks, standard calculations, report writing','Load-flow & fault simulations, forecasting demand, design optimisation','Safety-critical decisions, site commissioning, grid operations, regulation'],
+ fut:'Grids, storage, EV charging and data-centre power are the growth zones.',
+ roles:[['Power Systems Engineer','ENR',1,0],['Power Electronics / EV-charger Engineer','MFG',1,1],['Electrical Design Engineer (MEP)','INFRA',2,0],['PSU Engineer via GATE (NTPC, PGCIL, BHEL)','GOV',1,0],['Renewable & Storage Engineer','ENR',1,1],['Automation / SCADA Engineer','MFG',2,0],['Protection & Control Engineer','ENR',1,0],['Data-centre Electrical Engineer','INFRA',1,1]]},
+{id:'mech',n:'Mechanical Engineering',s:'MECH',ic:'⚙️',gr:['mach'],tag:'Design, build and run the machines, engines and plants of the real economy.',
+ tr:[3,2,2,5,2,1,3],sal:[12,8,4.2,3.2],g:.08,gulf:7.5,west:72,dm:3,cp:3,sens:.95,ai:[15,35,50],val:{sal:.45,stab:.75,ai:.75,glob:.65,imp:.5},
+ who:'Practical builders who like design, hardware and how things really work.',watch:'Lowest pay among big branches at weaker colleges. Add CAD/CAE, automation or data skills early.',
+ day:'Run a stress simulation, optimise a part for 3D printing, troubleshoot a pump on the plant floor.',
+ y:[['Thermodynamics','Fluid Mechanics','Strength of Materials','Manufacturing Processes','Kinematics'],['Heat Transfer','Machine Design','Turbomachinery & IC Engines','CAD/CAM','Mechatronics basics'],['FEA & CFD','Industrial Engineering & Operations','Robotics','Additive Manufacturing','Capstone']],
+ hard:['Mechanical design','Thermal & fluids','Manufacturing','CAE simulation','Reliability'],tools:['SolidWorks/CATIA','ANSYS','MATLAB','AutoCAD','Python','3D printers'],
+ a:['Drafting, standard part selection, first-pass reports','Simulation set-up, topology optimisation, maintenance data analysis','Physical troubleshooting, safety, plant operations, vendor & site decisions'],
+ fut:'Mechanical + automation + data is the winning mix: EVs, aerospace, data-centre cooling, hydrogen.',
+ roles:[['Design Engineer (CAD/CAE)','MFG',2,0],['Manufacturing / Production Engineer','MFG',2,0],['Thermal & HVAC Engineer','INFRA',1,0],['Maintenance & Reliability Engineer','ENR',1,0],['Project Engineer (EPC)','INFRA',1,0],['EV / Automotive Engineer','MFG',1,1],['Aerospace Manufacturing Engineer','AERO',1,0],['Additive Manufacturing Engineer','MFG',1,1],['Supply-chain & Operations Analyst','CONS',2,0],['PSU / Defence Engineer','GOV',1,0]]},
+{id:'civil',n:'Civil Engineering',s:'CIVIL',ic:'🏗️',gr:['infra'],tag:'Design and deliver the cities, bridges, metros and water systems nations run on.',
+ tr:[3,1,1,3,2,1,5],sal:[10,7,3.8,3],g:.08,gulf:7.5,west:65,dm:3,cp:3,sens:.9,ai:[12,33,55],val:{sal:.35,stab:.65,ai:.8,glob:.55,imp:.75},
+ who:'Big-picture builders happy on site and at the desk.',watch:'Lowest India starting pay; Gulf mega-projects and project-management skills change the picture.',
+ day:'Review structural drawings, inspect a site, update a BIM model, resolve a contractor delay.',
+ y:[['Surveying','Strength of Materials','Fluid Mechanics','Building Materials','Structural Analysis'],['RCC & Steel Design','Geotechnical Engineering','Transportation Engineering','Hydrology','Environmental Engineering'],['Construction Management & BIM','Advanced Structures & Earthquake','Smart Cities & GIS','Estimating & Costing','Capstone']],
+ hard:['Structural analysis','Geotechnics','Construction planning','Estimating','Sustainability'],tools:['AutoCAD','STAAD/ETABS','Revit/BIM','Primavera P6','GIS/QGIS','Drones'],
+ a:['Quantity take-offs, standard drawings, code-compliance checks','Design iteration, schedule optimisation, site-data analysis','Site judgement, safety, contracts, stakeholder & regulator handling'],
+ fut:'BIM, drones, low-carbon materials and project controls turn civil into a tech-enabled profession.',
+ roles:[['Site / Construction Engineer','INFRA',1,0],['Structural Design Engineer','INFRA',2,0],['Planning & Project Controls (Primavera)','INFRA',2,0],['BIM / Construction-tech Engineer','INFRA',2,1],['Geotechnical / Water Engineer','INFRA',1,0],['Environmental & Sustainability Consultant','CONS',1,1],['Transport / Metro / Highway Engineer','INFRA',1,0],['Government Engineer (PWD, Railways via GATE/ESE)','GOV',1,0],['Real-estate & Infra Analyst','CONS',2,0]]},
+{id:'chem',n:'Chemical Engineering',s:'CHEM',ic:'🧪',gr:['proc'],tag:'Turn raw materials into fuels, medicines, plastics, food and clean energy at scale.',
+ tr:[3,2,1,2,5,2,3],sal:[12,8,4.2,3.2],g:.09,gulf:8.5,west:75,dm:3,cp:2,sens:.9,ai:[12,33,55],val:{sal:.5,stab:.7,ai:.8,glob:.6,imp:.7},
+ who:'Chemistry-and-maths lovers who want industrial-scale impact.',watch:'India core hiring is selective; Gulf oil & gas, petrochemicals and hydrogen pay well.',
+ day:'Simulate a distillation column, run a HAZOP safety review, optimise energy use in a plant.',
+ y:[['Material & Energy Balances','Chemical Thermodynamics','Fluid Mechanics','Heat Transfer','Physical & Organic Chemistry'],['Mass Transfer','Reaction Engineering','Process Dynamics & Control','Equipment Design'],['Process Simulation (Aspen)','Process Safety','Petrochemicals','Hydrogen & Biofuels','Capstone Design']],
+ hard:['Process design','Reaction engineering','Process control','Process safety','Energy optimisation'],tools:['Aspen Plus/HYSYS','MATLAB','Python','P&ID tools','Excel modelling','Lab analytics'],
+ a:['Standard calculations, report drafts, literature review','Process simulation, optimisation, anomaly detection in plant data','Safety decisions, plant troubleshooting, scale-up judgement, regulation'],
+ fut:'Hydrogen, carbon capture, batteries and specialty chemicals are the new growth fronts.',
+ roles:[['Process Engineer (refinery, petrochemical)','ENR',1,0],['Process Safety / HSE Engineer','ENR',1,0],['Pharma & Specialty-chemicals Engineer','HEALTH',1,0],['Green-hydrogen / Biofuel Engineer','ENR',1,1],['Process Simulation / Digital-twin Engineer','MFG',2,1],['Water & Desalination Engineer','INFRA',1,0],['Battery-chemicals Engineer','MFG',1,1],['Consulting & Analytics (with skills)','CONS',2,0]]},
+{id:'aero',n:'Aerospace Engineering',s:'AERO',ic:'✈️',gr:['mach'],tag:'Aircraft, drones, rockets and satellites — engineering at its most demanding.',
+ tr:[4,3,3,5,2,1,3],sal:[13,8,4.5,3.3],g:.09,gulf:8.5,west:80,dm:3,cp:3,sens:1,ai:[15,35,50],val:{sal:.5,stab:.65,ai:.75,glob:.6,imp:.5},
+ who:'Aviation-and-space enthusiasts comfortable with serious physics and maths.',watch:'Few seats, few employers in India. Strong niches: ISRO/HAL/DRDO, NewSpace, drones, airline MRO.',
+ day:'Run a CFD study on a wing, test avionics, plan a satellite orbit, certify an aircraft part.',
+ y:[['Aerodynamics','Thermodynamics','Solid Mechanics','Aircraft Structures','Materials'],['Propulsion','Flight Dynamics & Control','Avionics','Compressible Flow & CFD'],['Spacecraft & Orbital Mechanics','UAV Design','Composites','Flight Testing','Capstone']],
+ hard:['Aerodynamics','Structures','Propulsion','Flight control','Systems engineering'],tools:['ANSYS Fluent','CATIA','MATLAB/Simulink','PX4/ArduPilot','Python','Wind-tunnel labs'],
+ a:['Drag-and-lift lookups, drawing prep, report drafting','CFD/FEA set-up, design exploration, test-data analysis','Safety certification, flight test judgement, integration, regulation'],
+ fut:'Drones, eVTOL, small satellites and defence manufacturing are expanding quickly.',
+ roles:[['Aircraft Design & Structures Engineer','AERO',1,0],['Propulsion / Gas-turbine Engineer','AERO',1,0],['Avionics & Flight-control Engineer','AERO',1,0],['MRO / Airworthiness Engineer (airlines)','AERO',1,0],['Drone / UAV Engineer','AERO',1,1],['Satellite & Launch Systems Engineer','AERO',1,1],['CFD / Simulation Analyst','MFG',2,0],['ISRO / DRDO / HAL Scientist','GOV',1,0]]},
+{id:'bio',n:'Biotechnology & Biomedical',s:'BIO',ic:'🧬',gr:['life'],tag:'Engineer biology: medicines, diagnostics, devices and food.',
+ tr:[2,3,2,1,4,5,1],sal:[9,6,3.5,2.8],g:.08,gulf:6.5,west:70,dm:3,cp:3,sens:1,ai:[15,40,45],val:{sal:.3,stab:.5,ai:.7,glob:.65,imp:.9},
+ who:'Biology-curious students who also like data, instruments or devices.',watch:'Weakest first-job pay at most colleges; usually needs MS/PhD or a data/regulatory skill to pay off.',
+ day:'Run a bioprocess experiment, analyse a genome dataset, test a medical device prototype.',
+ y:[['Cell Biology','Biochemistry','Microbiology','Physiology / Biosignals','Bioprocess basics'],['Genetic Engineering','Bioinformatics','Bioinstrumentation & Imaging','Immunology','Downstream Processing'],['Medical Devices & Regulatory','Drug Discovery','Computational Biology','Synthetic Biology','Capstone']],
+ hard:['Wet-lab techniques','Bioprocess design','Bioinformatics','Medical-device basics','Regulatory affairs'],tools:['Python/R','BLAST & genomics tools','Lab instrumentation','Bioprocess simulators','Biosignal kits','Excel/Stats'],
+ a:['Literature screening, sequence searches, protocol drafting','Data analysis, structure prediction, experimental design','Wet-lab skill, clinical judgement, regulatory approvals, ethics'],
+ fut:'Computational biology and medical devices turn a low-pay branch into a high-skill one.',
+ roles:[['Bioprocess / Biopharma Engineer','HEALTH',1,0],['Bioinformatics Analyst','HEALTH',2,1],['Medical-device Engineer','HEALTH',1,1],['Clinical Data / Regulatory Specialist','HEALTH',2,0],['Research Associate (IISc, CSIR, ICMR)','GOV',1,0],['Food-tech & AgriTech Engineer','MFG',1,0],['Digital-health Product Engineer','PROD',2,1],['Healthcare Consulting & Analytics','CONS',2,0]]},
+{id:'mecha',n:'Robotics & Mechatronics',s:'ROBO',ic:'🦾',gr:['mach','hw'],tag:'Machines that sense, think and move — robots, drones and smart factories.',
+ tr:[3,4,4,5,1,1,2],sal:[14,9,5,3.4],g:.1,gulf:8.5,west:80,dm:4,cp:3,sens:1,ai:[15,37,48],val:{sal:.6,stab:.65,ai:.75,glob:.7,imp:.6},
+ who:'Tinkerers who enjoy both code and hardware and love building things that move.',watch:'Newer branch — check lab quality and industry ties. Few colleges offer it; branch strength varies widely.',
+ day:'Tune a robot arm controller, build a vision pipeline, wire a PLC cell, test an autonomous vehicle.',
+ y:[['Kinematics','Sensors & Actuators','Digital Electronics','Programming (C/Python)','Mechanics'],['Control Systems','Embedded Systems','Robotics & ROS','Hydraulics & Pneumatics','PLC & Automation'],['Machine Vision','Autonomous Systems','Industry 4.0','AI for Robotics','Capstone']],
+ hard:['Control systems','Embedded programming','Robot kinematics','Machine vision','Industrial automation'],tools:['ROS 2','OpenCV','PLC/SCADA','CAD & simulation','Python/C++','Microcontrollers'],
+ a:['Boilerplate control code, documentation, basic simulation setup','Perception models, path planning, design optimisation','Integration, safety, field debugging, system architecture'],
+ fut:'Warehouse robots, EV/ADAS, humanoids and smart factories all need this blend.',
+ roles:[['Robotics Engineer','MFG',1,1],['Industrial Automation (PLC/SCADA) Engineer','MFG',1,0],['Embedded & Controls Engineer','SEMI',1,0],['Machine-vision Engineer','MFG',2,1],['Autonomous-vehicle / ADAS Engineer','MFG',1,1],['Mechatronics Design Engineer','MFG',1,0],['Drone / UAV Systems Engineer','AERO',1,1],['Product Engineer (hardware startups)','PROD',2,0]]},
+{id:'mat',n:'Metallurgy & Materials',s:'MAT',ic:'🔩',gr:['proc'],tag:'The science behind steel, aluminium, chips, batteries and every advanced material.',
+ tr:[3,2,2,3,5,1,2],sal:[12,8.5,4.5,3.2],g:.09,gulf:8,west:72,dm:3,cp:2,sens:.9,ai:[12,33,55],val:{sal:.5,stab:.7,ai:.8,glob:.55,imp:.7},
+ who:'Lab-and-industry minded students fascinated by how materials behave.',watch:'Hiring is concentrated in a few industries — location (steel/aluminium hubs, semicon) matters.',
+ day:'Analyse a failed component under a microscope, optimise a heat-treatment recipe, test a battery material.',
+ y:[['Thermodynamics of Materials','Crystallography','Physical Metallurgy','Mechanical Behaviour','Transport Phenomena'],['Extractive Metallurgy','Phase Transformations','Characterisation (XRD/SEM)','Corrosion','Casting & Heat Treatment'],['Composites','Battery & Semiconductor Materials','Computational Materials','Failure Analysis','Capstone']],
+ hard:['Physical metallurgy','Characterisation','Corrosion & coatings','Process metallurgy','Materials selection'],tools:['SEM/XRD labs','Thermo-Calc','Python','CAD','MATLAB','Quality systems'],
+ a:['Property look-ups, literature review, standard test reports','Alloy/battery screening, image analysis, process optimisation','Failure diagnosis, lab skill, plant troubleshooting, safety'],
+ fut:'Battery, semiconductor and aerospace materials are the high-value corners.',
+ roles:[['Materials & Failure-analysis Engineer','MFG',1,0],['Steel / Aluminium Process Engineer','ENR',1,0],['Semiconductor Process / Packaging Engineer','SEMI',1,1],['Battery-materials Engineer','MFG',1,1],['Quality & Characterisation Engineer','MFG',2,0],['Aerospace Materials Engineer','AERO',1,0],['R&D Scientist (CSIR, national labs)','GOV',1,0],['Corrosion & Coatings Engineer (oil & gas, marine)','ENR',1,0]]},
+{id:'energy',n:'Energy & Petroleum Engineering',s:'ENERGY',ic:'🛢️',gr:['proc','infra'],tag:'Oil, gas, solar, hydrogen and storage — the world\'s energy transition.',
+ tr:[3,2,3,3,4,1,4],sal:[14,9.5,4.8,3.3],g:.1,gulf:9.5,west:80,dm:4,cp:2,sens:.9,ai:[12,33,55],val:{sal:.6,stab:.8,ai:.85,glob:.75,imp:.95},
+ who:'Systems thinkers drawn to energy security, climate and field work.',watch:'Cyclical with oil prices; best when combined with renewables/hydrogen and data skills. Few colleges offer it.',
+ day:'Model a reservoir, size a solar-plus-storage plant, plan a CCUS project, audit a plant\'s energy use.',
+ y:[['Thermodynamics','Fluid Mechanics','Geology basics','Electrical basics','Chemistry'],['Reservoir Engineering','Drilling & Production','Solar & Wind Systems','Energy Storage','Process Design'],['Hydrogen & CCUS','Energy Economics & Policy','Smart-grid Integration','HSE & Risk','Capstone']],
+ hard:['Reservoir/process modelling','Renewable system design','Energy storage','Techno-economics','HSE'],tools:['Petrel/Eclipse (academic)','PVsyst','MATLAB','Python','Excel modelling','GIS'],
+ a:['Standard calculations, report drafts, market scans','Reservoir proxies, forecast models, plant-data analytics','Field decisions, safety, regulation, investment judgement'],
+ fut:'Gulf and India are investing in hydrogen, solar, storage and carbon capture at scale.',
+ roles:[['Petroleum / Reservoir Engineer','ENR',2,0],['Drilling & Production Engineer','ENR',1,0],['Solar / Wind Project Engineer','ENR',1,1],['Energy-storage Engineer','ENR',1,1],['CCUS & Decarbonisation Engineer','ENR',1,1],['Energy Analyst (consulting, utilities)','CONS',2,0],['HSE & Risk Engineer','ENR',1,0],['Smart-grid Integration Engineer','ENR',1,1],['PSU Engineer (ONGC, IOC, NTPC via GATE)','GOV',1,0]]}
+];
+const BM=Object.fromEntries(BR.map(b=>[b.id,b]));
+// branch x sector intensity 0-3 (order SECK: IT,PROD,CONS,SEMI,MFG,ENR,INFRA,AERO,HEALTH,TEL,GOV)
+const HM={cse:[3,3,3,1,1,1,0,1,2,2,2],aids:[3,3,3,1,1,1,0,1,3,2,2],ece:[2,2,1,3,2,1,0,2,2,3,2],eee:[1,1,1,2,3,3,1,1,0,1,3],mech:[1,1,1,1,3,3,2,3,1,0,3],civil:[0,0,2,0,1,2,3,0,0,0,3],chem:[0,0,1,1,2,3,0,0,3,0,2],aero:[1,1,1,1,2,1,0,3,0,0,3],bio:[1,1,1,0,0,0,0,0,3,0,2],mecha:[1,2,1,2,3,1,0,2,1,0,2],mat:[0,0,1,3,3,2,1,2,1,0,2],energy:[0,1,2,0,2,3,1,0,0,0,3]};
+
+/* futuristic roles: h 0=hiring now, 1=2027-30, 2=2030+ ; in=LPA [entry..5yr], gulf=AED k/mo, gl=USD k/yr */
+const FUT=[
+{n:'AI / ML Engineer',h:0,b:['aids','cse','ece'],s:'PROD',in:[10,35],gulf:[14,28],gl:[95,170],ar:4,cp:5,sk:['Python','PyTorch','Maths','MLOps']},
+{n:'LLM & AI-Agent Systems Engineer',h:0,b:['cse','aids'],s:'PROD',in:[12,40],gulf:[15,30],gl:[110,190],ar:4,cp:5,sk:['LLM APIs','Evaluation','Systems design','Security']},
+{n:'MLOps & AI-Platform Engineer',h:0,b:['cse','aids'],s:'IT',in:[8,26],gulf:[13,24],gl:[100,160],ar:4,cp:4,sk:['Cloud','Kubernetes','Pipelines','Monitoring']},
+{n:'AI Governance, Safety & Responsible-AI Specialist',h:1,b:['aids','cse'],s:'CONS',in:[8,25],gulf:[12,25],gl:[90,150],ar:5,cp:3,sk:['Risk','Policy','Evaluation','Communication']},
+{n:'Cybersecurity & AI-security Engineer',h:0,b:['cse','ece','aids'],s:'CONS',in:[7,28],gulf:[12,28],gl:[90,160],ar:4,cp:3,sk:['Networks','Threat modelling','Cloud security','Python']},
+{n:'Chip Design & Verification Engineer',h:0,b:['ece','eee'],s:'SEMI',in:[8,30],gulf:[10,20],gl:[100,170],ar:4,cp:3,sk:['Verilog','Verification','Digital design','Scripting']},
+{n:'Semiconductor Process & Packaging Engineer',h:1,b:['mat','ece','chem','mech'],s:'SEMI',in:[6,20],gulf:[9,18],gl:[80,140],ar:5,cp:2,sk:['Materials','Cleanroom','Statistics','Process control']},
+{n:'Embedded & Edge-AI Engineer',h:0,b:['ece','cse','mecha','eee'],s:'SEMI',in:[7,24],gulf:[10,20],gl:[85,150],ar:4,cp:3,sk:['C/C++','RTOS','TinyML','Hardware debug']},
+{n:'Robotics & Autonomy Engineer',h:1,b:['mecha','mech','ece','cse'],s:'MFG',in:[8,28],gulf:[10,22],gl:[90,160],ar:4,cp:3,sk:['ROS 2','Controls','Vision','Simulation']},
+{n:'Autonomous-vehicle / ADAS Engineer',h:1,b:['ece','cse','mecha','aids'],s:'MFG',in:[8,26],gulf:[10,20],gl:[95,165],ar:4,cp:3,sk:['Sensor fusion','C++','Safety standards','ML']},
+{n:'EV Powertrain & Battery-systems Engineer',h:0,b:['eee','mech','chem','mat'],s:'MFG',in:[6,22],gulf:[9,18],gl:[80,140],ar:5,cp:3,sk:['Battery modelling','Power electronics','BMS','Testing']},
+{n:'Battery-materials & Recycling Scientist',h:1,b:['mat','chem'],s:'MFG',in:[6,20],gulf:[9,17],gl:[75,130],ar:5,cp:2,sk:['Electrochemistry','Characterisation','Process scale-up','Safety']},
+{n:'Power-electronics & Fast-charging Engineer',h:0,b:['eee','ece'],s:'MFG',in:[6,20],gulf:[9,18],gl:[80,140],ar:5,cp:2,sk:['Converters','Magnetics','Control','Hardware lab']},
+{n:'Green-hydrogen & Electrolyser Engineer',h:1,b:['chem','energy','mech'],s:'ENR',in:[6,22],gulf:[10,24],gl:[80,140],ar:5,cp:2,sk:['Process design','Aspen','Safety','Techno-economics']},
+{n:'Grid, Storage & Renewable-integration Engineer',h:0,b:['eee','energy'],s:'ENR',in:[6,20],gulf:[10,24],gl:[80,140],ar:5,cp:2,sk:['Power systems','Storage','Forecasting','Markets']},
+{n:'Carbon-capture (CCUS) & Decarbonisation Engineer',h:1,b:['chem','energy','civil'],s:'ENR',in:[6,22],gulf:[11,26],gl:[80,140],ar:5,cp:1,sk:['Process engineering','Modelling','Policy','Project mgmt']},
+{n:'Digital-twin & Simulation Engineer',h:1,b:['mech','civil','chem','cse','mecha'],s:'MFG',in:[7,24],gulf:[10,22],gl:[85,150],ar:4,cp:3,sk:['Modelling','Python','CAE','Data pipelines']},
+{n:'Additive-manufacturing (3D-printing) Engineer',h:1,b:['mech','mat','aero'],s:'MFG',in:[5,18],gulf:[8,16],gl:[70,125],ar:5,cp:2,sk:['Design for AM','Materials','Simulation','Quality']},
+{n:'Space-systems & Satellite Engineer (NewSpace)',h:1,b:['aero','ece','mech'],s:'AERO',in:[6,22],gulf:[9,20],gl:[85,150],ar:5,cp:3,sk:['Systems engineering','Orbits','Thermal','Embedded']},
+{n:'Drone / UAV Systems Engineer',h:0,b:['aero','mecha','ece'],s:'AERO',in:[5,18],gulf:[8,18],gl:[70,125],ar:5,cp:2,sk:['PX4','Aerodynamics','Controls','Regulations']},
+{n:'Quantum-computing & Quantum-safe-crypto Engineer',h:2,b:['cse','ece','aids'],s:'IT',in:[10,35],gulf:[14,28],gl:[110,190],ar:5,cp:3,sk:['Linear algebra','Quantum mechanics','Algorithms','Cryptography']},
+{n:'Bioinformatics & Computational Biologist',h:0,b:['bio','aids','cse'],s:'HEALTH',in:[6,22],gulf:[9,18],gl:[80,140],ar:4,cp:3,sk:['Python/R','Genomics','Statistics','Pipelines']},
+{n:'Medical-device & Digital-health Engineer',h:1,b:['bio','ece','mecha'],s:'HEALTH',in:[5,18],gulf:[8,18],gl:[75,130],ar:5,cp:2,sk:['Biosignals','Regulation','Embedded','Clinical testing']},
+{n:'Smart-infrastructure & BIM / Construction-tech Engineer',h:0,b:['civil','cse'],s:'INFRA',in:[5,18],gulf:[9,22],gl:[70,125],ar:4,cp:2,sk:['BIM','Drones/GIS','Project controls','Digital twins']},
+{n:'Data-centre & Cooling-infrastructure Engineer',h:0,b:['mech','eee','civil'],s:'INFRA',in:[6,20],gulf:[10,24],gl:[80,140],ar:5,cp:2,sk:['Thermal design','Power systems','Commissioning','Reliability']},
+{n:'Spatial-computing (AR/VR) Engineer',h:1,b:['cse','ece'],s:'PROD',in:[8,26],gulf:[11,22],gl:[90,155],ar:3,cp:3,sk:['3D graphics','Optics basics','C++/Unity','Computer vision']},
+{n:'Climate-tech & Sustainability Engineer',h:1,b:['civil','chem','energy','mech'],s:'CONS',in:[5,18],gulf:[9,22],gl:[70,125],ar:5,cp:2,sk:['Carbon accounting','LCA','Energy audits','Reporting']},
+{n:'Industrial-automation & Industry-4.0 Engineer',h:0,b:['mecha','mech','eee'],s:'MFG',in:[5,18],gulf:[8,18],gl:[70,120],ar:5,cp:2,sk:['PLC/SCADA','IIoT','Safety','Data analytics']},
+{n:'Neuromorphic & AI-accelerator Architect',h:2,b:['ece','cse'],s:'SEMI',in:[10,32],gulf:[12,24],gl:[120,200],ar:5,cp:3,sk:['Computer architecture','HDL','ML systems','Math']}];
+
+/* skill stacks */
+const ADD=[
+{id:'ml',n:'Python + data & ML literacy',p:.08,fit:['mech','civil','chem','eee','bio','mat','energy','aero','ece'],op:['CONS','PROD'],un:['Data analyst in your domain','Predictive-maintenance engineer','Digital-twin engineer']},
+{id:'cloud',n:'Cloud & DevOps (AWS / Azure)',p:.06,fit:['cse','aids','ece'],op:['IT','PROD'],un:['Cloud engineer','Platform / SRE roles']},
+{id:'sec',n:'Cybersecurity fundamentals',p:.06,fit:['cse','aids','ece','mecha'],op:['CONS','IT'],un:['Security analyst','OT / industrial security','AI-security engineer']},
+{id:'emb',n:'Embedded, IoT & Edge-AI',p:.07,fit:['ece','eee','mecha','mech','cse','aero','bio'],op:['SEMI','PROD'],un:['Embedded engineer','IoT product engineer','Medical-electronics engineer']},
+{id:'cae',n:'CAD / CAE / process simulation',p:.05,fit:['mech','aero','chem','civil','mat','energy','mecha'],op:['MFG','AERO'],un:['CAE analyst','Process-simulation engineer','Design engineer']},
+{id:'bim',n:'BIM, GIS & drone surveying',p:.05,fit:['civil','energy','eee'],op:['INFRA','CONS'],un:['BIM coordinator','Digital-construction engineer','Geospatial analyst']},
+{id:'ev',n:'Power electronics, EV & battery systems',p:.07,fit:['eee','mech','chem','mat','ece','mecha'],op:['MFG','ENR'],un:['EV powertrain engineer','Battery-systems engineer','Charging-infrastructure engineer']},
+{id:'pm',n:'Project & product management (PMP / Agile)',p:.06,fit:['civil','mech','eee','chem','energy','cse','aids'],op:['CONS','INFRA'],un:['Project engineer → manager fast-track','Technical programme manager','Product manager']},
+{id:'esg',n:'Sustainability, ESG & carbon accounting',p:.04,fit:['civil','chem','energy','mech','eee'],op:['CONS','ENR'],un:['Sustainability consultant','Energy-audit engineer','Carbon-markets analyst']},
+{id:'fin',n:'Finance & business analytics (Excel/SQL/CFA-lite)',p:.06,fit:['cse','aids','mech','chem','energy','civil'],op:['CONS'],un:['Business / strategy analyst','FinTech roles','Techno-economic analyst']},
+{id:'lang',n:'Language: Arabic / German / Japanese',p:.04,fit:['mech','eee','civil','chem','cse','mecha','energy'],op:['CONS','MFG'],un:['Gulf client-facing roles (Arabic)','Germany / Japan engineering roles']},
+{id:'comm',n:'Communication, writing & public speaking',p:.04,fit:BR.map(b=>b.id),op:['CONS'],un:['Pre-sales / solutions engineer','Technical consultant','Faster promotion to lead roles']},
+{id:'plc',n:'Industrial automation: PLC / SCADA / IIoT',p:.05,fit:['mecha','mech','eee','chem','mat'],op:['MFG','ENR'],un:['Automation engineer','Commissioning engineer','Industry-4.0 engineer']},
+{id:'hse',n:'Safety, HSE & regulations (NEBOSH-type)',p:.04,fit:['chem','energy','civil','mech','mat','eee'],op:['ENR','INFRA'],un:['HSE engineer','Process-safety specialist','Plant operations manager']},
+{id:'bio',n:'Domain: healthcare & regulatory affairs',p:.04,fit:['bio','ece','cse','aids'],op:['HEALTH'],un:['Medical-device engineer','Regulatory specialist','Health-data scientist']}];
+
+/* regions */
+const REG=[
+{id:'in',n:'India',ic:'🇮🇳',band:'₹3.5–40 L (₹18–35 L at top colleges)',usd:[4,45],route:'Campus placement, off-campus, GATE/PSU, global capability centres (GCCs).',tax:'Income tax applies; low cost of living.',hot:'GCCs, product firms, semiconductors, EV & renewables, infrastructure.',note:'Fresher IT-services hiring has been under pressure in 2026; GCCs, product companies and core/engineering roles are gaining share.',heat:[5,5,4,4,3,3,3,3,2,4,3,3]},
+{id:'gulf',n:'Gulf — UAE, KSA, Qatar, Oman',ic:'🏙️',band:'AED 5–12k/mo entry (graduate programmes), more with experience',usd:[18,60],route:'Graduate programmes of large employers, experienced hires after 2–5 years, intra-company transfers.',tax:'No personal income tax in UAE/Qatar; employers often add housing/transport — savings potential is high.',hot:'Mega-projects & infrastructure, oil & gas, petrochemicals, aluminium, aviation, power & water, AI/data centres.',note:'Check nationalisation quotas (Emiratisation / Saudisation), degree attestation and professional-body accreditation for your branch. Many roles need 2+ years of experience.',heat:[4,4,3,4,4,5,5,3,2,4,3,5]},
+{id:'sg',n:'Singapore & SE Asia',ic:'🇸🇬',band:'S$4–6k/mo (Singapore)',usd:[35,60],route:'Direct hire for strong profiles, MS in Singapore, regional transfers.',tax:'Low income tax; high cost of living.',hot:'Semiconductors, fintech, data centres, logistics, biomedical.',note:'Work-pass rules are points-based and tightening; competition is global.',heat:[5,5,5,3,3,3,4,3,3,4,3,3]},
+{id:'eu',n:'Europe — Germany, Netherlands, Nordics',ic:'🇪🇺',band:'€45–60k/yr after a Master\'s',usd:[48,70],route:'MS at a public university (low/no tuition in Germany), then job-seeker visa → EU Blue Card.',tax:'High tax, strong benefits.',hot:'Automotive & EV, industrial automation, energy transition, semiconductors, aerospace.',note:'Learning German multiplies your options; language is the biggest lever.',heat:[4,4,4,5,5,3,4,4,4,5,4,5]},
+{id:'uk',n:'UK & Ireland',ic:'🇬🇧',band:'£30–45k/yr',usd:[38,58],route:'MS in UK/Ireland, then graduate-visa / skilled-worker route.',tax:'Moderate tax; high cost of living in London/Dublin.',hot:'Fintech, data & AI, pharma, aerospace, energy, civil/infra.',note:'Post-study work rules have been tightening — check the current rules before paying for an MS.',heat:[4,4,4,4,3,3,3,4,4,3,3,4]},
+{id:'na',n:'USA & Canada',ic:'🇺🇸',band:'US$70–130k (software highest)',usd:[70,130],route:'MS in US/Canada, then employer-sponsored visas; direct hires are rare.',tax:'Moderate-high tax; very high salaries in tech.',hot:'AI & software, semiconductors, aerospace & defence, biotech, energy.',note:'Policy risk is high (visas, PR caps). Keep a Plan B in India or the Gulf and budget for MS cost.',heat:[5,5,4,4,3,3,3,4,4,4,3,4]},
+{id:'au',n:'Australia & New Zealand',ic:'🇦🇺',band:'A$70–90k/yr',usd:[45,60],route:'MS in Australia/NZ, then skilled-occupation visas.',tax:'Moderate tax; good quality of life.',hot:'Mining & resources, civil & infrastructure, renewable energy, health.',note:'Occupation lists change often — check "skills in demand" updates.',heat:[4,4,3,4,4,4,3,3,3,3,3,4]}];
+
+/* career paths: [age, role, India LPA, Gulf AED k/mo or null, note] */
+const PATHS=[
+{id:'sde',n:'Product-tech ladder',b:'cse',t:'Tier 2',d:'Software engineer at a product company or GCC, growing into architect / manager.',st:[[22,'Software Engineer (SDE-1)',18,null,'Campus offer; learn the stack & ship code'],[25,'SDE-2 / Senior Engineer',32,16,'Own features end-to-end'],[28,'Senior / Lead Engineer',50,26,'Design systems, mentor juniors'],[33,'Staff Engineer / Engineering Manager',85,40,'Cross-team impact; choose IC or manager track'],[38,'Principal / Director',140,60,'Strategy, org building or deep technical authority']],lev:['Open-source & internships','System-design depth','One domain (fintech/health)','Communication & leadership']},
+{id:'ml',n:'AI specialist',b:'aids',t:'Tier 1–2',d:'Applied ML engineer → research / product lead.',st:[[22,'ML / Data Engineer',22,null,'Strong maths + shipped projects'],[25,'ML Engineer II',40,18,'Own model pipelines in production'],[28,'Senior / Applied Scientist',70,30,'Frame problems, lead experiments'],[32,'Staff Scientist / Head of AI',120,48,'Strategy, governance, team building'],[37,'Chief Scientist / Founder / CTO',200,70,'High variance; equity & ownership']],lev:['MS or research publications','Domain expertise','MLOps + governance skills','Writing & communication']},
+{id:'chip',n:'Chip designer',b:'ece',t:'Tier 2',d:'VLSI / semiconductor design — one of the scarcest talent pools.',st:[[22,'Design / Verification Engineer',14,null,'Strong Verilog & digital design'],[25,'Engineer II',24,14,'Own block-level verification/design'],[29,'Senior Engineer',40,22,'Lead modules, mentor'],[33,'Principal / Architect',65,34,'Architecture, cross-functional'],[38,'Director / Fellow',110,50,'Org or technical leadership']],lev:['M.Tech / MS (optional but common)','FPGA & tape-out projects','Scripting & EDA tools','Understand system software']},
+{id:'grid',n:'Power & utilities',b:'eee',t:'Tier 3 (GATE route)',d:'PSU or utility career with strong job security and a Gulf option.',st:[[22,'Graduate Engineer Trainee (PSU/utility)',11,null,'GATE score or campus entry'],[26,'Engineer',14,null,'Plant/ substation experience'],[30,'Senior Engineer → Gulf move',22,16,'Gulf utility / EPC roles pay well'],[36,'Manager / Lead Engineer',34,28,'Project and team ownership'],[43,'GM / Head of Operations',55,40,'Large-scale operations']],lev:['GATE / ESE rank','Power-electronics or SCADA add-on','Professional membership','Safety certifications']},
+{id:'mech',n:'Core to Gulf project leader',b:'mech',t:'Tier 3',d:'Start in India core industry, move to Gulf mega-projects with PM skills.',st:[[22,'Graduate Engineer',4.5,null,'Learn on the shop-floor / plant'],[25,'Design / Project Engineer',8,null,'Add CAE or PM certification'],[28,'Mechanical Engineer (Gulf)',16,13,'Move after 3–5 years'],[33,'Senior Engineer / Project Lead',26,22,'Run projects & vendors'],[40,'Project Director',45,40,'P&L and client responsibility']],lev:['PMP / CAE certifications','Arabic basics','Industry in oil & gas / HVAC / manufacturing','Professional engineer accreditation']},
+{id:'civil',n:'Construction & infrastructure',b:'civil',t:'Tier 3',d:'Site engineer → planner → project manager, with a strong Gulf pipeline.',st:[[22,'Site Engineer',4,null,'Hands-on quantity, quality, safety'],[26,'Planning / Project Controls Engineer',9,9,'Primavera, BIM, contracts'],[30,'Project Manager',18,20,'Gulf & India mega-projects'],[35,'Senior Project Manager',30,32,'Multi-package ownership'],[42,'Construction / Projects Director',55,50,'Portfolio leadership']],lev:['PMP + BIM','Contract & claims knowledge','Accreditation for Gulf consultancies','Languages']},
+{id:'chem',n:'Process & energy transition',b:'chem',t:'Tier 2',d:'Process engineer in refining/chemicals → hydrogen, CCUS or operations leadership.',st:[[22,'Process Engineer',9,null,'Aspen, P&IDs, safety'],[26,'Senior Process Engineer',16,14,'Debottlenecking, projects'],[30,'Lead Engineer',28,24,'Design packages & vendors'],[35,'Operations / Technology Manager',45,38,'Plant & portfolio'],[41,'Head of Operations / Sustainability',75,55,'Strategy & transition projects']],lev:['Process-safety expertise','Data & simulation skills','Hydrogen/CCUS exposure','Gulf O&G network']},
+{id:'ms',n:'Global route via a Master\'s',b:'cse',t:'Tier 1–2',d:'BTech in India, MS abroad, work in US/Europe/Singapore.',st:[[22,'MS begins (cost ₹35–60 L)',-1,null,'Funding, scholarships, assistantships matter'],[24,'Engineer (abroad)',95,null,'Typical US/EU entry offer ≈ US$100k / €55k'],[28,'Senior Engineer',150,null,'Visa & PR timelines shape the path'],[33,'Staff / Lead',230,null,'Strong savings if you stay; return option'],[38,'Principal / Director',350,null,'Policy risk: keep a Plan B']],lev:['Strong GPA + projects/research','GRE/IELTS planning','Visa policy awareness','Budget for failure case']},
+{id:'res',n:'Research & public sector',b:'ece',t:'Tier 1–3 (GATE)',d:'GATE → M.Tech/PhD or PSU → ISRO / DRDO / national labs / academia.',st:[[22,'GATE + M.Tech / PSU trainee',8,null,'Prepare from year 3'],[25,'Scientist / Engineer-B',14,null,'Mission-driven roles'],[30,'Scientist-C / Senior Engineer',22,null,'Technical leadership'],[38,'Scientist-E / Manager',35,null,'Programme leadership'],[48,'Distinguished Scientist / Director',55,null,'Policy and national impact']],lev:['GATE rank','Publications / patents','Specialist depth','Teaching or mentoring']}];
+
+/* projects: [title, level, start year, tools, outcome, futuristic] */
+const PRJ={
+cse:[['AI agent for campus services (RAG + tool use)','Advanced',3,'Python, LLM APIs, vector DB','A deployed demo recruiters can click',1],['Real-time fraud-detection pipeline','Intermediate',3,'Kafka, Spark, ML','Shows systems + data skills',0],['Privacy-preserving health app (federated learning)','Advanced',4,'PyTorch, Flower','Privacy + AI — rare combination',1],['3 merged open-source pull requests','Beginner',2,'Git, GitHub','Visible proof of collaboration',0]],
+aids:[['Crop-disease detector running on a phone (edge AI)','Intermediate',3,'TensorFlow Lite','Impact story + on-device AI',1],['Tamil/Hindi/Arabic voice assistant for small shops','Advanced',3,'Speech models, LLMs','Local-language product',1],['Bias & explainability audit of a loan model','Intermediate',3,'SHAP, fairness tools','Responsible-AI credibility',1],['Energy-demand forecasting digital twin','Intermediate',4,'Time-series, Python','Industry-relevant forecasting',0]],
+ece:[['RISC-V core on FPGA with verification suite','Advanced',3,'Verilog, FPGA, open EDA','Chip-design portfolio piece',1],['LoRa/5G IoT mesh for farms','Intermediate',3,'LoRa, sensors, cloud','End-to-end IoT stack',0],['TinyML wearable for health alerts','Intermediate',3,'STM32, TinyML','Edge-AI hardware demo',1],['Software-defined-radio spectrum monitor','Advanced',4,'SDR, DSP, Python','RF + signal-processing credibility',0]],
+eee:[['Solar + battery microgrid controller','Advanced',3,'Simulink, hardware','Grid & storage know-how',1],['V2G-capable EV charger prototype','Advanced',4,'Power electronics','EV charging ecosystem skill',1],['AI-based transformer fault prediction','Intermediate',3,'Python, sensor data','Data + power systems blend',0],['Home energy-management with demand response','Beginner',2,'Arduino, IoT','Entry hardware + energy story',0]],
+mech:[['Topology-optimised 3D-printed bracket tested with FEA','Intermediate',3,'ANSYS, 3D printer','Design-to-test loop',1],['Predictive-maintenance rig (vibration + ML)','Intermediate',3,'Sensors, Python','Mech + data skill stack',1],['Solar-cooling / heat-pump design for Gulf climates','Intermediate',3,'Thermal sims','Regionally relevant design',0],['Formula Student / Baja / drone-team role','Intermediate',2,'CAD, fabrication','Team + hands-on credibility',0]],
+civil:[['BIM-based 4D scheduling & clash detection','Intermediate',3,'Revit, Navisworks, Primavera','Real construction-tech skill',1],['Drone photogrammetry for slope & stockpile survey','Intermediate',3,'Drone, QGIS, Pix4D','Modern surveying portfolio',1],['Structural health monitoring of a model bridge','Advanced',4,'Sensors, Python','Smart-infrastructure story',1],['Low-carbon concrete trials (fly-ash / GGBS)','Beginner',2,'Lab testing','Sustainability credential',0]],
+chem:[['Aspen model of a green-ammonia / hydrogen plant','Advanced',4,'Aspen Plus','Energy-transition portfolio',1],['HAZOP + digital twin of a distillation column','Intermediate',3,'HYSYS, Python','Safety + simulation edge',1],['Plastic-waste-to-fuel lab pilot','Intermediate',3,'Lab reactors','Circular-economy story',0],['Desalination energy optimisation (Gulf focus)','Intermediate',3,'Excel/Python','Regionally relevant optimisation',0]],
+aero:[['CubeSat payload & ground-station contact','Advanced',3,'Embedded, RF','NewSpace credibility',1],['eVTOL / VTOL drone with PX4 flight controller','Advanced',3,'PX4, CAD','Flying prototype',1],['CFD optimisation of a winglet','Intermediate',3,'ANSYS Fluent','Core aero simulation',0],['Composite structure build & test','Intermediate',3,'Lab, FEA','Hands-on materials know-how',0]],
+bio:[['Variant-calling genomics pipeline','Intermediate',3,'Nextflow, Python','Computational-biology proof',1],['Low-cost ECG/PPG wearable with AI triage','Advanced',3,'Biosignals, ML','Device + AI blend',1],['Protein-structure ML + docking screen','Advanced',4,'AlphaFold-type tools','Drug-discovery relevance',1],['Bioprocess optimisation with design of experiments','Beginner',2,'Stats, lab','Process thinking',0]],
+mecha:[['ROS 2 autonomous mobile robot with SLAM','Advanced',3,'ROS 2, LiDAR','Robotics core demo',1],['Vision-guided pick-and-place arm','Intermediate',3,'OpenCV, arm','Industrial-ready skill',1],['PLC-SCADA smart-factory cell','Intermediate',3,'PLC, SCADA','Automation credibility',0],['EMG-controlled prosthetic hand','Advanced',4,'Biosignals, embedded','Impact + engineering story',1]],
+mat:[['ML screening of solid-state battery electrolytes','Advanced',4,'Python, datasets','Battery-materials edge',1],['Corrosion coating for marine / Gulf environments','Intermediate',3,'Lab testing','Region-relevant research',0],['Lithium-ion cathode recycling (lab hydromet)','Advanced',3,'Lab process','Circular battery economy',1],['Microstructure classification with deep learning','Intermediate',3,'Python, CNNs','Materials + AI blend',1]],
+energy:[['Solar + hydrogen microgrid techno-economic model','Advanced',4,'Python, PVsyst','Investment-grade analysis',1],['CCUS sizing for an industrial cluster','Advanced',4,'Excel/Python','Decarbonisation story',1],['Reservoir proxy model with ML','Intermediate',3,'Python','Oil & gas + AI blend',0],['Campus energy audit & retrofit plan','Beginner',2,'Meters, Excel','Immediate real-world impact',0]]};
+
+/* quiz */
+const CTX=[
+{id:'live',q:'Where does your family live now?',o:['UAE','Saudi / Qatar / Kuwait / Oman / Bahrain','India','Another country']},
+{id:'route',q:'Which admission route are you aiming for?',o:['JEE Main + JoSAA (India quota)','JEE Advanced (IITs)','DASA / CIWG (via JEE Main CRL rank)','State exams (TNEA, KCET etc.)','Private university / NRI quota','Study abroad for UG','Not sure yet']},
+{id:'bud',q:'Budget for 4 years (tuition + hostel + living)?',o:['Under ₹8 L','₹8–15 L','₹15–30 L','Above ₹30 L']},
+{id:'work',q:'Where do you imagine working at 25?',o:['India','Gulf','West / Singapore','Not sure']}];
+const QS=[
+['I enjoy solving tricky maths or logic puzzles for fun.',[1,0,0,0,0,0,0]],
+['I like writing code or want to build apps, games or AI tools.',[0,1,0,0,0,0,0]],
+['I\'m curious how gadgets, circuits, sensors and chips work.',[0,0,1,0,0,0,0]],
+['I love taking things apart, building models or designing in 3D.',[0,0,0,1,0,0,0]],
+['Chemistry, materials and how things are made at industrial scale excite me.',[0,0,0,0,1,0,0]],
+['Biology, health and how technology can help the human body interest me.',[0,0,0,0,0,1,0]],
+['Big systems — cities, power plants, energy, transport — fascinate me.',[0,0,0,0,0,0,1]],
+['I am comfortable with hard maths (calculus, probability) for four years.',[.8,.2,0,0,0,0,0]],
+['I like physics (mechanics, electricity) more than other subjects.',[0,0,.5,.5,0,0,0]],
+['I enjoy finding patterns in data.',[.5,.5,0,0,0,0,0]],
+['I would rather build hardware prototypes than write software.',[0,-.5,.5,.5,0,0,0]],
+['I enjoy working outdoors or at sites and plants with teams, not only at a desk.',[0,-.3,0,.2,0,0,.8]]];
+const VQS=[
+['Highest starting salary is a top priority for me.','sal'],
+['I want a stable, secure career (large corporates, PSU, government).','stab'],
+['I want work that is hard for AI to automate.','ai'],
+['I want to be globally mobile and able to work in many countries.','glob'],
+['I want my work to help climate, health or society directly.','imp'],
+['I am willing to compete hard in crowded fields for top outcomes.','risk']];
+
+/* critical questions */
+const ASK=[
+['About me',[
+ ['Which 2 subjects do I actually enjoy studying when nobody is watching?','Interest sustains four years; marks alone do not.'],
+ ['Can I commit to 8+ hours a week on projects and skills outside class?','Skills and portfolio decide outcomes more than the degree certificate.'],
+ ['Am I choosing this branch for myself or for family/peer pressure?','Misfit is the top reason for weak grades and dropouts.'],
+ ['What is my Plan B if my first-choice branch/college does not come through?','A pre-decided Plan B prevents panic choices in counselling rounds.'],
+ ['How do I feel about maths, coding and lab work — each, honestly?','Different branches need different mixes; use the Fit Quiz for evidence.']]],
+['About the branch',[
+ ['What do graduates of this branch do 5 years later — roles, not job titles on a brochure?','Ask for real alumni profiles, not averages.'],
+ ['What part of this branch\'s entry-level work can AI do already?','Branches where entry work is routine need stronger skill stacks.'],
+ ['Which add-on skills would double my options (see Skill Stacks)?','Multi-skill profiles open more sectors and pay more.'],
+ ['Does this branch connect to growth sectors (semis, EV, hydrogen, AI, data centres)?','Growth sectors hire even when general markets are weak.'],
+ ['If I switch to another branch later, how easy is it?','Branch-change rules and minors/honours matter.']]],
+['About the college',[
+ ['What are the last 3 years of branch-wise placement: % placed, median (not average), and share in core roles?','Averages hide outliers; median and placed % reveal truth.'],
+ ['Is this specific programme accredited (NBA) and how recent is the curriculum?','NBA / Washington Accord matters for global recognition.'],
+ ['What internships are mandatory and which companies actually take them?','Internships convert to offers.'],
+ ['How many students compete for the same top recruiters on campus?','Seat count vs recruiter slots predicts competition.'],
+ ['Are labs, faculty and industry projects strong in this branch (visit or talk to seniors)?','Weak labs mean weak skills regardless of brand.'],
+ ['Where do alumni work — India, Gulf, abroad — and can I speak to 3 of them?','Alumni networks drive referrals.'],
+ ['What are hostel, safety, food and climate like for my family\'s needs?','Wellbeing affects four years of performance.']]],
+['About money & ROI',[
+ ['What is the total 4-year cost including hostel, travel, laptop and fee hikes?','Hidden costs add 20–30% to brochures.'],
+ ['What salary do I need after graduating to make this loan/budget sensible?','Use the ROI calculator with real figures.'],
+ ['What if I am placed in the bottom 40% — does the investment still make sense?','Plan for the median, not the topper.'],
+ ['Which scholarships, fee waivers or education-loan options apply to me?','Reduce cost before reducing quality.'],
+ ['Could a slightly lower-tier college with a stronger branch beat a higher-tier college with a weak branch?','Compare scenarios side by side in the ROI tab.']]],
+['About AI & the future',[
+ ['Which part of this career will still be needed in 2035, and which skills make me hard to replace?','Think judgement, safety, integration, domain depth.'],
+ ['Am I learning to use AI tools every month, not just once?','AI fluency is now a baseline skill.'],
+ ['Can I name 3 futuristic roles I could grow into from this branch?','Use the AI & Future tab to shortlist.'],
+ ['Does my college teach modern tools (AI, cloud, simulation, automation) or only theory?','Curriculum refresh speed matters more than brand.']]],
+['For NRI & Gulf families',[
+ ['Which seat route am I eligible for — JoSAA, DASA/CIWG, state NRI quota, private? And what are the ranks and fees for each?','DASA/CIWG uses JEE Main CRL rank; seat matrix & fees differ by institute.'],
+ ['Do I plan to work in India, the Gulf or the West — and does this degree give access?','Accreditation and attestation requirements differ by country.'],
+ ['What are the total costs in USD/AED vs INR and how will currency moves affect us?','Foreign-quota fees can be set in USD.'],
+ ['Does the college have an NRI student cell, alumni in the Gulf and support for visas/travel?','Support systems reduce first-year stress.'],
+ ['Will I be able to do summer internships in the Gulf?','Regional internships give a hiring edge in Gulf markets.'],
+ ['Do we have a plan to maintain residency/visa status and family support while I study abroad from the Gulf?','Practical planning prevents mid-course disruptions.']]]];
+
+/* ===== EXPERT INSIGHTS (paraphrased from public reports, 2025-26) ===== */
+const ISRC=[['all','All sources'],['li','LinkedIn'],['wef','World Economic Forum'],['imf','IMF'],['ilo','ILO'],['wb','World Bank'],['pwc','PwC'],['mck','McKinsey'],['nas','NASSCOM']];
+const INS=[
+{k:'li',s:'LinkedIn · Work Change Report',d:'Jan 2025',big:'70%',t:'of the skills used in most jobs are expected to change by 2030, with AI the main catalyst.',me:'Your degree is the entry ticket; your skill stack is what compounds. Plan to re-learn every 2–3 years.',u:'https://news.linkedin.com/2025/work-change-report-2025'},
+{k:'li',s:'LinkedIn · Work Change Report',d:'Jan 2025',big:'2×',t:'People starting work today are on pace to hold twice as many jobs over a career as 15 years ago.',me:'Choose flexible foundations (maths, programming, systems thinking) over narrow job titles.',u:'https://news.linkedin.com/2025/work-change-report-2025'},
+{k:'li',s:'LinkedIn · Skills on the Rise 2026',d:'2026',big:'5 stacks',t:'LinkedIn urges building "skill stacks": AI & automation, data & analytics, IT & cybersecurity, business & growth, people & leadership.',me:'Pair one technical stack with one human stack — see the Skill Stacks tab.',u:'https://news.linkedin.com/2026/Skills-on-the-rise-2026'},
+{k:'li',s:'LinkedIn · India (Business Today)',d:'Aug 2026',big:'+51%',t:'AI-engineering roles in India grew 51% in a year; about 311,000 of the ~2 million AI jobs added worldwide since 2023 were in India. LinkedIn expects 75% of India job skills to change by 2030.',me:'India is a top AI-jobs market — but demand is for builders with depth, not tool users.',u:'https://www.businesstoday.in/india-at-100/story/ai-jobs-rise-51-in-india-but-75-of-job-skills-could-change-by-2030-linkedin-india-head-550758-2026-08-22'},
+{k:'li',s:'LinkedIn · Skills on the Rise 2026 (India)',d:'2026',big:'74%',t:'of India recruiters say finding qualified talent is harder than ever, while 38% of Indian job-seekers feel unprepared for how fast skills are changing; 46% of recruiters globally now use skills data to fill roles.',me:'A visible portfolio and verified skills beat marks alone.',u:'https://www.peoplematters.in/amp/news/ai-and-emerging-tech/as-technology-changes-jobs-linkedin-identifies-the-skills-that-will-keep-professionals-employable-48542'},
+{k:'li',s:'LinkedIn · Jobs on the Rise 2026',d:'Jan 2026',big:'#1 AI Engineer',t:'AI Engineer is the fastest-growing role in both Bengaluru and Hyderabad in LinkedIn\'s 2026 list.',me:'Titles will keep changing; the common thread is applied AI plus domain knowledge.',u:'https://newsable.asianetnews.com/career/bengaluru-job-market-boom-top-10-fastest-growing-roles-revealed-articleshow-f8nh2lk'},
+{k:'li',s:'LinkedIn · Grads\' Guide 2026',d:'Apr 2026',big:'Utilities ↑',t:'AI specialists and generative-AI engineers are among the fastest-growing roles for young adults in India; Utilities is the fastest-growing industry for people just starting out.',me:'Energy and utilities (EEE, energy, civil) are real entry doors — not only IT.',u:'https://www.businesstoday.in/technology/story/from-ai-specialists-to-creators-top-3-fastest-growing-roles-you-should-know-525812-2026-04-15'},
+{k:'wef',s:'World Economic Forum · Future of Jobs 2025',d:'Jan 2025',big:'39%',t:'of workers\' core skills are expected to change by 2030 — down from 44% in the 2023 edition, as continuous learning spreads.',me:'Change is constant but manageable — if you keep learning on schedule.',u:'https://www.weforum.org/publications/the-future-of-jobs-report-2025/3-skills-outlook'},
+{k:'wef',s:'World Economic Forum · Future of Jobs 2025',d:'Jan 2025',big:'+78 M',t:'net new jobs by 2030: 170 million created and 92 million displaced. Fastest-growing: big-data specialists, fintech engineers, AI/ML specialists; green-transition roles such as renewable-energy and environmental engineers and EV specialists sit among the top 15.',me:'Both AI and energy-transition branches have growth fronts.',u:'https://www.weforum.org/publications/the-future-of-jobs-report-2025/'},
+{k:'wef',s:'World Economic Forum · Future of Jobs 2025',d:'Jan 2025',big:'Analytical thinking',t:'remains employers\' top core skill (about 7 in 10 companies), followed by resilience, flexibility & agility, then leadership & social influence. AI & big data, networks & cybersecurity and technology literacy are the fastest-growing skills.',me:'Maths and problem-solving are not optional — they are the base layer.',u:'https://www.weforum.org/publications/the-future-of-jobs-report-2025/3-skills-outlook'},
+{k:'imf',s:'IMF · Kristalina Georgieva',d:'Jan–Feb 2026',big:'40% · 60%',t:'The IMF estimates AI will affect about 40% of jobs worldwide and about 60% in advanced economies — enhanced, reshaped or replaced; roughly half of exposed jobs in rich economies may benefit.',me:'Exposure is not the same as loss. People who learn to work with AI tend to gain.',u:'https://www.businesstoday.in/amp/jobs/story/ai-is-like-a-tsunami-hitting-the-labour-market-says-imf-chief-kristalina-georgieva-517239-2026-02-20'},
+{k:'imf',s:'IMF · Davos 2026 and Annual Meetings',d:'Jan & Oct 2026',big:'Entry level',t:'Georgieva described AI\'s effect on young workers as a tsunami: the routine tasks that traditionally start careers are the first to shrink, which makes a good first placement harder to land.',me:'First-job competition is real. Build internships and a project portfolio from Year 2.',u:'https://fortune.com/2026/01/23/imf-chief-warns-ai-tsunami-entry-level-jobs-gen-z-middle-class/'},
+{k:'ilo',s:'ILO · Generative AI and Jobs (2025 update)',d:'2025',big:'1 in 4',t:'workers worldwide are in an occupation with some exposure to generative AI; clerical work is most exposed, and most jobs will be transformed rather than eliminated.',me:'Engineering work that mixes judgement, physical systems and regulation is less exposed.',u:'https://www.ilo.org/publications/generative-ai-and-jobs-2025-update'},
+{k:'wb',s:'World Bank · World Development Report 2026',d:'2026',big:'4.5% vs 14.2%',t:'share of jobs being automated by generative AI in low- and middle-income countries (including India) versus high-income economies — though entry-level white-collar postings are already falling.',me:'Adoption is slower in India, but global teams and capability centres hire to global standards.',u:'https://www.deccanchronicle.com/amp/southern-states/telangana/ai-reshapes-entry-level-it-hiring-in-hyderabad-1990855'},
+{k:'pwc',s:'PwC · 2026 Global AI Jobs Barometer',d:'Jun 2026',big:'62%',t:'average wage premium for AI skills (up from 57%), with AI-skill jobs growing almost eight times faster than the overall job market (69% vs 9%).',me:'AI skills plus a domain pay more — in every region studied.',u:'https://www.pwc.com/gx/en/news-room/press-releases/2026/pwc-2026-ai-jobs-barometer.html'},
+{k:'pwc',s:'PwC · AI Jobs Barometer — UAE',d:'2026',big:'3.2%',t:'of UAE job postings now require AI skills, up from 1.0% in 2021; the AI-skills wage premium reaches 92% in UAE financial services.',me:'Gulf-based families: AI combined with a sector skill (finance, energy, infrastructure) is rewarded.',u:'https://www.khaleejtimes.com/business/uae-jobs-some-employees-with-ai-skills-earn-92-more'},
+{k:'pwc',s:'PwC · 2026 Global AI Jobs Barometer',d:'2026',big:'Two futures',t:'Where AI raises the expertise a role needs, jobs thrive; where AI takes over the complex work, roles fall behind. Human skills — judgement, creativity, leadership — are rewarded more, and many junior roles are being "seniorised".',me:'Aim for work where AI raises your value: judgement, systems, safety and domain depth.',u:'https://www.pwc.com/gx/en/issues/artificial-intelligence/job-barometer/2026/2026-global-ai-jobs-barometer-global-findings.pdf'},
+{k:'mck',s:'McKinsey Global Institute · Agents, Robots and Us',d:'Nov 2025',big:'> 50%',t:'of current US work hours could technically be automated by today\'s agents and robots — a measure of tasks, not job loss. About 72% of skills are used in both automatable and non-automatable work.',me:'Most skills endure but are applied differently. Learn to partner with AI, not compete with it.',u:'https://www.mckinsey.com/capabilities/people-and-organization/our-insights/agents-robots-and-us-skill-partnerships-in-the-age-of-ai'},
+{k:'nas',s:'NASSCOM · State of AI-Native Talent in India',d:'Jul 2026',big:'90% vs 23%',t:'More than 90% of India\'s early-career tech professionals use AI tools, but only 23% qualify as "AI-native" engineers with the depth to build and deploy AI systems; NASSCOM warns of declining deep-engineering skills.',me:'Using AI is table stakes. Depth — fundamentals, judgement, building — is the differentiator.',u:'https://www.socialtalent.com/blog/latest-news/india-ai-talent-shortage-supply-assessment'},
+{k:'nas',s:'NASSCOM · Talent outlook',d:'2024–26',big:'1 M+',t:'engineers with advanced skills are needed in India over 2–3 years; the digital-talent demand–supply gap is projected to widen from about 25% to about 29% by 2028.',me:'Volume hiring of freshers is soft, yet strong engineers remain scarce.',u:'https://business-standard.com/industry/news/india-s-tech-sector-needs-1-mn-high-tech-engineers-as-economy-expands-124071100078_1.html'}];
+const AGREE=[['Jobs transform more than they vanish','ILO, McKinsey and WEF all find tasks shifting inside jobs rather than whole occupations disappearing.'],['Entry level is the pressure point','IMF, foundit and NASSCOM point to routine first-rung work shrinking — so first-job competition rises.'],['Skills beat titles','LinkedIn and PwC: skill stacks and verifiable skills drive hiring and pay.'],['AI skills carry a wage premium','PwC: 62% on average, up to 92% in UAE financial services.'],['Human skills rise in value','WEF, PwC and LinkedIn rank analytical thinking, judgement, resilience and leadership at the top.'],['Physical-world engineering keeps growing','WEF lists renewable-energy, environmental and EV roles among the fastest-growing jobs.']];
+const DEBATE=[['How bad is the entry-level squeeze?','IMF and Nasscom stress risk and shrinking junior roles; Cognizant India\'s chairman and LinkedIn data argue fresher roles are mutating, not disappearing. Both can be true: fewer routine roles, more AI-native roles.'],['Is AI-literate the same as job-ready?','NASSCOM says no: most early-career engineers use AI tools, but few have the depth to build and deploy AI systems.'],['How big is the exposure number?','IMF says ~40% of jobs, ILO says 1 in 4 workers, McKinsey says over half of work hours could technically be automated. Different yardsticks (jobs, workers, hours) — all agree on "transform, not just replace".']];
+const LISTK=[['AI & automation','Prompt engineering, LLM applications, AI workflows'],['Data & analytics','Data analysis, modelling, visualisation'],['IT & cybersecurity','Cloud, security, networks'],['Business & growth','Relationship management, negotiation, strategy'],['People & leadership','Communication, coaching, change management']];
+const WEFSK=['Analytical thinking','Resilience, flexibility & agility','Leadership & social influence','Creative thinking','Motivation & self-awareness'];
+
+/* ===== INDUSTRY REVOLUTIONS & WAVES ===== */
+const REVS=[
+{y:'1760–1840',n:'Industry 1.0',t:'Steam & mechanisation',b:'Mechanical and civil engineering was born: factories, railways, canals.',j:'Machine builders, civil/rail engineers'},
+{y:'1870–1914',n:'Industry 2.0',t:'Electricity & mass production',b:'Electrical, chemical and industrial engineering scaled assembly lines, grids and petrochemicals.',j:'Electrical, chemical, production engineers'},
+{y:'1970s–2000s',n:'Industry 3.0',t:'Electronics, computers & automation',b:'Electronics, telecom and software created the IT and services economy; PLCs automated factories.',j:'ECE, CSE, automation engineers'},
+{y:'2010s–now',n:'Industry 4.0',t:'Cyber-physical systems, cloud, data & AI',b:'Sensors, cloud and machine learning connected machines and decisions; data, cloud and AI roles boomed.',j:'Data, cloud, IoT, AI, cybersecurity engineers'},
+{y:'2025–2035',n:'Industry 5.0',t:'Human-centric, sustainable, resilient industry + physical AI',b:'A concept formalised in a 2021 European Commission white paper: technology that works with people, with sustainability and resilience built in. Physical AI (robots that learn) is its engine.',j:'Robotics, autonomy, energy-transition, safety & AI-governance engineers'}];
+const WAVES=[
+{id:'ai',n:'AI & agents in every workflow',ic:'🤖',hz:'Now → 2030',pk:'Hiring peak for AI builders: 2026–2030',
+ f:[['IMF: AI will affect about 40% of jobs worldwide, and entry-level work is hit first.','IMF via Fortune','https://fortune.com/2026/01/23/imf-chief-warns-ai-tsunami-entry-level-jobs-gen-z-middle-class/'],['PwC: jobs requiring AI skills are growing about 8× faster than all jobs, with a 62% average wage premium.','PwC AI Jobs Barometer 2026','https://www.pwc.com/gx/en/news-room/press-releases/2026/pwc-2026-ai-jobs-barometer.html'],['LinkedIn expects 70% of the skills used in most jobs to change by 2030.','LinkedIn Work Change Report','https://news.linkedin.com/2025/work-change-report-2025']],
+ cr:['AI / LLM engineers','MLOps & AI platform engineers','AI governance & safety specialists','Domain engineers who direct AI tools'],rk:['Routine coding, testing and data-entry-style work','Tier-1 support & basic reporting'],mv:'Build depth (maths, systems), pick a domain, use AI daily, and ship visible projects.'},
+{id:'phys',n:'Physical AI, robots & Industry 5.0',ic:'🦾',hz:'2026 → 2032',pk:'Hiring ramps from 2027 in factories, warehouses, logistics',
+ f:[['WEF (Sep 2025): physical AI — robots that learn from simulated and real-world experience — is driving a new phase of industrial automation; rule-based, training-based and context-based robotics will coexist.','WEF: Physical AI in manufacturing','https://weforum.org/stories/2025/09/what-is-physical-ai-changing-manufacturing/'],['Humanoid and mobile-robot pilots are running at Amazon, Schaeffler, GXO and BMW; Nvidia\'s CEO said physical AI is having its breakout moment (CES 2026).','PYMNTS','https://www.pymnts.com/news/artificial-intelligence/2026/physical-ai-steps-in-as-global-workforce-shrinks'],['ManpowerGroup 2026: 72% of employers globally struggle to find talent; US manufacturers could leave 2.1 million jobs unfilled by 2030 (as cited by PYMNTS).','PYMNTS / ManpowerGroup','https://www.pymnts.com/news/artificial-intelligence/2026/physical-ai-steps-in-as-global-workforce-shrinks']],
+ cr:['Robotics & autonomy engineers','Controls & automation engineers','Simulation / digital-twin engineers','Robot-cell commissioning & safety engineers'],rk:['Repetitive assembly and material-handling tasks','Manual inspection'],mv:'Mechatronics + ML + safety standards. Build a ROS 2 or PLC project by Year 3.'},
+{id:'semi',n:'Semiconductors & the compute supply chain',ic:'🔌',hz:'2026 → 2035',pk:'India build-out accelerates 2026–2032',
+ f:[['India\'s Semicon 2.0 (approved July 2026) has an outlay of ₹1,27,500 crore versus ₹76,000 crore in phase 1, and targets 200 chip-design firms and 1 lakh semiconductor workers, including technicians and cleanroom talent.','YourStory, Sep 2026','https://yourstory.com/2026/09/india-targets-200-chip-design-firms-1-lakh-semiconductor-workers-under-semicon-20'],['India has trained about 85,000 chip-design engineers and 355 universities offer design programmes, but fab-floor operators and process engineers are scarce; domestic chip demand is projected at US$200 billion by 2035.','News report, Sep 2026','https://www.newkerala.com/news/a/how-indias-13-billion-plan-aims-boost-self-reliance-556.htm'],['ISM\'s CEO says every engineering stream connects to semiconductors — mechanical for robotics and thermal work, materials for chip design.','YourStory, Sep 2026','https://yourstory.com/2026/09/semiconductor-jobs-india-open-everyone-ism-amitesh-sinha']],
+ cr:['Chip design & verification engineers','Process & packaging engineers','Cleanroom / fab engineers','Materials & thermal engineers'],rk:['Little direct AI risk; main risk is cyclical demand and location'],mv:'ECE/EEE/Materials/Mechanical students: add VLSI or process skills and look at colleges with EDA tools and cleanroom exposure.'},
+{id:'energy',n:'Energy transition & electrification',ic:'⚡',hz:'2026 → 2035',pk:'Grid, storage and plant build-out: 2026–2035',
+ f:[['IEA: energy employment reached 76 million in 2024, up 2.2% versus 1.3% for the wider economy; more than half of 700+ surveyed firms report critical hiring bottlenecks.','IEA World Energy Employment 2025','https://www.iea.org/reports/world-energy-employment-2025/executive-summary'],['Shortages are sharpest in applied technical roles: electricians, pipefitters, power-line workers, plant operators and nuclear engineers.','IEA','https://www.iea.org/news/energy-employment-has-surged-but-growing-skills-shortages-threaten-future-momentum'],['A slower transition could mean 1.3 million fewer energy jobs by 2035 than full policy delivery — pace depends on policy.','IEA via Climate Home News','https://climatechangenews.com/2025/12/05/iea-slow-transition-away-from-fossil-fuels-would-cost-over-a-million-energy-sector-jobs/']],
+ cr:['Grid & storage engineers','Hydrogen & CCUS engineers','EV & battery engineers','Power-systems and plant engineers'],rk:['Roles tied only to declining fossil activity in some regions (policy-dependent)'],mv:'Combine power/process fundamentals with data, safety and project-management skills.'},
+{id:'gulf',n:'Gulf AI infrastructure & giga-projects',ic:'🏙️',hz:'2026 → 2032',pk:'Data-centre & infrastructure hiring: 2026–2030',
+ f:[['Stargate UAE is planned as a 5 GW AI campus with an initial 1 GW cluster; Saudi Arabia\'s Humain targets 1.9 GW by 2030.','Khaleej Times / Deloitte','https://www.khaleejtimes.com/business/uae-saudi-arabia-emerge-as-ai-infrastructure-powerhouses-as-gulf-bets-on-long-term-growth'],['S&P: UAE and Saudi Arabia are expected to hold over 80% of the region\'s data-centre capacity by 2030; employers need commissioning, high-voltage and operations engineers.','Khaleej Times; NES Fircroft','https://www.khaleejtimes.com/business/uae-saudi-arabia-to-add-up-to-3gw-of-data-centre-power-by-2030'],['Gulf recruiters report 2024–25 demand growth: data scientists +43%, AI product managers +37%, AI engineers +31%.','Gulf News','https://gulfnews.com/business/ai-talent-is-reshaping-hiring-pay-and-career-paths-across-the-gulf-1.500421015'],['Risk note: regional security events in March 2026 hit some Gulf data centres, though construction continued — keep geopolitical risk in your Plan B.','TechRound','https://techround.co.uk/news/gulf-ai-empire-post-conflict/']],
+ cr:['Data-centre electrical, mechanical & commissioning engineers','Power & cooling engineers','AI and data roles','Civil & infrastructure project engineers'],rk:['Hiring is project-cyclical and policy-linked'],mv:'Gulf-based families: seek regional internships, NBA-accredited programmes and MEP or AI skills.'},
+{id:'conv',n:'Convergence: bio × AI × materials × energy',ic:'🧬',hz:'2026 → 2032',pk:'Real-world impact expected within 3–5 years of 2025',
+ f:[['WEF Top 10 Emerging Technologies 2025: all ten are expected to reach real-world impact within 3–5 years; the theme is convergence, such as synthetic biology with AI and materials with energy systems.','WEF','https://www.weforum.org/press/2025/06/from-safer-cities-to-healthier-lives-the-top-10-emerging-technologies-of-2025-aeb86116bf'],['Examples named include structural battery composites, advanced nuclear designs, GLP-1s for neurodegenerative disease, collaborative sensing and osmotic power.','WEF','https://www.weforum.org/publications/top-10-emerging-technologies-of-2025/in-full/introduction-8cec00b3c5/']],
+ cr:['Computational biologists','Battery & materials scientists','Medical-device engineers','Next-generation energy engineers'],rk:['Narrow single-discipline roles with no data skills'],mv:'Be T-shaped across two fields (bio + data, materials + energy) and seek research projects.'},
+{id:'space',n:'Space, drones & advanced mobility',ic:'🛰️',hz:'2027 → 2035',pk:'Editorial outlook — uneven by country',
+ f:[['Editorial view: small satellites, drones and eVTOL are scaling, but no single authoritative forecast exists. Treat this as an option to explore through projects, not a guaranteed career.','Editorial','']],
+ cr:['Satellite & launch systems engineers','Drone / UAV engineers','Avionics & flight-control engineers'],rk:['Few employers; highly cyclical funding'],mv:'Do a CubeSat or drone project and keep a Plan B in a larger sector.'}];
+const WH={cse:[3,1,1,0,2,1,1],aids:[3,1,1,0,2,2,1],ece:[2,2,3,1,2,1,2],eee:[1,2,2,3,3,0,1],mech:[1,3,2,2,3,1,2],civil:[0,0,0,2,3,0,0],chem:[1,1,2,3,1,2,0],aero:[1,2,1,1,0,0,3],bio:[2,1,1,0,0,3,0],mecha:[1,3,2,1,1,1,2],mat:[1,1,3,3,1,2,2],energy:[1,0,0,3,2,0,0]};
+const TLINE=[['2026–27','AI agents become routine in coding and analysis; entry-level hiring keeps reshaping. Stargate UAE\'s first phase and Saudi Humain\'s first sites come online; India\'s Semicon 2.0 starts to ramp.'],['2028–30','Physical AI spreads from pilots to factories and warehouses; grid and storage build-out; WEF\'s 2025 emerging technologies reach real-world impact; Saudi Humain targets 1.9 GW by 2030.'],['2030–35','Semiconductor ecosystem in India matures (domestic demand projected at US$200 B by 2035); energy employment path depends on policy; frontier fields such as quantum move from labs toward industry.']];
+
+(()=>{
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),sum=a=>a.reduce((x,y)=>x+y,0);
+const L=v=>v<0?'—':v>=100?'₹'+(+(v/100).toFixed(2))+' Cr':'₹'+(v>=10?Math.round(v):+v.toFixed(1))+' L';
+const TRS=['Maths','Coding','Electronics','Mechanics','Chem / materials','Biology','Field systems'];
+const VIEWS=[['start','Start','🧭'],['branches','Branches','🧩'],['careers','Careers','🏢'],['roi','Money & ROI','💰'],['ai','AI & Future','🚀'],['insights','Expert Insights','🏛️'],['waves','Industry Waves','🏭'],['skills','Skill Stacks','🧰'],['world','World','🌍'],['paths','Career Paths','🪜'],['projects','Projects','🛠️'],['quiz','Fit Quiz','🎯'],['ask','Ask','❓']];
+const KEY='eaCareerExplorerV1';
+const S={view:'start',br:null,bt:'learn',grp:'all',sg:'all',cc:null,cs:null,hc:null,
+ scn:[{b:'cse',t:1,d:'in',c:9,cu:0,ms:40,a:[]},{b:'ece',t:1,d:'in',c:9,cu:0,ms:40,a:[]},{b:'mech',t:1,d:'gulf',c:9,cu:0,ms:40,a:[]}],nS:2,w:{fit:3,roi:3,pl:2,ai:2,gl:1},
+ aib:'cse',ins:'all',ib:'cse',wv:'ai',wr:3,wbn:null,fh:'all',fb:'all',sb:'mech',sa:[],rg:'gulf',wb:null,pp:'sde',pb:'all',pl:'all',pf:false,ans:Array(18).fill(0),ctx:{},done:false,chk:{}};
+try{const o=JSON.parse(localStorage.getItem(KEY)||'{}');['ans','ctx','done','chk'].forEach(k=>{if(o[k]!==undefined)S[k]=o[k]})}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({ans:S.ans,ctx:S.ctx,done:S.done,chk:S.chk}))}catch(e){}};
+const heat=(v,mx,rgb='14,58,138')=>{const r=clamp(v/mx,0,1);return `background:rgba(${rgb},${(.07+.85*r).toFixed(2)});color:${r>.5?'#fff':'#14213d'}`};
+const dots=(n,cls='',mx=5)=>`<span class="dots ${cls}">${Array.from({length:mx},(_,i)=>`<i class="${i<n?'f':''}"></i>`).join('')}</span>`;
+const pidx=d=>d==='in'?0:d==='gulf'?1:2;
+const prob=(t,d,b)=>clamp(1-(1-TIERS[t].p[pidx(d)])*b.sens,.1,.97);
+const premium=(bid,ids)=>Math.min(.35,1-ids.reduce((p,id)=>{const a=ADD.find(x=>x.id===id);return p*(1-a.p*(a.fit.includes(bid)?1:.55))},1));
+
+/* ---------- charts ---------- */
+function radar(ser,size=300){const n=7,c=size/2,R=size/2-62;
+ const P=(i,v)=>{const a=-Math.PI/2+2*Math.PI*i/n,r=R*v/5;return[c+r*Math.cos(a),c+r*Math.sin(a)]};
+ let g='';for(let k=1;k<=5;k++)g+=`<polygon points="${TRS.map((_,i)=>P(i,k).join(',')).join(' ')}" fill="none" stroke="#e8e1d0"/>`;
+ TRS.forEach((t,i)=>{const[x,y]=P(i,5),[lx,ly]=P(i,6.2);g+=`<line x1="${c}" y1="${c}" x2="${x}" y2="${y}" stroke="#e8e1d0"/><text x="${lx}" y="${ly}" font-size="11" text-anchor="${lx<c-6?'end':lx>c+6?'start':'middle'}" dominant-baseline="middle" fill="#5b6785">${t}</text>`});
+ ser.forEach(s=>{g+=`<polygon points="${s.v.map((v,i)=>P(i,v).join(',')).join(' ')}" fill="${s.c}" fill-opacity="${s.f||.2}" stroke="${s.c}" stroke-width="2.2" ${s.d?'stroke-dasharray="5 4"':''}/>`});
+ return `<svg viewBox="0 0 ${size} ${size}" width="100%" style="max-width:${size+40}px;display:block;margin:auto" role="img" aria-label="Skill radar">${g}</svg>`}
+function lineChart(lines,w=640,h=270){const all=lines.flatMap(l=>l.pts),mn=Math.min(0,...all),mx=Math.max(...all,1),pl=52,pr=14,pt=14,pb=28,n=lines[0].pts.length;
+ const X=i=>pl+(w-pl-pr)*i/(n-1),Y=v=>pt+(h-pt-pb)*(1-(v-mn)/(mx-mn));let g='';
+ for(let k=0;k<=4;k++){const v=mn+(mx-mn)*k/4,y=Y(v);g+=`<line x1="${pl}" x2="${w-pr}" y1="${y}" y2="${y}" stroke="#eee7d6"/><text x="${pl-6}" y="${y}" font-size="10.5" text-anchor="end" dominant-baseline="middle" fill="#5b6785">${L(v)}</text>`}
+ g+=`<line x1="${pl}" x2="${w-pr}" y1="${Y(0)}" y2="${Y(0)}" stroke="#14213d" stroke-dasharray="4 3"/>`;
+ for(let i=0;i<n;i+=2)g+=`<text x="${X(i)}" y="${h-8}" font-size="10.5" text-anchor="middle" fill="#5b6785">Yr ${i}</text>`;
+ lines.forEach(l=>{g+=`<polyline points="${l.pts.map((v,i)=>X(i)+','+Y(v)).join(' ')}" fill="none" stroke="${l.c}" stroke-width="3" stroke-linejoin="round"/>`;g+=`<circle cx="${X(n-1)}" cy="${Y(l.pts[n-1])}" r="4.5" fill="${l.c}"/>`});
+ return `<svg viewBox="0 0 ${w} ${h}" width="100%" role="img" aria-label="Break-even chart">${g}</svg>`}
+const pager=v=>{const i=VIEWS.findIndex(x=>x[0]===v),p=VIEWS[i-1],n=VIEWS[i+1];return `<div class="pager">${p?`<button class="btn g" data-a="go" data-v="${p[0]}">← ${p[1]}</button>`:'<span></span>'}${n?`<button class="btn p" data-a="go" data-v="${n[0]}">${n[1]} →</button>`:'<span></span>'}</div>`};
+const FOOT=`<div class="foot"><b>How to read the numbers.</b> Salaries, placement odds and growth rates are <b>indicative estimates</b> compiled from public 2024–26 placement reports, salary guides and editorial judgement — not guarantees and not financial advice. Outcomes vary a lot by college, year, branch and the individual. AI-exposure splits and demand ratings are editorial estimates. FX used: AED 1 ≈ ₹${FX.aed}, US$1 ≈ ₹${FX.usd}. Always verify with the college's latest placement report.<br><br><b>Sources & further reading:</b> <a href="https://www.businesstoday.in/jobs/story/ai-gccs-and-a-changing-job-market-indias-fresher-hiring-is-no-longer-just-an-it-story-whos-driving-the-shift-547654-2026-08-06" target="_blank" rel="noopener">foundit via Business Today (Aug 2026)</a> · <a href="https://www.businesstoday.in/technology/story/it-hiring-falls-to-28-month-low-but-demand-for-ai-talent-remains-strong-535469-2026-06-08" target="_blank" rel="noopener">Business Today – IT hiring (Jun 2026)</a> · <a href="https://www.weforum.org/publications/the-future-of-jobs-report-2025/" target="_blank" rel="noopener">WEF Future of Jobs 2025</a> · <a href="https://news.linkedin.com/2025/work-change-report-2025" target="_blank" rel="noopener">LinkedIn Work Change</a> · <a href="https://news.linkedin.com/2026/Skills-on-the-rise-2026" target="_blank" rel="noopener">LinkedIn Skills on the Rise</a> · <a href="https://www.ilo.org/publications/generative-ai-and-jobs-2025-update" target="_blank" rel="noopener">ILO GenAI & jobs</a> · <a href="https://www.pwc.com/gx/en/news-room/press-releases/2026/pwc-2026-ai-jobs-barometer.html" target="_blank" rel="noopener">PwC AI Jobs Barometer</a> · <a href="https://www.mckinsey.com/capabilities/people-and-organization/our-insights/agents-robots-and-us-skill-partnerships-in-the-age-of-ai" target="_blank" rel="noopener">McKinsey MGI</a> · <a href="https://cracku.in/nit-cse-average-package-2026/" target="_blank" rel="noopener">NIT package data</a> · <a href="https://engineering.careers360.com/articles/cse-placements-what-iit-nit-and-iiit-data-tells" target="_blank" rel="noopener">Careers360 placement data</a> · <a href="https://www.iiitd.ac.in/placement/stats" target="_blank" rel="noopener">IIIT-Delhi placements</a> · <a href="https://www.iea.org/reports/world-energy-employment-2025/executive-summary" target="_blank" rel="noopener">IEA energy employment</a> · <a href="https://weforum.org/stories/2025/09/what-is-physical-ai-changing-manufacturing/" target="_blank" rel="noopener">WEF Physical AI</a> · <a href="https://yourstory.com/2026/09/india-targets-200-chip-design-firms-1-lakh-semiconductor-workers-under-semicon-20" target="_blank" rel="noopener">India Semicon 2.0</a> · <a href="https://www.michaelpage.ae/salary-guide-sa" target="_blank" rel="noopener">Michael Page UAE/KSA salary guide</a> · <a href="https://www.robertwalters.ae/salarysurvey.html" target="_blank" rel="noopener">Robert Walters Gulf survey</a> · <a href="https://themiddleeastinsider.com/2026/04/14/expat-salary-guide-middle-east-2026-dubai-riyadh-doha/" target="_blank" rel="noopener">Middle East Insider salary guide</a>.<br><br><b>Prepared by EduAakashaa</b> — WhatsApp +91 80157 22706 · info@eduaakashaa.com · www.EduAakashaA.com</div>`;
+
+/* ---------- ROI model ---------- */
+function calc(s){const b=BM[s.b],d=s.d;
+ const base=d==='in'?b.sal[s.t]:d==='gulf'?b.gulf*1000*12*FX.aed/1e5*TF[s.t]:b.west*1000*FX.usd/1e5*TF[s.t];
+ const pm=premium(b.id,s.a),start=base*(1+pm),g=b.g-(d==='gulf'?.03:d==='west'?.02:0),delay=d==='west'?2:0;
+ const inc=[],fb=[];for(let y=1;y<=10;y++){inc.push(y<=delay?0:start*Math.pow(1+g,y-delay-1));fb.push(y<=delay?0:3*Math.pow(1.06,y-delay-1))}
+ const cum=sum(inc),cost=s.c+(d==='west'?s.ms:0);
+ const p=clamp(prob(s.t,d,b)+Math.min(.08,.02*s.a.length),.1,.97),exp=p*cum+(1-p)*sum(fb);
+ const sr=SAVE[d];let c=0,pay=null;const net=[-cost];
+ inc.forEach((v,i)=>{const before=c;c+=v*sr;net.push(c-cost);if(pay===null&&c>=cost&&v>0)pay=i+(cost-before)/(v*sr)});
+ return{base,start,pm,inc,cum,cost,p,exp,roi:exp/cost,pay,net,y5:inc[4],y10:inc[9]}}
+
+/* ---------- quiz model ---------- */
+function fits(){const a=S.ans,num=Array(7).fill(0),den=Array(7).fill(0);
+ QS.forEach((q,i)=>{q[1].forEach((w,k)=>{if(!w)return;num[k]+=Math.abs(w)*(w>0?a[i]:6-a[i]);den[k]+=Math.abs(w)})});
+ const u=num.map((n,k)=>den[k]?n/den[k]:3),m={};VQS.forEach((q,j)=>m[q[1]]=(a[12+j]-1)/4);
+ const r=BR.map(b=>{let dist=0,ws=0;b.tr.forEach((bv,k)=>{const w=Math.max(u[k],bv);dist+=w*Math.abs(u[k]-bv);ws+=w});
+  const it=1-dist/(4*ws);let vs=0,vm=0;['sal','stab','ai','glob','imp'].forEach(k=>{vs+=m[k]*b.val[k];vm+=m[k]});
+  const va=vm>.01?vs/vm:.6,pen=(1-m.risk)*b.cp/5*.08,raw=.72*it+.28*va-pen;
+  return{b,it,va,u,sc:Math.round(clamp((raw-.45)/.47,0,1)*100)}});
+ return r.sort((x,y)=>y.sc-x.sc)}
+const fitOf=id=>{if(!S.done)return null;const f=fits().find(x=>x.b.id===id);return f?f.sc:null};
+
+/* ---------- views ---------- */
+const V={};
+V.start=()=>{
+ const t2=BR.map(b=>b.sal[1]),spB=(Math.max(...t2)/Math.min(...t2)).toFixed(1),spT=(BM.cse.sal[0]/BM.cse.sal[3]).toFixed(1);
+ const gr=BR.map(b=>b.gulf*1000*12*FX.aed/1e5/b.sal[1]),g1=Math.min(...gr).toFixed(1),g2=Math.max(...gr).toFixed(1);
+ const mx=28;let hc=S.hc,eq='';
+ if(hc){const v=BR[hc[0]].sal[hc[1]],out=[];BR.forEach((b,i)=>b.sal.forEach((x,t)=>{if((i!==hc[0]||t!==hc[1])&&Math.abs(x-v)/v<=.13)out.push(`<span class="tag">${b.s} @ Tier ${t+1} · ${L(x)}</span>`)}));
+  eq=`<div class="card or" style="margin-top:12px"><b>${BR[hc[0]].s} at Tier ${hc[1]+1} ≈ ${L(v)}.</b> Combinations with a similar first-job value (±13%):<div style="margin-top:6px">${out.join('')||'<span class="note">None close — this cell is unique.</span>'}</div><p class="note">Use this to weigh "better college + weaker branch" vs "weaker college + stronger branch". Then check ROI & placement odds in the Money tab.</p></div>`}
+ return `<section class="hero"><div class="eyebrow">Class 12 → Engineering · decide with data</div><h1>Your branch, college and skills will shape the next 40 years. Choose with open eyes.</h1><p>An interactive explorer for students and families — especially NRI & Gulf-based — covering 12 branches, what you learn, where it leads in India, the Gulf and the world, what AI changes, what it pays, and what to ask before you commit.</p><div class="cta"><button class="btn p" data-a="go" data-v="quiz">🎯 Take the Fit Quiz (6 min)</button><button class="btn s" data-a="go" data-v="branches">Explore branches →</button><button class="btn s" data-a="go" data-v="roi">Compare options & ROI</button></div></section>
+ <h2 class="sec">Why this decision matters so much</h2><p class="lead">Four levers decide your outcome. Every number below is computed from the data inside this guide.</p>
+ <div class="grid g4"><div class="card"><div class="stat">${spB}×<small>spread in first-job pay across branches at the <b>same</b> Tier-2 college</small></div></div><div class="card"><div class="stat">${spT}×<small>spread for the <b>same</b> branch (CSE) between Tier 1 and Tier 4 colleges</small></div></div><div class="card"><div class="stat">+35%<small>maximum pay premium from stacking relevant skills, plus better placement odds</small></div></div><div class="card"><div class="stat">${g1}–${g2}×<small>Gulf gross pay vs India at Tier 2 (usually after graduate programmes or experience; tax-free in UAE/Qatar)</small></div></div></div>
+ <h2 class="sec">The Decision Matrix</h2><p class="lead">Average first-job package (₹ lakh per year) for students who <b>get placed</b>. Tap any cell to see what else delivers a similar outcome.</p>
+ <div class="tw"><table><tr><th class="l">Branch</th>${TIERS.map(t=>`<th>${t.n}</th>`).join('')}</tr>${BR.map((b,i)=>`<tr><td class="l">${b.ic} ${b.n}</td>${b.sal.map((v,t)=>`<td class="h ${hc&&hc[0]===i&&hc[1]===t?'sel':''}" data-a="hc" data-i="${i}" data-t="${t}" style="${heat(v,mx)}">${v}</td>`).join('')}</tr>`).join('')}</table></div>
+ <div class="legend">${TIERS.map(t=>`<span><b>${t.n}:</b> ${t.d}</span>`).join('')}</div>${eq}
+ <div class="warn">⚠️ Tiers describe <b>placement outcomes</b>, not prestige. A "Tier-1 brand" with a weak branch placement record can underperform a Tier-2 college with a strong one. Always check branch-wise 3-year placement data.</div>
+ <h2 class="sec">Your journey in 13 steps</h2><div class="grid g3">${VIEWS.slice(1).map(v=>`<button class="card bc" data-a="go" data-v="${v[0]}"><div class="ic">${v[2]}</div><h3>${v[1]}</h3><p>${{branches:'12 branches — subjects, skills, careers, money, AI outlook, projects.',careers:'Heat-map of sectors: IT, corporate & services, core industry, public.',roi:'Compare up to 3 options: break-even, expected 10-year earnings, placement risk.',ai:'AI exposure by branch, futuristic roles flagged, salary & competition.',insights:'What LinkedIn, WEF, IMF, ILO, PwC, McKinsey & NASSCOM say about AI and jobs.',waves:'Industry 1.0 → 5.0 and 7 waves reshaping industries to 2035.',skills:'Stack skills to widen your job pool and lift pay.',world:'India, Gulf, Singapore, Europe, UK, North America, Australia.',paths:'Sample ladders from first job to leadership, with India & Gulf pay.',projects:'Futuristic coursework and portfolio projects by branch.',quiz:'Find the branches that fit your mind and values.',ask:'Critical questions for yourself, colleges and parents.'}[v[0]]}</p></button>`).join('')}</div>
+ <h2 class="sec">For NRI & Gulf-based families</h2><div class="card or"><ul class="tight"><li><b>Routes differ:</b> JoSAA (India quota), <b>DASA / CIWG</b> (ranked by JEE Main CRL), state NRI quotas, private universities and study-abroad each have different eligibility, seat matrices and fees.</li><li><b>Institute vs branch trade-off:</b> many DASA/CIWG choices force you to pick between a stronger institute with a weaker branch or the reverse — use the Decision Matrix and ROI tab to compare.</li><li><b>Plan for where you will work:</b> Gulf employers care about accreditation (NBA / Washington Accord), degree attestation and professional-body rules; the West adds visa and policy risk.</li><li><b>Money in two currencies:</b> fees may be in USD while salaries are in INR, AED or USD. Include hostel, travel and exchange-rate buffers.</li><li><b>Use your advantage:</b> Gulf internships, regional networks and Arabic skills can open doors your peers in India cannot reach easily.</li></ul></div>${pager('start')}`};
+
+const grpBtn=(arr,key,cur,cls='')=>`<div class="chips">${arr.map(g=>`<button class="chip ${cls} ${cur===g[0]?'on':''}" data-a="${key}" data-id="${g[0]}">${g[1]}</button>`).join('')}</div>`;
+const roleRow=r=>`<div class="role"><div style="flex:1"><div class="t">${r[0]} ${r[3]?'<span class="badge b-f">🚀 FUTURISTIC</span>':''}</div><div class="m">${SEC[r[1]][0]}</div></div><span class="badge ${r[2]===1?'b-g':r[2]===2?'b-s':'b-r'}">AI risk: ${['','Low','Medium','High'][r[2]]}</span></div>`;
+V.branches=()=>{
+ if(!S.br){const list=BR.filter(b=>S.grp==='all'||b.gr.includes(S.grp));
+  return `<h2 class="sec" style="margin-top:6px">Explore 12 engineering branches</h2><p class="lead">Pick a branch to see what you will study, skills built, careers, money by college tier, AI outlook and projects. Filter by what excites you.</p>${grpBtn(GROUPS,'grp',S.grp)}
+  <div class="grid g3">${list.map(b=>`<button class="card bc" data-a="br" data-id="${b.id}"><div class="ic">${b.ic}</div><h3>${b.n}</h3><p>${b.tag}</p><div class="mini"><span>Tier-2 first job <b>${L(b.sal[1])}</b></span><span>Competition ${dots(b.cp,'or')}</span></div><div class="mini" style="margin-top:6px"><span>AI-automatable entry tasks <b>${b.ai[0]}%</b></span>${fitOf(b.id)!==null?`<span class="badge b-n">Fit ${fitOf(b.id)}</span>`:''}</div></button>`).join('')}</div>${pager('branches')}`}
+ const b=BM[S.br],tabs=[['learn','What you learn'],['skills','Skills'],['careers','Careers'],['money','Money'],['ai','AI outlook'],['projects','Projects']];let body='';
+ if(S.bt==='learn')body=`<div class="grid g2"><div><div class="yr"><h4>Year 1 — common for every branch</h4><ul>${Y1.map(x=>`<li>${x}</li>`).join('')}</ul></div>${[0,1].map(i=>`<div class="yr"><h4>Year ${i+2}</h4><ul>${b.y[i].map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('')}</div><div>${`<div class="yr"><h4>Year 3–4 specialisation</h4><ul>${b.y[2].map(x=>`<li>${x}</li>`).join('')}</ul></div>`}<div class="card"><h3>A day in the life</h3><p>${b.day}</p><h3 style="margin-top:12px">Who thrives</h3><p>${b.who}</p><p class="note"><b>Watch-out:</b> ${b.watch}</p></div></div></div>`;
+ if(S.bt==='skills')body=`<div class="grid g2"><div class="card">${radar([{v:b.tr,c:'#0E3A8A',f:.22}])}<p class="note" style="text-align:center">Relative weight of each skill family in this branch (1–5).</p></div><div><div class="card"><h3>Hard skills you will build</h3>${b.hard.map(x=>`<span class="tag">${x}</span>`).join('')}<h3 style="margin-top:12px">Tools you will touch</h3>${b.tools.map(x=>`<span class="tag or">${x}</span>`).join('')}</div><div class="card" style="margin-top:12px"><h3>Skills every branch needs</h3>${['Problem solving','Communication','Teamwork','Learning with AI tools','Ethics & safety','Project ownership'].map(x=>`<span class="tag v">${x}</span>`).join('')}</div></div></div>`;
+ if(S.bt==='careers'){const by={};b.roles.forEach(r=>(by[r[1]]=by[r[1]]||[]).push(r));
+  body=`<p class="lead">Roles across IT, corporate & services, core industry and public sectors. <span class="badge b-f">🚀 FUTURISTIC</span> marks fast-growing roles; AI risk = how exposed the entry-level work is to automation.</p><div class="grid g2">${Object.keys(by).sort((x,y)=>HM[b.id][SECK.indexOf(y)]-HM[b.id][SECK.indexOf(x)]).map(s=>`<div class="card"><h3>${SEC[s][0]} ${dots(HM[b.id][SECK.indexOf(s)],'',3)}</h3>${by[s].map(roleRow).join('')}</div>`).join('')}</div>`}
+ if(S.bt==='money'){const gl=b.gulf*1000*12*FX.aed/1e5,w=b.west*1000*FX.usd/1e5;
+  body=`<div class="tw"><table><tr><th class="l">College tier</th><th>First-job pay (placed)</th><th>Chance of landing it</th><th>Expected first-job value</th><th>Year-10 pay (placed)</th></tr>${TIERS.map((t,i)=>{const p=prob(i,'in',b);return `<tr><td class="l">${t.n}</td><td>${L(b.sal[i])}</td><td>${Math.round(p*100)}%</td><td><b>${L(b.sal[i]*p+3*(1-p))}</b></td><td>${L(b.sal[i]*Math.pow(1+b.g,9))}</td></tr>`}).join('')}</table></div><p class="note">Expected value = pay × placement chance + ₹3 L fallback × (1 − chance). Growth assumed ${Math.round(b.g*100)}%/yr — higher in tech, lower in core branches.</p>
+  <div class="grid g3" style="margin-top:12px"><div class="card"><div class="stat">AED ${b.gulf}k<small>per month — typical Gulf graduate-programme entry (≈ ${L(gl)}/yr, tax-free in UAE). Often needs 0–3 years' experience.</small></div></div><div class="card"><div class="stat">US$ ${b.west}k<small>per year — typical entry after an MS in the US/EU/Singapore (≈ ${L(w)}). MS cost ₹35–60 L.</small></div></div><div class="card"><div class="stat">${dots(b.dm,'g')}<small>Demand · competition ${dots(b.cp,'or')} · stability ${dots(Math.round(b.val.stab*5),'')}</small></div></div></div><div class="cta" style="margin-top:14px"><button class="btn p" data-a="toroi" data-id="${b.id}">Compare this branch in the ROI tool →</button></div>`}
+ if(S.bt==='ai'){const[a,s,h]=b.ai,fr=FUT.filter(f=>f.b.includes(b.id));
+  body=`<div class="card"><h3>What AI does to entry-level work in ${b.s}</h3><div class="stk"><i class="c-auto" style="width:${a}%">${a}%</i><i class="c-ast" style="width:${s}%">${s}%</i><i class="c-hum" style="width:${h}%">${h}%</i></div><div class="legend"><span><i class="c-auto"></i>AI can largely do it</span><span><i class="c-ast"></i>AI speeds you up</span><span><i class="c-hum"></i>Needs human judgement / physical work</span></div><p class="note">Illustrative editorial estimate of the entry-level task mix — not a measured statistic.</p></div>
+  <div class="grid g3" style="margin-top:12px"><div class="card"><h3 style="color:#c2410c">Automating</h3><p>${b.a[0]}</p></div><div class="card"><h3 style="color:#b34700">Augmenting</h3><p>${b.a[1]}</p></div><div class="card"><h3 style="color:var(--navy)">Staying human</h3><p>${b.a[2]}</p></div></div><div class="card vio" style="margin-top:12px"><b>How to stay ahead:</b> ${b.fut}</div>
+  <h3 style="margin-top:16px">Futuristic roles linked to ${b.s}</h3><div class="grid g3">${fr.map(futCard).join('')||'<p class="note">See the AI & Future tab for all roles.</p>'}</div>`}
+ if(S.bt==='projects')body=`<p class="lead">Futuristic and portfolio-grade projects for ${b.s}. Start the beginner ones in Year 2 and finish an advanced one by Year 4.</p><div class="grid g2">${PRJ[b.id].map(prjCard).join('')}</div>`;
+ return `<button class="back" data-a="brback">← All branches</button><div class="card nav" style="display:flex;gap:14px;align-items:center;flex-wrap:wrap"><div style="font-size:44px">${b.ic}</div><div style="flex:1;min-width:220px"><h2 style="font-size:26px">${b.n}</h2><p style="opacity:.9">${b.tag}</p></div><div style="display:flex;gap:8px;flex-wrap:wrap"><span class="badge b-n">Tier-2 start ${L(b.sal[1])}</span><span class="badge b-s">Demand ${b.dm}/5</span>${fitOf(b.id)!==null?`<span class="badge b-g">Your fit ${fitOf(b.id)}</span>`:''}</div></div>
+ <div class="sub">${tabs.map(t=>`<button class="st ${S.bt===t[0]?'on':''}" data-a="bt" data-id="${t[0]}">${t[1]}</button>`).join('')}</div>${body}<div class="pager"><button class="btn g" data-a="brback">← All branches</button><button class="btn p" data-a="go" data-v="careers">Careers & sectors →</button></div>`};
+const prjCard=p=>`<div class="card"><div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start"><h4 style="font-size:16px">${p[0]}</h4>${p[5]?'<span class="badge b-f">🚀 FUTURISTIC</span>':''}</div><div class="kv"><span>Level</span><span><b>${p[1]}</b> · start by Year ${p[2]}</span><span>Tools</span><span>${p[3]}</span><span>Recruiter sees</span><span>${p[4]}</span></div></div>`;
+const futCard=f=>{const hb=['<span class="badge b-n">🔥 Hiring now</span>','<span class="badge b-f">🚀 Futuristic · 2027–30</span>','<span class="badge b-f">🔮 Frontier · 2030+</span>'][f.h];
+ return `<div class="card fcard">${hb}<h4>${f.n}</h4><div>${f.b.map(x=>`<span class="tag">${BM[x].s}</span>`).join('')}</div><div class="kv"><span>India</span><span><b>₹${f.in[0]}–${f.in[1]} L</b> (entry → yr 5)</span><span>Gulf</span><span><b>AED ${f.gulf[0]}–${f.gulf[1]}k</b>/month</span><span>Global hubs</span><span><b>US$ ${f.gl[0]}–${f.gl[1]}k</b>/year</span><span>AI-resilience</span><span>${dots(f.ar,'g')}</span><span>Competition</span><span>${dots(f.cp,'or')}</span></div><div style="margin-top:8px">${f.sk.map(x=>`<span class="tag or">${x}</span>`).join('')}</div></div>`};
+
+V.careers=()=>{
+ const cols=SECK.filter(s=>S.sg==='all'||SEC[s][1]===S.sg);let panel='';
+ if(S.cc){const[bi,s]=S.cc,b=BM[bi],rs=b.roles.filter(r=>r[1]===s);panel=`<div class="card or" style="margin-top:12px"><h3>${b.ic} ${b.n} → ${SEC[s][0]}</h3>${rs.length?rs.map(roleRow).join(''):'<p>No major entry route — usually via add-on skills (see Skill Stacks).</p>'}<p class="note">Intensity ${HM[bi][SECK.indexOf(s)]}/3. Salaries depend on tier — see the Money tab.</p></div>`}
+ else if(S.cs){const s=S.cs;panel=`<div class="card or" style="margin-top:12px"><h3>${SEC[s][0]} — who gets in</h3>${BR.filter(b=>HM[b.id][SECK.indexOf(s)]>=1).sort((x,y)=>HM[y.id][SECK.indexOf(s)]-HM[x.id][SECK.indexOf(s)]).map(b=>`<div class="role"><div style="flex:1"><div class="t">${b.ic} ${b.n} ${dots(HM[b.id][SECK.indexOf(s)],'',3)}</div><div class="m">${b.roles.filter(r=>r[1]===s).map(r=>r[0]).join(' · ')||'via add-on skills'}</div></div></div>`).join('')}</div>`}
+ return `<h2 class="sec" style="margin-top:6px">Where each branch leads</h2><p class="lead">Darker = more entry routes. Tap a cell for roles; tap a sector name to see who gets in. Engineering is not just IT — core industry, corporate services and public sector carry huge numbers of roles.</p>${grpBtn(SGRP,'sg',S.sg,'or')}
+ <div class="tw"><table><tr><th class="l">Branch</th>${cols.map(s=>`<th class="cl" data-a="cs" data-id="${s}" style="min-width:92px;font-size:10.5px">${SEC[s][0]}</th>`).join('')}</tr>${BR.map(b=>`<tr><td class="l">${b.ic} ${b.s}</td>${cols.map(s=>{const v=HM[b.id][SECK.indexOf(s)];return `<td class="h ${S.cc&&S.cc[0]===b.id&&S.cc[1]===s?'sel':''}" data-a="cc" data-i="${b.id}" data-id="${s}" style="${heat(v,3,'255,107,10')}">${['','●','●●','●●●'][v]}</td>`}).join('')}</tr>`).join('')}</table></div>${panel}
+ <div class="grid g3" style="margin-top:16px"><div class="card"><h3>💻 IT & Software</h3><p>Largest recruiters by volume, most exposed to AI at entry level. Winners: system design, security, domain depth.</p></div><div class="card"><h3>💼 Corporate & services</h3><p>Consulting, banks, analytics, pre-sales. Pays for communication + engineering depth; open to every branch with the right skills.</p></div><div class="card"><h3>🏭 Core industry</h3><p>Manufacturing, energy, infrastructure, aerospace, semiconductors. Slower start, steadier growth, strong Gulf demand.</p></div></div>${pager('careers')}`};
+
+const sel=(opts,cur,attr)=>`<select ${attr}>${opts.map(o=>`<option value="${o[0]}" ${String(o[0])===String(cur)?'selected':''}>${o[1]}</option>`).join('')}</select>`;
+V.roi=()=>{
+ const R=S.scn.slice(0,S.nS).map(calc),cols=['#FF6B0A','#0E3A8A','#6d3fd1'],mxr=Math.max(...R.map(r=>r.roi));
+ const cards=S.scn.slice(0,S.nS).map((s,i)=>{const r=R[i],b=BM[s.b];return `<div class="card scn s${i}" style="border-top-color:${cols[i]}"><h3>Option ${'ABC'[i]}</h3>
+ <label class="f">Branch ${sel(BR.map(x=>[x.id,x.n]),s.b,`data-c="scn" data-i="${i}" data-f="b"`)}</label>
+ <label class="f">College tier ${sel(TIERS.map(t=>[t.id,t.n+' — '+t.d]),s.t,`data-c="scn" data-i="${i}" data-f="t"`)}</label>
+ <label class="f">Where you start working ${sel(DEST,s.d,`data-c="scn" data-i="${i}" data-f="d"`)}</label>
+ <label class="f">4-year total cost (₹ lakh) — use your real quote<input type="number" min="1" max="150" step="0.5" value="${s.c}" data-c="scn" data-i="${i}" data-f="c"></label>
+ ${s.d==='west'?`<label class="f">Extra MS cost (₹ lakh)<input type="number" min="0" max="120" step="1" value="${s.ms}" data-c="scn" data-i="${i}" data-f="ms"></label>`:''}
+ <div class="f" style="margin-bottom:4px">Skill add-ons (tap)</div>${ADD.filter(a=>a.fit.includes(s.b)).map(a=>`<button class="chip ${s.a.includes(a.id)?'on':''}" style="font-size:11.5px;padding:4px 9px" data-a="radd" data-i="${i}" data-id="${a.id}">${a.n.split(' (')[0]}</button>`).join('')}
+ <div class="res"><div>First-year pay if placed<b>${L(r.start)}</b></div><div>Pay in year 5 / 10<b>${L(r.y5)} / ${L(r.y10)}</b></div><div>Chance of landing it<b>${Math.round(r.p*100)}%</b></div><div>Break-even (payback)<b>${r.pay?r.pay.toFixed(1)+' yrs':'> 10 yrs'}</b></div><div>10-yr income if placed<b>${L(r.cum)}</b></div><div>Expected 10-yr income<b>${L(r.exp)}</b></div><div style="grid-column:span 2;background:var(--navy3)">Expected income ÷ total cost<b style="color:var(--navy)">${r.roi.toFixed(1)}× ${r.roi===mxr&&S.nS>1?'🏆':''}</b></div></div>${r.pm?`<p class="note">Skill premium applied: +${Math.round(r.pm*100)}%</p>`:''}</div>`}).join('');
+ const fw=S.w,ms=R.map((r,i)=>{const s=S.scn[i],f=fitOf(s.b),b=BM[s.b];return{fit:f===null?.5:f/100,roi:r.roi/mxr,pl:r.p,ai:Math.min(1,b.val.ai+.03*s.a.length),gl:b.val.glob}});
+ const tw=sum(Object.values(fw)),score=ms.map(m=>Math.round((fw.fit*m.fit+fw.roi*m.roi+fw.pl*m.pl+fw.ai*m.ai+fw.gl*m.gl)/tw*100)),best=score.indexOf(Math.max(...score));
+ return `<h2 class="sec" style="margin-top:6px">Money & ROI — compare real options</h2><p class="lead">Build up to three combinations of branch × college tier × destination. The model uses indicative salaries, placement odds by tier and your actual cost. It compares <b>expected</b> outcomes, not just the topper's package.</p>
+ <div class="grid g3">${cards}</div><div class="cta">${S.nS<3?`<button class="btn o" data-a="addscn">+ Add option C</button>`:`<button class="btn o" data-a="rmscn">− Remove option C</button>`}</div>
+ <h3 style="margin-top:18px">Break-even curve (cumulative savings minus cost)</h3><div class="card">${lineChart(R.map((r,i)=>({pts:r.net,c:cols[i]})))}<div class="legend">${R.map((r,i)=>`<span><i style="background:${cols[i]}"></i>Option ${'ABC'[i]}: ${BM[S.scn[i].b].s} · ${TIERS[S.scn[i].t].n} · ${DEST.find(d=>d[0]===S.scn[i].d)[1].split(' (')[0]}</span>`).join('')}</div><p class="note">Savings assumption: India 30%, Gulf 45% (tax-free + employer perks), West 30% of gross income. The line crosses zero at break-even. "West" includes a 2-year MS with no income.</p></div>
+ <h3 style="margin-top:18px">Decision scorecard</h3><p class="lead">Set what matters to you. Scores combine your quiz fit${S.done?'':' (take the Fit Quiz for personalised scores; neutral 50% used now)'}, expected ROI, placement odds, AI-resilience and global mobility.</p>
+ <div class="grid g2"><div class="card">${[['fit','Interest fit'],['roi','Expected ROI'],['pl','Placement odds'],['ai','AI-resilience'],['gl','Global mobility']].map(w=>`<label class="f">${w[1]}<span class="v">${fw[w[0]]}/5</span><input type="range" min="0" max="5" step="1" value="${fw[w[0]]}" data-c="w" data-f="${w[0]}"></label>`).join('')}</div><div class="card">${score.map((v,i)=>`<div class="fit" style="cursor:default"><span class="nm">Option ${'ABC'[i]} · ${BM[S.scn[i].b].s}</span><div class="bar"><i style="width:${v}%;background:${cols[i]}"></i></div><span class="pc">${v}</span></div>`).join('')}<p style="margin-top:10px"><b>Leading on your weights: Option ${'ABC'[best]}</b>. This is a decision aid — talk it through with a counsellor and verify each college's placement data.</p></div></div><div class="warn">💡 NRI tip: DASA/CIWG and foreign-quota fees are set per institute (often in USD) and are usually higher than domestic fees. Enter the figures from the current brochure — the model does not guess them.</div>${pager('roi')}`};
+
+const stats=[['32% → 24%','IT\'s share of fresher hiring in India, 2025 → 2026 (foundit, Jul 2026)'],['~1% → 4%','AI-led roles\' share of fresher hiring (foundit, Jul 2026)'],['6% → 8%','Engineering & production share of fresher hiring (foundit, Jul 2026)'],['−44%','Year-on-year fall in IT entry-level openings (Business Today, Jun 2026)'],['+78 M','Net new jobs worldwide by 2030: 170 M created, 92 M displaced (WEF 2025)']];
+V.ai=()=>{
+ const sorted=[...BR].sort((x,y)=>y.ai[0]-x.ai[0]),b=BM[S.aib];
+ const fl=FUT.filter(f=>(S.fh==='all'||f.h===+S.fh)&&(S.fb==='all'||f.b.includes(S.fb)));
+ return `<h2 class="sec" style="margin-top:6px">AI & the future of engineering jobs</h2><p class="lead">AI is not ending engineering careers — it is changing the entry-level rung first. Jobs mutate: routine tasks shrink, judgement, integration and domain depth grow.</p>
+ <div class="grid g4">${stats.map(s=>`<div class="card"><div class="stat" style="font-size:25px">${s[0]}<small>${s[1]}</small></div></div>`).join('')}</div>
+ <div class="card vio" style="margin-top:12px"><b>Backed by experts:</b> LinkedIn, WEF, IMF, ILO, PwC, McKinsey and NASSCOM findings are summarised in the next tab. <button class="btn p sm" data-a="go" data-v="insights" style="margin-left:6px">Expert Insights →</button></div><h3 style="margin-top:20px">AI exposure of entry-level work, by branch</h3><div class="card">${sorted.map(x=>`<button class="fit" data-a="aib" data-id="${x.id}" style="${S.aib===x.id?'background:var(--navy3);border-radius:10px;padding:4px 6px':''}"><span class="nm">${x.ic} ${x.s}</span><div class="stk" style="flex:1"><i class="c-auto" style="width:${x.ai[0]}%">${x.ai[0]}</i><i class="c-ast" style="width:${x.ai[1]}%">${x.ai[1]}</i><i class="c-hum" style="width:${x.ai[2]}%">${x.ai[2]}</i></div></button>`).join('')}<div class="legend"><span><i class="c-auto"></i>AI can largely do it</span><span><i class="c-ast"></i>AI speeds you up</span><span><i class="c-hum"></i>Human judgement / physical</span></div><p class="note">Editorial estimates for illustration. Tap a branch below the chart.</p></div>
+ <div class="grid g3" style="margin-top:12px"><div class="card"><h3 style="color:#c2410c">${b.s}: automating</h3><p>${b.a[0]}</p></div><div class="card"><h3 style="color:#b34700">${b.s}: augmenting</h3><p>${b.a[1]}</p></div><div class="card"><h3 style="color:var(--navy)">${b.s}: staying human</h3><p>${b.a[2]}</p></div></div><div class="card vio" style="margin-top:12px"><b>${b.n} — stay ahead:</b> ${b.fut}</div>
+ <h2 class="sec">Futuristic jobs explorer</h2><p class="lead">${FUT.length} roles flagged by time horizon. <span class="badge b-n">🔥 Hiring now</span> <span class="badge b-f">🚀 Futuristic</span> <span class="badge b-f">🔮 Frontier</span> Salaries are indicative bands: India entry → year 5, Gulf and global hubs for early-career engineers.</p>
+ <div class="chips">${[['all','All horizons'],['0','🔥 Hiring now'],['1','🚀 2027–30'],['2','🔮 2030+']].map(g=>`<button class="chip vio ${S.fh===g[0]?'on':''}" data-a="fh" data-id="${g[0]}">${g[1]}</button>`).join('')}</div><div class="chips"><button class="chip ${S.fb==='all'?'on':''}" data-a="fb" data-id="all">All branches</button>${BR.map(x=>`<button class="chip ${S.fb===x.id?'on':''}" data-a="fb" data-id="${x.id}">${x.s}</button>`).join('')}</div>
+ <div class="grid g3">${fl.map(futCard).join('')||'<p>No roles match — try another filter.</p>'}</div>
+ <h2 class="sec">7 rules for the AI era</h2><div class="grid g3">${[['Learn the fundamentals deeply','Tools change yearly; maths, physics and first principles last.'],['Use AI daily','Treat AI as a junior assistant: verify, don\'t trust blindly.'],['Build a visible portfolio','Projects and internships beat marks when entry hiring is tight.'],['Add one domain','Healthcare, energy, finance, infrastructure — depth = value.'],['Develop judgement & communication','Explaining trade-offs to humans is the last thing to automate.'],['Prefer physical + regulated work','Safety-critical and on-site work is the most AI-resilient.'],['Keep optionality','Choose paths with 2–3 sectors and 2–3 countries available.']].map((r,i)=>`<div class="card"><div class="mono" style="color:var(--or);font-weight:700">0${i+1}</div><h3>${r[0]}</h3><p>${r[1]}</p></div>`).join('')}</div>${pager('ai')}`};
+
+V.skills=()=>{
+ const b=BM[S.sb],sa=S.sa,pm=premium(b.id,sa),base=SECK.filter(s=>HM[b.id][SECK.indexOf(s)]>=2),opened=[...new Set(sa.flatMap(id=>ADD.find(a=>a.id===id).op))].filter(s=>!base.includes(s)),un=sa.flatMap(id=>ADD.find(a=>a.id===id).un);
+ return `<h2 class="sec" style="margin-top:6px">Skill Stacks — multi-skill engineers win</h2><p class="lead">A T-shaped profile — deep in your branch, broad across one or two adjacent skills — opens more sectors, pays more and survives AI shifts. Pick your branch, then toggle add-ons.</p>
+ <div class="chips">${BR.map(x=>`<button class="chip ${S.sb===x.id?'on':''}" data-a="sb" data-id="${x.id}">${x.ic} ${x.s}</button>`).join('')}</div>
+ <div class="grid g2"><div class="card"><h3>Add-on skills for ${b.s}</h3><p class="note" style="margin:0 0 6px">★ = strongest fit for this branch</p>${ADD.map(a=>`<button class="opt ${sa.includes(a.id)?'on':''}" data-a="sa" data-id="${a.id}"><span class="bx">${sa.includes(a.id)?'✓':''}</span><span style="flex:1">${a.fit.includes(b.id)&&a.fit.length<15?'★ ':''}${a.n}</span><span class="badge b-s">+${Math.round(a.p*(a.fit.includes(b.id)?1:.55)*100)}%</span></button>`).join('')}</div>
+ <div><div class="card nav"><div class="stat" style="color:#fff">+${Math.round(pm*100)}%<small style="color:#cfe0ff">estimated pay premium (diminishing returns, capped at 35%)</small></div><div class="res" style="margin-top:12px"><div style="background:rgba(255,255,255,.12);color:#cfe0ff">Placement odds<b style="color:#fff">+${Math.min(8,2*sa.length)} pts</b></div><div style="background:rgba(255,255,255,.12);color:#cfe0ff">AI-resilience<b style="color:#fff">+${Math.min(15,3*sa.length)}%</b></div></div></div>
+ <div class="card" style="margin-top:12px"><h3>Sectors open to you</h3>${base.map(s=>`<span class="tag">${SEC[s][0]}</span>`).join('')}${opened.map(s=>`<span class="tag v">＋ ${SEC[s][0]}</span>`).join('')}<p class="note">Navy = already strong for ${b.s}. Violet = unlocked by your add-ons.</p></div>
+ <div class="card" style="margin-top:12px"><h3>New roles within reach</h3>${un.length?[...new Set(un)].map(x=>`<span class="tag or">${x}</span>`).join(''):'<p class="note">Select add-ons to see what they unlock.</p>'}</div>
+ <div class="cta"><button class="btn p" data-a="stackroi">Use this stack in the ROI tool →</button></div></div></div>
+ <div class="card or" style="margin-top:16px"><b>Smart combinations:</b> Mech + Python/ML (predictive maintenance) · Civil + BIM + drones · ECE + Embedded + ML (edge-AI) · EEE + power electronics + EV · Chem + Aspen + data · CSE + a domain (finance/health) · Any branch + communication + project management.</div>${pager('skills')}`};
+
+V.world=()=>{
+ const r=REG.find(x=>x.id===S.rg),bi=S.wb;let panel='';
+ if(bi){const b=BM[bi],bidx=BR.findIndex(x=>x.id===bi);panel=`<div class="card or" style="margin-top:12px"><h3>Best regions for ${b.ic} ${b.n}</h3>${[...REG].sort((x,y)=>y.heat[bidx]-x.heat[bidx]).map(x=>`<div class="role"><div style="flex:1"><div class="t">${x.ic} ${x.n}</div><div class="m">${x.hot}</div></div>${dots(x.heat[bidx],'g')}</div>`).join('')}</div>`}
+ return `<h2 class="sec" style="margin-top:6px">Jobs in India, the Middle East and the world</h2><p class="lead">Where each branch is in demand, what entry salaries look like, how to get there and what to watch. Tap a branch column to rank regions for it.</p>
+ <div class="chips">${REG.map(x=>`<button class="chip ${S.rg===x.id?'on':''}" data-a="rg" data-id="${x.id}">${x.ic} ${x.n.split(' —')[0]}</button>`).join('')}</div>
+ <div class="card"><h3>${r.ic} ${r.n}</h3><div class="grid g2"><div><div class="kv"><span>Entry band</span><span><b>${r.band}</b></span><span>Route in</span><span>${r.route}</span><span>Tax & savings</span><span>${r.tax}</span></div></div><div><div class="kv"><span>Hot sectors</span><span>${r.hot}</span><span>Watch</span><span>${r.note}</span></div></div></div></div>
+ <h3 style="margin-top:16px">Early-career salary comparison (US$ k per year, gross)</h3><div class="card">${REG.map(x=>`<div class="fit" style="cursor:default"><span class="nm">${x.ic} ${x.n.split(' —')[0].split(' &')[0]}</span><div class="bar" style="height:14px;position:relative"><i style="position:absolute;left:${x.usd[0]/1.4}%;width:${(x.usd[1]-x.usd[0])/1.4}%;background:${x.id===S.rg?'var(--or)':'var(--navy)'};border-radius:9px"></i></div><span class="pc" style="width:70px">${x.usd[0]}–${x.usd[1]}</span></div>`).join('')}<p class="note">Range of typical early-career engineer pay (top-college India offers sit at the upper end). Gulf figures are largely tax-free; cost of living, taxes and savings potential differ a lot — see the ROI tab.</p></div>
+ <h3 style="margin-top:16px">Demand heat-map (1–5)</h3><div class="tw"><table><tr><th class="l">Region</th>${BR.map(b=>`<th class="cl" data-a="wb" data-id="${b.id}">${b.s}</th>`).join('')}</tr>${REG.map(x=>`<tr><td class="l">${x.ic} ${x.n.split(' —')[0].split(' &')[0]}</td>${x.heat.map(v=>`<td style="${heat(v,5,'255,107,10')};font-weight:700">${v}</td>`).join('')}</tr>`).join('')}</table></div><p class="note">Editorial estimate of relative demand for early-career engineers; changes with policy and cycles.</p>${panel}
+ <h2 class="sec">NRI & Gulf-based pathways</h2><div class="grid g2">${[['DASA / CIWG → NITs, IIITs, GFTIs','Ranked by JEE Main CRL. Seat matrices and fees are set by institutes; branch availability may force trade-offs. Strong for returning to India or applying to Gulf jobs later.'],['JEE Main / Advanced → JoSAA','Same competitive route as Indian students. Lowest tuition at government institutes; fully ranked on merit.'],['State quotas & private universities (incl. NRI quota)','Higher fees; outcomes vary widely by college. Check placement odds and ROI carefully before paying a premium.'],['UG abroad / India degree + MS abroad','Higher cost and policy risk; strong for top profiles. Keep a Plan B in India or the Gulf.']].map(x=>`<div class="card"><h3>${x[0]}</h3><p>${x[1]}</p></div>`).join('')}</div>
+ <div class="warn">✅ Working in the Gulf: check nationalisation targets (Emiratisation / Saudisation), degree attestation or equivalency and professional-body accreditation for your branch (e.g., civil/MEP consultancies). Prefer NBA-accredited programmes — NBA is a Washington Accord signatory.</div>${pager('world')}`};
+
+V.paths=()=>{
+ const p=PATHS.find(x=>x.id===S.pp),b=BM[p.b];
+ return `<h2 class="sec" style="margin-top:6px">Sample career paths</h2><p class="lead">Illustrative ladders — not predictions. Pay is gross, in ₹ lakh per year (India) and AED thousand per month where the Gulf is an option.</p>
+ <div class="chips">${PATHS.map(x=>`<button class="chip ${S.pp===x.id?'on':''}" data-a="pp" data-id="${x.id}">${BM[x.b].ic} ${x.n}</button>`).join('')}</div>
+ <div class="card nav"><h3>${p.n}</h3><p>${p.d}</p><span class="badge b-n">Typical start: ${b.s} · ${p.t}</span></div>
+ <div class="grid g2" style="margin-top:14px"><div class="tl">${p.st.map(s=>`<div class="ms"><div class="age">AGE ${s[0]}</div><h4>${s[1]}</h4><p style="font-size:13px;color:var(--mut)">${s[4]}</p><div class="pay">${s[2]<0?'<span class="badge b-r">Cost ₹35–60 L</span>':`<span class="badge b-s">India ${L(s[2])}</span>`}${s[3]?`<span class="badge b-g">Gulf AED ${s[3]}k/mo</span>`:''}</div></div>`).join('')}</div>
+ <div><div class="card"><h3>Pay growth (₹ lakh, India)</h3>${p.st.filter(s=>s[2]>0).map(s=>`<div class="fit" style="cursor:default"><span class="nm" style="width:70px;flex-basis:70px">Age ${s[0]}</span><div class="bar" style="height:14px"><i style="width:${Math.min(100,s[2]/Math.max(...p.st.map(z=>z[2]))*100)}%;background:var(--navy)"></i></div><span class="pc" style="width:62px">${L(s[2])}</span></div>`).join('')}</div><div class="card" style="margin-top:12px"><h3>What accelerates this path</h3><ul class="tight">${p.lev.map(l=>`<li>${l}</li>`).join('')}</ul></div><div class="card or" style="margin-top:12px"><b>Reality check:</b> Paths bend — people switch sectors, countries, or become founders. A strong foundation + 2 adjacent skills keeps every door open.</div></div></div>${pager('paths')}`};
+
+V.projects=()=>{
+ let ps=[];BR.forEach(b=>{if(S.pb==='all'||S.pb===b.id)PRJ[b.id].forEach(p=>ps.push({b,p}))});
+ ps=ps.filter(x=>(S.pl==='all'||x.p[1]===S.pl)&&(!S.pf||x.p[5]));
+ return `<h2 class="sec" style="margin-top:6px">Futuristic projects for coursework & portfolio</h2><p class="lead">Recruiters hire proof of skill. Choose projects that mirror tomorrow's roles — and finish them.</p>
+ <div class="chips"><button class="chip ${S.pb==='all'?'on':''}" data-a="pb" data-id="all">All branches</button>${BR.map(x=>`<button class="chip ${S.pb===x.id?'on':''}" data-a="pb" data-id="${x.id}">${x.s}</button>`).join('')}</div>
+ <div class="chips">${['all','Beginner','Intermediate','Advanced'].map(l=>`<button class="chip or ${S.pl===l?'on':''}" data-a="pl" data-id="${l}">${l==='all'?'Any level':l}</button>`).join('')}<button class="chip vio ${S.pf?'on':''}" data-a="pf">🚀 Futuristic only</button></div>
+ <div class="grid g2">${ps.map(x=>`<div class="card"><div class="eyebrow">${x.b.ic} ${x.b.n}</div>${prjCard(x.p).replace('<div class="card">','<div>')}</div>`).join('')||'<p>No projects match — relax a filter.</p>'}</div>
+ <h2 class="sec">Four-year portfolio plan</h2><div class="grid g4">${[['Year 1 — Explore','Join 2 clubs, build 2 mini-projects, learn Python and basic CAD/circuits, start using AI tools daily.'],['Year 2 — Build','One team project, one open-source/competition entry, first internship or industry visit.'],['Year 3 — Showcase','Flagship project + 8–12 week internship; add one skill stack; start GATE / GRE prep if needed.'],['Year 4 — Launch','Industry capstone, publication or patent, mock interviews, targeted applications in India, Gulf or abroad.']].map(y=>`<div class="card"><h3>${y[0]}</h3><p>${y[1]}</p></div>`).join('')}</div>${pager('projects')}`};
+
+function summary(f){const t=f.slice(0,3);return `EduAakashaa Fit Quiz — top matches: ${t.map(x=>x.b.n+' ('+x.sc+')').join('; ')}. Context: ${Object.keys(S.ctx).map(k=>k+': '+CTX.find(c=>c.id===k).o[S.ctx[k]]).join('; ')}.`}
+V.quiz=()=>{
+ const n=S.ans.filter(Boolean).length,tot=QS.length+VQS.length;let res='';
+ const lk=i=>`<div class="likert">${[1,2,3,4,5].map(k=>`<button class="${S.ans[i]===k?'on':''}" data-a="ans" data-i="${i}" data-id="${k}">${k}</button>`).join('')}</div><div class="likert-l"><span>Not me</span><span>Totally me</span></div>`;
+ if(S.done&&n===tot){const f=fits(),top=f.slice(0,3),c=S.ctx;
+  const adv=[];
+  if(c.route===2)adv.push('DASA/CIWG ranks use JEE Main CRL. Build a choice list that mixes a stronger-branch option at a slightly lower institute with a stronger-institute option — compare both in the ROI tab.');
+  if(c.route===4||c.bud===3)adv.push('With private/NRI-quota fees, check placement odds before paying a premium: a Tier-4 college can have a ~30–40% chance of landing the pay shown. Government/aided institutes usually give far better ROI.');
+  if(c.bud===0)adv.push('At this budget prioritise government/aided institutes, scholarships and education loans; avoid paying tier-4 private fees.');
+  if(c.work===1)adv.push('For Gulf careers favour branches with strong regional demand (civil, energy, chemical, mechanical, EEE and AI/data), choose NBA-accredited programmes and plan Gulf internships in Years 2–3.');
+  if(c.work===2)adv.push('For the West, plan an MS (₹35–60 L) or intra-company transfers; undergraduate college tier strongly affects admission. Keep an India or Gulf Plan B because visa policy shifts quickly.');
+  if(c.work===3)adv.push('Not sure where you will work? Prefer globally portable branches (CSE/AI, ECE, EEE, Mechanical) and build maths + programming foundations.');
+  if(c.live===0||c.live===1)adv.push('Living in the Gulf gives you a networking edge: seek summer internships with regional employers (energy, infrastructure, aviation, technology).');
+  adv.push('If a top-demand branch (CSE/AI) is only reachable at Tier 3–4, compare it with ECE/EEE/Mechanical at a higher tier plus a coding/AI add-on.');
+  res=`<div class="card nav"><div class="eyebrow" style="color:#ffb98a">Your results</div><h2 style="font-size:26px">Top fit: ${top[0].b.ic} ${top[0].b.n}</h2><p style="opacity:.9">Fit index is a relative score of your interests, strengths and values vs. each branch — not a prediction or a rank.</p><div class="cta"><button class="btn s sm" data-a="retake">↺ Retake</button><button class="btn p sm" data-a="go" data-v="ask">Questions to ask →</button></div></div>
+  <div class="grid g3" style="margin-top:14px">${top.map((x,i)=>{const sh=x.u.map((v,k)=>[k,v]).filter(z=>z[1]>=4&&x.b.tr[z[0]]>=4).map(z=>TRS[z[0]]);return `<div class="card"><div class="eyebrow">#${i+1}</div><h3>${x.b.ic} ${x.b.n}</h3><div class="stat">${x.sc}<small>fit index</small></div>${radar([{v:x.b.tr,c:'#0E3A8A',f:.15},{v:x.u,c:'#FF6B0A',f:.2,d:1}],260)}<div class="legend" style="justify-content:center"><span><i style="background:#0E3A8A"></i>Branch</span><span><i style="background:#FF6B0A"></i>You</span></div><p style="font-size:13px">${sh.length?'<b>Matches your strengths:</b> '+sh.join(', ')+'.':'A balanced match across your interests.'}</p><p class="note"><b>Watch-out:</b> ${x.b.watch}</p><button class="btn g sm" data-a="br" data-id="${x.b.id}">Explore branch →</button></div>`}).join('')}</div>
+  <h3 style="margin-top:18px">All 12 branches</h3><div class="card">${f.map(x=>`<button class="fit" data-a="br" data-id="${x.b.id}"><span class="nm">${x.b.ic} ${x.b.s}</span><div class="bar"><i style="width:${x.sc}%;background:${x.sc>=70?'var(--or)':'var(--navy)'}"></i></div><span class="pc">${x.sc}</span></button>`).join('')}</div>
+  <h3 style="margin-top:18px">Where your shortlist wins — risk-adjusted first-job value (₹ lakh)</h3><div class="tw"><table><tr><th class="l">Branch</th>${TIERS.map(t=>`<th>${t.n}</th>`).join('')}</tr>${top.map(x=>`<tr><td class="l">${x.b.ic} ${x.b.s}</td>${x.b.sal.map((v,t)=>{const p=prob(t,'in',x.b),e=v*p+3*(1-p);return `<td style="${heat(e,22)};font-weight:700">${+e.toFixed(1)}</td>`}).join('')}</tr>`).join('')}</table></div><p class="note">Pay × placement chance + ₹3 L fallback. Notice where a lower tier in a "safer" branch beats a weaker tier in a crowded one.</p>
+  <div class="card or" style="margin-top:14px"><h3>Guidance tailored to you</h3><ul class="tight">${adv.map(a=>`<li>${a}</li>`).join('')}</ul></div>
+  <details class="card" style="margin-top:12px"><summary><b>Copy-ready summary</b></summary><textarea readonly rows="4" style="width:100%;margin-top:8px;padding:8px;border-radius:10px;border:1px solid var(--line);font:inherit">${summary(f)}</textarea><button class="btn g sm" data-a="copy" style="margin-top:8px">Copy</button></details>`}
+ else res=`<div class="progress" style="margin:10px 0"><div class="bar" style="height:10px"><i style="width:${n/tot*100}%;background:var(--or)"></i></div><p class="note">${n} of ${tot} answered</p></div>
+  <div class="card" style="margin-bottom:14px"><h3>About you (optional but improves guidance)</h3>${CTX.map(c=>`<label class="f">${c.q}${sel([['','— choose —'],...c.o.map((o,i)=>[i,o])],S.ctx[c.id]===undefined?'':S.ctx[c.id],`data-c="ctx" data-f="${c.id}"`)}</label>`).join('')}</div>
+  <h3>Interests & strengths</h3>${QS.map((q,i)=>`<div class="q"><span class="qn">Q${i+1}</span><p>${q[0]}</p>${lk(i)}</div>`).join('')}<h3 style="margin-top:14px">Values & preferences</h3>${VQS.map((q,j)=>`<div class="q"><span class="qn">Q${13+j}</span><p>${q[0]}</p>${lk(12+j)}</div>`).join('')}
+  <div class="cta"><button class="btn p" data-a="finish" ${n<tot?'disabled style="opacity:.5"':''}>See my fit →</button></div>`;
+ return `<h2 class="sec" style="margin-top:6px">Fit Quiz — which branches suit you?</h2><p class="lead">${QS.length+VQS.length} quick statements, rate each 1 (not me) to 5 (totally me). Your answers stay in this browser. Treat results as a starting point for conversation, not a verdict.</p>${res}${pager('quiz')}`};
+
+V.ask=()=>{
+ const all=[];ASK.forEach((g,gi)=>g[1].forEach((q,qi)=>all.push(gi+'-'+qi)));let extra='';
+ if(S.done){const t=fits()[0].b;extra=`<h3 style="margin-top:16px">Specific to your top branch: ${t.ic} ${t.n}</h3>${[[`Which of ${t.hard[0]} and ${t.hard[1]} are taught with real labs or projects at this college?`,'Depth beats brochure keywords.'],[`How many ${t.s} students were placed into roles like "${t.roles[0][0]}" last year?`,'Ask for roles, not just packages.'],[`Which of these tools does the department actually use: ${t.tools.slice(0,3).join(', ')}?`,'Tool exposure drives day-one productivity.']].map((q,i)=>chk('x-'+i,q)).join('')}`}
+ const done=all.filter(k=>S.chk[k]).length,pc=Math.round(done/all.length*100);
+ return `<h2 class="sec" style="margin-top:6px">Critical questions before you decide</h2><p class="lead">Tick each question as you get a real answer. Take this list to college visits, counselling sessions and family discussions.</p>
+ <div class="card" style="display:flex;gap:14px;align-items:center"><div class="ring" style="--p:${pc}"><i>${pc}%</i></div><div><b>${done} of ${all.length} questions answered</b><p class="note">Unanswered questions are risk. Don't finalise your choice list until most are green.</p></div></div>
+ ${ASK.map((g,gi)=>`<h3 style="margin-top:16px">${g[0]}</h3>${g[1].map((q,qi)=>chk(gi+'-'+qi,q)).join('')}`).join('')}${extra}
+ <h3 style="margin-top:18px">🚩 Red flags</h3><div class="card or"><ul class="tight"><li>"100% placement" claims without branch-wise median pay and % placed</li><li>Only "highest package" is shown — ask for median and the distribution</li><li>Agents asking for large upfront payments or "management quota" guarantees</li><li>Programme not NBA-accredited, or accreditation expired</li><li>Branch you want has few labs, few faculty or an unclear curriculum</li><li>Pressure to decide in hours; no written fee structure</li></ul></div>
+ <div class="card nav" style="margin-top:16px"><h3>Want a human to walk through your shortlist?</h3><p>EduAakashaa counsellors help NRI & Gulf-based families with DASA/CIWG, JoSAA and private options.</p><p class="mono" style="margin-top:8px">WhatsApp +91 80157 22706<br>info@eduaakashaa.com · www.EduAakashaA.com</p></div>${pager('ask')}`};
+const chk=(k,q)=>`<button class="chk ${S.chk[k]?'on':''}" data-a="chk" data-id="${k}"><span class="bx">${S.chk[k]?'✓':''}</span><div><b>${q[0]}</b><span>${q[1]}</span></div></button>`;
+
+
+V.insights=()=>{
+ const list=INS.filter(i=>S.ins==='all'||i.k===S.ins),b=BM[S.ib];
+ const hi=b.ai[0]>=30,lo=b.ai[0]<=15,fr=FUT.filter(f=>f.b.includes(b.id)).slice(0,2).map(f=>f.n);
+ const pb=[hi?'Experts (IMF, NASSCOM, foundit) flag routine entry-level coding and analysis as the most exposed work. Aim to be "AI-native": build, test and evaluate systems, not just prompt them.':lo?'Physical, regulated, site-based work is the most resilient (ILO: most jobs are transformed, not replaced). Add Python/data skills so you direct AI analytics instead of being outpaced by them.':'Your branch sits in the middle: part of the entry work is automatable, part needs hardware, safety or field judgement. Add one data/AI skill and one domain skill.',
+  'PwC finds AI skills carry the biggest wage premiums where combined with a sector — pick a domain you can go deep in ('+b.roles.slice(0,3).map(r=>SEC[r[1]][0]).filter((x,i,a)=>a.indexOf(x)===i).join(', ')+').',
+  'Build WEF\'s top core skills deliberately: analytical thinking, resilience & flexibility, leadership and communication — through projects, clubs and internships.',
+  fr.length?'Growth roles linked to your branch: '+fr.join(' · ')+' (see AI & Future).':'Track LinkedIn Skills on the Rise each January and refresh your skill stack yearly.'];
+ return `<h2 class="sec" style="margin-top:6px">What leading institutions say about AI & jobs</h2><p class="lead">Findings from LinkedIn, the World Economic Forum, IMF, ILO, World Bank, PwC, McKinsey and NASSCOM (2025–26), paraphrased and translated into what it means for an engineering student. Each card links to its source.</p>
+ <div class="card nav"><div class="eyebrow" style="color:#ffb98a">The consensus in one line</div><h3 style="font-size:22px">AI will transform most engineering jobs; it will hit routine entry-level work first, and reward people with depth, judgement and a skill stack.</h3></div>
+ <h3 style="margin-top:18px">Where the experts agree</h3><div class="grid g3">${AGREE.map((a,i)=>`<div class="card"><div class="mono" style="color:var(--or);font-weight:700">0${i+1}</div><h3 style="font-size:16px">${a[0]}</h3><p style="font-size:13px;color:var(--mut)">${a[1]}</p></div>`).join('')}</div>
+ <h3 style="margin-top:20px">Findings by source</h3><div class="chips">${ISRC.map(g=>`<button class="chip ${S.ins===g[0]?'on':''}" data-a="ins" data-id="${g[0]}">${g[1]}</button>`).join('')}</div>
+ <div class="grid g2">${list.map(i=>`<div class="card"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><span class="badge b-s">${i.s}</span><span class="badge b-s" style="opacity:.7">${i.d}</span></div><div class="stat" style="font-size:28px;margin:10px 0 6px">${i.big}</div><p style="font-size:13.5px">${i.t}</p><div class="card or" style="margin-top:10px;padding:10px 12px;font-size:13px"><b>For you:</b> ${i.me}</div><p class="note"><a href="${i.u}" target="_blank" rel="noopener">Read the source ↗</a></p></div>`).join('')}</div>
+ <h2 class="sec">Skills the world is asking for</h2><div class="grid g2"><div class="card"><h3>LinkedIn: five skill stacks (2026)</h3>${LISTK.map(k=>`<div class="role"><div style="flex:1"><div class="t">${k[0]}</div><div class="m">${k[1]} <i>(illustrative examples)</i></div></div></div>`).join('')}</div><div class="card"><h3>WEF: top core skills for 2030</h3>${WEFSK.map((s,i)=>`<div class="fit" style="cursor:default"><span class="nm" style="width:210px;flex-basis:210px">${i+1}. ${s}</span><div class="bar"><i style="width:${100-i*12}%;background:var(--navy)"></i></div></div>`).join('')}<p class="note">Rank order from the WEF skills outlook; bar length shows rank only, not survey percentage.</p></div></div>
+ <div class="card vio" style="margin-top:14px"><h3>AI user ≠ AI-native (NASSCOM, Jul 2026)</h3><div class="fit" style="cursor:default"><span class="nm" style="width:190px;flex-basis:190px">Use AI tools</span><div class="bar" style="height:16px"><i style="width:90%;background:var(--navy)"></i></div><span class="pc">90%+</span></div><div class="fit" style="cursor:default"><span class="nm" style="width:190px;flex-basis:190px">Qualify as AI-native</span><div class="bar" style="height:16px"><i style="width:23%;background:var(--or)"></i></div><span class="pc">23%</span></div><p class="note">AI-native = depth and independent problem-solving to build and deploy AI systems, not only to use AI tools.</p></div>
+ <h3 style="margin-top:20px">Where the experts differ</h3><div class="grid g3">${DEBATE.map(d=>`<div class="card"><h3 style="font-size:16px">${d[0]}</h3><p style="font-size:13px">${d[1]}</p></div>`).join('')}</div>
+ <h2 class="sec">Your expert-informed playbook</h2><p class="lead">Choose a branch to get a short playbook built from these findings.</p><div class="chips">${BR.map(x=>`<button class="chip ${S.ib===x.id?'on':''}" data-a="ib" data-id="${x.id}">${x.ic} ${x.s}</button>`).join('')}</div>
+ <div class="card"><h3>${b.ic} ${b.n}</h3><div class="stk"><i class="c-auto" style="width:${b.ai[0]}%">${b.ai[0]}</i><i class="c-ast" style="width:${b.ai[1]}%">${b.ai[1]}</i><i class="c-hum" style="width:${b.ai[2]}%">${b.ai[2]}</i></div><ul class="tight" style="margin-top:10px">${pb.map(x=>`<li>${x}</li>`).join('')}</ul></div>
+ <div class="warn">ℹ️ These are third-party estimates with different methods (jobs, workers, work hours, job ads). Treat them as directional signals, not forecasts for your career. Verify the latest editions at the source links.</div>${pager('insights')}`};
+
+
+V.waves=()=>{
+ const w=WAVES.find(x=>x.id===S.wv),wi=WAVES.indexOf(w),r=REVS[S.wr],bn=S.wbn?BM[S.wbn]:null;let rank='';
+ if(bn)rank=`<div class="card or" style="margin-top:12px"><h3>${bn.ic} ${bn.n}: waves that lift your branch</h3>${WAVES.map((x,i)=>[x,WH[bn.id][i]]).sort((p,q)=>q[1]-p[1]).map(p=>`<div class="role"><div style="flex:1"><div class="t">${p[0].ic} ${p[0].n}</div><div class="m">${p[0].hz}</div></div>${dots(p[1],'g',3)}</div>`).join('')}</div>`;
+ return `<h2 class="sec" style="margin-top:6px">Industrial revolutions & the waves reshaping jobs to 2035</h2><p class="lead">From steam to AI-powered, human-centric Industry 5.0 — and the seven waves that will decide which engineering skills are in demand in the next decade.</p>
+ <div class="chips">${REVS.map((x,i)=>`<button class="chip ${S.wr===i?'on':''}" data-a="wr" data-id="${i}">${x.n}</button>`).join('')}</div>
+ <div class="card nav"><div class="eyebrow" style="color:#ffb98a">${r.y}</div><h3 style="font-size:22px">${r.n}: ${r.t}</h3><p style="opacity:.92">${r.b}</p><p style="margin-top:6px"><b>Engineers in demand:</b> ${r.j}</p></div>
+ <div class="tl" style="margin-top:14px">${TLINE.map(t=>`<div class="ms"><div class="age">${t[0]}</div><p style="font-size:13.5px">${t[1]}</p></div>`).join('')}</div><p class="note">Timeline combines cited targets (see source links in each wave) with editorial judgement — it is not a forecast.</p>
+ <h2 class="sec">Seven waves — pick one</h2><div class="chips">${WAVES.map(x=>`<button class="chip or ${S.wv===x.id?'on':''}" data-a="wv" data-id="${x.id}">${x.ic} ${x.n.split(' &')[0].split(',')[0]}</button>`).join('')}</div>
+ <div class="card"><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><span style="font-size:34px">${w.ic}</span><div style="flex:1;min-width:200px"><h3 style="margin:0">${w.n}</h3><span class="badge b-n">${w.hz}</span> <span class="badge b-s">${w.pk}</span></div></div>
+ <h4 style="margin-top:14px">Evidence</h4>${w.f.map(f=>`<div class="role"><div style="flex:1;font-size:13.5px">${f[0]}<div class="m">${f[1]}${f[2]?` · <a href="${f[2]}" target="_blank" rel="noopener">source ↗</a>`:''}</div></div></div>`).join('')}
+ <div class="grid g2" style="margin-top:12px"><div class="card" style="background:#eef9f3;border-color:#b9e4cd"><h4>Roles growing</h4><ul class="tight">${w.cr.map(x=>`<li>${x}</li>`).join('')}</ul></div><div class="card" style="background:#fff3ea;border-color:#ffd2b3"><h4>Roles under pressure / risks</h4><ul class="tight">${w.rk.map(x=>`<li>${x}</li>`).join('')}</ul></div></div>
+ <div class="card vio" style="margin-top:12px"><b>Your move:</b> ${w.mv}</div></div>
+ <h3 style="margin-top:20px">Which branches ride which wave?</h3><p class="lead" style="margin-bottom:8px">Darker = stronger lift. Tap a wave to read it; tap a branch to rank waves for it. Editorial estimate.</p>
+ <div class="tw"><table><tr><th class="l">Branch</th>${WAVES.map(x=>`<th class="cl" data-a="wv" data-id="${x.id}" style="min-width:74px;font-size:10.5px">${x.ic}<br>${x.n.split(' ')[0]}</th>`).join('')}</tr>${BR.map(b=>`<tr><td class="l cl" data-a="wbn" data-id="${b.id}" style="cursor:pointer">${b.ic} ${b.s}</td>${WH[b.id].map((v,i)=>`<td style="${heat(v,3,'255,107,10')};font-weight:700">${['','●','●●','●●●'][v]}</td>`).join('')}</tr>`).join('')}</table></div>${rank}
+ <h2 class="sec">Revolution-proof checklist</h2><div class="grid g3">${[['Master first principles','Maths, physics, thermodynamics, circuits, algorithms — they outlast every tool wave.'],['Work with machines','Use AI daily; learn simulation, automation and basic robotics regardless of branch.'],['Go where capacity is being built','Chips, grids, data centres and giga-projects need engineers for a decade.'],['Add safety & sustainability','Regulated, safety-critical and low-carbon work is hard to automate and policy-backed.'],['Stay mobile','Two sectors and two countries in reach (India + Gulf + one more) beat a single bet.'],['Keep learning on a schedule','Refresh your skill stack every year; track WEF, LinkedIn and IEA updates.']].map((x,i)=>`<div class="card"><div class="mono" style="color:var(--or);font-weight:700">0${i+1}</div><h3 style="font-size:16px">${x[0]}</h3><p style="font-size:13px;color:var(--mut)">${x[1]}</p></div>`).join('')}</div>
+ <div class="warn">ℹ️ Policy, funding and geopolitics can change any of these waves quickly. Verify the latest data at the source links before making fee-heavy decisions.</div>${pager('waves')}`};
+
+/* ---------- shell ---------- */
+function render(){
+ $('#tabs').innerHTML=VIEWS.map((v,i)=>`<button class="tab ${S.view===v[0]?'on':''}" data-a="go" data-v="${v[0]}"><span class="n">${String(i+1).padStart(2,'0')}</span>${v[1]}</button>`).join('');
+ VIEWS.forEach(v=>$('#v-'+v[0]).classList.toggle('on',v[0]===S.view));
+ const el=$('#v-'+S.view);el.innerHTML=V[S.view]()+FOOT;
+ $('#pg').style.width=((VIEWS.findIndex(v=>v[0]===S.view)+1)/VIEWS.length*100)+'%';
+ const on=$('.tab.on');if(on){const t=$('#tabs');t.scrollTo({left:on.offsetLeft-70,behavior:'smooth'})}}
+function setHash(){try{const h=S.view+(S.view==='branches'&&S.br?'-'+S.br:'');if(location.hash.slice(1)!==h)history.replaceState(null,'','#'+h)}catch(e){}}
+function go(v,id,keep){S.view=v;if(v==='branches'){S.br=id||null;S.bt='learn'}render();setHash();if(!keep)window.scrollTo({top:0})}
+const keepScroll=fn=>{const y=window.scrollY;fn();render();window.scrollTo({top:y})};
+const A={go:e=>go(e.dataset.v),br:e=>go('branches',e.dataset.id),brback:()=>go('branches',null),bt:e=>keepScroll(()=>S.bt=e.dataset.id),grp:e=>keepScroll(()=>S.grp=e.dataset.id),sg:e=>keepScroll(()=>{S.sg=e.dataset.id;S.cc=null;S.cs=null}),
+ hc:e=>keepScroll(()=>S.hc=[+e.dataset.i,+e.dataset.t]),cc:e=>keepScroll(()=>{S.cc=[e.dataset.i,e.dataset.id];S.cs=null}),cs:e=>keepScroll(()=>{S.cs=e.dataset.id;S.cc=null}),
+ radd:e=>keepScroll(()=>{const a=S.scn[+e.dataset.i].a,id=e.dataset.id,k=a.indexOf(id);k>=0?a.splice(k,1):a.push(id)}),addscn:()=>keepScroll(()=>S.nS=3),rmscn:()=>keepScroll(()=>S.nS=2),
+ toroi:e=>{S.scn[0]={...S.scn[0],b:e.dataset.id,a:[]};go('roi')},aib:e=>keepScroll(()=>S.aib=e.dataset.id),ins:e=>keepScroll(()=>S.ins=e.dataset.id),wr:e=>keepScroll(()=>S.wr=+e.dataset.id),wv:e=>keepScroll(()=>S.wv=e.dataset.id),wbn:e=>keepScroll(()=>S.wbn=e.dataset.id),ib:e=>keepScroll(()=>S.ib=e.dataset.id),fh:e=>keepScroll(()=>S.fh=e.dataset.id),fb:e=>keepScroll(()=>S.fb=e.dataset.id),
+ sb:e=>keepScroll(()=>{S.sb=e.dataset.id;S.sa=[]}),sa:e=>keepScroll(()=>{const k=S.sa.indexOf(e.dataset.id);k>=0?S.sa.splice(k,1):S.sa.push(e.dataset.id)}),stackroi:()=>{S.scn[0]={...S.scn[0],b:S.sb,a:[...S.sa]};go('roi')},
+ rg:e=>keepScroll(()=>S.rg=e.dataset.id),wb:e=>keepScroll(()=>S.wb=e.dataset.id),pp:e=>keepScroll(()=>S.pp=e.dataset.id),pb:e=>keepScroll(()=>S.pb=e.dataset.id),pl:e=>keepScroll(()=>S.pl=e.dataset.id),pf:()=>keepScroll(()=>S.pf=!S.pf),
+ ans:e=>{const i=+e.dataset.i;S.ans[i]=+e.dataset.id;save();const q=e.closest('.q');$$('.likert button',q).forEach(b=>b.classList.toggle('on',+b.dataset.id===S.ans[i]));const n=S.ans.filter(Boolean).length,tot=QS.length+VQS.length;$('.progress .bar i').style.width=n/tot*100+'%';$('.progress .note').textContent=n+' of '+tot+' answered';const f=$('[data-a=finish]');if(n>=tot){f.disabled=false;f.removeAttribute('style')}},
+ finish:()=>{S.done=true;save();render();window.scrollTo({top:0})},retake:()=>{S.done=false;S.ans=Array(18).fill(0);save();render();window.scrollTo({top:0})},
+ chk:e=>{const k=e.dataset.id;S.chk[k]=!S.chk[k];save();keepScroll(()=>{})},
+ copy:()=>{const t=$('details textarea').value;try{navigator.clipboard.writeText(t).then(()=>toast('Copied'),()=>toast('Copy blocked — select the text'))}catch(e){toast('Copy blocked — select the text')}}};
+function toast(m){let t=$('#toast');if(!t){t=document.createElement('div');t.id='toast';t.style.cssText='position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#14213d;color:#fff;padding:9px 16px;border-radius:99px;font-size:13px;z-index:99';document.body.appendChild(t)}t.textContent=m;t.style.display='block';setTimeout(()=>t.style.display='none',1800)}
+document.addEventListener('click',ev=>{const e=ev.target.closest('[data-a]');if(e&&A[e.dataset.a]){A[e.dataset.a](e)}});
+document.addEventListener('change',ev=>{const e=ev.target.closest('[data-c]');if(!e)return;const c=e.dataset.c,f=e.dataset.f;
+ if(c==='scn'){const s=S.scn[+e.dataset.i];if(f==='b'){s.b=e.value;s.a=s.a.filter(id=>ADD.find(a=>a.id===id).fit.includes(s.b))}else if(f==='t'){s.t=+e.value;if(!s.cu)s.c=COSTD[s.t]}else if(f==='d')s.d=e.value;else if(f==='c'){s.c=Math.max(1,+e.value||1);s.cu=1}else if(f==='ms')s.ms=Math.max(0,+e.value||0)}
+ else if(c==='w')S.w[f]=+e.value;else if(c==='ctx'){if(e.value==='')delete S.ctx[f];else S.ctx[f]=+e.value;save();return}
+ keepScroll(()=>{})});
+window.addEventListener('hashchange',()=>{const[v,id]=location.hash.slice(1).split('-');if(V[v]&&(v!==S.view||(v==='branches'&&(id||null)!==S.br))){S.view=v;S.br=v==='branches'&&BM[id]?id:null;render()}});
+const[v0,id0]=location.hash.slice(1).split('-');if(V[v0]){S.view=v0;if(v0==='branches'&&BM[id0])S.br=id0}
+render();
+})();
+</script>
+</body></html>

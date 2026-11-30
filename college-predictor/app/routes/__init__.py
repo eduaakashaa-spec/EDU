@@ -820,6 +820,25 @@ def cbse12_boards_tool(filename='index.html'):
     return resp
 
 
+@main_bp.route('/engineering-career-explorer')
+def career_explorer():
+    # public page (School and DASA / NRI menus): engineering branches, careers, skills, AI impact, pathways, a fit quiz and ROI for Class 12 and NRI families
+    return render_template('career_explorer.html')
+
+
+@main_bp.route('/engineering-career-explorer/tool')
+def career_explorer_tool():
+    """The self-contained explorer (app/data/career_explorer/index.html, the owner's page). Sandboxed: it runs in its own opaque origin,
+    so its scripts cannot read this site's cookies or pages."""
+    import os
+    from flask import current_app, send_file
+    resp = send_file(os.path.join(current_app.root_path, 'data', 'career_explorer', 'index.html'), mimetype='text/html', max_age=0)
+    resp.headers['Content-Security-Policy'] = 'sandbox allow-scripts allow-popups allow-popups-to-escape-sandbox allow-downloads allow-forms'
+    resp.headers['X-Content-Type-Options'] = 'nosniff'
+    resp.headers['Cache-Control'] = 'public, no-cache'
+    return resp
+
+
 @main_bp.route('/olympiad-exam-guide')
 def olympiad_exam():
     # public page: Indian Olympiads (IOQM, RMO, INMO, NSE, INO) stages, 2026-27 dates, eligibility, format, selection, practice, free sample questions, read from official pages; data in app/data/olympiad_exam.py
@@ -1061,6 +1080,26 @@ def europe_atlas_report():
     import os
     from flask import current_app, send_file
     path = os.path.join(current_app.root_path, 'data', 'europe', 'atlas.html')
+    resp = send_file(path, mimetype='text/html', max_age=0)
+    resp.headers['Content-Security-Policy'] = 'sandbox allow-scripts allow-popups allow-popups-to-escape-sandbox allow-downloads allow-forms'
+    resp.headers['X-Content-Type-Options'] = 'nosniff'
+    resp.headers['Cache-Control'] = 'private, no-cache'
+    return resp
+
+
+@main_bp.route('/asia-admissions-atlas')
+@premium_required
+def asia_atlas():
+    return render_template('asia_atlas.html')
+
+
+@main_bp.route('/asia-admissions-atlas/report')
+@premium_required
+def asia_atlas_report():
+    """The self-contained Asia report (built by tools/asia_atlas/build.py). Members only and sandboxed, like the Europe atlas."""
+    import os
+    from flask import current_app, send_file
+    path = os.path.join(current_app.root_path, 'data', 'asia', 'atlas.html')
     resp = send_file(path, mimetype='text/html', max_age=0)
     resp.headers['Content-Security-Policy'] = 'sandbox allow-scripts allow-popups allow-popups-to-escape-sandbox allow-downloads allow-forms'
     resp.headers['X-Content-Type-Options'] = 'nosniff'

@@ -24,6 +24,7 @@ STAGES = [
          ('Free', 'Class 12 PCM Analytics', 'The hub: four tools and a quick study plan counted back from your first paper.', 'pcm12.hub', ''),
          ('Free', 'Eligibility Gap Closer', 'Enter your marks, see the gap for every route, and a plan to close it.', 'pcm12.eligibility', ''),
          ('Free', 'CBSE Class 12 Boards 2027 planner', 'The 2027 date sheet, a road map, a syllabus gap finder and a self-study planner, with PDF reports.', 'main.cbse12_boards', ''),
+         ('Free', 'Engineering Career Explorer', 'Branches, careers, skills, AI impact, pathways in India, the Gulf and abroad, with a fit quiz and ROI view.', 'main.career_explorer', ''),
          ('Free', 'Board Score Playbook', 'What to study first at your level, chapter focus by marks and the 2026-27 calendar.', 'pcm12.board_playbook', ''),
          ('Free', 'Thumb Rules Handbook', 'Rules, memory hooks and traps for 37 chapters, with flashcards.', 'pcm12.thumb_rules', ''),
          ('Free', 'Answer Sheet Lab', 'The same question answered three ways, with the examiner\'s marks.', 'pcm12.answer_lab', ''),
