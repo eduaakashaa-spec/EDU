@@ -4,50 +4,89 @@
 {% block head %}
 {% include "_jr2_css.html" %}
 <style>
-  .pd{--ln:var(--border,#E8DFC8);--pp:var(--paper,#FFFDF7);--dim:var(--text-dim,#5A6278);max-width:1100px;margin:0 auto;padding:6px 16px 60px}
-  .pd h1{font-size:clamp(1.4rem,3vw,2rem);margin:2px 0}.pd h2{font-size:1.2rem;margin:0 0 6px}.pd h3{font-size:1rem;margin:8px 0 4px}.pd section{padding:10px 0 14px}
-  .pd-crumb{font-size:.84rem;color:var(--dim)}.pd-crumb a{color:inherit}
-  .pd-nav{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 12px;position:sticky;top:0;z-index:5;background:var(--cream,#FBF7EE);padding:6px 0}.pd-nav a{border:1px solid var(--ln);border-radius:999px;padding:4px 12px;font-size:.78rem;text-decoration:none;color:inherit;background:var(--pp)}
-  .pd-c{background:var(--pp);border:1px solid var(--ln);border-radius:16px;padding:14px 16px}
-  .pd-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
-  .pd-f{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;align-items:end}.pd-f label{display:block;font-size:.74rem;font-weight:700;color:var(--dim);margin-bottom:3px}
-  .pd input,.pd select{width:100%;padding:8px 10px;border:1.5px solid var(--ln);border-radius:10px;background:var(--cream,#FBF7EE);color:inherit;font:600 .92rem 'Plus Jakarta Sans',system-ui,sans-serif}
-  .pd-btn{border:0;border-radius:999px;padding:9px 20px;font:700 .88rem 'Plus Jakarta Sans',system-ui,sans-serif;cursor:pointer;background:var(--navy,#0E3A8A);color:#fff;width:auto}.pd-btn.o{background:#FF6B0A}.pd-btn.g{background:var(--pp);color:inherit;border:1.5px solid var(--ln)}
-  .pd-k{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0}.pd-k div{flex:1 1 130px;border:1px solid var(--ln);border-radius:12px;padding:8px 12px;background:var(--pp)}.pd-k b{display:block;font:700 1.3rem 'Fraunces',Georgia,serif;color:var(--navy,#0E3A8A)}.pd-k small{color:var(--dim);font-size:.74rem}
-  .pd-t{width:100%;border-collapse:collapse;font-size:.86rem}.pd-t th,.pd-t td{padding:7px 8px;border-bottom:1px solid var(--ln);text-align:left;vertical-align:top}.pd-t th{font-size:.68rem;text-transform:uppercase;letter-spacing:.04em;color:var(--dim)}.pd-t .n{text-align:right;font-family:'JetBrains Mono',monospace}
+  .pd{--ln:var(--border,#E8DFC8);--pp:var(--paper,#FFFDF7);--dim:var(--text-dim,#5A6278);--nv:var(--navy,#0E3A8A);--r1:#C23A3A;--r2:#E07B39;--r3:#C99700;--r4:#5BA85B;--r5:#1F8B5C;max-width:1180px;margin:0 auto;padding:6px 16px 60px}
+  .pd h1{font-size:clamp(1.3rem,2.6vw,1.8rem);margin:2px 0}.pd h2{font-size:1.1rem;margin:0}.pd h3{font-size:.95rem;margin:0 0 6px}.pd section{padding:8px 0 10px}.pd section[hidden]{display:none}
+  .pd-crumb{font-size:.82rem;color:var(--dim)}.pd-crumb a{color:inherit}
+  .pd-top{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+  .pd-st-msg{font-size:.76rem;font-weight:700;border-radius:999px;padding:3px 11px;border:1px solid var(--ln);background:var(--pp);color:var(--dim);min-width:74px;text-align:center}.pd-st-msg.ok{color:#146c43;border-color:#9fd3b6}.pd-st-msg.bad{color:#a12d2d;border-color:#e6b0aa}
+  /* overview tiles */
+  .pd-ov{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:8px 0}@media(max-width:760px){.pd-ov{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  .pd-ov a{display:flex;gap:10px;align-items:center;border:1px solid var(--ln);border-radius:14px;padding:8px 10px;background:var(--pp);text-decoration:none;color:inherit;min-width:0}.pd-ov a:hover{border-color:var(--nv)}
+  .pd-ov b{display:block;font:700 1.05rem 'Fraunces',Georgia,serif;color:var(--nv);line-height:1.15}.pd-ov small{display:block;color:var(--dim);font-size:.72rem;line-height:1.3}.pd-ov svg{flex:0 0 44px;width:44px;height:44px}.pd-ov .tx{min-width:0;flex:1}
+  .pd-seg{display:flex;height:8px;border-radius:5px;overflow:hidden;background:var(--ln);margin-top:5px}.pd-seg i{display:block;height:100%}
+  /* tabs */
+  .pd-nav{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:6px 0 8px;position:sticky;top:0;z-index:5;background:var(--cream,#FBF7EE);padding:6px 0;border-bottom:1px solid var(--ln)}
+  .pd-nav a{flex:0 0 auto;border:1.5px solid var(--ln);border-radius:999px;padding:6px 14px;font:700 .82rem 'Plus Jakarta Sans',system-ui,sans-serif;text-decoration:none;color:inherit;background:var(--pp)}.pd-nav a[aria-current=true]{background:var(--nv);border-color:var(--nv);color:#fff}.pd-nav a span{opacity:.75;font-weight:600;margin-left:4px}
+  .pd-hd{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
+  .pd-tip{font-size:.8rem;color:var(--dim)}.pd-tip summary{cursor:pointer;display:inline-block;list-style:none;border:1px solid var(--ln);border-radius:999px;padding:2px 10px;background:var(--pp);font-weight:700;color:inherit}.pd-tip summary::-webkit-details-marker{display:none}.pd-tip[open]{flex:1 1 100%}.pd-tip[open] summary{background:#FFF1D6;color:#6b4700;border-color:#e8cf96}
+  .pd-tip ul{margin:6px 0 0;padding:8px 12px 8px 28px;border:1px dashed var(--ln);border-radius:12px;background:var(--pp);line-height:1.5}
+  .pd-c{background:var(--pp);border:1px solid var(--ln);border-radius:14px;padding:10px 12px}
+  .pd-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+  .pd-2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:10px;margin-bottom:8px}@media(max-width:820px){.pd-2{grid-template-columns:minmax(0,1fr)}}
+  .pd-f{display:grid;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));gap:8px;align-items:end}.pd-f label{display:block;font-size:.72rem;font-weight:700;color:var(--dim);margin-bottom:2px}
+  .pd input,.pd select{width:100%;padding:6px 9px;border:1.5px solid var(--ln);border-radius:10px;background:var(--cream,#FBF7EE);color:inherit;font:600 .88rem 'Plus Jakarta Sans',system-ui,sans-serif}
+  .pd-btn{border:0;border-radius:999px;padding:8px 18px;font:700 .84rem 'Plus Jakarta Sans',system-ui,sans-serif;cursor:pointer;background:var(--nv);color:#fff;width:auto}.pd-btn.o{background:#FF6B0A}.pd-btn.g{background:var(--pp);color:inherit;border:1.5px solid var(--ln)}.pd-btn.s{padding:4px 12px;font-size:.76rem}
+  .pd-k{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 8px}.pd-k div{flex:1 1 120px;border:1px solid var(--ln);border-radius:12px;padding:6px 10px;background:var(--pp)}.pd-k b{display:block;font:700 1.15rem 'Fraunces',Georgia,serif;color:var(--nv)}.pd-k small{color:var(--dim);font-size:.72rem}
+  .pd-t{width:100%;border-collapse:collapse;font-size:.85rem}.pd-t th,.pd-t td{padding:5px 8px;border-bottom:1px solid var(--ln);text-align:left;vertical-align:middle}.pd-t th{font-size:.66rem;text-transform:uppercase;letter-spacing:.04em;color:var(--dim);position:sticky;top:0;background:var(--pp)}.pd-t .n{text-align:right;font-family:'JetBrains Mono',monospace}
   .pd-st{display:inline-block;border-radius:999px;padding:2px 10px;font-size:.74rem;font-weight:700}.pd-st.meets{background:#DDF1E6;color:#146c43}.pd-st.check{background:#FFF1D6;color:#8a5a00}.pd-st.short{background:#FBE3E0;color:#a12d2d}
   .pd-chip{display:inline-block;border-radius:999px;padding:2px 9px;font-size:.72rem;font-weight:700}.pd-chip.Core{background:#DDF1E6;color:#146c43}.pd-chip.Build{background:#FFF1D6;color:#8a5a00}.pd-chip.Later{background:#EEE;color:#666}
-  .pd-sub{border:1px solid var(--ln);border-radius:14px;padding:10px 12px;background:var(--pp)}.pd-sub b{font-family:'Fraunces',Georgia,serif}.pd-sub small{display:block;color:var(--dim)}
-  .pd-bar{height:9px;background:var(--ln);border-radius:5px;overflow:hidden;margin:6px 0}.pd-bar i{display:block;height:100%;background:#1F8B5C;width:0}
-  .pd-rt{display:inline-flex;gap:3px}.pd-rt button{width:26px;height:26px;border-radius:7px;border:1.5px solid var(--ln);background:var(--pp);font:700 .75rem 'JetBrains Mono',monospace;cursor:pointer;color:inherit;padding:0}.pd-rt button.on{background:var(--navy,#0E3A8A);color:#fff;border-color:var(--navy,#0E3A8A)}
-  .pd-wk{border:1px solid var(--ln);border-radius:12px;margin:8px 0;background:var(--pp)}.pd-wk summary{cursor:pointer;padding:9px 12px;font-weight:700;display:flex;gap:10px;align-items:center;flex-wrap:wrap}.pd-wk .ph{font-size:.7rem;border-radius:999px;padding:2px 9px;color:#fff}
+  .pd-sub{border:1px solid var(--ln);border-radius:14px;padding:8px 10px;background:var(--pp)}.pd-sub b{font-family:'Fraunces',Georgia,serif}.pd-sub small{display:block;color:var(--dim)}
+  .pd-lv{display:flex;gap:3px;margin:5px 0}.pd-lv i{flex:1;height:7px;border-radius:4px;background:var(--ln)}.pd-lv i.on{background:var(--nv)}
+  .pd-bar{height:9px;background:var(--ln);border-radius:5px;overflow:hidden;margin:6px 0}.pd-bar i{display:block;height:100%;background:#1F8B5C;width:0;transition:width .3s}
+  /* route bullet: my percentage against the need */
+  .pd-bl{position:relative;height:8px;background:var(--ln);border-radius:5px;min-width:110px;margin-top:4px}.pd-bl i{position:absolute;left:0;top:0;bottom:0;border-radius:5px}.pd-bl u{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--text,#0E1B3D)}
+  /* rating control: five coloured keys, changes show at once */
+  .pd-rt{display:inline-flex;gap:3px;border-radius:9px}.pd-rt button{width:30px;height:28px;border-radius:8px;border:1.5px solid var(--ln);background:var(--pp);font:700 .78rem 'JetBrains Mono',monospace;cursor:pointer;color:inherit;padding:0;touch-action:manipulation;transition:transform .08s}
+  .pd-rt button:hover{border-color:var(--c);color:var(--c)}.pd-rt button:active{transform:scale(.9)}.pd-rt button.on{background:var(--c);border-color:var(--c);color:#fff}.pd-rt button.fill{background:color-mix(in srgb,var(--c) 22%,transparent);border-color:var(--c)}
+  .pd-rt .w{font:600 .7rem 'Plus Jakarta Sans',system-ui,sans-serif;color:var(--dim);align-self:center;margin-left:5px;min-width:44px}
+  tr.pulse td{animation:pdp .6s}@keyframes pdp{from{background:#FFF1D6}to{background:transparent}}
+  .pd-sc{display:flex;gap:6px;align-items:center;justify-content:flex-end}.pd-sc i{display:block;height:6px;border-radius:4px;background:#FF6B0A;min-width:2px}.pd-sc span{min-width:34px;text-align:right}
+  /* charts */
+  .pd-mix{display:flex;height:22px;border-radius:8px;overflow:hidden;background:var(--ln)}.pd-mix button{border:0;padding:0;height:100%;cursor:pointer;color:#fff;font:700 .7rem 'JetBrains Mono',monospace;min-width:0;border-radius:0;width:auto}.pd-mix button.un{background:#C9C2B0;color:#333}
+  .pd-lg{display:flex;gap:4px 10px;flex-wrap:wrap;font-size:.72rem;color:var(--dim);margin-top:5px}.pd-lg i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+  .pd-row{display:grid;grid-template-columns:86px minmax(0,1fr) 44px;gap:8px;align-items:center;font-size:.78rem;margin-top:5px}.pd-row .tr{height:8px;border-radius:5px;background:var(--ln);overflow:hidden}.pd-row .tr i{display:block;height:100%;background:var(--nv);transition:width .3s}.pd-row .v{text-align:right;font-family:'JetBrains Mono',monospace;color:var(--dim)}
+  .pd-top10{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px 14px}@media(max-width:560px){.pd-top10{grid-template-columns:minmax(0,1fr)}}
+  .pd-tb{display:grid;grid-template-columns:18px minmax(0,1fr) 34px;gap:6px;align-items:center;font-size:.78rem;border:0;background:none;padding:2px 0;text-align:left;cursor:pointer;color:inherit;border-radius:6px;width:100%}.pd-tb:hover{background:var(--cream,#FBF7EE)}
+  .pd-tb .nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pd-tb .br{display:block;height:5px;border-radius:3px;margin-top:2px}.pd-tb .br.Core{background:#1F8B5C}.pd-tb .br.Build{background:#C99700}.pd-tb .br.Later{background:#999}.pd-tb .k{font:700 .7rem 'JetBrains Mono',monospace;color:var(--dim)}.pd-tb .v{font:700 .72rem 'JetBrains Mono',monospace;text-align:right}
+  /* one filter bar */
+  .pd-fb{display:flex;gap:6px 10px;flex-wrap:wrap;align-items:center;margin:8px 0;border:1px solid var(--ln);border-radius:14px;padding:6px 8px;background:var(--pp)}
+  .pd-fl{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;max-width:100%;align-items:center}.pd-fl>small{font:700 .64rem 'JetBrains Mono',monospace;text-transform:uppercase;color:var(--dim);margin-right:2px;flex:0 0 auto}
+  .pd-fl button{flex:0 0 auto;border:1.5px solid var(--ln);background:var(--pp);border-radius:999px;padding:3px 10px;font:700 .76rem 'Plus Jakarta Sans',system-ui,sans-serif;cursor:pointer;color:inherit;width:auto}.pd-fl button.on{background:var(--nv);border-color:var(--nv);color:#fff}
+  .pd-fb input[type=search]{flex:1 1 130px;max-width:220px}.pd-fb select{width:auto}
+  .pd-wk{border:1px solid var(--ln);border-radius:12px;margin:6px 0;background:var(--pp)}.pd-wk summary{cursor:pointer;padding:7px 12px;font-weight:700;display:flex;gap:10px;align-items:center;flex-wrap:wrap}.pd-wk .ph{font-size:.7rem;border-radius:999px;padding:2px 9px;color:#fff}.pd-wk[hidden]{display:none}
   .ph1{background:#0E3A8A}.ph2{background:#1E56C4}.ph3{background:#FF6B0A}.ph4{background:#1F8B5C}
-  .pd-wk ul{list-style:none;margin:0;padding:0 12px 10px}.pd-wk li{display:flex;gap:9px;align-items:flex-start;padding:5px 0;font-size:.9rem;line-height:1.45}.pd-wk li input{width:auto;margin-top:3px}.pd-wk li.done span{text-decoration:line-through;opacity:.55}
-  .pd-fb{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0}.pd-fl{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;max-width:100%}.pd-fl button{flex:0 0 auto;border:1.5px solid var(--ln);background:var(--pp);border-radius:999px;padding:6px 13px;font:700 .8rem 'Plus Jakarta Sans',system-ui,sans-serif;cursor:pointer;color:inherit;width:auto}.pd-fl button.on{background:var(--navy,#0E3A8A);border-color:var(--navy,#0E3A8A);color:#fff}
-  .pd-fb input[type=search]{flex:1 1 160px;max-width:280px}.pd-wk[hidden]{display:none}
-  @media(max-width:700px){.pd-rt2,.pd-rt2 tbody,.pd-rt2 tr,.pd-rt2 td{display:block;width:100%}.pd-rt2 thead{display:none}.pd-rt2 tr{border:1px solid var(--ln);border-radius:12px;margin:8px 0;padding:8px 11px;background:var(--pp)}.pd-rt2 td{border:0;padding:3px 0;text-align:left}.pd-rt2 td.n{display:inline-block;width:auto;margin-right:12px}.pd-rt2 td.n::before{content:attr(data-l);font:700 .62rem 'JetBrains Mono',monospace;text-transform:uppercase;color:var(--dim);margin-right:5px}.pd-c{overflow-x:visible!important}}
-  .pd-st-msg{font-size:.8rem;color:var(--dim);min-height:1.2em}
-  .pd-n{font-size:.8rem;color:var(--dim);margin:6px 0 0}
-  .pd-sv{width:100%;max-height:70px}
-  @media print{.pd-nav,.pd-setup,.pd-no-print,header,footer,.header,.footer{display:none!important}.pd-wk{break-inside:avoid}.pd-wk[open] summary{background:#eee}}
+  .pd-wk ul{list-style:none;margin:0;padding:0 12px 8px}.pd-wk li{display:flex;gap:9px;align-items:flex-start;padding:4px 0;font-size:.88rem;line-height:1.45}.pd-wk li input{width:auto;margin-top:3px}.pd-wk li.done span{text-decoration:line-through;opacity:.55}
+  .pd-phs{display:flex;height:20px;border-radius:8px;overflow:hidden;margin:4px 0}.pd-phs span{color:#fff;font:700 .68rem 'Plus Jakarta Sans',system-ui,sans-serif;display:flex;align-items:center;justify-content:center;white-space:nowrap;overflow:hidden;min-width:0}
+  @media(max-width:700px){.pd-rt2,.pd-rt2 tbody,.pd-rt2 tr,.pd-rt2 td{display:block;width:100%}.pd-rt2 thead{display:none}.pd-rt2 tr{border:1px solid var(--ln);border-radius:12px;margin:6px 0;padding:7px 10px;background:var(--pp)}.pd-rt2 td{border:0;padding:2px 0;text-align:left}.pd-rt2 td.n{display:inline-block;width:auto;margin-right:12px}.pd-rt2 td.n::before{content:attr(data-l);font:700 .62rem 'JetBrains Mono',monospace;text-transform:uppercase;color:var(--dim);margin-right:5px}.pd-c{overflow-x:visible!important}.pd-rt button{width:38px;height:34px}.pd-sc{justify-content:flex-start;display:inline-flex}}
+  .pd-n{font-size:.78rem;color:var(--dim);margin:5px 0 0}
+  .pd-sv{width:100%;max-height:60px}
+  @media print{.pd-nav,.pd-ov,.pd-no-print,.pd-tip,.how,header,footer,.header,.footer{display:none!important}.pd section,.pd section[hidden]{display:none!important}.pd section#plan{display:block!important}.pd-wk{break-inside:avoid}.pd-wk[open] summary{background:#eee}}
+  @media(prefers-reduced-motion:reduce){.pd *{transition:none!important;animation:none!important}}
 </style>
 {% endblock %}
 {% from "_how.html" import how %}
 {% block content %}
-<div class="pd" id="pd">
+<div class="pd" id="pd" data-no-rail>
   <div class="pd-crumb"><a href="{{ url_for('memberhub.home') }}">Member Home</a> &rsaquo; <a href="{{ conf.hub }}">Class 12 {{ conf.name }} Analytics</a> &rsaquo; My dashboard</div>
-  <h1>My {{ conf.name }} Analytics dashboard</h1>
+  <div class="pd-top"><h1>My {{ conf.name }} Analytics dashboard</h1><span class="pd-st-msg" id="pdMsg" role="status" aria-live="polite">Saved</span></div>
   {{ how('pd-' ~ conf.stream, 'How this dashboard works',
-         'Your own copy of the Class 12 ' ~ conf.name ~ ' analytics: enter your marks and test scores, rate each chapter, see where your marks stand against the entrance routes, and follow a week-by-week study plan that saves as you tick tasks.',
+         'Your own copy of the Class 12 ' ~ conf.name ~ ' analytics in five tabs: Setup, Routes, Levels, Chapters and Plan. Enter your marks and test scores, rate each chapter, see where your marks stand against the entrance routes, and follow a week-by-week study plan. Everything saves to your account as you go.',
          student='Fill the setup once, log every test, rate chapters honestly from 1 to 5 and tick tasks as you finish them. Come back weekly: the priority list and plan update from what you enter.',
          parent='Help your child keep the dates and hours realistic, and read the route status together. You do not need to enter anything.',
          mentor='Open this with the student in a review: check the ratings against test marks, agree the top ten chapters, and approve the EduPulse practice the student requests for their weak chapters.',
-         outcome='A clear order of chapters to study, an honest view of route eligibility, and a plan you can follow. It is a planning tool, not a prediction of marks or a seat.') }}
-  <p style="margin:2px 0 8px;color:var(--dim);max-width:70ch;font-size:.95rem">Enter your dates, marks and test scores, rate your chapters, and read your route status, subject levels, chapter priorities and a week-by-week plan. Everything saves to your account as you type.</p>
-  <div class="pd-st-msg" id="pdMsg" aria-live="polite"></div>
-  <nav class="pd-nav" aria-label="On this page"><a href="#setup">Setup</a><a href="#routes">Routes</a><a href="#levels">Subject levels</a><a href="#chapters">Chapters</a><a href="#plan">Study plan</a></nav>
+         outcome='A clear order of chapters to study, an honest view of route eligibility, and a plan you can follow. It is a planning tool, not a prediction of marks or a seat.', opened=False) }}
 
-  <section id="setup" class="pd-setup"><h2>1. Setup</h2>
+  <div class="pd-ov" id="pdOv" aria-label="My progress at a glance"></div>
+  <nav class="pd-nav" id="pdNav" aria-label="Dashboard sections">
+    <a href="#setup" data-tab="setup">1 Setup</a><a href="#routes" data-tab="routes">2 Routes<span id="nRoutes"></span></a><a href="#levels" data-tab="levels">3 Levels<span id="nTests"></span></a><a href="#chapters" data-tab="chapters">4 Chapters<span id="nRated"></span></a><a href="#plan" data-tab="plan">5 Study plan<span id="nPlan"></span></a>
+  </nav>
+
+  <section id="setup" class="pd-setup">
+    <div class="pd-hd"><h2>Setup</h2>
+      <details class="pd-tip"><summary>💡 Tips</summary><ul>
+        <li>Marks drive the Routes tab and, until you log tests, your subject levels. Enter board-style marks or what you expect.</li>
+        <li>Be realistic about study hours: the plan divides them across your subjects week by week.</li>
+        <li>Check the CBSE date sheet for the real date of your first paper. What you enter is saved to your account only.</li></ul></details></div>
     <div class="pd-c">
       <div class="pd-f">
         <div><label for="fDate">First board paper</label><input id="fDate" type="date"></div>
@@ -55,22 +94,32 @@
         <div><label for="fWe">Hours on a weekend day</label><input id="fWe" type="number" min="0" max="24" step="0.5"></div>
         <div><label for="fCat">My category</label><select id="fCat">{% for k, label in conf.cats %}<option value="{{ k }}">{{ label }}</option>{% endfor %}</select></div>
       </div>
-      <h3>My marks (board-style, or expected)</h3>
+      <h3 style="margin-top:10px">My marks</h3>
       <div class="pd-f" id="fMarks"></div>
-      <p class="pd-n">Marks drive the route table below and, until you log tests, your subject levels. The numbers you enter are saved to your account only. Check the CBSE date sheet for the real paper dates.</p>
+      <div style="margin-top:10px"><a class="pd-btn" href="#routes" style="text-decoration:none;display:inline-block">Next: see my routes →</a></div>
     </div>
   </section>
 
-  <section id="routes"><h2>2. Entrance routes: where my marks stand</h2>
+  <section id="routes" hidden>
+    <div class="pd-hd"><h2>Entrance routes: where my marks stand</h2>
+      <details class="pd-tip"><summary>💡 Tips</summary><ul>
+        <li>The bar shows your percentage; the dark line is what the route needs. Green meets it, amber needs a check, red is short.</li>
+        <li>&ldquo;Marks to add&rdquo; is how many more marks would reach the route's bar.</li>
+        <li>{% if conf.stream == 'pcm' %}The percentages were read from public coaching and news pages, not the official brochures: some are labelled conflicting or unconfirmed on the{% else %}Each route shows its source and whether it is official or not confirmed on the{% endif %} <a href="{{ conf.links.elig }}">Eligibility check</a>. Confirm each one on the official notice.</li>
+        <li>A route's entrance exam score is separate from these marks.</li></ul></details></div>
     <div class="pd-k" id="kElig"></div>
     <div class="pd-c" style="overflow-x:auto"><table class="pd-t"><thead><tr><th>Route</th><th>Needs</th><th>Me</th><th>Status</th><th class="n">Marks to add</th></tr></thead><tbody id="eligRows"></tbody></table></div>
     <p class="pd-n" id="tnea"></p>
-    <p class="pd-n">{% if conf.stream == 'pcm' %}The percentages were read from public coaching and news pages, not the official brochures: some are labelled conflicting or unconfirmed on the{% else %}Each route shows its source and whether it is official or not confirmed on the{% endif %} <a href="{{ conf.links.elig }}">Eligibility check</a>. Confirm each one on the official notice. A route's entrance exam score is separate from these marks.</p>
   </section>
 
-  <section id="levels"><h2>3. Subject levels and test log</h2>
+  <section id="levels" hidden>
+    <div class="pd-hd"><h2>Subject levels and test log</h2>
+      <details class="pd-tip"><summary>💡 Tips</summary><ul>
+        <li>Your level in each subject is the average of its last three tests: below 50 needs support, 50 to 65 average, 65 to 80 good, 80 and above excellent.</li>
+        <li>Log every unit test and pre-board. Until you do, the level comes from the marks in Setup.</li>
+        <li>You can set a level yourself with the menu on each subject card. The level decides which chapters are Core, Build or Later.</li></ul></details></div>
     <div class="pd-g" id="subjCards"></div>
-    <div class="pd-c" style="margin-top:12px">
+    <div class="pd-c" style="margin-top:8px">
       <h3>Log a test</h3>
       <div class="pd-f">
         <div><label for="tSub">Subject</label><select id="tSub">{% for k in conf.order %}<option value="{{ k }}">{{ conf.subj[k] }}</option>{% endfor %}</select></div>
@@ -80,32 +129,53 @@
         <div><label for="tNote">Note (optional)</label><input id="tNote" type="text" maxlength="80" placeholder="Unit test 2"></div>
         <div><button class="pd-btn o" id="tAdd" type="button">Add test</button></div>
       </div>
-      <div style="overflow-x:auto;margin-top:8px"><table class="pd-t"><thead><tr><th>Date</th><th>Subject</th><th class="n">Marks</th><th class="n">%</th><th>Note</th><th></th></tr></thead><tbody id="testRows"></tbody></table></div>
-      <p class="pd-n">Your level in each subject is the average of its last three tests (below 50 needs support, 50 to 65 average, 65 to 80 good, 80 and above excellent). You can override it above.</p>
+      <div style="overflow-x:auto;margin-top:6px"><table class="pd-t"><thead><tr><th>Date</th><th>Subject</th><th class="n">Marks</th><th class="n">%</th><th>Note</th><th></th></tr></thead><tbody id="testRows"></tbody></table></div>
     </div>
   </section>
 
-  <section id="chapters"><h2>4. Chapter priority map</h2>
-    <p style="margin:0 0 8px;font-size:.92rem">Rate each chapter from 1 (weak) to 5 (strong). The priority score is the chapter's indicative marks &times; (6 &minus; rating) &times; a weight for its class at your level: Core 1, Build 0.7, Later 0.3. Higher means start sooner.</p>
-    <div class="pd-c"><h3>Start with these ten</h3><ol id="top10" style="margin:4px 0 0;padding-left:20px;line-height:1.75;font-size:.92rem"></ol></div>
-    <div class="pd-c" id="pdRf"><h3>EduPulse reinforcement for my weak chapters</h3>
-      <p class="pd-n" style="margin:0 0 6px">Chapters you rated 1 or 2 appear here. {% if conf.weekly %}Pick them in your weekly plan; your mentor approves and sets the practice.{% else %}Practise them in EduPulse Reinforcement.{% endif %}</p>
-      <div id="rfWeak" class="pd-fl" style="flex-wrap:wrap"></div>
-      <a class="pd-btn o" style="display:inline-block;margin-top:8px;text-decoration:none" href="{{ conf.weekly or conf.practice }}">{% if conf.weekly %}Choose in my weekly plan{% else %}Open EduPulse practice{% endif %}</a>
+  <section id="chapters" hidden>
+    <div class="pd-hd"><h2>Chapter priority map</h2>
+      <details class="pd-tip"><summary>💡 Tips</summary><ul>
+        <li>Tap 1 to 5 for each chapter: 1 weak, 2 shaky, 3 okay, 4 good, 5 strong. The change shows at once and saves by itself. Tap the same number again to clear it. With a rating in focus, the keys 1 to 5 also work.</li>
+        <li>Priority score = the chapter's indicative marks &times; (6 &minus; rating) &times; a weight for its class at your level: Core 1, Build 0.7, Later 0.3. A higher score means start sooner.</li>
+        <li>Use the filter bar to show one subject, one class, or only the chapters you have not rated yet. Tap a colour in the rating mix, or a chapter in the top ten, to jump to it.</li>
+        <li>Chapter marks are indicative (from a coaching-site split); only the unit-group totals are official. Read the rule card for any chapter in the <a href="{{ conf.links.thumb }}">thumb rules</a>.</li></ul></details></div>
+    <div class="pd-2">
+      <div class="pd-c"><h3>My ratings so far</h3>
+        <div class="pd-mix" id="rMix" role="group" aria-label="Chapters by rating; choose one to filter"></div>
+        <div class="pd-lg" id="rLg"></div>
+        <div id="rSub"></div>
+      </div>
+      <div class="pd-c"><h3>Start with these ten <small class="pd-n" style="font-weight:400">by priority score</small></h3><div class="pd-top10" id="top10"></div></div>
     </div>
-    <div class="pd-fb"><div class="pd-fl" id="cCls" role="group" aria-label="Class at my level"><button type="button" class="on" data-v="">All</button><button type="button" data-v="Core">Core</button><button type="button" data-v="Build">Build</button><button type="button" data-v="Later">Later</button></div>
-      <input type="search" id="cQ" placeholder="Search chapters" aria-label="Search chapters"></div>
-    <div class="pd-f" style="margin:10px 0 6px;max-width:300px"><div><label for="cSub">Show</label><select id="cSub"><option value="all">All subjects</option>{% for k in conf.order %}<option value="{{ k }}">{{ conf.subj[k] }}</option>{% endfor %}</select></div></div>
-    <div class="pd-c" style="overflow-x:auto"><table class="pd-t pd-rt2"><thead><tr><th class="n">Rank</th><th>Chapter</th><th class="n">Marks</th><th>Class at my level</th><th>My rating</th><th class="n">Score</th></tr></thead><tbody id="chRows"></tbody></table></div>
-    <p class="pd-n">Chapter marks are indicative (from a coaching-site split); only the unit-group totals are official. Read the rule card for any chapter in the <a href="{{ conf.links.thumb }}">thumb rules</a>.</p>
+    <div class="pd-c" id="pdRf" style="display:flex;gap:8px 12px;align-items:center;flex-wrap:wrap"><b style="font-size:.86rem">EduPulse practice for my weak chapters</b>
+      <div id="rfWeak" class="pd-fl" style="flex-wrap:wrap;flex:1 1 240px"></div>
+      <a class="pd-btn o s" style="text-decoration:none" href="{{ conf.weekly or conf.practice }}">{% if conf.weekly %}Choose in my weekly plan{% else %}Open EduPulse practice{% endif %}</a>
+    </div>
+    <div class="pd-fb" id="cBar">
+      <div class="pd-fl" id="cSubB" role="group" aria-label="Subject"><small>Subject</small><button type="button" class="on" data-v="all">All</button>{% for k in conf.order %}<button type="button" data-v="{{ k }}">{{ conf.subj[k] }}</button>{% endfor %}</div>
+      <div class="pd-fl" id="cCls" role="group" aria-label="Class at my level"><small>Class</small><button type="button" class="on" data-v="">All</button><button type="button" data-v="Core">Core</button><button type="button" data-v="Build">Build</button><button type="button" data-v="Later">Later</button></div>
+      <div class="pd-fl" id="cRat" role="group" aria-label="My rating"><small>Rating</small><button type="button" class="on" data-v="">All</button><button type="button" data-v="un">Not rated</button><button type="button" data-v="weak">Weak 1–2</button><button type="button" data-v="mid">Okay 3</button><button type="button" data-v="strong">Strong 4–5</button></div>
+      <input type="search" id="cQ" placeholder="Search chapters" aria-label="Search chapters">
+      <label class="pd-n" style="margin:0;display:flex;gap:5px;align-items:center">Sort <select id="cSort" aria-label="Sort chapters"><option value="syl">Syllabus order</option><option value="rank">Priority first</option><option value="marks">Most marks first</option></select></label>
+      <span class="pd-n" id="cCnt" style="margin:0"></span><button type="button" class="pd-btn g s" id="cReset">Reset</button>
+    </div>
+    <div class="pd-c" style="overflow-x:auto"><table class="pd-t pd-rt2"><thead><tr><th class="n">Rank</th><th>Chapter</th><th class="n">Marks</th><th>Class</th><th>My rating</th><th class="n">Priority score</th></tr></thead><tbody id="chRows"></tbody></table></div>
   </section>
 
-  <section id="plan"><h2>5. My study plan</h2>
+  <section id="plan" hidden>
+    <div class="pd-hd"><h2>My study plan</h2>
+      <details class="pd-tip pd-no-print"><summary>💡 Tips</summary><ul>
+        <li>The plan is built from your first-paper date, your hours and your chapter priorities. Change any of them and it updates.</li>
+        <li>Tick a task when it is done; the progress bar and the week count update and save.</li>
+        <li>Use the filter to show this week, weeks not done, or finished weeks. &ldquo;Print the plan&rdquo; opens every week and prints only this tab.</li>
+        <li>Keep about 2 hours a week for practical records and viva until practicals are done.</li></ul></details></div>
     <div class="pd-k" id="kPlan"></div>
+    <div class="pd-phs" id="planPh" aria-hidden="true"></div>
     <div class="pd-bar" aria-hidden="true"><i id="planBar"></i></div>
     <p class="pd-n" id="planMsg"></p>
-    <div class="pd-no-print" style="margin:6px 0"><button class="pd-btn g" id="pPrint" type="button">Print the plan</button> <button class="pd-btn g" id="pOpen" type="button">Open all weeks</button></div>
-    <div class="pd-fb"><div class="pd-fl" id="wFlt" role="group" aria-label="Show weeks"><button type="button" class="on" data-v="">All weeks</button><button type="button" data-v="now">This week</button><button type="button" data-v="todo">Not done</button><button type="button" data-v="done">Done</button></div><span class="pd-n" id="wCnt"></span></div>
+    <div class="pd-fb pd-no-print"><div class="pd-fl" id="wFlt" role="group" aria-label="Show weeks"><small>Weeks</small><button type="button" class="on" data-v="">All</button><button type="button" data-v="now">This week</button><button type="button" data-v="todo">Not done</button><button type="button" data-v="done">Done</button></div><span class="pd-n" id="wCnt" style="margin:0"></span>
+      <span style="flex:1"></span><button class="pd-btn g s" id="pOpen" type="button">Open all weeks</button><button class="pd-btn g s" id="pPrint" type="button">Print the plan</button></div>
     <div id="weeks"></div>
   </section>
   <p class="pd-n">These are planning tools, not predictions. EduAakashaA is not affiliated with CBSE or any entrance body. Prepared with AI assistance.</p>
@@ -118,11 +188,28 @@
   var P = I.profile || {};
   Object.keys(S).forEach(function (k) { if (P[k] !== undefined && P[k] !== null && P[k] !== '') S[k] = P[k]; });
   var $ = function (id) { return document.getElementById(id); }, timer = null, seq = 0;
-  var LABEL = C.labels;
+  var LABEL = C.labels, NS = 'http://www.w3.org/2000/svg';
+  var RC = ['', 'var(--r1)', 'var(--r2)', 'var(--r3)', 'var(--r4)', 'var(--r5)'], RW = ['Not rated', 'Weak', 'Shaky', 'Okay', 'Good', 'Strong'], WEIGHT = {Core: 1, Build: 0.7, Later: 0.3};
   function el(tag, cls, text) { var x = document.createElement(tag); if (cls) x.className = cls; if (text != null) x.textContent = text; return x; }
   function clear(n) { while (n.firstChild) n.removeChild(n.firstChild); return n; }
   function f1(x) { return (Math.round(x * 10) / 10).toString(); }
   function td(text, cls) { return el('td', cls || '', text); }
+  function sv(n, a) { var e = document.createElementNS(NS, n); Object.keys(a).forEach(function (k) { e.setAttribute(k, a[k]); }); return e; }
+  function ring(pct, color) {
+    var s = sv('svg', {viewBox: '0 0 44 44', 'aria-hidden': 'true'}), c = 2 * Math.PI * 17;
+    s.appendChild(sv('circle', {cx: 22, cy: 22, r: 17, fill: 'none', stroke: 'var(--ln)', 'stroke-width': 6}));
+    s.appendChild(sv('circle', {cx: 22, cy: 22, r: 17, fill: 'none', stroke: color, 'stroke-width': 6, 'stroke-linecap': 'round', 'stroke-dasharray': c, 'stroke-dashoffset': c * (1 - Math.max(0, Math.min(100, pct)) / 100), transform: 'rotate(-90 22 22)'}));
+    return s;
+  }
+
+  // ---- tabs: one section at a time; the address (#setup, #chapters …) picks the tab
+  var TABS = ['setup', 'routes', 'levels', 'chapters', 'plan'];
+  function showTab() {
+    var t = (location.hash || '').slice(1); if (TABS.indexOf(t) < 0) t = 'setup';
+    TABS.forEach(function (k) { $(k).hidden = k !== t; });
+    [].forEach.call($('pdNav').querySelectorAll('a'), function (a) { a.setAttribute('aria-current', a.dataset.tab === t); if (a.dataset.tab === t && a.scrollIntoView) a.scrollIntoView({block: 'nearest', inline: 'nearest'}); });
+  }
+  window.addEventListener('hashchange', showTab); showTab();
 
   // ---- setup
   $('fDate').value = S.exam_date; $('fWd').value = S.hours_wd; $('fWe').value = S.hours_we; $('fCat').value = S.cat;
@@ -133,7 +220,7 @@
     i.addEventListener('input', function () { S.marks[k] = parseFloat(i.value) || 0; queue(); });
     w.appendChild(l); w.appendChild(i); mk.appendChild(w);
   });
-  $('fDate').addEventListener('change', function () { S.exam_date = this.value; queue(); });
+  $('fDate').addEventListener('change', function () { S.exam_date = this.value; drawOverview(); queue(); });
   $('fWd').addEventListener('input', function () { S.hours_wd = parseFloat(this.value) || 0; queue(); });
   $('fWe').addEventListener('input', function () { S.hours_we = parseFloat(this.value) || 0; queue(); });
   $('fCat').addEventListener('change', function () { S.cat = this.value; queue(); });
@@ -142,32 +229,56 @@
   $('tDate').value = new Date().toISOString().slice(0, 10);
   $('tAdd').addEventListener('click', function () {
     var got = parseFloat($('tGot').value), max = parseFloat($('tMax').value);
-    if (isNaN(got) || isNaN(max) || max <= 0 || got < 0 || got > max) { $('pdMsg').textContent = 'Enter marks between 0 and the maximum.'; return; }
-    S.tests.push({subj: $('tSub').value, date: $('tDate').value, got: got, max: max, note: $('tNote').value}); $('tGot').value = ''; $('tNote').value = ''; queue();
+    if (isNaN(got) || isNaN(max) || max <= 0 || got < 0 || got > max) { msg('Check the marks', 'bad'); return; }
+    S.tests.push({subj: $('tSub').value, date: $('tDate').value, got: got, max: max, note: $('tNote').value}); $('tGot').value = ''; $('tNote').value = ''; drawSubjects(); queue();
   });
-  var CLS = '', WF = '';
-  $('cSub').addEventListener('change', function () { drawChapters(); });
-  $('cQ').addEventListener('input', function () { drawChapters(); });
-  function bar(id, set) { [].forEach.call($(id).querySelectorAll('button'), function (b) { b.addEventListener('click', function () { [].forEach.call($(id).querySelectorAll('button'), function (x) { x.classList.toggle('on', x === b); }); set(b.dataset.v); }); }); }
-  bar('cCls', function (v) { CLS = v; drawChapters(); });
+  var FS = 'all', CLS = '', RF = '', WF = '';
+  function setBar(id, v) { [].forEach.call($(id).querySelectorAll('button'), function (x) { x.classList.toggle('on', x.dataset.v === v); }); }
+  function bar(id, set) { $(id).addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; setBar(id, b.dataset.v); set(b.dataset.v); }); }
+  bar('cSubB', function (v) { FS = v; drawRows(); });
+  bar('cCls', function (v) { CLS = v; drawRows(); });
+  bar('cRat', function (v) { RF = v; drawRows(); });
   bar('wFlt', function (v) { WF = v; applyWeeks(); });
+  $('cQ').addEventListener('input', drawRows);
+  $('cSort').addEventListener('change', drawRows);
+  function resetFilters() { FS = 'all'; CLS = ''; RF = ''; $('cQ').value = ''; setBar('cSubB', 'all'); setBar('cCls', ''); setBar('cRat', ''); }
+  $('cReset').addEventListener('click', function () { resetFilters(); drawRows(); });
   function applyWeeks() {
     var shown = 0, all = document.querySelectorAll('#weeks details');
     [].forEach.call(all, function (d) { var ok = !WF || (d.dataset.st || '').split(' ').indexOf(WF) >= 0; d.hidden = !ok; if (ok) shown++; });
-    $('wCnt').textContent = shown + ' of ' + all.length + ' weeks';
+    $('wCnt').textContent = all.length ? shown + ' of ' + all.length + ' weeks' : '';
   }
   $('pPrint').addEventListener('click', function () { [].forEach.call(document.querySelectorAll('#weeks details'), function (d) { d.open = true; }); window.print(); });
   $('pOpen').addEventListener('click', function () { var all = [].every.call(document.querySelectorAll('#weeks details'), function (d) { return d.open; }); [].forEach.call(document.querySelectorAll('#weeks details'), function (d) { d.open = !all; }); this.textContent = all ? 'Open all weeks' : 'Close all weeks'; });
 
-  // ---- saving
-  function queue() { clearTimeout(timer); $('pdMsg').textContent = 'Saving…'; timer = setTimeout(save, 450); }
+  // ---- saving: the screen changes at once; the save follows in the background
+  function msg(t, cls) { var m = $('pdMsg'); m.textContent = t; m.className = 'pd-st-msg' + (cls ? ' ' + cls : ''); }
+  function queue(wait) { clearTimeout(timer); msg('Saving…'); timer = setTimeout(save, wait || 450); }
   function save() {
     var my = ++seq;
     fetch(C.save, {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(S)}).then(function (r) { return r.json(); }).then(function (j) {
       if (my !== seq) return;
-      if (!j.ok) { $('pdMsg').textContent = 'Could not save: ' + (j.error || 'try again'); return; }
-      A = j.analysis; $('pdMsg').textContent = 'Saved'; render();
-    }).catch(function () { $('pdMsg').textContent = 'Network problem. Your entries are kept; they will save on your next change.'; });
+      if (!j.ok) { msg('Not saved: ' + (j.error || 'try again'), 'bad'); return; }
+      A = j.analysis; msg('Saved ✓', 'ok'); render();
+    }).catch(function () { msg('Offline: will retry on your next change', 'bad'); });
+  }
+
+  // ---- overview tiles
+  function tile(href, graphic, big, small, extra) {
+    var a = el('a'); a.href = href; if (graphic) a.appendChild(graphic);
+    var t = el('div', 'tx'); t.appendChild(el('b', '', big)); t.appendChild(el('small', '', small)); if (extra) t.appendChild(extra); a.appendChild(t); return a;
+  }
+  function drawOverview() {
+    var box = clear($('pdOv')), n = A.chapters.length, rated = A.chapters.filter(function (c) { return c.rated; }).length;
+    var days = null; if (S.exam_date) { var p = S.exam_date.split('-'), now = new Date(); days = Math.round((Date.UTC(+p[0], p[1] - 1, +p[2]) - Date.UTC(now.getFullYear(), now.getMonth(), now.getDate())) / 864e5); }
+    box.appendChild(tile('#setup', null, days === null ? 'Set the date' : days >= 0 ? days + ' days' : 'Date passed', days === null ? 'of your first board paper' : 'to my first board paper'));
+    var E = A.elig, cnt = {meets: 0, check: 0, short: 0}; if (E.entered) E.routes.forEach(function (r) { cnt[r.status] = (cnt[r.status] || 0) + 1; });
+    var seg = el('div', 'pd-seg'); [['meets', '#1F8B5C'], ['check', '#C99700'], ['short', '#C23A3A']].forEach(function (a) { if (cnt[a[0]]) { var i = el('i'); i.style.background = a[1]; i.style.flex = cnt[a[0]]; seg.appendChild(i); } });
+    box.appendChild(tile('#routes', null, E.entered ? cnt.meets + ' of ' + E.routes.length + ' routes met' : 'Enter my marks', E.entered ? cnt.check + ' to check · ' + cnt.short + ' short' : 'to see the entrance routes', seg));
+    box.appendChild(tile('#chapters', ring(n ? 100 * rated / n : 0, 'var(--nv)'), rated + ' of ' + n, 'chapters rated' + (rated < n ? ' · ' + (n - rated) + ' to go' : ' · all done')));
+    var pg = A.progress || {pct: 0, done: 0, tasks: 0};
+    box.appendChild(tile('#plan', ring(pg.pct, '#1F8B5C'), A.plan.phase_weeks ? pg.pct + '% done' : 'No plan yet', A.plan.phase_weeks ? pg.done + ' of ' + pg.tasks + ' plan tasks' : 'set the first-paper date'));
+    $('nRated').textContent = rated + '/' + n; $('nTests').textContent = S.tests.length ? String(S.tests.length) : ''; $('nRoutes').textContent = E.entered ? cnt.meets + '/' + E.routes.length : ''; $('nPlan').textContent = A.plan.phase_weeks ? pg.pct + '%' : '';
   }
 
   // ---- routes
@@ -177,7 +288,7 @@
     if (E.tnea !== null && E.tnea !== undefined) kp.push([f1(E.tnea) + ' / 200', 'TNEA cut-off']);
     kp.forEach(function (a) { var c = document.createElement('div'); c.appendChild(el('b', '', a[0])); c.appendChild(el('small', '', a[1])); k.appendChild(c); });
     var body = clear($('eligRows'));
-    if (!E.entered) { var r0 = el('tr'); var c0 = td('Enter your marks in the setup to see every route.'); c0.colSpan = 5; r0.appendChild(c0); body.appendChild(r0); }
+    if (!E.entered) { var r0 = el('tr'); var c0 = td('Enter your marks in the Setup tab to see every route.'); c0.colSpan = 5; r0.appendChild(c0); body.appendChild(r0); }
     E.routes.forEach(function (r) {
       if (!E.entered) return;
       var tr = el('tr'), name = td(''); name.appendChild(el('b', '', r.name));
@@ -186,7 +297,9 @@
       if (r.confidence) name.appendChild(el('div', 'pd-n', 'Source: ' + r.confidence));
       tr.appendChild(name);
       tr.appendChild(td(r.need[0] === r.need[1] ? r.need[1] + '%' : r.need[0] + '% to ' + r.need[1] + '%'));
-      var me = td(r.have + '%'); me.appendChild(el('div', 'pd-n', 'on ' + r.basis)); tr.appendChild(me);
+      var me = td(''); me.appendChild(el('b', '', r.have + '%')); me.appendChild(el('span', 'pd-n', ' on ' + r.basis));
+      var bl = el('div', 'pd-bl'), fill = el('i'), mark = el('u'); fill.style.width = Math.max(0, Math.min(100, r.have)) + '%'; fill.style.background = r.status === 'meets' ? '#1F8B5C' : r.status === 'check' ? '#C99700' : '#C23A3A';
+      mark.style.left = Math.max(0, Math.min(100, r.need[1])) + '%'; mark.title = 'Needs ' + r.need[1] + '%'; bl.appendChild(fill); bl.appendChild(mark); me.appendChild(bl); tr.appendChild(me);
       var st = td(''); st.appendChild(el('span', 'pd-st ' + r.status, r.status === 'meets' ? 'Meets' : r.status === 'check' ? 'Check' : 'Short')); tr.appendChild(st);
       tr.appendChild(td(r.status === 'meets' ? '0' : '+' + r.add + ' of ' + r.denom, 'n'));
       body.appendChild(tr);
@@ -196,14 +309,13 @@
 
   // ---- subjects and tests
   function spark(points) {
-    var NS = 'http://www.w3.org/2000/svg', svg = document.createElementNS(NS, 'svg'); svg.setAttribute('viewBox', '0 0 200 60'); svg.setAttribute('class', 'pd-sv'); svg.setAttribute('role', 'img'); svg.setAttribute('aria-label', 'Test percentages over time');
-    function mkl(n, a) { var e = document.createElementNS(NS, n); Object.keys(a).forEach(function (k) { e.setAttribute(k, a[k]); }); return e; }
-    svg.appendChild(mkl('line', {x1: 0, y1: 50, x2: 200, y2: 50, stroke: '#C8BFA6', 'stroke-width': 1}));
+    var svg = sv('svg', {viewBox: '0 0 200 60', 'class': 'pd-sv', role: 'img', 'aria-label': 'Test percentages over time'});
+    svg.appendChild(sv('line', {x1: 0, y1: 50, x2: 200, y2: 50, stroke: '#C8BFA6', 'stroke-width': 1}));
     if (!points.length) return svg;
     var step = points.length > 1 ? 180 / (points.length - 1) : 0, d = '';
     points.forEach(function (p, i) { var x = 10 + i * step, y = 50 - Math.min(p.pct, 100) * 0.45; d += (i ? 'L' : 'M') + x + ' ' + y;
-      var c = mkl('circle', {cx: x, cy: y, r: 3.5, fill: '#0E3A8A'}); var t = document.createElementNS(NS, 'title'); t.textContent = p.pct + '%' + (p.date ? ' on ' + p.date : ''); c.appendChild(t); svg.appendChild(c); });
-    svg.insertBefore(mkl('path', {d: d, fill: 'none', stroke: '#0E3A8A', 'stroke-width': 2}), svg.children[1]);
+      var c = sv('circle', {cx: x, cy: y, r: 3.5, fill: '#0E3A8A'}); var t = document.createElementNS(NS, 'title'); t.textContent = p.pct + '%' + (p.date ? ' on ' + p.date : ''); c.appendChild(t); svg.appendChild(c); });
+    svg.insertBefore(sv('path', {d: d, fill: 'none', stroke: '#0E3A8A', 'stroke-width': 2}), svg.children[1]);
     return svg;
   }
   function drawSubjects() {
@@ -211,6 +323,7 @@
     C.order.forEach(function (s) {
       var L = A.levels[s], c = el('div', 'pd-sub');
       c.appendChild(el('b', '', L.name)); c.appendChild(el('small', '', L.level + (L.pct !== null ? ' · ' + L.pct + '%' : '') + ' · from ' + L.source));
+      if (typeof L.band === 'number') { var lv = el('div', 'pd-lv'); lv.title = 'Level: ' + L.level; for (var i = 0; i < 4; i++) lv.appendChild(el('i', i <= L.band ? 'on' : '')); c.appendChild(lv); }
       c.appendChild(spark(A.trend[s]));
       var sel = document.createElement('select'); sel.setAttribute('aria-label', L.name + ' level');
       [['', 'Level from my tests'], ['0', 'Needs support'], ['1', 'Average'], ['2', 'Good'], ['3', 'Excellent']].forEach(function (o) { var op = el('option', '', o[1]); op.value = o[0]; sel.appendChild(op); });
@@ -222,62 +335,125 @@
     if (!S.tests.length) { var r = el('tr'); var c0 = td('No tests logged yet.'); c0.colSpan = 6; r.appendChild(c0); body.appendChild(r); }
     S.tests.forEach(function (t, i) {
       var tr = el('tr'); tr.appendChild(td(t.date || '')); tr.appendChild(td(SUBJ[t.subj])); tr.appendChild(td(t.got + ' / ' + t.max, 'n')); tr.appendChild(td(f1(100 * t.got / t.max), 'n')); tr.appendChild(td(t.note || ''));
-      var x = td(''), b = el('button', 'pd-btn g', 'Remove'); b.type = 'button'; b.addEventListener('click', function () { S.tests.splice(i, 1); queue(); }); x.appendChild(b); tr.appendChild(x); body.appendChild(tr);
+      var x = td(''), b = el('button', 'pd-btn g s', 'Remove'); b.type = 'button'; b.addEventListener('click', function () { S.tests.splice(i, 1); drawSubjects(); queue(); }); x.appendChild(b); tr.appendChild(x); body.appendChild(tr);
     });
   }
 
   // ---- chapters
-  function drawChapters() {
-    var list = A.chapters.slice(), top = clear($('top10'));
-    list.slice(0, 10).forEach(function (c) { var li = el('li', '', c.name + ' (' + SUBJ[c.subj] + ', about ' + c.marks + ' marks, rated ' + c.rating + ') '); li.appendChild(el('span', 'pd-chip ' + c.cls, c.cls)); top.appendChild(li); });
-    var f = $('cSub').value, cf = CLS, q = ($('cQ').value || '').trim().toLowerCase(), body = clear($('chRows'));
+  /* the same rule as the server (marks x (6 - rating) x class weight), applied here so a rating shows without waiting for the save */
+  function rescore() {
+    A.chapters.forEach(function (c) { var r = S.ratings[c.id]; c.rated = r >= 1 && r <= 5; c.rating = c.rated ? r : 3; c.score = Math.round(c.marks * (6 - c.rating) * (WEIGHT[c.cls] || 1) * 10) / 10; });
+    A.chapters.sort(function (a, b) { return b.score - a.score || b.marks - a.marks || (a.name < b.name ? -1 : 1); });
+    A.chapters.forEach(function (c, i) { c.rank = i + 1; });
+  }
+  function rate(c, r) {
+    if (S.ratings[c.id] === r) delete S.ratings[c.id]; else S.ratings[c.id] = r;
+    rescore(); drawChapters(c.id); drawOverview(); queue(700);
+  }
+  function focusChapter(id) {
+    var row = document.querySelector('#chRows tr[data-id="' + id + '"]');
+    if (!row) { resetFilters(); drawRows(); row = document.querySelector('#chRows tr[data-id="' + id + '"]'); }
+    if (!row) return;
+    row.scrollIntoView({block: 'center', behavior: 'smooth'}); row.classList.remove('pulse'); void row.offsetWidth; row.classList.add('pulse');
+    var b = row.querySelector('.pd-rt button.on') || row.querySelector('.pd-rt button'); if (b) b.focus({preventScroll: true});
+  }
+  function drawCharts() {
+    var n = A.chapters.length, cnt = [0, 0, 0, 0, 0, 0];
+    A.chapters.forEach(function (c) { cnt[c.rated ? c.rating : 0]++; });
+    var mix = clear($('rMix')), lg = clear($('rLg'));
+    [1, 2, 3, 4, 5, 0].forEach(function (r) {
+      var key = r === 0 ? 'un' : r <= 2 ? 'weak' : r === 3 ? 'mid' : 'strong';
+      if (cnt[r]) { var b = el('button', r ? '' : 'un', cnt[r]); b.type = 'button'; b.style.flex = cnt[r]; if (r) b.style.background = RC[r]; b.title = RW[r] + ': ' + cnt[r] + ' chapters (tap to filter)'; b.setAttribute('aria-label', b.title);
+        b.addEventListener('click', function () { RF = key; setBar('cRat', key); drawRows(); $('cBar').scrollIntoView({block: 'nearest', behavior: 'smooth'}); }); mix.appendChild(b); }
+      var s = el('span'), i = el('i'); i.style.background = r ? RC[r] : '#C9C2B0'; s.appendChild(i); s.appendChild(document.createTextNode((r ? r + ' ' : '') + RW[r])); lg.appendChild(s);
+    });
+    var sub = clear($('rSub'));
+    C.order.forEach(function (s) {
+      var all = A.chapters.filter(function (c) { return c.subj === s; }), done = all.filter(function (c) { return c.rated; }).length;
+      var row = el('div', 'pd-row'), tr = el('div', 'tr'), i = el('i'); i.style.width = (all.length ? 100 * done / all.length : 0) + '%'; tr.appendChild(i);
+      row.appendChild(el('span', '', SUBJ[s])); row.appendChild(tr); row.appendChild(el('span', 'v', done + '/' + all.length)); sub.appendChild(row);
+    });
+    var top = clear($('top10')), ten = A.chapters.slice(0, 10), max = ten.length ? ten[0].score : 1;
+    ten.forEach(function (c, i) {
+      var b = el('button', 'pd-tb'); b.type = 'button'; b.title = c.name + ' · ' + SUBJ[c.subj] + ' · about ' + c.marks + ' marks · ' + c.cls + ' · ' + (c.rated ? 'rated ' + c.rating : 'not rated yet');
+      var mid = el('span'); mid.appendChild(el('span', 'nm', c.name)); var br = el('span', 'br ' + c.cls); br.style.width = Math.max(4, 100 * c.score / max) + '%'; mid.appendChild(br);
+      b.appendChild(el('span', 'k', i + 1)); b.appendChild(mid); b.appendChild(el('span', 'v', c.score));
+      b.addEventListener('click', function () { focusChapter(c.id); }); top.appendChild(b);
+    });
     var weak = clear($('rfWeak'));
     A.chapters.filter(function (c) { return c.rated && c.rating <= 2; }).slice(0, 8).forEach(function (c) { weak.appendChild(el('span', 'pd-chip Build', c.name)); });
-    if (!weak.firstChild) weak.appendChild(el('span', 'pd-n', 'No chapter is rated 1 or 2 yet. Rate chapters below to see them here.'));
-    list.sort(function (a, b) { return a.id < b.id ? -1 : 1; });
+    if (!weak.firstChild) weak.appendChild(el('span', 'pd-n', 'No chapter is rated 1 or 2 yet.'));
+  }
+  function drawRows(keep) {
+    var q = ($('cQ').value || '').trim().toLowerCase(), body = clear($('chRows')), sort = $('cSort').value, list = A.chapters.slice(), shown = 0;
+    var max = list.reduce(function (m, c) { return Math.max(m, c.score); }, 1);
+    if (sort === 'syl') list.sort(function (a, b) { return a.id < b.id ? -1 : 1; });
+    else if (sort === 'marks') list.sort(function (a, b) { return b.marks - a.marks || a.rank - b.rank; });
     list.forEach(function (c) {
-      if (f !== 'all' && c.subj !== f) return;
-      if (cf && c.cls !== cf) return;
+      if (FS !== 'all' && c.subj !== FS) return;
+      if (CLS && c.cls !== CLS) return;
+      if (RF && c.id !== keep && !(RF === 'un' ? !c.rated : c.rated && (RF === 'weak' ? c.rating <= 2 : RF === 'mid' ? c.rating === 3 : c.rating >= 4))) return;
       if (q && (c.name + ' ' + SUBJ[c.subj] + ' ' + c.unit).toLowerCase().indexOf(q) < 0) return;
-      var tr = el('tr'); var tdr = td(c.rank, 'n'); tdr.dataset.l = 'Rank'; tr.appendChild(tdr);
-      var n = td(''); n.appendChild(el('b', '', c.name)); n.appendChild(el('div', 'pd-n', SUBJ[c.subj] + ' · ' + c.unit)); tr.appendChild(n);
+      shown++;
+      var tr = el('tr'); tr.dataset.id = c.id; var tdr = td(c.rank, 'n'); tdr.dataset.l = 'Rank'; tr.appendChild(tdr);
+      var n = td(''); n.appendChild(el('b', '', c.name)); n.appendChild(el('div', 'pd-n', SUBJ[c.subj] + ' · ' + c.unit)); n.lastChild.style.margin = '0'; tr.appendChild(n);
       var tdm = td('≈' + c.marks, 'n'); tdm.dataset.l = 'Marks'; tr.appendChild(tdm);
       var cl = td(''); cl.appendChild(el('span', 'pd-chip ' + c.cls, c.cls)); tr.appendChild(cl);
-      var rt = td(''), box = el('span', 'pd-rt'); box.setAttribute('role', 'group'); box.setAttribute('aria-label', 'Rating for ' + c.name);
-      for (var r = 1; r <= 5; r++) (function (r) { var b = el('button', (c.rated && c.rating === r) ? 'on' : '', r); b.type = 'button'; b.addEventListener('click', function () { S.ratings[c.id] = r; queue(); }); box.appendChild(b); })(r);
-      rt.appendChild(box); tr.appendChild(rt); var tds = td(c.score, 'n'); tds.dataset.l = 'Score'; tr.appendChild(tds); body.appendChild(tr);
+      var rt = td(''), box = el('span', 'pd-rt'); box.setAttribute('role', 'group'); box.setAttribute('aria-label', 'Rating for ' + c.name + ', 1 weak to 5 strong');
+      for (var r = 1; r <= 5; r++) (function (r) {
+        var on = c.rated && c.rating === r, b = el('button', on ? 'on' : (c.rated && r < c.rating ? 'fill' : ''), r); b.type = 'button'; b.style.setProperty('--c', RC[c.rated && r < c.rating ? c.rating : r]);
+        b.title = r + ' ' + RW[r]; b.setAttribute('aria-pressed', on); b.setAttribute('aria-label', r + ' ' + RW[r]); b.dataset.r = r;
+        b.addEventListener('click', function () { rate(c, r); }); box.appendChild(b);
+      })(r);
+      box.addEventListener('keydown', function (e) { if (e.key >= '1' && e.key <= '5') { e.preventDefault(); rate(c, +e.key); } });
+      box.appendChild(el('span', 'w', c.rated ? RW[c.rating] : ''));
+      rt.appendChild(box); tr.appendChild(rt);
+      var tds = td('', 'n'), sc = el('div', 'pd-sc'), i = el('i'); tds.dataset.l = 'Score'; i.style.width = Math.round(46 * c.score / max) + 'px'; sc.appendChild(i); sc.appendChild(el('span', '', c.score)); tds.appendChild(sc); tr.appendChild(tds);
+      body.appendChild(tr);
     });
+    if (!shown) { var r0 = el('tr'), c0 = td('No chapter matches these filters. Tap Reset to see them all.'); c0.colSpan = 6; r0.appendChild(c0); body.appendChild(r0); }
+    $('cCnt').textContent = shown + ' of ' + A.chapters.length + ' chapters';
+  }
+  /* redraw after a rating: keep the keyboard focus on the chapter that was just rated and flash its row */
+  function drawChapters(justRated) {
+    var act = document.activeElement, fid = justRated || (act && act.closest && act.closest('#chRows tr') ? act.closest('tr').dataset.id : null), had = act && act.closest && !!act.closest('#chRows');
+    drawCharts(); drawRows(justRated);
+    if (fid && (had || justRated)) { var row = document.querySelector('#chRows tr[data-id="' + fid + '"]'); if (row) { if (justRated) row.classList.add('pulse'); var b = row.querySelector('.pd-rt button.on') || row.querySelector('.pd-rt button'); if (b && had) b.focus({preventScroll: true}); } }
   }
 
   // ---- plan
   function drawPlan() {
     var prevOpen = {}, hadAny = false;
     [].forEach.call(document.querySelectorAll('#weeks details'), function (x) { hadAny = true; if (x.open) prevOpen[x.dataset.n] = 1; });
-    var P2 = A.plan, k = clear($('kPlan')), box = clear($('weeks'));
+    var P2 = A.plan, k = clear($('kPlan')), box = clear($('weeks')), ph = clear($('planPh'));
     if (!P2.phase_weeks) {
-      $('planBar').style.width = '0%'; $('planMsg').textContent = P2.exam ? 'Choose a first-paper date after today.' : 'Enter the date of your first board paper in the setup to get your plan.';
+      $('planBar').style.width = '0%'; $('planMsg').textContent = P2.exam ? 'Choose a first-paper date after today.' : 'Enter the date of your first board paper in the Setup tab to get your plan.'; applyWeeks();
       return;
     }
     [[P2.weeks, 'weeks to go'], [P2.hours_week, 'hours a week'], [P2.hours_total, 'hours in all'], [A.progress.pct + '%', 'of tasks done (' + A.progress.done + '/' + A.progress.tasks + ')']].forEach(function (a) { var c = document.createElement('div'); c.appendChild(el('b', '', a[0])); c.appendChild(el('small', '', a[1])); k.appendChild(c); });
+    P2.phase_names.forEach(function (n, i) { if (P2.phase_weeks[i]) { var s = el('span', 'ph' + (i + 1), n + ' · ' + P2.phase_weeks[i] + ' wk'); s.style.flex = P2.phase_weeks[i]; s.title = n + ': ' + P2.phase_weeks[i] + ' weeks'; ph.appendChild(s); } });
     $('planBar').style.width = A.progress.pct + '%';
-    $('planMsg').textContent = 'Phases (weeks): ' + P2.phase_names.map(function (n, i) { return n + ' ' + P2.phase_weeks[i]; }).join(' · ') + '. Study hours a week: Physics ' + P2.subject_hours.P + ', Chemistry ' + P2.subject_hours.C + ', Maths ' + P2.subject_hours.M + ' (extra time to ' + P2.weakest + '). Keep about 2 hours a week for practical records and viva until practicals are done.';
+    $('planMsg').textContent = 'Study hours a week: ' + Object.keys(P2.subject_hours || {}).map(function (s) { return (SUBJ[s] || s) + ' ' + P2.subject_hours[s]; }).join(', ') + ' (extra time to ' + P2.weakest + ').';
     var today = new Date().toISOString().slice(0, 10), openIdx = -1;
     A.weeks.forEach(function (w, i) { var next = A.weeks[i + 1]; if (openIdx < 0 && (!next || next.start > today)) openIdx = i; });
     A.weeks.forEach(function (w, i) {
       var d = el('details', 'pd-wk'); d.dataset.n = w.n; d.dataset.st = (w.tasks.length && w.tasks.every(function (t) { return t.done; }) ? 'done' : 'todo') + (i === openIdx ? ' now' : ''); if (hadAny ? prevOpen[w.n] : i === openIdx) d.open = true;
       var s = el('summary'); s.appendChild(el('span', '', 'Week ' + w.n)); s.appendChild(el('span', 'ph ph' + w.phase, w.phase_name)); s.appendChild(el('small', 'pd-n', 'from ' + w.start));
-      var dn = w.tasks.filter(function (t) { return t.done; }).length; s.appendChild(el('small', 'pd-n', dn + '/' + w.tasks.length + ' done')); d.appendChild(s);
+      var dn = w.tasks.filter(function (t) { return t.done; }).length, cntEl = el('small', 'pd-n', dn + '/' + w.tasks.length + ' done'); s.appendChild(cntEl); d.appendChild(s);
       var ul = el('ul');
       w.tasks.forEach(function (t) {
         var li = el('li', t.done ? 'done' : ''), cb = document.createElement('input'); cb.type = 'checkbox'; cb.checked = t.done; cb.id = 'tk-' + t.id; cb.setAttribute('aria-label', t.text);
-        cb.addEventListener('change', function () { if (cb.checked) S.done[t.id] = true; else delete S.done[t.id]; queue(); });
+        cb.addEventListener('change', function () {
+          if (cb.checked) S.done[t.id] = true; else delete S.done[t.id];
+          t.done = cb.checked; li.className = t.done ? 'done' : ''; cntEl.textContent = w.tasks.filter(function (x) { return x.done; }).length + '/' + w.tasks.length + ' done'; queue();
+        });
         li.appendChild(cb); li.appendChild(el('span', '', t.text)); ul.appendChild(li);
       });
       d.appendChild(ul); box.appendChild(d);
     });
     applyWeeks();
   }
-  function render() { drawRoutes(); drawSubjects(); drawChapters(); drawPlan(); }
+  function render() { drawOverview(); drawRoutes(); drawSubjects(); drawChapters(); drawPlan(); }
   render();
 })();
 </script>

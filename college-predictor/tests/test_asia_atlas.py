@@ -16,10 +16,14 @@ from app.extensions import bcrypt, db  # noqa: E402
 from app.models import User  # noqa: E402
 
 page = open(os.path.join(ROOT, 'app', 'data', 'asia', 'atlas.html'), encoding='utf-8').read()
-assert page.startswith('<!doctype html>') and '/*DATA*/' not in page and 'Europe Admissions' not in page
+assert page.startswith('<!doctype html>') and '/*DATA*/' not in page and '<title>Asia Admissions Atlas</title>' in page
 data = json.loads(re.search(r'var D=(\{.*?\});\n', page, re.S).group(1).replace('<\\/', '</'))
 assert len(data['unis']) == 14 and len(data['countries']) == 7 and set(data['cfg']['flags']) == {c['iso'] for c in data['countries']}
 keys = {u['key'] for u in data['unis']}
+zones = {z['key']: z for z in data['world']['zones']}                                       # world-map opening shared by the three atlases
+assert set(zones) == {'eu', 'as', 'anz'} and [k for k, z in zones.items() if z['here']] == ['as'] and zones['as']['url'] is None
+assert zones['as']['n'] == len(data['unis']) and len(data['world']['pins']) == sum(z['n'] for z in zones.values() if not z['here'])
+assert 'id="zones"' in page and 'goZone' in page
 assert {'nus', 'ntu', 'hku', 'kaist'} <= keys
 for u in data['unis']:
     assert u['sources'] and u['web'].startswith('http') and len(u['issues']) == 3 and all(u[k] for k in 'SWOT') and u['lat'] and u['lon'], u['key']

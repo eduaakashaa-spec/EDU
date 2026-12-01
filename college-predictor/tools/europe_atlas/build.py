@@ -5,8 +5,11 @@ and template.html. To refresh: update those, then run  python tools/europe_atlas
 """
 import json
 import os
+import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.dirname(HERE))
+import atlas_world  # noqa: E402  (world-map opening shared by the three atlases)
 load = lambda n: json.load(open(os.path.join(HERE, 'data', n), encoding='utf-8'))  # noqa: E731
 
 raw = {}
@@ -190,8 +193,10 @@ for iso, c in C.items():
 
 data = dict(unis=unis, countries=countries, fx=FX, fxdate=CT['fx']['date'], fxurl=CT['fx']['url'], inr=round(INR_PER_USD, 2), checked='2026-11-28',
             img='/static/img/europe/')  # Canva illustrations, one per university key
+APPDATA = os.path.normpath(os.path.join(HERE, '..', '..', 'app', 'data'))
+data['world'] = atlas_world.world('eu', data, APPDATA)
 blob = json.dumps(data, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
-page = open(os.path.join(HERE, 'template.html'), encoding='utf-8').read().replace('/*DATA*/null', blob)
+page = atlas_world.patch(open(os.path.join(HERE, 'template.html'), encoding='utf-8').read(), 'Europe').replace('/*DATA*/null', blob)
 # a complete light-theme document: the portal serves it sandboxed inside its own page
 head, body = page.split('</style>', 1)
 page = '\n'.join(['<!doctype html>', '<html lang="en" data-theme="light">', '<head>', '<meta charset="utf-8">',

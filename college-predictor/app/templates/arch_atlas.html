@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}Architecture and Planning Atlas 2027: B.Arch and B.Planning colleges, exams and careers · EduAakashaA{% endblock %}
+{% block meta_description %}<meta name="description" content="22 B.Arch and B.Planning colleges in India and the UAE on a map, for Indian and NRI students: admission routes, closing ranks, fees, placements and ROI, NRI fit, exam dates, syllabus comparison and the future of the profession. Members only.">{% endblock %}
+{% block premium_notice %}{% endblock %}
+{% block head %}
+<style>
+  .aa { max-width: 1280px; margin: 0 auto; padding: 18px 16px 40px; }
+  .aa-top { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+  .aa-top h1 { font-family: 'Fraunces', serif; font-size: clamp(1.3rem, 2.6vw, 1.9rem); margin: 0; color: #0E3A8A; }
+  .aa-top p { margin: 2px 0 0; color: #5A6278; font-size: .92rem; }
+  .aa-links { display: flex; gap: 8px; flex-wrap: wrap; }
+  .aa-links a { text-decoration: none; padding: 8px 14px; border-radius: 999px; font-weight: 600; font-size: .88rem; border: 1.5px solid #0E3A8A; color: #0E3A8A; background: #fff; }
+  .aa-links a.p { background: #FF6B0A; border-color: #FF6B0A; color: #fff; }
+  .aa-frame { width: 100%; height: calc(100vh - 90px); min-height: 640px; border: 1px solid #E8DFC8; border-radius: 16px; background: #FBF7EE; box-shadow: 0 10px 30px rgba(7,26,68,.10); }
+  .aa-note { font-size: .82rem; color: #5A6278; margin-top: 10px; }
+  [data-theme="dark"] .aa-top h1 { color: #A9C2F7; }
+  [data-theme="dark"] .aa-top p, [data-theme="dark"] .aa-note { color: #B6C0DA; }
+</style>
+{% endblock %}
+{% block content %}
+<div class="aa" data-no-rail>
+  <div class="aa-top">
+    <div><h1>Architecture and Planning Atlas 2027</h1><p>B.Arch and B.Planning · 22 colleges in India and the UAE · routes, placements, exams and careers · members&rsquo; report.</p></div>
+    <div class="aa-links">
+      <a class="p" href="{{ url_for('main.arch_atlas_report') }}" target="_blank" rel="noopener">Open full screen ↗</a>
+      <a href="{{ url_for('main.architecture_planning') }}">Architecture colleges (India)</a>
+      <a href="{{ url_for('memberhub.home') }}#cat-gulf">← Member Home</a>
+    </div>
+  </div>
+  <!-- sandboxing comes from the Content-Security-Policy header on the report response (opaque origin: no access to this site's cookies or pages) -->
+  <iframe class="aa-frame" src="{{ url_for('main.arch_atlas_report') }}" title="Architecture and Planning Atlas 2027" loading="eager"></iframe>
+  <p class="aa-note">Prepared by EduAakashaA from college, exam-body, NIRF and government pages checked on 1 December 2026. NRI fit scores, skill demand and career notes are our judgement. College pictures are illustrations, not campus photographs. It is guidance, not an official notice, and does not guarantee admission or employment.</p>
+</div>
+{% endblock %}

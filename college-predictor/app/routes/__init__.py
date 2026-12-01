@@ -1107,6 +1107,46 @@ def asia_atlas_report():
     return resp
 
 
+@main_bp.route('/australia-new-zealand-admissions-atlas')
+@premium_required
+def anz_atlas():
+    return render_template('anz_atlas.html')
+
+
+@main_bp.route('/australia-new-zealand-admissions-atlas/report')
+@premium_required
+def anz_atlas_report():
+    """The self-contained Australia and New Zealand report (built by tools/anz_atlas/build.py). Members only and sandboxed, like the other atlases."""
+    import os
+    from flask import current_app, send_file
+    path = os.path.join(current_app.root_path, 'data', 'anz', 'atlas.html')
+    resp = send_file(path, mimetype='text/html', max_age=0)
+    resp.headers['Content-Security-Policy'] = 'sandbox allow-scripts allow-popups allow-popups-to-escape-sandbox allow-downloads allow-forms'
+    resp.headers['X-Content-Type-Options'] = 'nosniff'
+    resp.headers['Cache-Control'] = 'private, no-cache'
+    return resp
+
+
+@main_bp.route('/architecture-planning-atlas')
+@premium_required
+def arch_atlas():
+    return render_template('arch_atlas.html')
+
+
+@main_bp.route('/architecture-planning-atlas/report')
+@premium_required
+def arch_atlas_report():
+    """The self-contained Architecture and Planning Atlas (app/data/arch/atlas.html). Members only and sandboxed, like the admissions atlases."""
+    import os
+    from flask import current_app, send_file
+    path = os.path.join(current_app.root_path, 'data', 'arch', 'atlas.html')
+    resp = send_file(path, mimetype='text/html', max_age=0)
+    resp.headers['Content-Security-Policy'] = 'sandbox allow-scripts allow-popups allow-popups-to-escape-sandbox allow-downloads allow-forms'
+    resp.headers['X-Content-Type-Options'] = 'nosniff'
+    resp.headers['Cache-Control'] = 'private, no-cache'
+    return resp
+
+
 @main_bp.route('/uceed-2027-roadmap')
 @premium_required
 def uceed_2027_roadmap():

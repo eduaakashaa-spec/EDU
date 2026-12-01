@@ -27,6 +27,10 @@ for u in data['unis']:
 for banned in ('+971', 'gmail.com'):
     assert banned not in page, banned                                                      # India-only contact details
 
+zones = {z['key']: z for z in data['world']['zones']}                                       # world-map opening shared by the three atlases
+assert set(zones) == {'eu', 'as', 'anz'} and [k for k, z in zones.items() if z['here']] == ['eu'] and zones['eu']['url'] is None
+assert zones['eu']['n'] == len(data['unis']) and len(data['world']['pins']) == sum(z['n'] for z in zones.values() if not z['here'])
+assert 'id="zones"' in page and 'goZone' in page
 assert data['img'] == '/static/img/europe/'
 for name in ['banner'] + [u['key'] for u in data['unis']]:
     f = os.path.join(ROOT, 'app', 'static', 'img', 'europe', name + '.jpg')
