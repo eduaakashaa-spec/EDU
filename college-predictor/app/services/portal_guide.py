@@ -13,7 +13,7 @@ added / updated (ISO dates; "New" shows for 30 days after `added`).
 """
 from datetime import date
 
-UPDATED = '2026-11-30'
+UPDATED = '2026-12-01'
 NEW_DAYS = 30
 
 ROLE_LABEL = {'student': 'Students & members', 'parent': 'Parents', 'mentor': 'Mentors', 'admin': 'Admins'}
@@ -67,6 +67,7 @@ COVERED_BLUEPRINTS = {
 }
 
 CHANGELOG = [
+    ('2026-12-01', 'Video Library: new copies of four videos replace the earlier ones (Grade 11 head start, Computer Science branches, the JEE one-percentile Short and the EduPulse-Explorer Short): the web address is no longer spoken and the presenter is clear of the cards. New in Overseas: Engineering in Europe After Class 12 (Europe Admissions Atlas, 2027 intake).'),
     ('2026-11-30', 'Asia Admissions Atlas now has a banner designed in Canva and an illustration for each of the 14 universities, shown on the university cards and at the top of each profile. The pictures are AI-made illustrations, not campus photographs, and the page says so.'),
     ('2026-11-30', 'New members page Asia Admissions Atlas (Member Home, Gulf and NRI Routes): 14 universities in Singapore, Hong Kong, Japan, South Korea, China, Malaysia and Taiwan for engineering and computing after Class 12, 2027 intake. The same layout as the Europe atlas: a map with flags, comparison table, cost in US dollars with a return calculator, admission calendar, tests, visa, work and permanent residence, an NRI family guide, and a profile for each university.'),
     ('2026-11-30', 'New public page Engineering Career Explorer (School menu under Class 11-12, DASA / NRI menu, and on the School page): for Class 12 students and NRI families. Thirteen views: start, branches, careers, skills, projects, AI impact, technology waves, pathways, the world and Gulf job market, insights, a branch-fit quiz, ROI and questions to ask.'),
