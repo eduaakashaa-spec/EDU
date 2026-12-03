@@ -13,7 +13,7 @@ added / updated (ISO dates; "New" shows for 30 days after `added`).
 """
 from datetime import date
 
-UPDATED = '2026-12-03'
+UPDATED = '2026-12-04'
 NEW_DAYS = 30
 
 ROLE_LABEL = {'student': 'Students & members', 'parent': 'Parents', 'mentor': 'Mentors', 'admin': 'Admins'}
@@ -67,6 +67,7 @@ COVERED_BLUEPRINTS = {
 }
 
 CHANGELOG = [
+    ('2026-12-04', 'New members page Hybrid engineering courses (Member Home, Engineering Insights; and the menu next to the Branch Selection Guide): 18 hybrid and specialised B.Tech branches such as CSE with AI, ECE with VLSI, EEE with EV, Robotics and IIT dual degrees compared with their parent branch. Overview with the verdicts, charts of median packages and fee bands, a branch explorer with filters, hybrid-versus-parent pairs, a side-by-side comparison and a marketing-trap checker.'),
     ('2026-12-03', 'AI Agents: the WhatsApp welcome message for new Facebook leads now also carries the EduAakashaA WhatsApp group link for NRI admission updates.'),
     ('2026-12-03', 'AI Agents: the WhatsApp lead tracker moved to the company OneDrive (facebook campaign/WhatsApp leads) and the WhatsApp Lead Welcome card now links to it, to the daily click-to-send lists and to the Facebook leads sheet. Each tracker row has a "Send on WhatsApp" link for the message that lead should get next, and a new Response "Group link sent".'),
     ('2026-12-03', 'AI Agents: new daily agent WhatsApp Lead Welcome. It reads the Facebook campaign leads sheet and prepares a click-to-send WhatsApp welcome list for new leads (thanks, the free Engineering College Admission Map in Free Guides, the exam schedule and the video library). The team records replies in an Excel tracker; families who reply that they are not interested get one message with the EduAakashaA WhatsApp group link. A team member sends each message from WhatsApp.'),
@@ -570,7 +571,7 @@ GUIDE = [
          tips=['Predictions are planning aids, not seat guarantees.'],
          tiles=['NIRF management ranking analytics', 'NIRF law ranking analytics', 'NIRF architecture ranking analytics', 'MHT CET analytics & college predictor', 'KEAM analytics & college predictor', 'TNEA analytics & college predictor', 'JAC Delhi analytics & college predictor', 'DASA 2026 Analytics', 'JoSAA 2026 Seat Allotment and Analytics', 'DASA prediction report', 'JoSAA EA members', 'UCEED 2027 Roadmap', 'Law Entrance 2027 Roadmap', 'IPM 2027 Roadmap', 'JEE 2027 Roadmap', 'JEE Main syllabus map & formulas', 'TNEA expert',
                 'Members report', 'CAET · IIT Delhi – Abu Dhabi guide', 'JEE Main 2027 registration guide', 'JEE Paper 2: B.Arch and B.Planning guide', 'B.Planning Planner (Paper 2B)', 'Architecture and Planning colleges in India', 'Architecture and Planning analytics', 'Top engineering colleges by city', 'NRI admission guide', 'Choice Builder Simulator', 'Why CSE?', 'Best location', 'Engineering insights', 'Hostel & culture',
-                'Branch selection guide', 'Computer science stream explained', 'Europe Admissions Atlas', 'Asia Admissions Atlas', 'Australia and New Zealand Admissions Atlas', 'Architecture and Planning Atlas 2027'], added='2026-10-26', updated='2026-11-28'),
+                'Branch selection guide', 'Computer science stream explained', 'Hybrid engineering courses', 'Europe Admissions Atlas', 'Asia Admissions Atlas', 'Australia and New Zealand Admissions Atlas', 'Architecture and Planning Atlas 2027'], added='2026-10-26', updated='2026-11-28'),
     dict(id='s-free', role='student', group='Free resources', title='Free guides and the exam schedule', summary='Open to every member.',
          where=[('Engineering Career Explorer', 'main.career_explorer'), ('CBSE Class 12 Boards 2027 planner', 'main.cbse12_boards'), ('Elite Mentorship for Grade 11 and 12', 'main.elite_mentorship'), ('Free guides', 'guides.library'), ('Exam schedule', 'main.exam_schedule'), ('TN Board 12 analytics', 'main.tn_board_analytics'), ('IISER Aptitude Test guide', 'main.iat')],
          steps=['Open "Free student guides", choose a guide and enter your e-mail to receive it.',

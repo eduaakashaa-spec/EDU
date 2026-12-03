@@ -1160,6 +1160,17 @@ def why_cse():
     return render_template('why_cse.html')
 
 
+@main_bp.route('/hybrid-engineering-courses')
+@premium_required
+def hybrid_courses():
+    # members page: 18 hybrid and specialised B.Tech branches against their parent branch; data in app/data/hybrid_courses.json (tools/hybrid_courses/build_data.py)
+    import json
+    import os
+    from flask import current_app
+    data = json.load(open(os.path.join(current_app.root_path, 'data', 'hybrid_courses.json'), encoding='utf-8'))
+    return render_template('hybrid_courses.html', data=data, updated=data.get('updated') or '')
+
+
 @main_bp.route('/computer-science-stream')
 @premium_required
 def computer_science_stream():

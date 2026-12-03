@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}Hybrid Engineering Courses Analytics: CSE with AI, ECE with VLSI, EEE with EV and more · EduAakashaA{% endblock %}
+{% block meta_description %}<meta name="description" content="18 hybrid and specialised B.Tech branches compared with their parent branch: what each really is, curriculum, placements, fees for Indian and NRI students, colleges, AI impact, a verdict and a marketing-trap checker.">{% endblock %}
+{% block head %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/hybrid_courses.css') }}">
+{% endblock %}
+
+{% block content %}
+<div class="hy" id="top" data-no-rail>
+  <header class="hy-hero">
+    <div class="hy-wrap">
+      <div class="hy-eyebrow">Members · Engineering branches <span class="hy-chip">Updated {{ updated }}</span></div>
+      <h1>Hybrid engineering courses, analysed</h1>
+      <p class="hy-lead">CSE with AI, ECE with VLSI, EEE with EV, Robotics, AI and Data Science, IIT dual degrees and more: 18 hybrid and specialised B.Tech branches set against their parent branch, with placements, fees, colleges and an honest verdict.</p>
+      <div class="hy-kpis" id="kpis"></div>
+    </div>
+  </header>
+
+  <div class="hy-bar"><div class="hy-wrap">
+    <nav class="hy-tabs" id="tabs" role="tablist" aria-label="Sections">
+      <button role="tab" data-tab="overview" aria-selected="true">📊 Overview</button>
+      <button role="tab" data-tab="analytics" aria-selected="false">📈 Analytics</button>
+      <button role="tab" data-tab="explore" aria-selected="false">🧭 Explore branches</button>
+      <button role="tab" data-tab="pairs" aria-selected="false">⚖️ Hybrid vs parent</button>
+      <button role="tab" data-tab="compare" aria-selected="false">🔍 Compare</button>
+      <button role="tab" data-tab="check" aria-selected="false">🚩 Trap checker</button>
+    </nav>
+  </div></div>
+
+  <main class="hy-wrap hy-main">
+    <section class="hy-panel" id="p-overview" data-panel="overview"></section>
+    <section class="hy-panel" id="p-analytics" data-panel="analytics" hidden></section>
+    <section class="hy-panel" id="p-explore" data-panel="explore" hidden></section>
+    <section class="hy-panel" id="p-pairs" data-panel="pairs" hidden></section>
+    <section class="hy-panel" id="p-compare" data-panel="compare" hidden></section>
+    <section class="hy-panel" id="p-check" data-panel="check" hidden></section>
+
+    <aside class="hy-card hy-foot">
+      <h2>Please note</h2>
+      <p>Packages, fee bands and college tiers on this page are EduAakashaA planning estimates and judgements drawn from public placement reports, college pages and counselling experience. They are not official figures, and they are not a promise of placement, salary or admission. Programmes, fees and seat matrices change every year: confirm each point with the college and on the official counselling site before you decide.</p>
+      <p class="hy-small">Parts of this page were drafted with an AI assistant and reviewed by the EduAakashaA mentor team. Want a second opinion on a specific college's hybrid programme? Ask your mentor or write to info@eduaakashaa.com.</p>
+    </aside>
+  </main>
+
+  <dialog class="hy-dlg" id="dlg" aria-labelledby="dlg-h"><div class="hy-dlg-in" id="dlg-body"></div></dialog>
+</div>
+<script id="hy-data" type="application/json">{{ data|tojson }}</script>
+<script src="{{ url_for('static', filename='js/hybrid_courses.js') }}" defer></script>
+{% endblock %}
