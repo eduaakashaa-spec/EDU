@@ -19,10 +19,10 @@ c = app.test_client()
 page = c.get('/').get_data(as_text=True)
 sec = page[page.index('id="awNew"'):page.index('id="awEng"')]
 links = re.findall(r'<a class="aw-ix" href="([^"]+)"', sec)
-assert len(links) == 24 and len(set(links)) == 24, links
+assert len(links) == 25 and len(set(links)) == 25, links
 for want in ('/jac-delhi-analytics', '/tnea-analytics', '/keam-analytics', '/mht-cet-analytics', '/edupulse-free-mock-tests/', '/jee-paper2-mock/',
              '/bitsat-mock/', '/neet-mock/', '/sat-mock/', '/olympiad-mock/', '/exam-schedule', '/jee-main-2027-registration', '/class12-pcm/',
-             '/class12-pcb/', '/neet-trends-2023-2025', '/nirf-medical-ranking', '/josaa-2026-analytics'):
+             '/class12-pcb/', '/neet-trends-2023-2025', '/nirf-medical-ranking', '/josaa-2026-analytics', '/hybrid-engineering-courses'):
     assert want in links, want
 for href in links:
     assert c.get(href).status_code in (200, 301, 302, 401, 403), href              # public pages open; member pages send visitors to log in or join

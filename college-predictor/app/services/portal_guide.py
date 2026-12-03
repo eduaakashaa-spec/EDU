@@ -67,6 +67,8 @@ COVERED_BLUEPRINTS = {
 }
 
 CHANGELOG = [
+    ('2026-12-04', 'Top menu: Exam Schedule and Videos Library are now their own links in the header, next to More, instead of sitting inside the More menu.'),
+    ('2026-12-04', 'Homepage: Hybrid engineering courses is now listed first under Guides and planners in the New on EduAakashaA section.'),
     ('2026-12-04', 'Hybrid engineering courses now has a banner designed in Canva and an illustration for each of the 18 branches, on the branch cards and at the top of each profile. The pictures are illustrations, not photographs of colleges, and the page says so.'),
     ('2026-12-04', 'New members page Hybrid engineering courses (Member Home, Engineering Insights; and the menu next to the Branch Selection Guide): 18 hybrid and specialised B.Tech branches such as CSE with AI, ECE with VLSI, EEE with EV, Robotics and IIT dual degrees compared with their parent branch. Overview with the verdicts, charts of median packages and fee bands, a branch explorer with filters, hybrid-versus-parent pairs, a side-by-side comparison and a marketing-trap checker.'),
     ('2026-12-03', 'AI Agents: the WhatsApp welcome message for new Facebook leads now also carries the EduAakashaA WhatsApp group link for NRI admission updates.'),
