@@ -7,6 +7,11 @@ AGENTS_REPORT_TOKEN environment variable), or an admin logs the run by hand on t
 To add an agent: add an entry here, create its task on the owner's computer, and mention it in the portal guide entry 'a-agents'.
 """
 from datetime import datetime, timedelta, timezone
+from urllib.parse import quote
+
+# the WhatsApp Lead Welcome agent's shared folder on the company OneDrive ("facebook campaign/WhatsApp leads")
+WA_PATH = '/personal/ksalman_ea_eduaakashaa_com/Documents/facebook campaign/WhatsApp leads'
+WA_FOLDER = 'https://eduaakashaa-my.sharepoint.com' + quote(WA_PATH)
 
 IST = timezone(timedelta(hours=4))   # the clock of the owner's computer, where the schedules run (UTC+4); the name is kept short on purpose
 STATUSES = {'ok': 'Completed', 'partial': 'Completed with gaps', 'failed': 'Failed', 'running': 'Running'}
@@ -39,12 +44,19 @@ AGENTS = [
      'does': ['Reads "facebook campaign leads.xlsx" on SharePoint and finds the leads not welcomed yet.',
               'Checks each phone number (UAE, Saudi Arabia, Qatar, Oman, Bahrain, Kuwait, India) and fixes a stray 0 after the country code.',
               'Prepares one WhatsApp link per lead with the welcome message pre-filled: thanks for the enquiry, the free Engineering College Admission Map in Free Guides, the exam schedule and the video library.',
-              'Keeps a response tracker (Excel) where the team records each reply; no lead is prepared twice.',
+              'Keeps the lead tracker (Excel on the company OneDrive, linked above) with a "Send on WhatsApp" link for the message each lead should get next; the team records sending and each reply in the Response column; no lead is prepared twice.',
               'For families marked "Replied - not interested", prepares one message with the EduAakashaA WhatsApp group link for NRI admission updates.',
               'Never prepares a message for a lead marked "Wrong number" or "Do not contact".'],
-     'output': 'E-mail to info@eduaakashaa.com with new leads by country, the tracker counts, follow-up suggestions and the path of the click-to-send list on the owner\'s computer.',
+     'output': 'E-mail to info@eduaakashaa.com with new leads by country, the tracker counts, follow-up suggestions and where the tracker and the click-to-send list are on the company OneDrive.',
      'acts': 'Prepares only. A team member opens each link and presses Send in WhatsApp; the agent never contacts a lead.',
-     'task': 'daily-whatsapp-lead-welcome'},
+     'task': 'daily-whatsapp-lead-welcome',
+     # company OneDrive/SharePoint (sign-in required); the files hold names and numbers, so they are never copied to this server
+     'links': [{'label': 'Lead tracker (Excel online)', 'icon': '📊', 'hint': 'Click "Send welcome" in a row, send it in WhatsApp, then set Response',
+                'url': WA_FOLDER + '/tracker.xlsx?web=1'},
+               {'label': 'Welcome lists folder', 'icon': '📂', 'hint': 'Daily click-to-send pages (welcome-YYYY-MM-DD.html)',
+                'url': 'https://eduaakashaa-my.sharepoint.com/my?id=' + quote(WA_PATH, safe='')},
+               {'label': 'Facebook campaign leads sheet', 'icon': '📋', 'hint': 'Where the Facebook leads arrive',
+                'url': 'https://eduaakashaa-my.sharepoint.com' + quote(WA_PATH.rsplit('/', 1)[0] + '/facebook campaign leads.xlsx') + '?web=1'}]},
 ]
 BY_KEY = {a['key']: a for a in AGENTS}
 

@@ -23,6 +23,9 @@
   .ag-h li { padding: 5px 0; border-bottom: 1px solid var(--border, #E8DFC8); }
   .ag-h small { opacity: .7; }
   .ag-last { font-size: .86rem; margin: 0; }
+  .ag-links { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 10px; }
+  .ag-links .adm-btn { text-decoration: none; }
+  .ag-links .hint { flex-basis: 100%; font-size: .76rem; opacity: .75; }
   .ag-top { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
   @media (max-width: 520px) { .ag-st { grid-template-columns: 1fr; } }
 </style>
@@ -59,6 +62,8 @@
         <div><small>Reported</small><b data-f="last_at">{{ s.last_at or '—' }}</b></div>
         <div><small>Next run due</small><b data-f="next_due">{{ s.next_due }}</b></div>
       </div>
+      {% if a.links %}<div class="ag-links">{% for l in a.links %}<a class="adm-btn" href="{{ l.url }}" target="_blank" rel="noopener" title="{{ l.hint }}"><span aria-hidden="true">{{ l.icon }}</span> {{ l.label }}</a>{% endfor %}
+        <span class="hint">Opens the company OneDrive (sign in with your EduAakashaA Microsoft account). Leads' names and numbers stay there, not on this portal.</span></div>{% endif %}
       <p class="ag-last" data-f="last_summary">{% if s.last_summary %}{{ s.last_summary }}{% elif s.waiting %}Waiting for this week's run to report.{% else %}No run has been reported yet.{% endif %}</p>
       <dl>
         <dt>Schedule</dt><dd>{{ schedule_text(a) }}</dd>

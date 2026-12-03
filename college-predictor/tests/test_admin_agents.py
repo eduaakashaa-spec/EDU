@@ -64,6 +64,7 @@ with app.app_context():
     page = c.get('/admin/agents').get_data(as_text=True)
     assert 'Exam Schedule Checker' in page and 'Marketing and Portal Specialist' in page and 'Refresh status' in page and 'Automatic reporting is off' in page
     assert 'No run has been reported yet' in page or "Waiting for this week" in page
+    assert 'Lead tracker (Excel online)' in page and 'WhatsApp%20leads/tracker.xlsx?web=1' in page and 'Welcome lists folder' in page
     # manual log
     assert c.post('/admin/agents/marketing-portal/log', data={'status': 'ok', 'summary': 'Review e-mailed; 5 announcements proposed'}).status_code == 302
     assert c.post('/admin/agents/nope/log', data={'status': 'ok', 'summary': 'x'}).status_code == 302 and AgentRun.query.count() == 1

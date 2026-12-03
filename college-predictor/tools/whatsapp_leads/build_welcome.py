@@ -2,14 +2,16 @@
 
 Input : a JSON file of leads read from the SharePoint sheet "facebook campaign leads.xlsx":
         [{"created": "12/03/2026 7:13am", "name": "...", "email": "...", "form": "DASA 2026", "phone": "971561543626"}, ...]
-Output: in the private folder (ignored by git, because it holds names and phone numbers):
-        tracker.xlsx             one row per lead. The team records each reply in the "Response" column (drop-down) and notes; the agent adds
-                                 new leads, prepares messages and never overwrites what the team entered.
+Output: in the shared team folder "facebook campaign/WhatsApp leads" on the company OneDrive (synced to SharePoint by the OneDrive app;
+        set WA_LEADS_SHARED to another folder if needed; when the folder does not exist the private folder is used):
+        tracker.xlsx             one row per lead, opened by the team in Excel online (linked from Admin → AI Agents). The "Send on WhatsApp"
+                                 column links the message to send next; the team records each reply in the "Response" column (drop-down) and
+                                 notes. The agent adds new leads, prepares messages and never overwrites what the team entered.
         welcome-YYYY-MM-DD.html  a click-to-send page: (1) a welcome message for each new lead, (2) the EduAakashaA WhatsApp group link for
                                  each lead the team marked "Replied - not interested" (sent once only)
-        summary-YYYY-MM-DD.json  counts for the e-mail and the AI Agents status report (no phone numbers)
+        and in the private folder (ignored by git): summary-YYYY-MM-DD.json  counts for the e-mail and the status report (no phone numbers)
 Nothing is sent from here: a team member opens each link and presses Send in WhatsApp, then updates the tracker.
-If tracker.xlsx is open in Excel when this runs, the tracker cannot be saved: the run stops before building the page and says so.
+If tracker.xlsx is open in Excel on this computer when this runs, the tracker cannot be saved: the run stops before building the page and says so.
 
 Run from college-predictor/:  python tools/whatsapp_leads/build_welcome.py <leads.json>
 """
@@ -24,11 +26,15 @@ from urllib.parse import quote
 
 from openpyxl import Workbook, load_workbook
 from openpyxl.styles import Alignment, Font, PatternFill
+from openpyxl.utils import get_column_letter
 from openpyxl.worksheet.datavalidation import DataValidation
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.normpath(os.path.join(HERE, '..', 'meetings', 'private', 'whatsapp_leads'))
-TRACKER = os.path.join(OUT, 'tracker.xlsx')
+_DEFAULT_SHARED = os.path.join(os.path.expanduser('~'), 'OneDrive - EDUAAKASHAA educational service private limited', 'facebook campaign', 'WhatsApp leads')
+SHARED = os.environ.get('WA_LEADS_SHARED') or (_DEFAULT_SHARED if os.path.isdir(_DEFAULT_SHARED) else OUT)
+TRACKER = os.path.join(SHARED, 'tracker.xlsx')
+OLD_TRACKER = os.path.join(OUT, 'tracker.xlsx')        # where the tracker lived before it moved to the shared folder; read once to seed it
 OLD_LOG = os.path.join(OUT, 'welcomed.csv')            # the first run's log; read once to seed the tracker
 GROUP = 'https://chat.whatsapp.com/EespSmk2s1b0KVJaqCPS2y'
 
@@ -36,10 +42,13 @@ GROUP = 'https://chat.whatsapp.com/EespSmk2s1b0KVJaqCPS2y'
 CC = {'971': ('UAE', 9), '966': ('Saudi Arabia', 9), '974': ('Qatar', 8), '968': ('Oman', 8), '973': ('Bahrain', 8), '965': ('Kuwait', 8), '91': ('India', 10)}
 
 # Response values the team picks in the tracker. The agent sets only the first one.
-PREPARED, NO_REPLY, INTERESTED, NOT_INTERESTED, WRONG, DO_NOT = ('Welcome prepared', 'Welcome sent - no reply', 'Replied - interested',
-                                                                 'Replied - not interested', 'Wrong number', 'Do not contact')
-RESPONSES = [PREPARED, NO_REPLY, INTERESTED, NOT_INTERESTED, WRONG, DO_NOT]
-COLS = ['Key', 'Lead date', 'Name', 'Country', 'Phone', 'Form', 'Welcome prepared on', 'Response', 'Response date', 'Group link prepared on', 'Notes']
+PREPARED, NO_REPLY, INTERESTED, NOT_INTERESTED, GROUP_SENT, WRONG, DO_NOT = (
+    'Welcome prepared', 'Welcome sent - no reply', 'Replied - interested', 'Replied - not interested', 'Group link sent', 'Wrong number', 'Do not contact')
+RESPONSES = [PREPARED, NO_REPLY, INTERESTED, NOT_INTERESTED, GROUP_SENT, WRONG, DO_NOT]
+SEND = 'Send on WhatsApp'                                  # rebuilt on every run from the other columns; never read back
+COLS = ['Key', 'Lead date', 'Name', SEND, 'Response', 'Response date', 'Notes', 'Country', 'Phone', 'Form', 'Welcome prepared on', 'Group link prepared on']
+WIDTHS = {'Key': 24, 'Lead date': 18, 'Name': 26, SEND: 20, 'Response': 26, 'Response date': 14, 'Notes': 40, 'Country': 14, 'Phone': 16, 'Form': 12,
+          'Welcome prepared on': 14, 'Group link prepared on': 14}
 TEAM_COLS = ('Response', 'Response date', 'Notes')       # the team's columns: never overwritten
 
 MESSAGE = """Hello {name},
@@ -102,15 +111,28 @@ def key(created, raw_phone):
     return re.sub(r'\D', '', str(raw_phone or '')) + '|' + (created or '').strip()
 
 
+def send_link(r):
+    """-> (label, wa.me link) for the message this lead should get next, or ('', None)."""
+    num = (r.get('Phone') or '').lstrip('+')
+    if not (r.get('Phone') or '').startswith('+') or not num.isdigit():
+        return '', None
+    if r.get('Response') == PREPARED:
+        return 'Send welcome', 'https://wa.me/%s?text=%s' % (num, quote(fill(MESSAGE, r.get('Name'))))
+    if r.get('Response') == NOT_INTERESTED and r.get('Group link prepared on'):
+        return 'Send group link', 'https://wa.me/%s?text=%s' % (num, quote(fill(GROUP_MESSAGE, r.get('Name'))))
+    return '', None
+
+
 def load_tracker():
-    """-> list of row dicts (in file order). Seeds from the first run's CSV log when there is no tracker yet."""
+    """-> list of row dicts (in file order). Seeds from the private tracker, or the first run's CSV log, when there is no tracker yet."""
     rows = []
-    if os.path.exists(TRACKER):
-        ws = load_workbook(TRACKER).active
+    src = TRACKER if os.path.exists(TRACKER) else OLD_TRACKER if os.path.exists(OLD_TRACKER) else None
+    if src:
+        ws = load_workbook(src).active
         head = [c.value for c in ws[1]]
         for r in ws.iter_rows(min_row=2, values_only=True):
             if r and r[0]:
-                rows.append({h: ('' if v is None else str(v)) for h, v in zip(head, r) if h})
+                rows.append({h: ('' if v is None else str(v)) for h, v in zip(head, r) if h and h != SEND})
     elif os.path.exists(OLD_LOG):
         with open(OLD_LOG, encoding='utf-8', newline='') as fh:
             for r in csv.DictReader(fh):
@@ -123,32 +145,38 @@ def save_tracker(rows):
     ws = wb.active
     ws.title = 'Leads'
     ws.append(COLS)
+    si = COLS.index(SEND) + 1
     for r in rows:
         ws.append([r.get(c, '') for c in COLS])
+        label, link = send_link(r)
+        if link:
+            cell = ws.cell(row=ws.max_row, column=si, value=label)
+            cell.hyperlink = link
+            cell.font = Font(bold=True, color='128C7E', underline='single')
     for c in ws[1]:
         c.font = Font(bold=True, color='FFFFFF')
         c.fill = PatternFill('solid', fgColor='0E3A8A')
         c.alignment = Alignment(vertical='center')
-    for col, w in zip('ABCDEFGHIJK', (24, 18, 26, 14, 16, 12, 14, 26, 14, 14, 40)):
-        ws.column_dimensions[col].width = w
+    letter = {c: get_column_letter(i + 1) for i, c in enumerate(COLS)}
+    for c in COLS:
+        ws.column_dimensions[letter[c]].width = WIDTHS[c]
     ws.column_dimensions['A'].hidden = True                     # the matching key: keep, but out of the way
-    ws.freeze_panes = 'C2'
+    ws.freeze_panes = 'D2'
     dv = DataValidation(type='list', formula1='"%s"' % ','.join(RESPONSES), allow_blank=True, showDropDown=False)
     dv.error, dv.errorTitle = 'Pick a response from the list.', 'Response'
     ws.add_data_validation(dv)
-    dv.add('H2:H2000')
-    ws.auto_filter.ref = 'B1:K%d' % max(2, ws.max_row)
+    dv.add('%s2:%s2000' % (letter['Response'], letter['Response']))
+    ws.auto_filter.ref = 'B1:%s%d' % (letter[COLS[-1]], max(2, ws.max_row))
     tip = wb.create_sheet('How to use')
-    for line in ('Record every WhatsApp reply in the Leads sheet: pick a Response from the drop-down, add the date and a short note.',
-                 'Welcome prepared = the agent prepared the welcome; change it once sent and once the family replies.',
+    for line in ('For each lead with a link in "Send on WhatsApp": click it, check the message, press Send in WhatsApp from the EduAakashaA number,',
+                 'then change Response straight away (Welcome sent - no reply, or Group link sent) and add the date. The link disappears at the next daily run.',
+                 'When the family replies, pick the Response from the drop-down (Replied - interested / Replied - not interested), add the date and a short note.',
                  'Replied - not interested: the next run prepares one message with the EduAakashaA WhatsApp group link (' + GROUP + '), sent once only.',
                  'Wrong number or Do not contact: the agent will never prepare another message for that lead.',
-                 'Do not change the hidden Key column. Close this file before 10 am so the daily run can update it.'):
+                 'Edit this file in Excel online. Do not change the hidden Key column, and avoid editing at 10 am while the daily run updates the file.'):
         tip.append([line])
     tip.column_dimensions['A'].width = 130
-    tmp = TRACKER + '.tmp'
-    wb.save(tmp)
-    os.replace(tmp, TRACKER)                                    # fails if Excel holds the file open
+    wb.save(TRACKER)       # saved in place, so the OneDrive/SharePoint link stays the same; fails if Excel holds the file open
 
 
 def main():
@@ -157,6 +185,7 @@ def main():
         sys.exit(__doc__)
     leads = json.load(open(args[0], encoding='utf-8'))
     os.makedirs(OUT, exist_ok=True)
+    os.makedirs(SHARED, exist_ok=True)
     today = date.today().isoformat()
     track = load_tracker()
     by_key = {r['Key']: r for r in track}
@@ -208,7 +237,7 @@ def main():
 
     counts = {x: sum(1 for r in track if r.get('Response') == x) for x in RESPONSES}
     counts['(blank)'] = sum(1 for r in track if not r.get('Response'))
-    page = os.path.join(OUT, 'welcome-%s.html' % today)
+    page = os.path.join(SHARED, 'welcome-%s.html' % today)
     made = bool(body_w or body_g)
     if made:
         doc = """<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
