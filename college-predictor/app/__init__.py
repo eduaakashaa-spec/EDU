@@ -256,7 +256,7 @@ def create_app():
     # leaving SameSite as the backstop, and so breaks no normal form or same-origin fetch().
     from urllib.parse import urlparse
     from flask import abort
-    _CSRF_EXEMPT = {'pulse.cron_reports', 'reinforce.cron_events'}   # token-authenticated, called by schedulers (no Origin)
+    _CSRF_EXEMPT = {'pulse.cron_reports', 'reinforce.cron_events', 'admin_portal.agents_report'}   # token-authenticated, called by schedulers (no Origin)
 
     @app.before_request
     def _csrf_same_origin():

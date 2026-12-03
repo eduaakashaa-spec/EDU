@@ -261,7 +261,7 @@ def _decorate(t, today=None):
     return t
 
 
-def build(user, today=None):
+def build(user, today=None, favourites=()):
     from app.services import tool_access
     """Resolve URLs and lock state for this user; returns categories with resolved tiles."""
     out = []
@@ -284,6 +284,9 @@ def build(user, today=None):
                     url += '#' + t['anchor']
                 t['url'] = url
                 t['locked'] = False if t.get('hr') else not tool_access.can_open(user, t)
+            t['key'] = slugify(t['title'])
+            t['can_fav'] = bool(t['url']) and not t['locked']                 # only tools the member can open can be starred
+            t['fav'] = t['can_fav'] and t['key'] in favourites
             tiles.append(_decorate(t, today))
         if tiles:
             out.append({**cat, 'ic': CATEGORY_ICON.get(cat['key'], 'grid'), 'tiles': tiles,

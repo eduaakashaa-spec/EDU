@@ -1,13 +1,14 @@
 """Member Home — the landing page after login: student photo + details and the tile hub."""
-from flask import Blueprint, Response, abort, flash, redirect, render_template, request, url_for
+from flask import Blueprint, Response, abort, flash, jsonify, redirect, render_template, request, url_for
 from flask_login import current_user, login_required
 
 from app.extensions import db
-from app.models import StudentProfile
+from app.models import MemberFavourite, StudentProfile
 from app.services import member_hub
 
 memberhub_bp = Blueprint('memberhub', __name__)
 
+FAV_MAX = 24                             # favourites a member may keep
 PHOTO_MAX = 1024 * 1024
 PHOTO_TYPES = [(b'\xff\xd8\xff', 'image/jpeg'), (b'\x89PNG\r\n\x1a\n', 'image/png')]
 FIELDS = {'student_name': 150, 'grade': 60, 'school': 200, 'board': 60, 'city': 100, 'country': 80,
@@ -45,9 +46,34 @@ def home():
         alerts = xc.unread_alerts(current_user)
     except Exception:
         alerts = []
-    return render_template('members/home.html', categories=member_hub.build(current_user), sp=sp, alerts=alerts,
+    favs = {f.tool_key for f in MemberFavourite.query.filter_by(user_id=current_user.id)}
+    categories = member_hub.build(current_user, favourites=favs)
+    return render_template('members/home.html', categories=categories, sp=sp, alerts=alerts, fav_max=FAV_MAX,
+                           fav_count=sum(1 for c in categories for t in c['tiles'] if t['fav']),
                            has_photo=bool(sp and sp.photo_size),
                            complete=bool(sp and sp.student_name and sp.grade and sp.target_exams))
+
+
+@memberhub_bp.route('/member-home/favourite', methods=['POST'])
+@login_required
+def favourite():
+    """Star or unstar one Member Home tool: JSON {key, on}. Only tools this member can open may be starred."""
+    d = request.get_json(silent=True) or {}
+    key, on = str(d.get('key') or '')[:120], bool(d.get('on'))
+    allowed = {t['key'] for c in member_hub.build(current_user) for t in c['tiles'] if t['can_fav']}
+    row = MemberFavourite.query.filter_by(user_id=current_user.id, tool_key=key).first()
+    if on:
+        if key not in allowed:
+            return jsonify(ok=False, error='That tool cannot be added to favourites.'), 400
+        if row is None:
+            if MemberFavourite.query.filter_by(user_id=current_user.id).count() >= FAV_MAX:
+                return jsonify(ok=False, error='You can keep up to %d favourites. Remove one to add another.' % FAV_MAX), 400
+            db.session.add(MemberFavourite(user_id=current_user.id, tool_key=key))
+    elif row is not None:
+        db.session.delete(row)
+    db.session.commit()
+    keys = {f.tool_key for f in MemberFavourite.query.filter_by(user_id=current_user.id)}
+    return jsonify(ok=True, on=key in keys, count=len(keys & allowed))
 
 
 @memberhub_bp.route('/member-home/details', methods=['POST'])

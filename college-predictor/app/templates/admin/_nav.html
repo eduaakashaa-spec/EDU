@@ -57,7 +57,7 @@
     </div>
   </div>
 
-  <div class="adm-navgrp {{ 'on' if admin_tab in ['announcements', 'schedule', 'messages', 'templates'] }}">
+  <div class="adm-navgrp {{ 'on' if admin_tab in ['announcements', 'schedule', 'messages', 'templates', 'agents'] }}">
     <button type="button" class="adm-navtop" aria-haspopup="true">Broadcast ▾</button>
     <div class="adm-navmenu">
       <a href="{{ url_for('admin_portal.announcements') }}" class="{{ 'cur' if admin_tab == 'announcements' }}">Announcements</a>
@@ -65,6 +65,7 @@
       <a href="{{ url_for('admin_portal.messages') }}" class="{{ 'cur' if admin_tab == 'messages' }}">Messages</a>
       <a href="{{ url_for('admin_portal.templates') }}" class="{{ 'cur' if admin_tab == 'templates' }}">Email Templates</a>
       <a href="{{ url_for('admin_portal.email_test') }}">Email Test (SMTP)</a>
+      <a href="{{ url_for('admin_portal.agents') }}" class="{{ 'cur' if admin_tab == 'agents' }}">AI Agents</a>
     </div>
   </div>
 

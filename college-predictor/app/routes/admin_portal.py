@@ -747,6 +747,75 @@ def schedule():
                            rows=rows, event_types=EVENT_TYPES, now=_now_ist_naive())
 
 
+# --------------------------------------------------------------------------- #
+# AI agents: the list, their schedule and the status of their runs
+# --------------------------------------------------------------------------- #
+def _agent_status():
+    from app.models import AgentRun
+    from app.services import agents_registry as reg
+    out = []
+    for a in reg.AGENTS:
+        runs = AgentRun.query.filter_by(agent_key=a['key']).order_by(AgentRun.created_at.desc()).limit(6).all()
+        st = reg.status(a, runs)
+        st['runs'] = AgentRun.query.filter_by(agent_key=a['key']).count()
+        out.append(st)
+    return out
+
+
+def _agent_add(key, status, summary, details, source):
+    from app.models import AgentRun
+    from app.services import agents_registry as reg
+    if key not in reg.BY_KEY:
+        return 'Unknown agent.'
+    if status not in reg.STATUSES:
+        return 'Unknown status.'
+    summary = (summary or '').strip()[:500]
+    if not summary:
+        return 'A one-line summary is required.'
+    db.session.add(AgentRun(agent_key=key, status=status, summary=summary, details=(details or '').strip()[:8000], source=source))
+    db.session.commit()
+    return None
+
+
+@admin_portal_bp.route('/admin/agents')
+@admin_required
+def agents():
+    import os
+    from app.services import agents_registry as reg
+    st = {s['key']: s for s in _agent_status()}
+    return render_template('admin/agents.html', admin_tab='agents', agents=reg.AGENTS, status=st, schedule_text=reg.schedule_text,
+                           statuses=reg.STATUSES, token_set=bool(os.environ.get('AGENTS_REPORT_TOKEN')))
+
+
+@admin_portal_bp.route('/admin/agents/status.json')
+@admin_required
+def agents_status():
+    return jsonify(ok=True, agents=_agent_status())
+
+
+@admin_portal_bp.route('/admin/agents/<key>/log', methods=['POST'])
+@admin_required
+def agents_log(key):
+    err = _agent_add(key, request.form.get('status') or 'ok', request.form.get('summary'), request.form.get('details'), 'admin')
+    flash(err or 'Run logged.', 'danger' if err else 'success')
+    return redirect(url_for('admin_portal.agents') + '#' + key)
+
+
+@admin_portal_bp.route('/admin/agents/report', methods=['POST'])
+def agents_report():
+    """Called by an agent at the end of its run: JSON {agent, status, summary, details}; header X-Agent-Token (env AGENTS_REPORT_TOKEN)."""
+    import hmac
+    import os
+    from flask import abort
+    token = os.environ.get('AGENTS_REPORT_TOKEN', '')
+    given = request.headers.get('X-Agent-Token', '')
+    if not token or not hmac.compare_digest(token, given):
+        abort(404)
+    d = request.get_json(silent=True) or {}
+    err = _agent_add(str(d.get('agent') or ''), str(d.get('status') or 'ok'), str(d.get('summary') or ''), str(d.get('details') or ''), 'agent')
+    return (jsonify(ok=False, error=err), 400) if err else jsonify(ok=True)
+
+
 @admin_portal_bp.route('/admin/schedule/<int:event_id>/delete', methods=['POST'])
 @admin_required
 def schedule_delete(event_id):

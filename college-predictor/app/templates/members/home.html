@@ -114,6 +114,13 @@
       </form>
     </details>
 
+    <!-- my favourite tools (saved to the member's account; the row is filled from the starred cards below) -->
+    <section class="md-recent md-favs" id="md-favs" hidden aria-labelledby="md-favs-h" data-url="{{ url_for('memberhub.favourite') }}" data-max="{{ fav_max }}">
+      <h2 id="md-favs-h">★ My favourite tools <span id="md-favs-n">{{ fav_count }}</span></h2>
+      <div class="md-grid" id="md-favs-grid"></div>
+    </section>
+    <p class="md-hint md-favs-msg" id="md-favs-msg" role="status" aria-live="polite">{% if not fav_count %}Tip: tap the ☆ on any tool to keep it at the top as a favourite.{% endif %}</p>
+
     <!-- recently opened (stored in this browser only) -->
     <section class="md-recent" id="md-recent" hidden aria-labelledby="md-recent-h">
       <h2 id="md-recent-h">Recently opened</h2>
@@ -133,6 +140,7 @@
         <button type="button" class="md-tchip on" data-type="all" aria-pressed="true">All types</button>
         <button type="button" class="md-tchip" data-type="roadmap" aria-pressed="false">Roadmaps</button>
         <button type="button" class="md-tchip" data-type="report" aria-pressed="false">Reports &amp; assessments</button>
+        <button type="button" class="md-tchip" data-type="fav" aria-pressed="false">★ My favourites</button>
         <button type="button" class="md-tchip" data-type="open" aria-pressed="false">Available to me</button>
         <button type="button" class="md-tchip" data-type="locked" aria-pressed="false">Members only</button>
       </div>
@@ -155,10 +163,11 @@
         {% for t in cat.tiles %}
         {% set cid = cat.key ~ '-' ~ loop.index %}
         {% set xtra = ' md-extra' if loop.index > LIMIT else '' %}
-        <a class="md-card{{ ' is-locked' if t.locked }}{{ xtra }}" href="{{ url_for('main.members_registration') if t.locked else t.url }}" title="{{ t.desc }}" data-id="{{ cid }}" data-cat="{{ cat.key }}" data-tag="{{ t.tag }}" data-locked="{{ '1' if t.locked else '0' }}" data-text="{{ (t.title ~ ' ' ~ t.desc ~ ' ' ~ cat.title)|lower }}">
+        <a class="md-card{{ ' is-locked' if t.locked }}{{ xtra }}" href="{{ url_for('main.members_registration') if t.locked else t.url }}" title="{{ t.desc }}" data-id="{{ cid }}" data-key="{{ t.key }}" data-fav="{{ '1' if t.fav else '0' }}" data-cat="{{ cat.key }}" data-tag="{{ t.tag }}" data-locked="{{ '1' if t.locked else '0' }}" data-text="{{ (t.title ~ ' ' ~ t.desc ~ ' ' ~ cat.title)|lower }}">
           <span class="md-card-ic">{{ icon(t.ic, 20) }}</span>
           <span class="md-card-body"><span class="md-card-title">{{ t.title }}</span><span class="md-card-desc">{{ t.desc }}</span></span>
           <span class="md-badges">
+            {% if t.can_fav %}<span class="md-fav" role="button" tabindex="0" data-fav-key="{{ t.key }}" data-name="{{ t.title }}" aria-pressed="{{ 'true' if t.fav else 'false' }}" aria-label="{{ 'Remove' if t.fav else 'Add' }} {{ t.title }} {{ 'from' if t.fav else 'to' }} my favourites" title="{{ 'Remove from' if t.fav else 'Add to' }} my favourites">{{ '★' if t.fav else '☆' }}</span>{% endif %}
             {% if t.new %}<b class="md-b md-b-new">New</b>{% endif %}
             {% if t.locked %}<b class="md-b md-b-lock" title="{{ t.action }}">{{ icon('lock', 12) }}</b>
             {% elif t.access == 'premium' %}<b class="md-b md-b-mem">Members</b>{% endif %}

@@ -1,0 +1,132 @@
+{% extends "base.html" %}
+{% block title %}AI Agents — Admin · EduAakashaa{% endblock %}
+
+{% block head %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">
+<style>
+  .ag-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 16px; }
+  .ag h2 { display: flex; gap: 8px; align-items: center; margin: 0; font-size: 1.1rem; }
+  .ag .ic { font-size: 1.5rem; }
+  .ag-st { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 12px 0; }
+  .ag-st div { border: 1px solid var(--border, #E8DFC8); border-radius: 10px; padding: 8px 10px; min-width: 0; }
+  .ag-st small { display: block; font-size: .68rem; text-transform: uppercase; letter-spacing: .05em; opacity: .7; }
+  .ag-st b { font-size: .88rem; overflow-wrap: anywhere; }
+  .ag-b { display: inline-block; border-radius: 999px; padding: 2px 10px; font-size: .74rem; font-weight: 700; }
+  .ag-b.ok { background: #DDF1E6; color: #146c43; } .ag-b.partial, .ag-b.running, .ag-b.waiting { background: #FFF1D6; color: #8a5a00; }
+  .ag-b.failed, .ag-b.overdue { background: #FBE3E0; color: #a12d2d; } .ag-b.none { background: #EEE; color: #555; }
+  .ag ul { margin: 6px 0 0; padding-left: 18px; font-size: .88rem; line-height: 1.5; }
+  .ag dl { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; font-size: .86rem; margin: 10px 0 0; }
+  .ag dt { opacity: .7; } .ag dd { margin: 0; }
+  .ag details { margin-top: 10px; border-top: 1px dashed var(--border, #E8DFC8); padding-top: 8px; }
+  .ag summary { cursor: pointer; font-weight: 700; font-size: .86rem; }
+  .ag-h { list-style: none; margin: 6px 0 0; padding: 0; font-size: .84rem; }
+  .ag-h li { padding: 5px 0; border-bottom: 1px solid var(--border, #E8DFC8); }
+  .ag-h small { opacity: .7; }
+  .ag-last { font-size: .86rem; margin: 0; }
+  .ag-top { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  @media (max-width: 520px) { .ag-st { grid-template-columns: 1fr; } }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="adm"><div class="adm-wrap">
+
+  <div class="adm-top">
+    <div>
+      <div class="adm-eyebrow">Admin · AI Agents</div>
+      <h1>AI Agents</h1>
+    </div>
+    <div class="ag-top">
+      <span class="sub" id="agWhen" aria-live="polite"></span>
+      <button type="button" class="adm-btn" id="agRefresh">↻ Refresh status</button>
+    </div>
+  </div>
+
+  {% include "admin/_nav.html" %}
+
+  <div class="adm-card" style="margin-bottom:18px;">
+    <p class="sub" style="margin:0;">These agents work for EduAakashaA each week. They run on the owner's computer while the Claude desktop app is open, not on this server, and send their findings to <b>info@eduaakashaa.com</b>. This page shows what each one does, when it last reported and when it runs next. Times are on the owner's computer clock (UTC+4).
+      {% if not token_set %}<br><b>Automatic reporting is off:</b> AGENTS_REPORT_TOKEN is not set on the server, so runs appear here only when an admin logs them. See "Set up automatic reporting" below.{% endif %}</p>
+  </div>
+
+  <div class="ag-grid">
+    {% for a in agents %}{% set s = status[a.key] %}
+    <div class="adm-card ag" id="{{ a.key }}" data-agent="{{ a.key }}">
+      <h2><span class="ic" aria-hidden="true">{{ a.icon }}</span>{{ a.name }}</h2>
+      <p class="sub" style="margin:4px 0 0;">{{ a.summary }}</p>
+      <div class="ag-st">
+        <div><small>Last run</small><b data-f="state"><span class="ag-b {{ 'overdue' if s.overdue else s.state }}">{{ 'Overdue' if s.overdue else s.label }}</span></b></div>
+        <div><small>Reported</small><b data-f="last_at">{{ s.last_at or '—' }}</b></div>
+        <div><small>Next run due</small><b data-f="next_due">{{ s.next_due }}</b></div>
+      </div>
+      <p class="ag-last" data-f="last_summary">{% if s.last_summary %}{{ s.last_summary }}{% elif s.waiting %}Waiting for this week's run to report.{% else %}No run has been reported yet.{% endif %}</p>
+      <dl>
+        <dt>Schedule</dt><dd>{{ schedule_text(a) }}</dd>
+        <dt>Sends</dt><dd>{{ a.output }}</dd>
+        <dt>Limits</dt><dd>{{ a.acts }}</dd>
+        <dt>Runs logged</dt><dd data-f="runs">{{ s.runs }}</dd>
+      </dl>
+      <details>
+        <summary>What it does</summary>
+        <ul>{% for d in a.does %}<li>{{ d }}</li>{% endfor %}</ul>
+        <p class="hint" style="margin-top:8px;">To run it now: open Claude Code on the owner's computer, open Scheduled, choose <code>{{ a.task }}</code> and press Run now.</p>
+      </details>
+      <details>
+        <summary>Recent runs</summary>
+        <ul class="ag-h" data-f="history">
+          {% for h in s.history %}<li><span class="ag-b {{ h.status }}">{{ h.label }}</span> <small>{{ h.at }} · {{ 'reported by the agent' if h.source == 'agent' else 'logged by an admin' }}</small><br>{{ h.summary }}</li>
+          {% else %}<li>No runs yet.</li>{% endfor %}
+        </ul>
+      </details>
+      <details>
+        <summary>Log a run by hand</summary>
+        <form method="post" action="{{ url_for('admin_portal.agents_log', key=a.key) }}" class="adm-form" style="margin-top:8px;">
+          <div><label for="st-{{ a.key }}">Result</label>
+            <select id="st-{{ a.key }}" name="status">{% for k, v in statuses.items() %}<option value="{{ k }}">{{ v }}</option>{% endfor %}</select></div>
+          <div><label for="su-{{ a.key }}">One-line summary</label><input id="su-{{ a.key }}" name="summary" required maxlength="500" placeholder="e.g. 62 exams checked, 3 changed; e-mail sent"></div>
+          <div><label for="de-{{ a.key }}">Notes (optional)</label><textarea id="de-{{ a.key }}" name="details" rows="2" maxlength="8000"></textarea></div>
+          <div><button class="adm-btn" type="submit">Log run</button></div>
+        </form>
+      </details>
+    </div>
+    {% endfor %}
+  </div>
+
+  <div class="adm-card" style="margin-top:18px;">
+    <h2>Set up automatic reporting</h2>
+    <ol style="margin:6px 0 0;padding-left:20px;line-height:1.6;font-size:.9rem;">
+      <li>Choose a long random value and set it on the server as the environment variable <code>AGENTS_REPORT_TOKEN</code> (Render, Environment). Status: <b>{{ 'set' if token_set else 'not set' }}</b>.</li>
+      <li>Save the same value on the owner's computer in the file <code>C:\Users\KALIL\.claude\eduaakashaa_agent_token.txt</code> (one line, nothing else).</li>
+      <li>From then on each agent posts its result to <code>/admin/agents/report</code> at the end of a run, and this page updates when you press Refresh.</li>
+    </ol>
+    <p class="hint" style="margin-top:8px;">Without the token nothing is lost: the agents still run and e-mail their findings; only this status page stays manual.</p>
+  </div>
+
+</div></div>
+<script>
+(function () {
+  var btn = document.getElementById('agRefresh'), when = document.getElementById('agWhen');
+  function esc(t) { var d = document.createElement('div'); d.textContent = t == null ? '' : t; return d.innerHTML; }
+  function badge(cls, text) { return '<span class="ag-b ' + cls + '">' + esc(text) + '</span>'; }
+  function draw(list) {
+    list.forEach(function (s) {
+      var card = document.querySelector('[data-agent="' + s.key + '"]'); if (!card) return;
+      var f = function (n) { return card.querySelector('[data-f="' + n + '"]'); };
+      f('state').innerHTML = badge(s.overdue ? 'overdue' : s.state, s.overdue ? 'Overdue' : s.label);
+      f('last_at').textContent = s.last_at || '—'; f('next_due').textContent = s.next_due; f('runs').textContent = s.runs;
+      f('last_summary').textContent = s.last_summary || (s.waiting ? "Waiting for this week's run to report." : 'No run has been reported yet.');
+      f('history').innerHTML = s.history.length ? s.history.map(function (h) {
+        return '<li>' + badge(h.status, h.label) + ' <small>' + esc(h.at) + ' · ' + (h.source === 'agent' ? 'reported by the agent' : 'logged by an admin') + '</small><br>' + esc(h.summary) + '</li>';
+      }).join('') : '<li>No runs yet.</li>';
+    });
+  }
+  function refresh() {
+    btn.disabled = true; when.textContent = 'Refreshing…';
+    fetch('{{ url_for("admin_portal.agents_status") }}', {headers: {'Accept': 'application/json'}}).then(function (r) { return r.json(); }).then(function (j) {
+      if (!j.ok) throw new Error(); draw(j.agents); when.textContent = 'Updated ' + new Date().toLocaleTimeString([], {hour: 'numeric', minute: '2-digit'});
+    }).catch(function () { when.textContent = 'Could not refresh. Check your connection and try again.'; }).then(function () { btn.disabled = false; });
+  }
+  btn.addEventListener('click', refresh);
+})();
+</script>
+{% endblock %}

@@ -27,6 +27,7 @@
       if (state.type === 'report' && c.dataset.tag !== 'report') return false;
       if (state.type === 'open' && (locked || c.classList.contains('is-soon'))) return false;
       if (state.type === 'locked' && !locked) return false;
+      if (state.type === 'fav' && c.dataset.fav !== '1') return false;
       if (state.text) {
         var words = state.text.split(/\s+/).filter(Boolean), hay = c.dataset.text || '';
         for (var i = 0; i < words.length; i++) if (hay.indexOf(words[i]) < 0) return false;
@@ -46,6 +47,8 @@
       empty.hidden = shown !== 0;
       var filtering = state.text !== '' || state.cat !== 'all' || state.type !== 'all';
       sections.forEach(function (s) { s.classList.toggle('is-open', filtering || s.dataset.open === '1'); var m = s.querySelector('[data-more]'); if (m) { m.hidden = filtering; m.setAttribute('aria-expanded', s.dataset.open === '1' ? 'true' : 'false'); m.textContent = s.dataset.open === '1' ? 'Show fewer' : 'Show all ' + s.querySelectorAll('.md-card').length; } });
+      var fv = document.getElementById('md-favs');
+      if (fv) fv.hidden = fv.dataset.has !== '1' || filtering;
       var rec = document.getElementById('md-recent');
       if (rec) rec.hidden = rec.dataset.has !== '1' || state.text !== '' || state.cat !== 'all' || state.type !== 'all';
     }
@@ -113,6 +116,44 @@
       grid.appendChild(clone); n++;
     });
     if (n) { recBox.dataset.has = '1'; recBox.hidden = false; }
+
+    // favourites: the star saves to the member's account; the top row is a copy of the starred cards
+    var favBox = document.getElementById('md-favs'), favGrid = document.getElementById('md-favs-grid'), favMsg = document.getElementById('md-favs-msg'), favN = document.getElementById('md-favs-n');
+    function paintStar(s, on) {
+      var name = s.dataset.name || 'this tool';
+      s.textContent = on ? '★' : '☆'; s.setAttribute('aria-pressed', on ? 'true' : 'false');
+      s.setAttribute('aria-label', (on ? 'Remove ' : 'Add ') + name + (on ? ' from' : ' to') + ' my favourites'); s.title = (on ? 'Remove from' : 'Add to') + ' my favourites';
+    }
+    function drawFavs() {
+      while (favGrid.firstChild) favGrid.removeChild(favGrid.firstChild);
+      var k = 0;
+      cards.forEach(function (c) {
+        if (c.dataset.fav !== '1') return;
+        var clone = c.cloneNode(true); clone.removeAttribute('data-id'); clone.removeAttribute('data-text'); clone.removeAttribute('data-cat'); clone.classList.remove('md-extra'); clone.hidden = false;
+        favGrid.appendChild(clone); k++;
+      });
+      favBox.dataset.has = k ? '1' : '0'; favN.textContent = k;
+    }
+    function setFav(key, on) {
+      cards.forEach(function (c) { if (c.dataset.key === key) c.dataset.fav = on ? '1' : '0'; });
+      document.querySelectorAll('.md-fav[data-fav-key="' + key + '"]').forEach(function (s) { paintStar(s, on); });
+      drawFavs(); apply();
+    }
+    function toggleFav(s) {
+      var key = s.dataset.favKey, on = s.getAttribute('aria-pressed') !== 'true', name = s.dataset.name || 'Tool';
+      setFav(key, on);                                             // show it at once; undo if the save fails
+      favMsg.textContent = on ? name + ' added to your favourites.' : name + ' removed from your favourites.';
+      fetch(favBox.dataset.url, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify({ key: key, on: on }) })
+        .then(function (r) { return r.json().then(function (j) { return { ok: r.ok && j.ok, j: j }; }); })
+        .then(function (res) { if (!res.ok) { setFav(key, !on); favMsg.textContent = res.j.error || 'Could not save that favourite. Please try again.'; } })
+        .catch(function () { setFav(key, !on); favMsg.textContent = 'Could not save that favourite. Check your connection and try again.'; });
+    }
+    if (favBox && favGrid) {
+      // capture phase: the star sits inside the card link, so stop the click before the link or the "recently opened" tracker sees it
+      root.addEventListener('click', function (e) { var s = e.target.closest ? e.target.closest('.md-fav') : null; if (!s) return; e.preventDefault(); e.stopPropagation(); toggleFav(s); }, true);
+      root.addEventListener('keydown', function (e) { var s = e.target.classList && e.target.classList.contains('md-fav') ? e.target : null; if (!s || (e.key !== 'Enter' && e.key !== ' ')) return; e.preventDefault(); e.stopPropagation(); toggleFav(s); }, true);
+      drawFavs();
+    }
     apply();
   } catch (err) {
     if (errBox) errBox.hidden = false;             // the page stays fully usable: every card is a normal link

@@ -205,3 +205,14 @@ a.md-card:hover .md-act svg { transform:translateX(3px); }
 .md-filters { padding:8px 0 6px; }
 .md-typerow { margin-top:6px; }
 @media (max-width:767px) { .md-grid { grid-template-columns:minmax(0,1fr); gap:8px; } .md-card { min-height:58px; } }
+
+/* favourites: a star on each tool the member can open, and a row of starred tools at the top */
+.md-fav { display:inline-flex; align-items:center; justify-content:center; width:32px; height:32px; margin:-6px -6px 0 0; border-radius:9px; font-size:19px; line-height:1; color:#9AA3B8; cursor:pointer; user-select:none; transition:transform .12s, color .12s, background .12s; }
+.md-fav:hover { background:var(--tint); color:#C24E00; }
+.md-fav:active { transform:scale(.85); }
+.md-fav[aria-pressed="true"] { color:#E8930C; }
+.md-fav:focus-visible { outline:2px solid var(--navy); outline-offset:1px; }
+.md-favs h2 span { margin-left:6px; font-weight:700; color:var(--navy); }
+.md-favs-msg { margin:0 0 8px; min-height:1.2em; }
+.md-favs-msg:empty { display:none; }
+@media (prefers-reduced-motion:reduce) { .md-fav { transition:none; } }

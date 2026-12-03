@@ -13,7 +13,7 @@ added / updated (ISO dates; "New" shows for 30 days after `added`).
 """
 from datetime import date
 
-UPDATED = '2026-12-02'
+UPDATED = '2026-12-03'
 NEW_DAYS = 30
 
 ROLE_LABEL = {'student': 'Students & members', 'parent': 'Parents', 'mentor': 'Mentors', 'admin': 'Admins'}
@@ -67,6 +67,8 @@ COVERED_BLUEPRINTS = {
 }
 
 CHANGELOG = [
+    ('2026-12-03', 'Member Home: members can now star tools as favourites. Tap the star on any tool you can open; starred tools appear in a "My favourite tools" row at the top, and a "My favourites" filter shows only them. Favourites are saved to your account, so they follow you to another device (up to 24).'),
+    ('2026-12-03', 'New admin page AI Agents (Admin, Broadcast menu): lists the agents that work for EduAakashaA (the weekly Exam Schedule Checker and the weekly Marketing and Portal Specialist) with what each does, its schedule, its last run, the next run due and a Refresh button. Agents report their own runs; an admin can also log one by hand.'),
     ('2026-12-02', 'New members page Architecture and Planning Atlas 2027 (Member Home, Engineering in Gulf; and the Architecture menu): 22 B.Arch and B.Planning colleges in India and the UAE on a map that opens on the world and zooms to India, Mumbai and Pune, and the UAE. Twelve sections: Atlas, My score, Routes, Compare, Placements and ROI, Fees, Future and skills, Exams and links, Calendar, Tests, Plan B and an NRI checklist.'),
     ('2026-12-01', 'Video Library: new copies of four videos replace the earlier ones (Grade 11 head start, Computer Science branches, the JEE one-percentile Short and the EduPulse-Explorer Short): the web address is no longer spoken and the presenter is clear of the cards. New in Overseas: Engineering in Europe After Class 12 (Europe Admissions Atlas, 2027 intake).'),
     ('2026-12-01', 'Class 12 PCM and PCB dashboards redesigned: five tabs (Setup, Routes, Levels, Chapters, Study plan) instead of one long page, progress tiles at the top, and a Tips button in each tab. A chapter rating now shows the moment you tap it and saves in the background; tap the same number again to clear it. The Chapters tab adds a rating mix chart, progress by subject, a top-ten chart and one filter bar (subject, class, rating, search, sort).'),
@@ -268,8 +270,9 @@ GUIDE = [
          steps=['Each category (My Journey, Mentorship Portal, Admission Intelligence, EduPulse AI Tools, Engineering in Gulf, Choice-Filling Tools, Engineering Insights, Free Resources, Support) groups related tools.',
                 'Type in the search box or tap a category chip to narrow the list. "x of y open" shows how many tiles your plan can open.',
                 'Open "Student details & photo" to fill your name, grade, school and exams so mentors see the right information.',
-                'A tile marked New was added in the last 30 days.'],
-         tiles=['Contact the team'], added='2026-10-26', updated='2026-10-26'),
+                'A tile marked New was added in the last 30 days.',
+                'Favourites: tap the star on any tool you can open. Starred tools appear in "My favourite tools" at the top of Member Home, and the "My favourites" filter shows only them. Tap the star again to remove one. They are saved to your account (up to 24), so they show on any device you sign in on.'],
+         tiles=['Contact the team'], added='2026-10-26', updated='2026-12-03'),
     dict(id='s-profile', role='student', group='My journey', title='Profile, sessions, documents and assessments', summary='Your counselling sessions, document checks and assessment results in one place.',
          where=[('Profile & sessions', 'members.profile')],
          steps=['Open "Profile & sessions" from My Journey.',
@@ -797,6 +800,15 @@ GUIDE = [
                 'Commit and deploy. Check the paper card and one question on the live site before telling members.'],
          tips=['State on the paper card when answers are EduAakashaA\'s own and the NTA key is not yet matched.'],
          added='2026-10-26', updated='2026-10-26'),
+    dict(id='a-agents', role='admin', group='Communication', title='AI Agents: what runs each week and its status', summary='See the agents that check exam dates and review the portal and marketing, when each last ran and when it runs next.',
+         where=[('AI Agents', 'admin_portal.agents')],
+         steps=['Open Admin, Broadcast, AI Agents. Each card shows what the agent does, what it sends, its weekly schedule, the last run and the next run due.',
+                'Press Refresh to re-read the status without reloading the page. "Overdue" means the latest scheduled run has not reported within a day.',
+                'The agents run on the owner\'s computer while the Claude desktop app is open, not on the web server. Their findings arrive by e-mail at info@eduaakashaa.com.',
+                'To record a run by hand (for example one started manually), open "Log a run" on the card, choose the result and write one line.',
+                'For automatic reporting, set AGENTS_REPORT_TOKEN on the server and save the same value on the owner\'s computer as the page explains; each agent then posts its own status at the end of a run.'],
+         tips=['The Exam Schedule Checker only prepares changes: nothing is live until the owner says "push".', 'The Marketing and Portal Specialist proposes; it does not publish, post or change the portal.'],
+         added='2026-12-03', updated='2026-12-03'),
     dict(id='a-comms', role='admin', group='Communication', title='Announcements, schedule, messages and e-mail templates', summary='Reach members by banner, calendar, e-mail or WhatsApp.',
          where=[('Announcements', 'admin_portal.announcements'), ('Schedule', 'admin_portal.schedule'), ('Messages', 'admin_portal.messages'), ('Email templates', 'admin_portal.templates')],
          steps=['Announcements: Post an announcement with a title, message and audience; pin it and tick "Also email it?" if needed.',

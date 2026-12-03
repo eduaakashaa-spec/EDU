@@ -151,6 +151,30 @@ class Announcement(db.Model):
     created_at = db.Column(db.DateTime, default=lambda: datetime.now(timezone.utc))
 
 
+class MemberFavourite(db.Model):
+    """A Member Home tool a member has starred. tool_key is the tile's slug (services/member_hub.slugify of its title)."""
+    __tablename__ = 'member_favourites'
+    __table_args__ = (db.UniqueConstraint('user_id', 'tool_key', name='uq_member_favourite'),)
+
+    id = db.Column(db.Integer, primary_key=True)
+    user_id = db.Column(db.Integer, db.ForeignKey('users.id', ondelete='CASCADE'), nullable=False, index=True)
+    tool_key = db.Column(db.String(120), nullable=False)
+    created_at = db.Column(db.DateTime, default=lambda: datetime.now(timezone.utc))
+
+
+class AgentRun(db.Model):
+    """One reported run of an AI agent (Admin → AI Agents). The agents run on the owner's computer and report here; see services/agents_registry.py."""
+    __tablename__ = 'agent_runs'
+
+    id = db.Column(db.Integer, primary_key=True)
+    agent_key = db.Column(db.String(60), nullable=False, index=True)
+    status = db.Column(db.String(20), nullable=False, default='ok')      # ok | partial | failed | running
+    summary = db.Column(db.String(500), nullable=False, default='')
+    details = db.Column(db.Text, nullable=False, default='')
+    source = db.Column(db.String(20), nullable=False, default='agent')   # agent (reported by the task) | admin (logged by hand)
+    created_at = db.Column(db.DateTime, default=lambda: datetime.now(timezone.utc), index=True)
+
+
 class ScheduleEvent(db.Model):
     """Exams / counselling events managed by admins and shown to members
     (ports the Schedule tab of the legacy Apps Script member portal)."""
