@@ -67,6 +67,7 @@ COVERED_BLUEPRINTS = {
 }
 
 CHANGELOG = [
+    ('2026-12-03', 'AI Agents: new daily agent WhatsApp Lead Welcome. It reads the Facebook campaign leads sheet and prepares a click-to-send WhatsApp welcome list for new leads (thanks, the free Engineering College Admission Map in Free Guides, the exam schedule and the video library). The team records replies in an Excel tracker; families who reply that they are not interested get one message with the EduAakashaA WhatsApp group link. A team member sends each message from WhatsApp.'),
     ('2026-12-03', 'Member Home: members can now star tools as favourites. Tap the star on any tool you can open; starred tools appear in a "My favourite tools" row at the top, and a "My favourites" filter shows only them. Favourites are saved to your account, so they follow you to another device (up to 24).'),
     ('2026-12-03', 'New admin page AI Agents (Admin, Broadcast menu): lists the agents that work for EduAakashaA (the weekly Exam Schedule Checker and the weekly Marketing and Portal Specialist) with what each does, its schedule, its last run, the next run due and a Refresh button. Agents report their own runs; an admin can also log one by hand.'),
     ('2026-12-02', 'New members page Architecture and Planning Atlas 2027 (Member Home, Engineering in Gulf; and the Architecture menu): 22 B.Arch and B.Planning colleges in India and the UAE on a map that opens on the world and zooms to India, Mumbai and Pune, and the UAE. Twelve sections: Atlas, My score, Routes, Compare, Placements and ROI, Fees, Future and skills, Exams and links, Calendar, Tests, Plan B and an NRI checklist.'),
@@ -800,9 +801,10 @@ GUIDE = [
                 'Commit and deploy. Check the paper card and one question on the live site before telling members.'],
          tips=['State on the paper card when answers are EduAakashaA\'s own and the NTA key is not yet matched.'],
          added='2026-10-26', updated='2026-10-26'),
-    dict(id='a-agents', role='admin', group='Communication', title='AI Agents: what runs each week and its status', summary='See the agents that check exam dates and review the portal and marketing, when each last ran and when it runs next.',
+    dict(id='a-agents', role='admin', group='Communication', title='AI Agents: what runs and its status', summary='See the agents that check exam dates, review the portal and marketing, and prepare WhatsApp welcomes for new leads, when each last ran and when it runs next.',
          where=[('AI Agents', 'admin_portal.agents')],
-         steps=['Open Admin, Broadcast, AI Agents. Each card shows what the agent does, what it sends, its weekly schedule, the last run and the next run due.',
+         steps=['Open Admin, Broadcast, AI Agents. Each card shows what the agent does, what it sends, its schedule, the last run and the next run due. There are three: the Exam Schedule Checker (weekly), the Marketing and Portal Specialist (weekly) and WhatsApp Lead Welcome (daily).',
+                'WhatsApp Lead Welcome prepares a private list on the owner\'s computer with one WhatsApp link per new Facebook lead. Open it, press Open WhatsApp for each lead, check the message and press Send in WhatsApp. Record each reply in tracker.xlsx in the same folder (Response drop-down, date, note). For a family marked "Replied - not interested" the next run prepares one message with the EduAakashaA WhatsApp group link; "Wrong number" and "Do not contact" are never messaged again. The agent never sends messages itself.',
                 'Press Refresh to re-read the status without reloading the page. "Overdue" means the latest scheduled run has not reported within a day.',
                 'The agents run on the owner\'s computer while the Claude desktop app is open, not on the web server. Their findings arrive by e-mail at info@eduaakashaa.com.',
                 'To record a run by hand (for example one started manually), open "Log a run" on the card, choose the result and write one line.',

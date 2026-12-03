@@ -12,7 +12,7 @@ IST = timezone(timedelta(hours=4))   # the clock of the owner's computer, where 
 STATUSES = {'ok': 'Completed', 'partial': 'Completed with gaps', 'failed': 'Failed', 'running': 'Running'}
 DAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday']
 
-# weekday: 0 = Monday. hour and minute are on the owner's computer clock (UTC+4).
+# weekday: 0 = Monday, None = every day. hour and minute are on the owner's computer clock (UTC+4).
 AGENTS = [
     {'key': 'exam-date-check', 'name': 'Exam Schedule Checker', 'icon': '📅', 'weekday': 4, 'hour': 20, 'minute': 0,
      'summary': 'Re-checks every date on the public exam schedule against official sources and prepares the corrections.',
@@ -34,25 +34,40 @@ AGENTS = [
      'output': 'E-mail to info@eduaakashaa.com with the summary, and a full report saved on the owner\'s computer.',
      'acts': 'Reviews and proposes only. It does not change the portal, publish, post or contact anyone else.',
      'task': 'weekly-marketing-portal-review'},
+    {'key': 'whatsapp-leads', 'name': 'WhatsApp Lead Welcome', 'icon': '💬', 'weekday': None, 'hour': 10, 'minute': 0,
+     'summary': 'Reads the Facebook campaign leads sheet and prepares a WhatsApp welcome message for each new lead, ready to send.',
+     'does': ['Reads "facebook campaign leads.xlsx" on SharePoint and finds the leads not welcomed yet.',
+              'Checks each phone number (UAE, Saudi Arabia, Qatar, Oman, Bahrain, Kuwait, India) and fixes a stray 0 after the country code.',
+              'Prepares one WhatsApp link per lead with the welcome message pre-filled: thanks for the enquiry, the free Engineering College Admission Map in Free Guides, the exam schedule and the video library.',
+              'Keeps a response tracker (Excel) where the team records each reply; no lead is prepared twice.',
+              'For families marked "Replied - not interested", prepares one message with the EduAakashaA WhatsApp group link for NRI admission updates.',
+              'Never prepares a message for a lead marked "Wrong number" or "Do not contact".'],
+     'output': 'E-mail to info@eduaakashaa.com with new leads by country, the tracker counts, follow-up suggestions and the path of the click-to-send list on the owner\'s computer.',
+     'acts': 'Prepares only. A team member opens each link and presses Send in WhatsApp; the agent never contacts a lead.',
+     'task': 'daily-whatsapp-lead-welcome'},
 ]
 BY_KEY = {a['key']: a for a in AGENTS}
 
 
 def schedule_text(a):
     h, m = a['hour'], a['minute']
+    if a['weekday'] is None:
+        return 'Every day at %d:%02d %s (UTC+4)' % ((h % 12) or 12, m, 'am' if h < 12 else 'pm')
     return 'Every %s at %d:%02d %s (UTC+4)' % (DAYS[a['weekday']], (h % 12) or 12, m, 'am' if h < 12 else 'pm')
 
 
 def _slot(a, now, direction):
     """The scheduled time at or before `now` (direction -1) or after it (direction +1), as an aware IST datetime."""
     t = now.astimezone(IST).replace(hour=a['hour'], minute=a['minute'], second=0, microsecond=0)
-    t += timedelta(days=(a['weekday'] - t.weekday()) % 7)
+    step = 1 if a['weekday'] is None else 7
+    if a['weekday'] is not None:
+        t += timedelta(days=(a['weekday'] - t.weekday()) % 7)
     if direction < 0:
         while t > now:
-            t -= timedelta(days=7)
+            t -= timedelta(days=step)
     else:
         while t <= now:
-            t += timedelta(days=7)
+            t += timedelta(days=step)
     return t
 
 

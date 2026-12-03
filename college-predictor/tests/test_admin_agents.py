@@ -34,7 +34,10 @@ class R:  # a stand-in for a stored run
 
 assert not reg.status(a, [R(datetime(2026, 11, 30, 6, 0))], wed)['overdue']                                  # reported an hour after the Monday slot
 assert reg.status(a, [R(datetime(2026, 11, 24, 4, 30))], wed)['overdue']                                     # last report is from the week before
-assert len(reg.AGENTS) >= 2 and all(x['does'] and x['output'] and x['acts'] for x in reg.AGENTS)
+w = reg.BY_KEY['whatsapp-leads']                                                                          # a daily agent
+assert reg.schedule_text(w) == 'Every day at 10:00 am (UTC+4)'
+assert reg._slot(w, wed, -1).astimezone(reg.IST).strftime('%a %d %H:%M') == 'Wed 02 10:00' and reg._slot(w, wed, +1).astimezone(reg.IST).strftime('%a %d %H:%M') == 'Thu 03 10:00'
+assert len(reg.AGENTS) >= 3 and all(x['does'] and x['output'] and x['acts'] for x in reg.AGENTS)
 
 app = create_app()
 app.config['TESTING'] = True
