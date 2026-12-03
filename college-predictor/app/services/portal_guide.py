@@ -67,6 +67,7 @@ COVERED_BLUEPRINTS = {
 }
 
 CHANGELOG = [
+    ('2026-12-03', 'AI Agents: the WhatsApp welcome message for new Facebook leads now also carries the EduAakashaA WhatsApp group link for NRI admission updates.'),
     ('2026-12-03', 'AI Agents: the WhatsApp lead tracker moved to the company OneDrive (facebook campaign/WhatsApp leads) and the WhatsApp Lead Welcome card now links to it, to the daily click-to-send lists and to the Facebook leads sheet. Each tracker row has a "Send on WhatsApp" link for the message that lead should get next, and a new Response "Group link sent".'),
     ('2026-12-03', 'AI Agents: new daily agent WhatsApp Lead Welcome. It reads the Facebook campaign leads sheet and prepares a click-to-send WhatsApp welcome list for new leads (thanks, the free Engineering College Admission Map in Free Guides, the exam schedule and the video library). The team records replies in an Excel tracker; families who reply that they are not interested get one message with the EduAakashaA WhatsApp group link. A team member sends each message from WhatsApp.'),
     ('2026-12-03', 'Member Home: members can now star tools as favourites. Tap the star on any tool you can open; starred tools appear in a "My favourite tools" row at the top, and a "My favourites" filter shows only them. Favourites are saved to your account, so they follow you to another device (up to 24).'),

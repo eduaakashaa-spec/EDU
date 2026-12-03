@@ -43,7 +43,7 @@ AGENTS = [
      'summary': 'Reads the Facebook campaign leads sheet and prepares a WhatsApp welcome message for each new lead, ready to send.',
      'does': ['Reads "facebook campaign leads.xlsx" on SharePoint and finds the leads not welcomed yet.',
               'Checks each phone number (UAE, Saudi Arabia, Qatar, Oman, Bahrain, Kuwait, India) and fixes a stray 0 after the country code.',
-              'Prepares one WhatsApp link per lead with the welcome message pre-filled: thanks for the enquiry, the free Engineering College Admission Map in Free Guides, the exam schedule and the video library.',
+              'Prepares one WhatsApp link per lead with the welcome message pre-filled: thanks for the enquiry, the free Engineering College Admission Map in Free Guides, the exam schedule, the video library and the EduAakashaA WhatsApp group link.',
               'Keeps the lead tracker (Excel on the company OneDrive, linked above) with a "Send on WhatsApp" link for the message each lead should get next; the team records sending and each reply in the Response column; no lead is prepared twice.',
               'For families marked "Replied - not interested", prepares one message with the EduAakashaA WhatsApp group link for NRI admission updates.',
               'Never prepares a message for a lead marked "Wrong number" or "Do not contact".'],

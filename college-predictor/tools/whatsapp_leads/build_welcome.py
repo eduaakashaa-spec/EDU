@@ -58,6 +58,7 @@ Thank you for your enquiry through the EduAakashaA Facebook campaign on DASA and
 📘 Free guides, including the admission map: https://www.eduaakashaa.com/free-guides
 📅 Exam schedule and key dates: https://www.eduaakashaa.com/exam-schedule
 🎬 Video library: https://www.eduaakashaa.com/videos-library
+👥 EduAakashaA WhatsApp group for NRI admission updates: """ + GROUP + """
 
 Reply here with your child's class, board and the courses you are considering, and our mentor will guide you on the next steps.
 
