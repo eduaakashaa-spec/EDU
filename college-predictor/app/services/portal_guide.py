@@ -67,6 +67,7 @@ COVERED_BLUEPRINTS = {
 }
 
 CHANGELOG = [
+    ('2026-12-04', 'Hybrid engineering courses now has a banner designed in Canva and an illustration for each of the 18 branches, on the branch cards and at the top of each profile. The pictures are illustrations, not photographs of colleges, and the page says so.'),
     ('2026-12-04', 'New members page Hybrid engineering courses (Member Home, Engineering Insights; and the menu next to the Branch Selection Guide): 18 hybrid and specialised B.Tech branches such as CSE with AI, ECE with VLSI, EEE with EV, Robotics and IIT dual degrees compared with their parent branch. Overview with the verdicts, charts of median packages and fee bands, a branch explorer with filters, hybrid-versus-parent pairs, a side-by-side comparison and a marketing-trap checker.'),
     ('2026-12-03', 'AI Agents: the WhatsApp welcome message for new Facebook leads now also carries the EduAakashaA WhatsApp group link for NRI admission updates.'),
     ('2026-12-03', 'AI Agents: the WhatsApp lead tracker moved to the company OneDrive (facebook campaign/WhatsApp leads) and the WhatsApp Lead Welcome card now links to it, to the daily click-to-send lists and to the Facebook leads sheet. Each tracker row has a "Send on WhatsApp" link for the message that lead should get next, and a new Response "Group link sent".'),

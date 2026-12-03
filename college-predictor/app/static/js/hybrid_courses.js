@@ -19,7 +19,8 @@
     return [n[0], n.length > 1 ? n[1] : n[0]];
   }
   B.forEach(function (b) { b.priv = range(b.fee_range && b.fee_range.private_inr); b.nri = range(b.fee_range && b.fee_range.nri_usd); });
-  var NS = 'http://www.w3.org/2000/svg';
+  var NS = 'http://www.w3.org/2000/svg', IMG = D.img || {};
+  var tile = function (b, lazy) { return IMG[b.id] ? '<img class="hy-tile" src="' + esc(IMG[b.id]) + '" width="900" height="450"' + (lazy ? ' loading="lazy"' : '') + ' alt="Illustration for ' + esc(b.name) + '">' : ''; };
 
   /* ---------- header ---------- */
   var med = B.map(function (b) { return b.median_package_lpa; }).sort(function (a, b) { return a - b; });
@@ -156,7 +157,7 @@
     list.sort(F.sort === 'name' ? function (a, b) { return a.name.localeCompare(b.name); } : F.sort === 'fee' ? function (a, b) { return (a.priv ? a.priv[0] : 999) - (b.priv ? b.priv[0] : 999); } : function (a, b) { return b.median_package_lpa - a.median_package_lpa; });
     $('fcount').textContent = list.length + ' of ' + B.length + ' branches';
     $('cards').innerHTML = list.length ? list.map(function (b) {
-      return '<button type="button" class="hy-bc" data-open="' + b.id + '" style="--c:' + FC[b.family] + '"><span class="fam">' + esc(b.family_name) + ' · parent: ' + esc(b.parent) + '</span><h3>' + esc(b.name) + '</h3><span>' + badge(b) + '</span>' +
+      return '<button type="button" class="hy-bc" data-open="' + b.id + '" style="--c:' + FC[b.family] + '">' + tile(b, true) + '<span class="fam">' + esc(b.family_name) + ' · parent: ' + esc(b.parent) + '</span><h3>' + esc(b.name) + '</h3><span>' + badge(b) + '</span>' +
         '<span class="hy-meter"><span>Median (est.)</span><span class="tr"><i style="width:' + (100 * b.median_package_lpa / maxM) + '%;background:' + VC[b.bucket] + '"></i></span><b>₹' + b.median_package_lpa + 'L</b></span>' +
         '<span class="hy-meter"><span>Private fee</span><span class="tr"><i style="width:' + (b.priv ? 100 * b.priv[1] / 40 : 0) + '%;background:' + FC[b.family] + '"></i></span><b>' + (b.priv ? '₹' + b.priv[0] + '–' + b.priv[1] + 'L' : '—') + '</b></span>' +
         '<p>' + esc((b.pair && b.pair.hybrid_short) || '') + '</p></button>';
@@ -225,7 +226,7 @@
     var ul = function (a) { return '<ul class="hy-list">' + (a || []).map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>'; };
     $('dlg-body').innerHTML = '<div class="hy-dh"><div><div class="fam">' + esc(b.family_name) + ' · parent: ' + esc(b.parent) + '</div><h2 id="dlg-h">' + esc(b.name) + '</h2><div style="margin-top:6px">' + badge(b) + ' <span class="hy-v" style="background:#fff;color:#0E3A8A">≈ ₹' + b.median_package_lpa + 'L median</span></div></div>' +
       '<div style="display:flex;gap:6px"><button type="button" id="dprint">Print</button><button type="button" id="dclose">Close</button></div></div><div class="hy-db">' +
-      '<div class="hy-verdict"><b>Our verdict.</b> ' + esc(b.verdict) + '</div>' + (b.caution ? '<div class="hy-warnbox"><b>On the caution list:</b> ' + esc(b.caution) + '</div>' : '') + (b.check ? '<div class="hy-warnbox"><b>Check first:</b> ' + esc(b.check) + '</div>' : '') +
+      (IMG[b.id] ? '<figure class="hy-hero-img">' + tile(b) + '<figcaption>Illustration made in Canva, not a photograph of a college.</figcaption></figure>' : '') + '<div class="hy-verdict"><b>Our verdict.</b> ' + esc(b.verdict) + '</div>' + (b.caution ? '<div class="hy-warnbox"><b>On the caution list:</b> ' + esc(b.caution) + '</div>' : '') + (b.check ? '<div class="hy-warnbox"><b>Check first:</b> ' + esc(b.check) + '</div>' : '') +
       '<div><h3>What it actually is</h3><p style="margin:0">' + esc(b.what_it_is) + '</p></div>' +
       (b.pair ? '<div class="hy-pair"><div class="pure"><span class="tag">Pure</span><h3>' + esc(b.pair.pure) + '</h3><p>' + esc(b.pair.pure_desc) + '</p></div><div class="vs">vs</div><div class="hyb"><span class="tag">Hybrid</span><h3>' + esc(b.name) + '</h3><p>' + esc(b.pair.hybrid_short) + '</p></div></div>' : '') +
       '<div><h3>Four-year curriculum</h3>' + years(b.curriculum) + '</div>' +

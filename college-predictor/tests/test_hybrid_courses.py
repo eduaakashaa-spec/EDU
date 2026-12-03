@@ -52,4 +52,10 @@ with app.app_context():
     page = c.get('/hybrid-engineering-courses').get_data(as_text=True)
     assert 'Hybrid engineering courses, analysed' in page and 'id="hy-data"' in page and 'hybrid_courses.js' in page and 'ECE with VLSI' in page
     assert 'Hybrid engineering courses' in c.get('/member-home').get_data(as_text=True)
+for name in ['banner'] + sorted(ids):                                                          # Canva banner and one tile per branch
+    f = os.path.join(ROOT, 'app', 'static', 'img', 'hybrid', name + '.jpg')
+    assert os.path.exists(f) and open(f, 'rb').read(2) == bytes([0xFF, 0xD8]) and os.path.getsize(f) < 200000, name
+with app.app_context():
+    page = login('m@x.com').get('/hybrid-engineering-courses').get_data(as_text=True)
+    assert 'img/hybrid/banner.jpg' in page and 'img/hybrid/cse-aiml.jpg' in page
 print('hybrid courses checks passed')

@@ -1168,6 +1168,8 @@ def hybrid_courses():
     import os
     from flask import current_app
     data = json.load(open(os.path.join(current_app.root_path, 'data', 'hybrid_courses.json'), encoding='utf-8'))
+    tiles = os.path.join(current_app.root_path, 'static', 'img', 'hybrid')            # Canva illustrations, one per branch id
+    data['img'] = {b['id']: url_for('static', filename='img/hybrid/%s.jpg' % b['id']) for b in data['branches'] if os.path.exists(os.path.join(tiles, b['id'] + '.jpg'))}
     return render_template('hybrid_courses.html', data=data, updated=data.get('updated') or '')
 
 
