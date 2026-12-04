@@ -1,0 +1,137 @@
+{% extends "base.html" %}
+{% block title %}Reports Library: every EduAakashaA report, free and Premium · EduAakashaA{% endblock %}
+{% block meta_description %}<meta name="description" content="Every EduAakashaA report in one place: {{ stats.total }} analytics pages, predictors, guides and mock-test centres for engineering, medicine, law, business, architecture, school, NRI and state admissions. See what is free and what Premium membership unlocks.">{% endblock %}
+{% block head %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/reports_library.css') }}">
+{% endblock %}
+
+{% block content %}
+<div class="rl" id="top" data-no-rail>
+  <header class="rl-hero"{% if banner %} style="--hero:url('{{ banner }}')"{% endif %}>
+    <div class="rl-wrap rl-hero-in">
+      <div class="rl-eyebrow">Reports Library</div>
+      <h1>Every report you need to <span>decide well</span>, in one place.</h1>
+      <p class="rl-lead">{{ stats.total }} analytics reports, predictors, guides and mock-test centres across {{ stats.groups }} fields. Start with the free ones today; Premium members open all of them.</p>
+      <div class="rl-stats" role="list">
+        <div class="rl-stat" role="listitem"><b data-count="{{ stats.total }}">{{ stats.total }}</b><span>reports and tools</span></div>
+        <div class="rl-stat is-free" role="listitem"><b data-count="{{ stats.free }}">{{ stats.free }}</b><span>🔓 free to open</span></div>
+        <div class="rl-stat is-prem" role="listitem"><b data-count="{{ stats.premium }}">{{ stats.premium }}</b><span>👑 with Premium</span></div>
+        <div class="rl-stat" role="listitem"><b data-count="{{ stats.groups }}">{{ stats.groups }}</b><span>fields of study</span></div>
+      </div>
+      <div class="rl-cta">
+        {% if unlocked %}
+          <span class="rl-badge-on">👑 Your Premium membership opens every report</span>
+          <a class="rl-btn ghost" href="#lib">Browse the library ↓</a>
+        {% else %}
+          <a class="rl-btn primary" href="{{ url_for('main.members_registration') }}">👑 Unlock all {{ stats.total }} reports</a>
+          <a class="rl-btn ghost" href="#lib" data-access-jump="free">Browse the free reports ↓</a>
+        {% endif %}
+      </div>
+    </div>
+  </header>
+
+  {% if not unlocked %}
+  <section class="rl-wrap rl-compare" aria-labelledby="cmp-h">
+    <h2 id="cmp-h" class="rl-h2">Free or Premium: what you get</h2>
+    <div class="rl-plans">
+      <article class="rl-plan">
+        <div class="rl-3d sm" style="--c:#059669">🔓</div>
+        <h3>Free for everyone</h3>
+        <p class="rl-plan-n"><b>{{ stats.free }}</b> reports</p>
+        <ul>
+          <li>✅ Exam guides, NIRF rankings and exam papers analysed</li>
+          <li>✅ State predictors: TNEA, KEAM, MHT CET, JAC Delhi</li>
+          <li>✅ Exam schedule, videos, free guides and sample mocks</li>
+          <li>➖ Personalised analytics, predictions and full mock centres</li>
+        </ul>
+        <a class="rl-btn ghost dark" href="#lib" data-access-jump="free">See the free reports</a>
+      </article>
+      <article class="rl-plan is-prem">
+        <div class="rl-ribbon">Best for decisions</div>
+        <div class="rl-3d sm" style="--c:#EA580C">👑</div>
+        <h3>Premium membership</h3>
+        <p class="rl-plan-n"><b>All {{ stats.total }}</b> reports, including <b>{{ stats.premium }}</b> members-only</p>
+        <ul>
+          <li>✅ Everything in Free</li>
+          <li>✅ JoSAA and DASA analytics, prediction reports and the Choice Builder</li>
+          <li>✅ Admissions atlases for Europe, Asia, Australia and architecture</li>
+          <li>✅ Branch, hybrid-course, CSE and hostel analytics</li>
+          <li>✅ Every EduPulse mock-test centre with confidence reports</li>
+          <li>✅ Roadmaps for JEE, law, IPM and UCEED, plus a study planner</li>
+        </ul>
+        <a class="rl-btn primary" href="{{ url_for('main.members_registration') }}">See plans: Premium Portal Access from ₹15,000 a year</a>
+      </article>
+    </div>
+  </section>
+  {% endif %}
+
+  <div class="rl-bar" id="lib">
+    <div class="rl-wrap">
+      <div class="rl-tools">
+        <label class="rl-search"><span aria-hidden="true">🔎</span><input id="q" type="search" placeholder="Search reports: JoSAA, NEET, CLAT, atlas…" aria-label="Search reports"></label>
+        <div class="rl-seg" role="group" aria-label="Access">
+          <button type="button" data-acc="all" aria-pressed="true">All</button>
+          <button type="button" data-acc="free" aria-pressed="false">🔓 Free</button>
+          <button type="button" data-acc="premium" aria-pressed="false">👑 Premium</button>
+        </div>
+      </div>
+      <nav class="rl-chips" aria-label="Fields of study">
+        <button type="button" class="rl-chip" data-group="all" aria-pressed="true">All fields</button>
+        {% for g in groups %}<button type="button" class="rl-chip" data-group="{{ g.key }}" aria-pressed="false" style="--c:{{ g.color }}"><span>{{ g.icon }}</span>{{ g.title }} <i>{{ g['items']|length }}</i></button>{% endfor %}
+      </nav>
+    </div>
+  </div>
+
+  <main class="rl-wrap rl-main">
+    <p class="rl-count" id="count" aria-live="polite"></p>
+    {% for g in groups %}
+    <section class="rl-group" id="g-{{ g.key }}" data-group="{{ g.key }}" style="--c:{{ g.color }}">
+      <div class="rl-ghead">
+        <div class="rl-gimg"{% if g.img %} style="background-image:url('{{ g.img }}')"{% endif %}>
+          <div class="rl-3d" aria-hidden="true">{{ g.icon }}</div>
+        </div>
+        <div class="rl-gtext">
+          <h2>{{ g.title }}</h2>
+          <p>{{ g.blurb }}</p>
+          {% set total = g['items']|length %}
+          <div class="rl-meter" title="{{ g.n_free }} free, {{ g.n_premium }} Premium">
+            <span class="f" style="width:{{ (100 * g.n_free / total) if total else 0 }}%"></span><span class="p" style="width:{{ (100 * g.n_premium / total) if total else 0 }}%"></span>
+          </div>
+          <p class="rl-meter-l"><b>{{ g.n_free }}</b> free · <b>{{ g.n_premium }}</b> Premium</p>
+        </div>
+      </div>
+      <div class="rl-grid">
+        {% for r in g['items'] %}
+        {% set locked = r.access == 'premium' and not unlocked %}
+        <a class="rl-card acc-{{ r.access }}{% if locked %} is-locked{% endif %}" href="{{ r.url }}" data-acc="{{ 'premium' if r.access == 'premium' else 'free' }}" data-text="{{ (r.title ~ ' ' ~ r.desc ~ ' ' ~ g.title)|lower }}">
+          <span class="rl-3d sm" aria-hidden="true">{{ r.icon }}</span>
+          <span class="rl-tag">{{ access[r.access].icon }} {{ access[r.access].label }}</span>
+          <h3>{{ r.title }}</h3>
+          <p>{{ r.desc }}</p>
+          <span class="rl-go">{% if locked %}🔒 Premium: preview and unlock{% elif r.access == 'premium' %}👑 Open, included in your plan{% else %}Open the report{% endif %} <b aria-hidden="true">→</b></span>
+        </a>
+        {% endfor %}
+      </div>
+    </section>
+    {% endfor %}
+    <p class="rl-empty" id="empty" hidden>No report matches. Try another word or clear the filters.</p>
+  </main>
+
+  {% if not unlocked %}
+  <section class="rl-final">
+    <div class="rl-wrap rl-final-in">
+      <div class="rl-3d lg" aria-hidden="true">🗝️</div>
+      <div>
+        <h2>One admission decision shapes the next four years.</h2>
+        <p>Free reports show you the landscape. Premium reports put your own rank, marks and budget against official cut-offs, fees and placements, so you choose with the full picture and a mentor beside you.</p>
+        <a class="rl-btn primary" href="{{ url_for('main.members_registration') }}">👑 Become a Premium member</a>
+        <a class="rl-btn ghost" href="{{ url_for('main.contact_alias') }}">Talk to a mentor first</a>
+      </div>
+    </div>
+  </section>
+  {% endif %}
+
+  <p class="rl-wrap rl-note">Group pictures are illustrations made in Canva. Access labels show what a visitor, a free account and a Premium member can open today; Premium includes Elite Mentorship members.</p>
+</div>
+<script src="{{ url_for('static', filename='js/reports_library.js') }}" defer></script>
+{% endblock %}

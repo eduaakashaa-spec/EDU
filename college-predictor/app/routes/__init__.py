@@ -1160,6 +1160,27 @@ def why_cse():
     return render_template('why_cse.html')
 
 
+@main_bp.route('/reports')
+@main_bp.route('/reports-library')
+def reports_library():
+    # public: every report, analytics page, guide and practice centre grouped by field, with its access level (services/reports_catalog.py)
+    import os
+    from flask import current_app
+    from flask_login import current_user
+    from app.services import reports_catalog
+    folder = os.path.join(current_app.root_path, 'static', 'img', 'reports')
+
+    def img(key):
+        return url_for('static', filename='img/reports/%s.jpg' % key) if os.path.exists(os.path.join(folder, key + '.jpg')) else None
+    groups = reports_catalog.build(current_app, img)
+    items = [i for g in groups for i in g['items']]
+    stats = {'total': len(items), 'free': sum(i['access'] != 'premium' for i in items),
+             'premium': sum(i['access'] == 'premium' for i in items), 'groups': len(groups)}
+    unlocked = current_user.is_authenticated and current_user.is_premium
+    return render_template('reports_library.html', groups=groups, stats=stats, unlocked=unlocked,
+                           access=reports_catalog.ACCESS, banner=img('banner'))
+
+
 @main_bp.route('/hybrid-engineering-courses')
 @premium_required
 def hybrid_courses():

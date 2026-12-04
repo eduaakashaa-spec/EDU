@@ -134,6 +134,7 @@ CATEGORIES = [
     {'key': 'free', 'title': 'Free Resources', 'icon': '🎁', 'color': '#0891B2', 'tint': '#E0F5FA',
      'blurb': 'Open to every member.',
      'tiles': [
+         {'title': 'Reports Library', 'desc': 'Every report, predictor and mock-test centre on one page, grouped by field, with what is free and what Premium unlocks.', 'icon': '📚', 'endpoint': 'main.reports_library', 'access': 'free'},
          {'title': 'IISER Aptitude Test (IAT) guide', 'desc': 'Pattern, dates, eligibility, the seven IISERs and five other institutes, syllabus, past papers and a mentored plan.', 'icon': '🔬', 'endpoint': 'main.iat', 'access': 'free'},
          {'title': 'BITSAT guide', 'desc': 'BITS Pilani, Goa and Hyderabad: pattern, dates, eligibility, fees, syllabus, preparation plan and the mock tests.', 'icon': '🎓', 'endpoint': 'main.bitsat', 'access': 'free'},
          {'title': 'NID past papers analysed', 'desc': 'What the NID papers asked from 2015 to 2025: format by year, topic mix, drawing themes, six free practice questions.', 'icon': '📊', 'endpoint': 'main.nid_papers', 'access': 'free'},
