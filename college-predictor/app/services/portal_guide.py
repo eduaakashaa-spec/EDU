@@ -68,6 +68,7 @@ COVERED_BLUEPRINTS = {
 
 CHANGELOG = [
     ('2026-12-04', 'Video Library: new video in Colleges, Industrial Revolutions and the 7 Waves Reshaping Engineering Jobs to 2035 (a mentor video from the Engineering Career Explorer), with a link to the Explorer.'),
+    ('2026-12-04', 'Exam schedule page: new 3D banner designed in Canva (calendar, clock, bell, target and exam papers) behind the page heading, fading into the navy header; on phones it sits faintly behind the text.'),
     ('2026-12-04', 'New page Reports Library at /reports (open to everyone; Premium Membership menu and Member Home, Free Resources): every report, predictor, guide and mock-test centre as tiles in ten fields of study, each marked Free or Premium, with search, filters, a Free-versus-Premium comparison and a membership call to action. Group pictures made in Canva.'),
     ('2026-12-04', 'Top menu: Exam Schedule and Videos Library are now their own links in the header, next to More, instead of sitting inside the More menu.'),
     ('2026-12-04', 'Homepage: Hybrid engineering courses is now listed first under Guides and planners in the New on EduAakashaA section.'),
