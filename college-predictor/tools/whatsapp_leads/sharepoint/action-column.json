@@ -1,0 +1,52 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/sp/v2/column-formatting.schema.json",
+  "elmType": "div",
+  "style": { "display": "flex", "align-items": "center", "flex-wrap": "wrap", "gap": "6px", "padding": "2px 0" },
+  "children": [
+    {
+      "elmType": "a",
+      "txtContent": "Send welcome",
+      "attributes": { "href": "[$WelcomeLink]", "target": "_blank", "title": "Opens WhatsApp with the welcome message ready. Check it and press Send." },
+      "style": {
+        "display": "=if([$Response] == 'Welcome prepared' && [$WelcomeLink] != '', 'inline-flex', 'none')",
+        "background-color": "#25D366", "color": "#ffffff", "padding": "4px 12px", "border-radius": "14px",
+        "font-weight": "600", "text-decoration": "none", "white-space": "nowrap"
+      }
+    },
+    {
+      "elmType": "a",
+      "txtContent": "Send group link",
+      "attributes": { "href": "[$GroupLink]", "target": "_blank", "title": "Opens WhatsApp with the EduAakashaA group link message. Send it once only." },
+      "style": {
+        "display": "=if([$Response] == 'Replied - not interested' && [$GroupLink] != '', 'inline-flex', 'none')",
+        "background-color": "#128C7E", "color": "#ffffff", "padding": "4px 12px", "border-radius": "14px",
+        "font-weight": "600", "text-decoration": "none", "white-space": "nowrap"
+      }
+    },
+    {
+      "elmType": "button",
+      "txtContent": "Mark sent",
+      "customRowAction": {
+        "action": "setValue",
+        "actionInput": {
+          "Response": "=if([$Response] == 'Welcome prepared', 'Welcome sent - no reply', 'Group link sent')",
+          "ResponseDate": "@now"
+        }
+      },
+      "attributes": { "title": "After pressing Send in WhatsApp: records it with today's date" },
+      "style": {
+        "display": "=if(([$Response] == 'Welcome prepared' && [$WelcomeLink] != '') || ([$Response] == 'Replied - not interested' && [$GroupLink] != ''), 'inline-flex', 'none')",
+        "background-color": "#ffffff", "color": "#1F3A5F", "border": "1px solid #1F3A5F", "padding": "3px 10px",
+        "border-radius": "14px", "cursor": "pointer", "font-weight": "600"
+      }
+    },
+    {
+      "elmType": "span",
+      "txtContent": "Number needs fixing",
+      "style": {
+        "display": "=if([$WelcomeLink] == '' && [$Response] != 'Wrong number' && [$Response] != 'Do not contact', 'inline', 'none')",
+        "color": "#A4262C", "font-weight": "600"
+      }
+    }
+  ]
+}

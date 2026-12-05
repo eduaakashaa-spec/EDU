@@ -1,0 +1,14 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/sp/v2/column-formatting.schema.json",
+  "elmType": "div",
+  "txtContent": "@currentField",
+  "style": {
+    "display": "=if(@currentField == '', 'none', 'inline-block')",
+    "padding": "3px 10px",
+    "border-radius": "12px",
+    "font-weight": "600",
+    "white-space": "nowrap",
+    "color": "=if(@currentField == 'Welcome prepared' || @currentField == 'Welcome sent - no reply' || @currentField == 'Group link sent', '#1F3A5F', '#ffffff')",
+    "background-color": "=if(@currentField == 'Welcome prepared', '#E8EEF7', if(@currentField == 'Welcome sent - no reply', '#FFF4CE', if(@currentField == 'Replied - interested', '#107C10', if(@currentField == 'Replied - not interested', '#CA5010', if(@currentField == 'Group link sent', '#DFF6DD', if(@currentField == 'Wrong number', '#A4262C', '#605E5C'))))))"
+  }
+}
