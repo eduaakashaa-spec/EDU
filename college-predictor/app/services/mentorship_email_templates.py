@@ -514,7 +514,7 @@ def build_mentorship_templates(SITE, WHATSAPP, btn):
                     '**JEE Main Session 1** — 20, 21, 22, 23, 24 and 28 January 2027, computer-based test (city slip 30 Dec, admit card 13 Jan)',
                     'JEE Main Session 2 — 2–7 April 2027 (registration 5 January–3 February); proposed in NTA\'s calendar, to be confirmed by notice',
                     '**JEE Advanced (IIT route)** — Sunday 23 May 2027, organised by IIT Delhi (registration and result dates not yet announced)',
-                    '**NID DAT Prelims** — Sunday 20 December 2026 (registration closes 30 November 2026)']),
+                    '**NID DAT Prelims** — Sunday 20 December 2026 (applications closed 1 December 2026, extended from 30 November; admit card from 10 December)']),
             ('h', '🟠 Expected — to be confirmed'),
             ('ul', ['Session 1 result — February 2027',
                     'Final NTA score and All India Rank — late April 2027',

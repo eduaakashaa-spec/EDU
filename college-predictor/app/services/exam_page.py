@@ -1,4 +1,4 @@
-"""Data behind the public /exam-schedule page (validated against official sources on 28 Nov 2026, cycle 2026-27 / admissions 2027).
+"""Data behind the public /exam-schedule page (validated against official sources on 5 Dec 2026, cycle 2026-27 / admissions 2027).
 
 Statuses — how firm the date is:
   Confirmed  announced by the conducting body (source named)
@@ -14,7 +14,7 @@ from types import SimpleNamespace
 
 from app.services import exam_calendar as xc
 
-VERIFIED = date(2026, 11, 28)
+VERIFIED = date(2026, 12, 5)
 
 # (id, name, badge, when, status, description, start, end, note)
 _E = 'Expected'
@@ -23,8 +23,8 @@ _C = 'Confirmed'
 
 CATEGORIES = [
     {'key': 'eng', 'title': 'National Engineering', 'col': 'left', 'grad': '#0E3A8A,#0A2560', 'dot': '#60a0ff', 'exams': [
-        ('jee-main-reg', 'JEE Main 2027 — Session 1 registration', 'ENGINEERING', '24 Oct – 22 Nov 2026 (closed) · corrections till 29 Nov, 11:50 pm', _C,
-         "Registration has closed: the regular window ended on 22 Nov and the late-fee window (extra ₹500) on 26 Nov; NTA did not extend either. The one-time correction window is open 27–29 Nov (till 11:50 pm on 29 Nov) at jeemain.nta.nic.in, and NTA says no correction will be entertained after that. Per NTA's 27 Nov notice you cannot change mobile number, e-mail, address, emergency contact or photograph; you can change any one of candidate, father's or mother's name; and you can change Class 10 and 12 details, state code of eligibility, exam city choices, date of birth, gender, category, sub-category/PwBD (if not verified by UDID), signature, medium and paper. Any extra fee must be paid online and no fee is refunded; once submitted, the form is frozen. Only one application per candidate is allowed (NTA's 30 Oct clarification). City slip 30 Dec; admit card 13 Jan 2027.", '2026-10-24', '2026-11-22', 'NTA public notices, 24, 28 and 30 Oct and 27 Nov 2026'),
+        ('jee-main-reg', 'JEE Main 2027 — Session 1 registration', 'ENGINEERING', '24 Oct – 22 Nov 2026 (closed) · corrections closed 29 Nov', _C,
+         "Registration has closed: the regular window ended on 22 Nov and the late-fee window (extra ₹500) on 26 Nov; NTA did not extend either. The one-time correction window ran 27–29 Nov (till 11:50 pm on 29 Nov) at jeemain.nta.nic.in and has closed; NTA said no correction would be entertained after that. Under NTA's 27 Nov notice candidates could not change mobile number, e-mail, address, emergency contact or photograph; they could change any one of candidate, father's or mother's name, and could change Class 10 and 12 details, state code of eligibility, exam city choices, date of birth, gender, category, sub-category/PwBD (if not verified by UDID), signature, medium and paper. Any extra fee had to be paid online and no fee is refunded; once submitted, the form is frozen. Only one application per candidate is allowed (NTA's 30 Oct clarification). City slip 30 Dec; admit card 13 Jan 2027.", '2026-10-24', '2026-11-22', 'NTA public notices, 24, 28 and 30 Oct and 27 Nov 2026'),
         ('jee-main-s1', 'JEE Main 2027 — Session 1', 'ENGINEERING', '20, 21, 22, 23, 24 & 28 Jan 2027', _C,
          'Computer-based test in India and 9 cities abroad. Paper 1 (B.E./B.Tech) runs in two shifts, 9 am–12 noon and 3–6 pm. Paper 2A (B.Arch) and Paper 2B (B.Planning) are 3 hours each and listed in the first shift; candidates taking both B.Arch and B.Planning get 3½ hours. Held in 13 languages. If you sit both sessions, the better total NTA score counts.', '2027-01-20', '2027-01-28', 'NTA public notice, 24 Oct 2026'),
         ('jee-main-s2', 'JEE Main 2027 — Session 2', 'ENGINEERING', '2–7 Apr 2027 (registration 5 Jan – 3 Feb)', _T,
@@ -48,7 +48,7 @@ CATEGORIES = [
         ('neet-pg', 'NEET PG 2027', 'MEDICINE PG', 'Expected mid-2027 (not announced)', _E,
          'Conducted by NBEMS for MD / MS / diploma / DNB. No 2027 date yet; recent cycles ran in the middle of the year. Check nbe.edu.in.', '2027-06-01', '2027-08-31', None),
         ('ini-cet', 'INI-CET January 2027 session', 'PG AIIMS', 'Jan 2027 session held 1 Nov 2026 (CBT); result declared 6 Nov', _T,
-         "Institute of National Importance PG test — AIIMS, JIPMER, PGIMER, NIMHANS. The January 2027 session was held on 1 Nov 2026 and the result was published on 6–7 Nov 2026 (Result Notification No. 304/2026 dated 6 Nov, as reported; AIIMS's calendar lists 7 Nov). Counselling and seat-allocation dates were still awaited on 28 Nov 2026. AIIMS's tentative 2027 calendar lists the July 2027 session for 22 May 2027, with the result on 29 May 2027. Confirm on aiimsexams.ac.in.", '2026-11-01', '2026-11-01', 'Result out; counselling awaited'),
+         "Institute of National Importance PG test — AIIMS, JIPMER, PGIMER, NIMHANS. The January 2027 session was held on 1 Nov 2026 and the result was published on 6–7 Nov 2026 (Result Notification No. 304/2026 dated 6 Nov, as reported; AIIMS's calendar lists 7 Nov). Counselling and seat-allocation dates were still awaited on 5 Dec 2026. AIIMS's tentative 2027 calendar listed the July 2027 session for 22 May 2027, with the result on 29 May 2027; its key-dates page no longer shows 2027 dates. Confirm on aiimsexams.ac.in.", '2026-11-01', '2026-11-01', 'Result out; counselling awaited'),
         ('neet-mds', 'NEET MDS 2027', 'DENTAL PG', 'Expected about May 2027 (2026: about 2 May)', _E,
          'NBE test for MDS admissions at dental colleges. NBEMS has not announced the 2027 dates.', '2027-05-01', '2027-05-31', None),
         ('fmge', 'FMGE', 'FOREIGN MED', 'Next session: Jan–Feb 2027 (date awaited; 9 Jan 2027 reported deferred)', _T,
@@ -62,7 +62,7 @@ CATEGORIES = [
         ('ailet', 'AILET 2027 (NLU Delhi)', 'LAW', 'Sunday 13 Dec 2026, 2–4 pm', _C,
          "NLU Delhi's own entrance test, separate from CLAT. Applications ran from 7 Aug 2026 and closed on 13 Nov 2026 (extended from 10 Nov by NLU Delhi's notice of 11 Nov). Admit card available since 24 Nov 2026, 11 am, from your AILET login at nationallawuniversitydelhi.in (NLU Delhi notice of 23 Nov); the notice gives 6 Dec 2026, 1:30 pm, as the last time to download, so download it early. Members: see the Law 2027 roadmap.", '2026-12-13', '2026-12-13', 'Admit card out since 24 Nov'),
         ('slat', 'SLAT 2027 (Symbiosis)', 'LAW', '19 & 26 Dec 2026 (best of two)', _C,
-         'Tests on 19 and 26 Dec 2026 per slat-test.org (best score counts). Registration and payment close on 4 Dec 2026; admit cards on 11 Dec (Test 1) and 18 Dec (Test 2); result on 12 Jan 2027. Symbiosis notes the schedule may change.', '2026-12-19', '2026-12-26', 'Official: slat-test.org'),
+         'Tests on 19 and 26 Dec 2026 per slat-test.org (best score counts). Registration and payment closed on 4 Dec 2026; admit cards on 11 Dec (Test 1) and 18 Dec (Test 2); result on 12 Jan 2027. Symbiosis notes the schedule may change.', '2026-12-19', '2026-12-26', 'Registration closed 4 Dec · admit card 11 Dec'),
         ('lsat', 'LSAT India', 'LAW', 'Discontinued (LSAC, from 2025)', _T,
          'LSAC has reportedly discontinued LSAT India from 2025 with no replacement; Indian private law schools now use CLAT, SLAT, MH CET Law or their own tests. Confirm with each college.', None, None, 'Reported discontinued'),
         ('mh-law', 'MH CET Law 2027', 'STATE LAW', '5-yr LLB: 28–29 Mar & 24 May 2027; 3-yr LLB: 4–5 May 2027 (tentative)', _T,
@@ -73,8 +73,8 @@ CATEGORIES = [
          "Per NTA's revised exam calendar (public notice of 26 Oct 2026): 2–5, 8–9, 12, 15–19, 24–25 and 29–31 Mar 2027, 17 days in all; NTA marks the dates tentative. Registration had not opened by 28 Nov 2026 and is expected Dec 2026 – Jan 2027; subject-wise dates follow in the bulletin.", '2027-03-02', '2027-03-31', 'NTA calendar · provisional'),
     ]},
     {'key': 'comm', 'title': 'Commerce / Management', 'col': 'right', 'grad': '#C47A00,#9B5E00', 'dot': '#ffd070', 'exams': [
-        ('cat', 'CAT 2026 (IIMs & MBA)', 'MBA', 'Sunday 29 Nov 2026 · 3 sessions', _C,
-         'Convened by IIM Indore. Registration has closed. Admit card available since 6 Nov 2026 (moved from 4 Nov); a CAT score is valid until 31 Dec 2027. See our CAT page for details.', '2026-11-29', '2026-11-29', 'Official: iimcat.ac.in'),
+        ('cat', 'CAT 2026 (IIMs & MBA)', 'MBA', 'Held Sunday 29 Nov 2026 · 3 sessions', _C,
+         'Convened by IIM Indore; held on 29 Nov 2026 in three sessions. Response sheets and the provisional answer key were reported released on 3 Dec, with the objection window reported for 8–10 Dec 2026 (iimcat.ac.in lists a media release on the objection window dated 2 Dec). Result date not yet announced; reports expect late Dec 2026 – early Jan 2027. A CAT score is valid until 31 Dec 2027. See our CAT page for details.', '2026-11-29', '2026-11-29', 'Answer key out (reported) · objections 8–10 Dec'),
         ('xat', 'XAT 2027 (XLRI)', 'MBA', 'Sunday 3 Jan 2027, 2–5 pm', _C,
          'Announced by XLRI (xatonline.in). Computer-based, single session. Registration until 6 Dec 2026; admit card from 20 Dec (tentative).', '2027-01-03', '2027-01-03', 'Register by 6 Dec'),
         ('snap', 'SNAP 2026 (Symbiosis)', 'MBA', '13, 19 & 26 Dec 2026 (3 tests)', _C,
@@ -82,11 +82,11 @@ CATEGORIES = [
         ('nmat', 'NMAT by GMAC 2026–27', 'MBA', '2 Nov – 20 Dec 2026 window', _T,
          'Multiple attempts within the testing window; you choose the score to send. Window and deadlines as reported: registration closed on 25 Oct 2026 (extended from 10 Oct); sources differ on the last test day (17–20 Dec). Confirm on mba.com.', '2026-11-02', '2026-12-20', 'Reported — verify'),
         ('iift', 'IIFT MBA (IB) 2027–29', 'MBA', 'Via CAT 2026 · apply by 8 Dec 2026 (extended)', _T,
-         "IIFT uses CAT 2026 scores to shortlist the 2027–29 MBA (IB) and MBA (BA) intake rather than a separate NTA test (stated on iift.ac.in). Applications opened 12 Oct 2026. The deadline was 25 Nov and has been extended: the iift.ac.in banner now reads 'Last date to apply is 8 Dec 2026' (11:59 pm, as reported), though the dates table on the same page still shows 25 Nov. The shortlist is reported for the last week of January 2027. Confirm on iift.ac.in.", '2026-11-29', '2026-11-29', 'Uses CAT 2026 score · deadline extended to 8 Dec'),
+         "IIFT uses CAT 2026 scores to shortlist the 2027–29 MBA (IB) and MBA (BA) intake rather than a separate NTA test (stated on iift.ac.in). Applications opened 12 Oct 2026. The deadline was 25 Nov and has been extended: the iift.ac.in banner now reads 'Last date to apply is 8 Dec 2026' (11:59 pm, as reported). The shortlist is reported for the last week of January 2027. Confirm on iift.ac.in.", '2026-11-29', '2026-11-29', 'Uses CAT 2026 score · deadline extended to 8 Dec'),
         ('cmat', 'CMAT 2027 (NTA)', 'MBA', 'Thursday 11 Feb 2027', _C,
          "NTA's public notice of 23 Nov 2026 sets CMAT 2027 for 11 Feb 2027 (the September exam calendar had said 7 Feb). Computer-based, 3 hours; timing to be announced. Apply on cmat.nta.nic.in from 23 Nov to 20 Dec 2026, 11:50 pm (fee by 21 Dec); with a late fee of Rs 500, 22–25 Dec; corrections 26–28 Dec. City slip 21 Jan 2027; admit card 4 Feb; result 25 Feb 2027.", '2027-02-11', '2027-02-11', 'Apply by 20 Dec · NTA notice, 23 Nov 2026'),
-        ('tissnet', 'TISS admissions 2027', 'SOCIAL SCIENCE', 'No TISSNET — CAT-based programmes: apply by 4 Dec 2026, 5 pm; others via CUET PG', _T,
-         'TISS no longer holds TISSNET. Its admissions site shows CAT-PG Programme 2027–28 admissions open (HRM and labour relations, organisation development, hospital administration and analytics) on CAT 2026 scores. The TISS admission calendar gives applications from 9 Nov to 4 Dec 2026, 5 pm (all dates marked tentative); the correction window, shortlist and interview dates are still to be announced. Other MA programmes use CUET PG. Confirm on admissions.tiss.ac.in.', None, None, 'CAT-PG 2027–28 applications open'),
+        ('tissnet', 'TISS admissions 2027', 'SOCIAL SCIENCE', 'No TISSNET — CAT-based programmes: apply by 11 Dec 2026 (extended); others via CUET PG', _T,
+         'TISS no longer holds TISSNET. Its admissions site shows CAT-PG Programme 2027–28 admissions open (HRM and labour relations, organisation development, hospital administration and analytics) on CAT 2026 scores. Applications opened on 9 Nov 2026; the TISS admissions site now says the deadline is extended to 11 Dec (from 4 Dec, 5 pm). The closing time is not shown and TISS marks its calendar dates tentative; the correction window, shortlist and interview dates are still to be announced. Other MA programmes use CUET PG. Confirm on admissions.tiss.ac.in.', None, None, 'Deadline extended to 11 Dec'),
         ('ca', 'CA exams (ICAI Jan 2027) / CS / CMA', 'PROFESSIONAL', 'ICAI Jan 2027: Foundation 3, 5, 7, 9 Jan; Inter 2–12 Jan', _C,
          'ICAI exams in January 2027 (announcement of 23 Sep 2026): Intermediate Group I on 2, 4, 6 Jan and Group II on 8, 10, 12 Jan; Foundation on 3, 5, 7, 9 Jan; exam forms closed in November. ICSI CS Executive/Professional: 21–28 Dec 2026 (no exam 25 Dec). ICMAI CMA: Inter/Final 10–17 Dec, Foundation 13 Dec 2026 (ICMAI timetable). ICAI May 2027 dates not yet announced.', '2027-01-02', '2027-01-12', 'ICAI announcement, 23 Sep 2026'),
         ('nimcet', 'NIMCET 2027 (MCA at NITs)', 'MCA', 'Expected early Jun 2027 (2026: 6 Jun)', _E,
@@ -94,7 +94,7 @@ CATEGORIES = [
     ]},
     {'key': 'sci', 'title': 'Science / Research', 'col': 'right', 'grad': '#0E7C8B,#085F6B', 'dot': '#7de8f0', 'exams': [
         ('jam', 'JAM 2027 (IIT M.Sc)', 'IIT MSC', 'Sunday 14 Feb 2027', _C,
-         'Joint Admission Test for M.Sc programmes at IITs and IISc, organised by IIT Kharagpur (jam.iitkgp.ac.in). Registration (extended) closed on 24 Oct 2026; the paid data correction window on the JOAPS portal is open now, 25 Nov – 1 Dec 2026; results 18 Mar 2027.', '2027-02-14', '2027-02-14', 'Data correction open until 1 Dec'),
+         'Joint Admission Test for M.Sc programmes at IITs and IISc, organised by IIT Kharagpur (jam.iitkgp.ac.in). Registration (extended) closed on 24 Oct 2026; the paid data correction window on the JOAPS portal ran 25 Nov – 3 Dec 2026 (extended from 1 Dec) and has closed; results 18 Mar 2027.', '2027-02-14', '2027-02-14', 'Admit card date awaited'),
         ('jest', 'JEST 2027', 'RESEARCH', 'Expected Apr 2027', _E,
          'Screening test for PhD programmes in physics and theoretical computer science at leading research institutes. Applications expected around February 2027 on jest.org.in.', '2027-04-01', '2027-04-30', None),
         ('tifr', 'TIFR GS 2027', 'RESEARCH', 'Sunday 13 Dec 2026', _C,
@@ -116,11 +116,11 @@ CATEGORIES = [
         ('ceed', 'CEED 2027 (IIT M.Des)', 'DESIGN PG', 'Sunday 17 Jan 2027, 9 am–12 noon', _C,
          'IIT Bombay (ceed.iitb.ac.in), same day as UCEED. Registration (regular fee) closed on 5 Nov 2026 after an extension; late fee 6–10 Nov, 5 pm. Admit card from 1 Jan 2027; result 3 Mar 2027.', '2027-01-17', '2027-01-17', 'Admit card 1 Jan 2027'),
         ('nid-prelims', 'NID DAT 2027 — Prelims', 'DESIGN', 'Sunday 20 Dec 2026', _C,
-         'Per the NID Admissions Handbook 2027–28: one application (until 30 Nov 2026, 11:59 pm) covers Prelims and Mains. Form edit window 1 Dec (4 pm) – 3 Dec (11:59 pm); admit card from 10 Dec, 4 pm; Prelims on Sunday 20 Dec 2026. Prelims result on 16 Mar 2027, 4 pm for B.Des and the integrated M.Des (16 Feb 2027 for the M.Des). See our NID page.', '2026-12-20', '2026-12-20', 'Apply by 30 Nov, 11:59 pm — dates per the NID handbook'),
+         'Per the NID Admissions Handbook 2027–28 one application covers Prelims and Mains. The deadline was extended from 30 Nov, 11:59 pm, to 1 Dec 2026, 2 pm (admissions.nid.edu), and applications have closed. The form edit window, 1 Dec (4 pm) – 3 Dec (11:59 pm), has also closed; admit card from 10 Dec, 4 pm; Prelims on Sunday 20 Dec 2026. Prelims result on 16 Mar 2027, 4 pm for B.Des and the integrated M.Des (16 Feb 2027 for the M.Des). See our NID page.', '2026-12-20', '2026-12-20', 'Applications closed 1 Dec, 2 pm (extended) · admit card from 10 Dec, 4 pm'),
         ('nid-mains', 'NID DAT 2027 — Mains', 'DESIGN', 'After 16 Mar 2027 (date awaited)', _E,
          'Studio Sensitivity Test plus In-Person Sensitivity Test for shortlisted candidates; dates not yet announced.', None, None, None),
         ('nift', 'NIFT 2027', 'FASHION / DESIGN', 'Sunday 10 Jan 2027 (UG & PG)', _T,
-         "NTA opened NIFT 2027 registration on 16 Oct 2026 (exams.nta.nic.in/niftee); one application covers all campuses. Per NTA's notice of 14 Nov, regular registration closed on 24 Nov; applications with a late fee (Rs 5,000, as reported) are accepted until 29 Nov; corrections 30 Nov – 2 Dec, with no further correction window. Exam on 10 Jan 2027 and admit card about 4 Jan 2027 as reported. Confirm on nift.ac.in.", '2027-01-10', '2027-01-10', 'Late fee until 29 Nov · corrections 30 Nov – 2 Dec'),
+         "NTA opened NIFT 2027 registration on 16 Oct 2026 (exams.nta.nic.in/niftee); one application covers all campuses. Per NTA's notice of 14 Nov, regular registration closed on 24 Nov; applications with a late fee (Rs 5,000, as reported) closed on 29 Nov; the one-time correction window ran 30 Nov – 2 Dec and has closed, with no further correction window. Exam on 10 Jan 2027 and admit card about 4 Jan 2027 as reported. Confirm on nift.ac.in.", '2027-01-10', '2027-01-10', 'Applications and corrections closed · admit card about 4 Jan (reported)'),
     ]},
     {'key': 'state', 'title': 'State-Level Exams', 'col': 'right', 'grad': '#B05A00,#883F00', 'dot': '#ffad60', 'exams': [
         ('tnea', 'TNEA 2027 (Tamil Nadu)', 'STATE · TN', 'Registration ~May 2027 (expected; 2026: 3 May–5 Jun)', _E,
@@ -168,8 +168,8 @@ CATEGORIES = [
 
 MILESTONES = [
     ('OCT 2026', 'JEE Main Session 1 registration opened 24 Oct (closed 22 Nov) · TIFR GS closed 25 Oct · UCEED / CEED registration closed 5 Nov (late fee to 10 Nov)'),
-    ('NOV 2026', 'INI-CET result (6 Nov) · AEEE registration opened 7 Nov · CLAT admit card (21 Nov) · JEE Main Session 1 closed 22 Nov (late fee 23–26 Nov; corrections 27–29 Nov) · CMAT registration opened 23 Nov · AILET admit card (24 Nov) · NIFT closed 24 Nov (late fee to 29 Nov) · CAT (29 Nov) · NID registration closes 30 Nov'),
-    ('DEC 2026', 'TISS CAT-based programmes close 4 Dec · CLAT (6 Dec) · IIFT applications close 8 Dec · CMAT registration closes 20 Dec · CSIR NET (19, 22, 27 Dec) · TIFR GS & AILET (13 Dec) · SNAP (13, 19, 26 Dec) · SLAT (19, 26 Dec) · NID DAT Prelims (20 Dec) · BITSAT registration expected'),
+    ('NOV 2026', 'INI-CET result (6 Nov) · AEEE registration opened 7 Nov · CLAT admit card (21 Nov) · JEE Main Session 1 closed 22 Nov (late fee 23–26 Nov; corrections 27–29 Nov) · CMAT registration opened 23 Nov · AILET admit card (24 Nov) · NIFT closed 24 Nov (late fee to 29 Nov) · CAT (29 Nov)'),
+    ('DEC 2026', 'NID applications closed 1 Dec (extended) · NIFT corrections closed 2 Dec · JAM corrections closed 3 Dec (extended) · GATE rectification closes 5 Dec · CLAT (6 Dec) · IIFT applications close 8 Dec · CAT objections (8–10 Dec, reported) · TISS CAT-based programmes close 11 Dec (extended) · CMAT registration closes 20 Dec · CSIR NET (19, 22, 27 Dec) · TIFR GS & AILET (13 Dec) · SNAP (13, 19, 26 Dec) · SLAT (19, 26 Dec) · NID DAT Prelims (20 Dec) · BITSAT registration expected'),
     ('JAN 2027', 'ICAI exams (2–12 Jan) · XAT (3 Jan) · NIFT (10 Jan) · UCEED & CEED (17 Jan) · JEE Main Session 1 (20–24 & 28 Jan)'),
     ('FEB 2027', 'GATE (6, 7, 13, 14, 20, 21 Feb) · CMAT (11 Feb) · JAM (14 Feb)'),
     ('MAR 2027', 'CUET PG (2–31 Mar, provisional) · TN +2 board exams (3–29 Mar) · NID Prelims result (16 Mar) · MH CET Law 5-yr (28–29 Mar, tentative)'),
@@ -229,7 +229,7 @@ def all_ics():
 
 
 # --------------------------------------------------------------------------- #
-# Application / deadline milestones (checked 28 Nov 2026). kind: open | close | late | admit | result | other
+# Application / deadline milestones (checked 5 Dec 2026). kind: open | close | late | admit | result | other
 # status as above. A date of None means "announced as pending". Expected dates never make an application show as "open now".
 # --------------------------------------------------------------------------- #
 KIND_LABEL = {'open': 'Applications open', 'close': 'Applications close', 'late': 'Last date with late fee', 'admit': 'Admit card',
@@ -245,27 +245,27 @@ DEADLINES = {
              ('other', '2027-03-10', _C, 'Score cards available (download until 31 Jul 2027)')],
     'clat': [('open', '2026-08-03', _C, 'Consortium press release of 22 Jul 2026'), ('close', '2026-11-07', _C, 'Extended from 31 Oct (Consortium notice of 31 Oct); closed'), ('admit', '2026-11-21', _C, 'Released 21 Nov, 10 am; download until 6 Dec, 1:30 pm (Consortium notice of 21 Nov)'), ('result', None, _E, 'Date awaited')],
     'ailet': [('open', '2026-08-07', _C, 'NLU Delhi admission notice of 7 Aug 2026'), ('close', '2026-11-13', _C, 'Extended from 10 Nov (NLU Delhi notice of 11 Nov); closed'), ('admit', '2026-11-24', _C, 'Released 24 Nov, 11 am; download until 6 Dec, 1:30 pm (NLU Delhi notice of 23 Nov)'), ('result', '2026-12-22', _E, 'Fourth week of December')],
-    'slat': [('open', '2026-08-21', _T, 'Opened in August (reported)'), ('close', '2026-12-04', _C, 'Registration and payment — slat-test.org'),
+    'slat': [('open', '2026-08-21', _T, 'Opened in August (reported)'), ('close', '2026-12-04', _C, 'Registration and payment; closed — slat-test.org'),
              ('admit', '2026-12-11', _C, 'Test 1 (Test 2: 18 Dec) — slat-test.org'), ('result', '2027-01-12', _C, 'slat-test.org')],
-    'nid-prelims': [('open', '2026-09-10', _C, 'NID Handbook 2027–28'), ('close', '2026-11-30', _C, 'Until 11:59 pm — NID admissions site and handbook'), ('other', '2026-12-03', _C, 'Form edit window 1 Dec (4 pm) – 3 Dec, 11:59 pm (NID handbook)'), ('admit', '2026-12-10', _C, 'From 4 pm (NID handbook)'), ('other', '2027-02-28', _C, 'One-time window to fix the category certificate, 16–28 Feb 2027, for B.Des / integrated M.Des (M.Des: 15–31 Jan) — NID handbook'), ('result', '2027-03-16', _C, '4 pm, B.Des / integrated M.Des; re-totalling 16–17 Mar. M.Des Prelims result is 16 Feb 2027 (NID handbooks)')],
-    'cat': [('open', '2026-08-03', _C, None), ('close', '2026-09-22', _T, 'Extended from 15 Sep — verify on iimcat.ac.in'), ('admit', '2026-11-06', _T, 'Moved from 4 Nov (IIM Indore release, reported); until the exam'),
+    'nid-prelims': [('open', '2026-09-10', _C, 'NID Handbook 2027–28'), ('close', '2026-12-01', _C, 'Extended from 30 Nov, 11:59 pm, to 1 Dec, 2 pm — admissions.nid.edu; closed'), ('other', '2026-12-03', _C, 'Form edit window 1 Dec (4 pm) – 3 Dec, 11:59 pm (admissions.nid.edu); closed'), ('admit', '2026-12-10', _C, 'From 4 pm (NID handbook)'), ('other', '2027-02-28', _C, 'One-time window to fix the category certificate, 16–28 Feb 2027, for B.Des / integrated M.Des (M.Des: 15–31 Jan) — NID handbook'), ('result', '2027-03-16', _C, '4 pm, B.Des / integrated M.Des; re-totalling 16–17 Mar. M.Des Prelims result is 16 Feb 2027 (NID handbooks)')],
+    'cat': [('open', '2026-08-03', _C, None), ('close', '2026-09-22', _T, 'Extended from 15 Sep — verify on iimcat.ac.in'), ('admit', '2026-11-06', _T, 'Moved from 4 Nov (IIM Indore release, reported); until the exam'), ('other', '2026-12-10', _T, 'Objection window on the provisional answer key, 8–10 Dec (reported); IIM Indore media release of 2 Dec'),
             ('result', None, _E, 'Date awaited — reports differ (late Dec to Jan)')],
     'gate': [('open', '2026-09-02', _C, 'GATE 2027 portal'), ('close', '2026-10-05', _C, 'Regular deadline'), ('late', '2026-10-12', _C, 'Late fee; special window 15–16 Oct'),
-             ('other', '2026-11-30', _C, 'Rectification window for scrutiny defects (no fee) closes'), ('other', '2027-01-04', _C, 'City allotment'), ('result', '2027-03-19', _C, 'gate2027.iitm.ac.in')],
-    'jee-main-s1': [('open', '2026-10-24', _C, 'NTA public notice'), ('close', '2026-11-22', _C, 'Closed; fee was also due by 22 Nov, 11:50 pm'), ('late', '2026-11-26', _C, 'Closed; late fee ₹500 extra, 23–26 Nov'), ('other', '2026-11-29', _C, 'Correction window 27–29 Nov closes at 11:50 pm (one-time)'), ('admit', '2027-01-13', _C, 'City slip 30 Dec 2026'), ('result', '2027-02-12', _E, 'About 12 Feb')],
+             ('other', '2026-12-05', _C, 'Rectification window for scrutiny defects (no fee), 14 Oct – 5 Dec 2026 — gate2027.iitm.ac.in'), ('other', '2027-01-04', _C, 'City allotment'), ('result', '2027-03-19', _C, 'gate2027.iitm.ac.in')],
+    'jee-main-s1': [('open', '2026-10-24', _C, 'NTA public notice'), ('close', '2026-11-22', _C, 'Closed; fee was also due by 22 Nov, 11:50 pm'), ('late', '2026-11-26', _C, 'Closed; late fee ₹500 extra, 23–26 Nov'), ('other', '2026-11-29', _C, 'Correction window 27–29 Nov closed at 11:50 pm (one-time)'), ('admit', '2027-01-13', _C, 'City slip 30 Dec 2026'), ('result', '2027-02-12', _E, 'About 12 Feb')],
     'jee-main-s2': [('open', '2027-01-05', _E, 'Indicative — NTA notice awaited'), ('close', '2027-02-03', _E, 'Indicative; late fee till 7 Feb'), ('admit', '2027-03-25', _E, 'Indicative; city slip 12 Mar')],
     'cuet-ug': [('open', '2027-01-15', _E, 'Notification expected ~January')],
     'aeee': [('open', '2026-11-07', _C, 'aeee.amrita.edu')],
-    'bitsat': [('open', '2026-12-01', _E, 'December expected (no official 2027 notice yet)')],
+    'bitsat': [('open', None, _E, 'Expected December 2026; no BITS Pilani notice as of 5 Dec 2026')],
     'srmjeee': [('open', '2026-10-30', _T, 'Reported; some sources say 4 Nov'), ('close', '2027-04-02', _T, 'Phase 1, per SRM portal'), ('close', '2027-06-04', _T, 'Phase 2, per SRM portal')],
-    'nift': [('open', '2026-10-16', _C, 'NTA notice, 16 Oct'), ('close', '2026-11-24', _C, 'Extended from 16 Nov — NTA notice of 14 Nov'), ('late', '2026-11-29', _C, 'Late fee 25–29 Nov — NTA notice of 14 Nov'), ('other', '2026-12-02', _C, 'Correction window 30 Nov – 2 Dec; no further correction after this — NTA notice of 14 Nov'), ('admit', '2027-01-04', _T, 'Reported')],
+    'nift': [('open', '2026-10-16', _C, 'NTA notice, 16 Oct'), ('close', '2026-11-24', _C, 'Extended from 16 Nov — NTA notice of 14 Nov'), ('late', '2026-11-29', _C, 'Late fee 25–29 Nov — NTA notice of 14 Nov'), ('other', '2026-12-02', _C, 'Correction window 30 Nov – 2 Dec; closed, no further correction — NTA notices of 14 and 30 Nov'), ('admit', '2027-01-04', _T, 'Reported')],
     'xat': [('close', '2026-12-06', _C, 'xatonline.in'), ('admit', '2026-12-20', _T, 'Tentative per XLRI')],
     'snap': [('close', '2026-11-25', _C, 'snaptest.org'), ('admit', '2026-12-07', _C, 'SNAP 01 (SNAP 02: 11 Dec; SNAP 03: 18 Dec) — snaptest.org'), ('result', '2027-01-12', _C, 'snaptest.org')],
     'nmat': [('other', '2026-11-02', _T, 'Testing window opens (reported)')],
-    'iift': [('open', '2026-10-12', _C, 'iift.ac.in announcement, 12 Oct'), ('close', '2026-12-08', _T, "Extended from 25 Nov — iift.ac.in banner; until 11:59 pm (reported). The page's dates table still shows 25 Nov — confirm on iift.ac.in")],
-    'tissnet': [('open', '2026-11-09', _T, 'CAT-PG programmes — TISS admission calendar (dates marked tentative)'), ('close', '2026-12-04', _T, 'Until 5 pm — TISS admission calendar (marked tentative); no extension shown')],
-    'ini-cet': [('admit', '2026-10-26', _T, 'AIIMS tentative calendar'), ('result', '2026-11-06', _T, 'Result notification 304/2026 (reported); AIIMS calendar lists 7 Nov; counselling dates still awaited on 28 Nov')],
-    'jam': [('close', '2026-10-24', _C, 'Extended deadline — jam.iitkgp.ac.in'), ('other', '2026-12-01', _C, 'Paid data correction on the JOAPS portal, 25 Nov – 1 Dec 2026 — live now per jam.iitkgp.ac.in (update of 25 Nov)'), ('admit', '2027-01-05', _T, 'Reported; official site gives no admit card date yet'), ('result', '2027-03-18', _C, None)],
+    'iift': [('open', '2026-10-12', _C, 'iift.ac.in announcement, 12 Oct'), ('close', '2026-12-08', _C, 'Extended from 25 Nov — iift.ac.in banner; until 11:59 pm (reported)')],
+    'tissnet': [('open', '2026-11-09', _T, 'CAT-PG programmes — TISS admission calendar (dates marked tentative)'), ('close', '2026-12-11', _T, 'Extended from 4 Dec, 5 pm — admissions.tiss.ac.in headline; closing time not shown')],
+    'ini-cet': [('admit', '2026-10-26', _T, 'AIIMS tentative calendar'), ('result', '2026-11-06', _T, 'Result notification 304/2026 (reported); AIIMS calendar lists 7 Nov; counselling dates still awaited on 5 Dec')],
+    'jam': [('close', '2026-10-24', _C, 'Extended deadline — jam.iitkgp.ac.in'), ('other', '2026-12-03', _C, 'Paid data correction on the JOAPS portal, 25 Nov – 3 Dec 2026 (extended from 1 Dec — jam.iitkgp.ac.in notice of 2 Dec); closed'), ('admit', '2027-01-05', _T, 'Reported; official site gives no admit card date yet'), ('result', '2027-03-18', _C, None)],
     'tifr': [('close', '2026-10-25', _C, 'Until 11 pm — TIFR advertisement'), ('admit', None, _C, 'Now available for download — tifr.res.in/academics (seen 28 Nov; release date not stated)')],
     'viteee': [('open', '2026-10-20', _C, 'viteee.vit.ac.in'), ('close', '2027-03-31', _T, 'Tentative per VIT'),
                ('admit', '2027-04-25', _T, '25–30 Apr, tentative per VIT')],

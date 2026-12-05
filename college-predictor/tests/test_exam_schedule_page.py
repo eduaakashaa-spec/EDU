@@ -99,7 +99,7 @@ for eid, ms in exam_page.DEADLINES.items():
 # the facts the user asked for
 u = {k: d for k, d, _s2, _n in exam_page.DEADLINES['uceed'] if d}
 assert u['open'] == '2026-10-01' and u['close'] == '2026-11-05' and u['late'] == '2026-11-10' and u['result'] == '2027-03-06'
-assert {k: d for k, d, _s2, _n in exam_page.DEADLINES['nid-prelims']}['close'] == '2026-11-30'
+assert {k: d for k, d, _s2, _n in exam_page.DEADLINES['nid-prelims']}['close'] == '2026-12-01'   # extended from 30 Nov (admissions.nid.edu)
 assert {k: d for k, d, _s2, _n in exam_page.DEADLINES['slat']}['close'] == '2026-12-04'
 assert 'data-a="open"' in t and 'Late-fee window' in t and 'Applications:' in t and 'xs-next' in t and 'xs-deadlines' in t
 assert all('ms' in r for r in rows) and any(r['ms'] for r in rows)
