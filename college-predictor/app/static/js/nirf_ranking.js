@@ -124,7 +124,7 @@ function redrawQuadrant(){
       const yPx=yS.getPixelForValue(yMed);
       ctx.save();
       ctx.setLineDash([7,5]);
-      ctx.strokeStyle='rgba(255,255,255,0.14)';
+      ctx.strokeStyle='rgba(20,33,61,0.28)';
       ctx.lineWidth=1.5;
       ctx.beginPath();ctx.moveTo(xPx,yS.top);ctx.lineTo(xPx,yS.bottom);ctx.stroke();
       ctx.beginPath();ctx.moveTo(xS.left,yPx);ctx.lineTo(xS.right,yPx);ctx.stroke();
@@ -132,7 +132,7 @@ function redrawQuadrant(){
       // Quadrant watermark labels
       const lw=(xS.right-xS.left)/2, lh=(yS.bottom-yS.top)/2;
       ctx.font='bold 13px Arial';
-      ctx.fillStyle='rgba(255,255,255,0.07)';
+      ctx.fillStyle='rgba(14,58,138,0.10)';
       ctx.textAlign='center';
       ctx.fillText('ELITE'        , xPx+lw*0.55, yS.top+26);
       ctx.fillText('EFFICIENT'    , xPx-lw*0.55, yS.top+26);
@@ -159,10 +159,10 @@ function redrawQuadrant(){
           const rad=el.options.radius||8;
           ctx.save();
           ctx.font='bold 9.5px Arial';
-          ctx.fillStyle='rgba(255,255,255,0.88)';
+          ctx.fillStyle='#14213D';
           ctx.textAlign='center';
           ctx.textBaseline='top';
-          ctx.shadowColor='rgba(0,0,0,0.9)';
+          ctx.shadowColor='rgba(255,255,255,0.95)';
           ctx.shadowBlur=5;
           ctx.fillText(short,el.x,el.y+rad+4);
           ctx.restore();
@@ -184,11 +184,11 @@ function redrawQuadrant(){
       plugins:{
         legend:{
           position:'bottom',
-          labels:{color:'rgba(232,237,248,0.65)',font:{size:11,family:'Arial'},boxWidth:12,padding:18}
+          labels:{color:'rgba(20,33,61,0.72)',font:{size:11,family:"'Plus Jakarta Sans',Arial,sans-serif"},boxWidth:12,padding:18}
         },
         tooltip:{
-          backgroundColor:'rgba(10,13,22,0.97)',
-          titleColor:'#FF6B00',bodyColor:'rgba(232,237,248,0.85)',
+          backgroundColor:'rgba(14,27,61,0.96)',
+          titleColor:'#FFB98A',bodyColor:'rgba(255,255,255,0.9)',
           borderColor:'rgba(255,107,0,0.45)',borderWidth:1,padding:14,
           callbacks:{
             title:items=>items[0]?.raw?._st||'',
@@ -209,14 +209,14 @@ function redrawQuadrant(){
       scales:{
         x:{
           title:{display:true,text:getAxisLabel(xKey),color:'rgba(255,107,0,0.75)',font:{size:12,weight:'bold',family:'Arial'},padding:{top:8}},
-          ticks:{color:'rgba(232,237,248,0.5)',font:{size:10,family:'Arial'}},
-          grid:{color:'rgba(255,255,255,0.04)'},
+          ticks:{color:'rgba(20,33,61,0.72)',font:{size:10,family:"'Plus Jakarta Sans',Arial,sans-serif"}},
+          grid:{color:'rgba(20,33,61,0.07)'},
           border:{color:'rgba(255,107,0,0.2)'}
         },
         y:{
           title:{display:true,text:getAxisLabel(yKey),color:'rgba(255,107,0,0.75)',font:{size:12,weight:'bold',family:'Arial'},padding:{bottom:8}},
-          ticks:{color:'rgba(232,237,248,0.5)',font:{size:10,family:'Arial'}},
-          grid:{color:'rgba(255,255,255,0.04)'},
+          ticks:{color:'rgba(20,33,61,0.72)',font:{size:10,family:"'Plus Jakarta Sans',Arial,sans-serif"}},
+          grid:{color:'rgba(20,33,61,0.07)'},
           border:{color:'rgba(255,107,0,0.2)'}
         }
       },
@@ -354,11 +354,11 @@ function runCompare(){
     <table style="width:100%;border-collapse:collapse">
       <thead><tr>
         <th style="padding:10px 14px;background:rgba(255,107,0,0.08);color:var(--orange);font-size:0.78rem;text-transform:uppercase;text-align:left">Parameter</th>
-        ${cols.map(c=>`<th style="padding:10px 14px;background:rgba(255,107,0,0.08);color:#fff;font-size:0.82rem;text-align:center">${c.name.substring(0,35)}${c.name.length>35?'&hellip;':''}</th>`).join('')}
+        ${cols.map(c=>`<th style="padding:10px 14px;background:#E8EEFB;color:#0E3A8A;font-size:0.82rem;text-align:center">${c.name.substring(0,35)}${c.name.length>35?'&hellip;':''}</th>`).join('')}
       </tr></thead>
       <tbody>${rows.map(([lbl,fn])=>`<tr>
-        <td style="padding:9px 14px;color:var(--muted);font-size:0.82rem;border-bottom:1px solid rgba(255,255,255,0.04)">${lbl}</td>
-        ${cols.map(c=>`<td style="padding:9px 14px;text-align:center;border-bottom:1px solid rgba(255,255,255,0.04)">${fn(c)}</td>`).join('')}
+        <td style="padding:9px 14px;color:var(--muted);font-size:0.82rem;border-bottom:1px solid #E8E1D0">${lbl}</td>
+        ${cols.map(c=>`<td style="padding:9px 14px;text-align:center;border-bottom:1px solid #E8E1D0">${fn(c)}</td>`).join('')}
       </tr>`).join('')}</tbody>
     </table></div>`;
 }
@@ -407,19 +407,19 @@ function dc(id){if(CI[id]){CI[id].destroy();delete CI[id];}}
 const COLS=['#FF6B00','#FF8C38','#FBBF24','#22D3A0','#2563EB','#A78BFA','#F43F5E','#06B6D4','#10B981','#EC4899','#1A4FAA','#F59E0B'];
 const CD={
   plugins:{
-    legend:{labels:{color:'rgba(232,237,248,0.55)',font:{size:11,family:'Arial'},boxWidth:12}},
-    tooltip:{backgroundColor:'rgba(10,13,22,0.97)',titleColor:'#FF6B00',bodyColor:'rgba(232,237,248,0.8)',borderColor:'rgba(255,107,0,0.35)',borderWidth:1,padding:10}
+    legend:{labels:{color:'rgba(20,33,61,0.72)',font:{size:11,family:"'Plus Jakarta Sans',Arial,sans-serif"},boxWidth:12}},
+    tooltip:{backgroundColor:'rgba(14,27,61,0.96)',titleColor:'#FFB98A',bodyColor:'rgba(255,255,255,0.9)',borderColor:'rgba(255,107,0,0.35)',borderWidth:1,padding:10}
   },
   scales:{
-    x:{ticks:{color:'rgba(232,237,248,0.5)',font:{size:10,family:'Arial'}},grid:{color:'rgba(255,255,255,0.04)'},border:{color:'rgba(255,107,0,0.15)'}},
-    y:{ticks:{color:'rgba(232,237,248,0.5)',font:{size:10,family:'Arial'}},grid:{color:'rgba(255,255,255,0.04)'},border:{color:'rgba(255,107,0,0.15)'}},
+    x:{ticks:{color:'rgba(20,33,61,0.72)',font:{size:10,family:"'Plus Jakarta Sans',Arial,sans-serif"}},grid:{color:'rgba(20,33,61,0.07)'},border:{color:'rgba(20,33,61,0.15)'}},
+    y:{ticks:{color:'rgba(20,33,61,0.72)',font:{size:10,family:"'Plus Jakarta Sans',Arial,sans-serif"}},grid:{color:'rgba(20,33,61,0.07)'},border:{color:'rgba(20,33,61,0.15)'}},
   },
   animation:{duration:400}
 };
 
 function drawAnalytics(){
   if(typeof Chart==='undefined') return;
-  Chart.defaults.font.family='Arial';
+  Chart.defaults.font.family="'Plus Jakarta Sans',Arial,sans-serif";Chart.defaults.color='#5B6785';
 
   dc('top20Bar');
   const t20=DATA.filter(r=>r.rank&&r.rank<=20).sort((a,b)=>a.rank-b.rank);
@@ -463,8 +463,8 @@ function drawAnalytics(){
     options:{...CD,responsive:true,maintainAspectRatio:false,
       plugins:{...CD.plugins,legend:{display:false}},
       scales:{
-        x:{...CD.scales.x,title:{display:true,text:'Score Range',color:'rgba(255,255,255,0.4)',font:{size:10}}},
-        y:{...CD.scales.y,title:{display:true,text:'Colleges',color:'rgba(255,255,255,0.4)',font:{size:10}}}
+        x:{...CD.scales.x,title:{display:true,text:'Score Range',color:'rgba(20,33,61,0.55)',font:{size:10}}},
+        y:{...CD.scales.y,title:{display:true,text:'Colleges',color:'rgba(20,33,61,0.55)',font:{size:10}}}
       }
     }
   });
@@ -478,7 +478,7 @@ function drawAnalytics(){
     data:{labels:top12.map(s=>s[0]),datasets:[{label:'In Rank 1\u2013100',data:top12.map(s=>s[1]),backgroundColor:COLS,borderColor:'rgba(255,255,255,0.1)',borderWidth:1,borderRadius:4}]},
     options:{...CD,indexAxis:'y',responsive:true,maintainAspectRatio:false,
       plugins:{...CD.plugins,legend:{display:false}},
-      scales:{x:{...CD.scales.x},y:{...CD.scales.y,ticks:{...CD.scales.y.ticks,font:{size:10,family:'Arial'}}}}
+      scales:{x:{...CD.scales.x},y:{...CD.scales.y,ticks:{...CD.scales.y.ticks,font:{size:10,family:"'Plus Jakarta Sans',Arial,sans-serif"}}}}
     }
   });
 
@@ -503,10 +503,10 @@ function drawAnalytics(){
   const tkeys=Object.keys(tc).sort((a,b)=>tc[b]-tc[a]);
   CI['typeDoughnut']=new Chart(document.getElementById('typeDoughnut'),{
     type:'doughnut',
-    data:{labels:tkeys,datasets:[{data:tkeys.map(k=>tc[k]),backgroundColor:COLS,borderColor:'#131825',borderWidth:2}]},
+    data:{labels:tkeys,datasets:[{data:tkeys.map(k=>tc[k]),backgroundColor:COLS,borderColor:'#ffffff',borderWidth:2}]},
     options:{responsive:true,maintainAspectRatio:false,
-      plugins:{legend:{labels:{color:'rgba(232,237,248,0.6)',font:{size:11,family:'Arial'},boxWidth:12}},
-        tooltip:{backgroundColor:'rgba(10,13,22,0.97)',titleColor:'#FF6B00',bodyColor:'rgba(232,237,248,0.8)',borderColor:'rgba(255,107,0,0.35)',borderWidth:1,padding:10,
+      plugins:{legend:{labels:{color:'rgba(20,33,61,0.72)',font:{size:11,family:"'Plus Jakarta Sans',Arial,sans-serif"},boxWidth:12}},
+        tooltip:{backgroundColor:'rgba(14,27,61,0.96)',titleColor:'#FFB98A',bodyColor:'rgba(255,255,255,0.9)',borderColor:'rgba(255,107,0,0.35)',borderWidth:1,padding:10,
           callbacks:{label:ctx=>` ${ctx.label}: ${ctx.parsed} colleges`}}
       },animation:{duration:400}
     }
@@ -515,7 +515,7 @@ function drawAnalytics(){
 
 function drawOverview(){
   if(typeof Chart==='undefined') return;
-  Chart.defaults.font.family='Arial';
+  Chart.defaults.font.family="'Plus Jakarta Sans',Arial,sans-serif";Chart.defaults.color='#5B6785';
   const sc={};DATA.forEach(r=>sc[r.state]=(sc[r.state]||0)+1);
   const top12=Object.entries(sc).sort((a,b)=>b[1]-a[1]).slice(0,12);
   dc('stateChart');
@@ -530,10 +530,10 @@ function drawOverview(){
   const tkeys=Object.keys(tc).sort((a,b)=>tc[b]-tc[a]);
   dc('typeChart');
   CI['typeChart']=new Chart(document.getElementById('typeChart'),{
-    type:'doughnut',data:{labels:tkeys,datasets:[{data:tkeys.map(k=>tc[k]),backgroundColor:COLS,borderColor:'#131825',borderWidth:2}]},
+    type:'doughnut',data:{labels:tkeys,datasets:[{data:tkeys.map(k=>tc[k]),backgroundColor:COLS,borderColor:'#ffffff',borderWidth:2}]},
     options:{responsive:true,maintainAspectRatio:false,
-      plugins:{legend:{labels:{color:'rgba(232,237,248,0.55)',font:{size:10,family:'Arial'},boxWidth:10}},
-        tooltip:{backgroundColor:'rgba(10,13,22,0.97)',titleColor:'#FF6B00',bodyColor:'rgba(232,237,248,0.8)',borderColor:'rgba(255,107,0,0.35)',borderWidth:1}
+      plugins:{legend:{labels:{color:'rgba(20,33,61,0.72)',font:{size:10,family:"'Plus Jakarta Sans',Arial,sans-serif"},boxWidth:10}},
+        tooltip:{backgroundColor:'rgba(14,27,61,0.96)',titleColor:'#FFB98A',bodyColor:'rgba(255,255,255,0.9)',borderColor:'rgba(255,107,0,0.35)',borderWidth:1}
       },animation:{duration:400}
     }
   });
