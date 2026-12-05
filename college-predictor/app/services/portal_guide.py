@@ -13,7 +13,7 @@ added / updated (ISO dates; "New" shows for 30 days after `added`).
 """
 from datetime import date
 
-UPDATED = '2026-12-04'
+UPDATED = '2026-12-05'
 NEW_DAYS = 30
 
 ROLE_LABEL = {'student': 'Students & members', 'parent': 'Parents', 'mentor': 'Mentors', 'admin': 'Admins'}
@@ -67,6 +67,7 @@ COVERED_BLUEPRINTS = {
 }
 
 CHANGELOG = [
+    ('2026-12-05', 'Engineering Career Explorer: the section menu at the top now has arrow buttons at each end and scrolls with the mouse wheel, so every section from Start onwards can be reached with a mouse; the open section is centred. A 3D banner designed in Canva (a compass with engineering icons and career steps) sits on the right of the header box.'),
     ('2026-12-04', 'Video Library: new video in Colleges, Industrial Revolutions and the 7 Waves Reshaping Engineering Jobs to 2035 (a mentor video from the Engineering Career Explorer), with a link to the Explorer.'),
     ('2026-12-04', 'Exam schedule page: new 3D banner designed in Canva (calendar, clock, bell, target and exam papers) behind the page heading, fading into the navy header; on phones it sits faintly behind the text.'),
     ('2026-12-04', 'New page Reports Library at /reports (open to everyone; Premium Membership menu and Member Home, Free Resources): every report, predictor, guide and mock-test centre as tiles in ten fields of study, each marked Free or Premium, with search, filters, a Free-versus-Premium comparison and a membership call to action. Group pictures made in Canva.'),

@@ -18,6 +18,13 @@ a{color:var(--navy)}
 .brand b{color:var(--or)}
 .tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;flex:1;padding:2px;-webkit-overflow-scrolling:touch}
 .tabs::-webkit-scrollbar{display:none}
+.tabwrap{flex:1;min-width:0;display:flex;align-items:center;gap:4px}
+.tarr{flex:none;display:none;place-items:center;width:30px;height:30px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--navy);font:700 17px/1 system-ui,sans-serif;cursor:pointer;box-shadow:0 2px 6px rgba(14,27,61,.08)}
+.tarr:hover{background:var(--navy);color:#fff}.tarr[disabled]{opacity:.28;cursor:default;background:#fff;color:var(--navy)}
+.tabwrap.ovf .tarr{display:grid}
+.tabwrap.ovf .tabs{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 18px,#000 calc(100% - 18px),transparent);mask-image:linear-gradient(90deg,transparent 0,#000 18px,#000 calc(100% - 18px),transparent)}
+.tabwrap.ovf.at-start .tabs{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 18px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 18px),transparent)}
+.tabwrap.ovf.at-end .tabs{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 18px);mask-image:linear-gradient(90deg,transparent 0,#000 18px)}
 .tab{flex:0 0 auto;padding:7px 12px;border-radius:99px;font-weight:600;font-size:13px;color:var(--mut);border:1px solid transparent;white-space:nowrap}
 .tab:hover{background:var(--navy3);color:var(--navy)}
 .tab.on{background:var(--navy);color:#fff}
@@ -31,6 +38,11 @@ main{max-width:1180px;margin:0 auto;padding:20px 14px 90px}
 /* hero */
 .hero{background:linear-gradient(135deg,var(--navy) 0%,#1650c0 60%,#2a6be0 100%);color:#fff;border-radius:24px;padding:34px 26px;position:relative;overflow:hidden}
 .hero:after{content:"";position:absolute;right:-60px;top:-60px;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,rgba(255,107,10,.55),transparent 65%)}
+/* Canva 3D banner on the right of the hero, faded into the blue; faint behind the text on phones */
+.hero:before{content:"";position:absolute;top:0;right:0;bottom:0;aspect-ratio:2/1;background:url(/static/img/career_explorer/banner.jpg) right center/cover no-repeat;-webkit-mask-image:linear-gradient(90deg,transparent 0,transparent 14%,#000 58%);mask-image:linear-gradient(90deg,transparent 0,transparent 14%,#000 58%);pointer-events:none}
+.hero h1,.hero p{text-shadow:0 2px 14px rgba(10,30,90,.55)}
+.hero>*{position:relative;z-index:1}
+@media(max-width:900px){.hero:before{left:0;aspect-ratio:auto;opacity:.18;-webkit-mask-image:none;mask-image:none;background-position:center}}
 .eyebrow{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--or);font-weight:600}
 .hero .eyebrow{color:#ffb98a}
 .hero h1{font-size:clamp(28px,5.4vw,46px);margin:8px 0 12px;max-width:760px;position:relative;z-index:1}
@@ -156,7 +168,7 @@ svg text{font-family:'Plus Jakarta Sans',sans-serif}
 @media(max-width:640px){.hero{padding:26px 18px;border-radius:18px}.fit .nm{width:104px;flex-basis:104px;font-size:12px}.brand{font-size:16px}.res b{font-size:15px}}
 </style></head>
 <body>
-<header class="top"><div class="top-in"><div class="brand">Edu<b>Aakashaa</b></div><nav class="tabs" id="tabs" aria-label="Sections"></nav></div><div class="prog"><i id="pg"></i></div></header>
+<header class="top"><div class="top-in"><div class="brand">Edu<b>Aakashaa</b></div><div class="tabwrap" id="tabwrap"><button type="button" class="tarr" id="tabL" aria-label="Previous sections">&#8249;</button><nav class="tabs" id="tabs" aria-label="Sections"></nav><button type="button" class="tarr" id="tabR" aria-label="More sections">&#8250;</button></div></div><div class="prog"><i id="pg"></i></div></header>
 <main>
 <section class="view" id="v-start"></section><section class="view" id="v-branches"></section><section class="view" id="v-careers"></section><section class="view" id="v-roi"></section><section class="view" id="v-ai"></section><section class="view" id="v-insights"></section><section class="view" id="v-waves"></section><section class="view" id="v-skills"></section><section class="view" id="v-world"></section><section class="view" id="v-paths"></section><section class="view" id="v-projects"></section><section class="view" id="v-quiz"></section><section class="view" id="v-ask"></section>
 </main>
@@ -767,7 +779,10 @@ function render(){
  VIEWS.forEach(v=>$('#v-'+v[0]).classList.toggle('on',v[0]===S.view));
  const el=$('#v-'+S.view);el.innerHTML=V[S.view]()+FOOT;
  $('#pg').style.width=((VIEWS.findIndex(v=>v[0]===S.view)+1)/VIEWS.length*100)+'%';
- const on=$('.tab.on');if(on){const t=$('#tabs');t.scrollTo({left:on.offsetLeft-70,behavior:'smooth'})}}
+ const on=$('.tab.on');if(on){const t=$('#tabs'),a=on.getBoundingClientRect(),b=t.getBoundingClientRect();t.scrollTo({left:t.scrollLeft+a.left-b.left-(t.clientWidth-on.offsetWidth)/2,behavior:'smooth'})}tabArrows()}
+/* section menu: arrows, mouse wheel and edge state, so every section can be reached with a mouse too */
+function tabArrows(){const t=$('#tabs'),w=$('#tabwrap');if(!t||!w)return;const ovf=t.scrollWidth>t.clientWidth+2;w.classList.toggle('ovf',ovf);const st=t.scrollLeft<=2,en=t.scrollLeft+t.clientWidth>=t.scrollWidth-2;w.classList.toggle('at-start',st);w.classList.toggle('at-end',en);$('#tabL').disabled=st;$('#tabR').disabled=en}
+(function(){const t=$('#tabs');const step=d=>t.scrollBy({left:d*Math.max(160,t.clientWidth*.7),behavior:'smooth'});$('#tabL').addEventListener('click',()=>step(-1));$('#tabR').addEventListener('click',()=>step(1));t.addEventListener('wheel',e=>{if(t.scrollWidth<=t.clientWidth||Math.abs(e.deltaX)>Math.abs(e.deltaY))return;t.scrollLeft+=e.deltaY;e.preventDefault()},{passive:false});t.addEventListener('scroll',tabArrows,{passive:true});addEventListener('resize',tabArrows)})();
 function setHash(){try{const h=S.view+(S.view==='branches'&&S.br?'-'+S.br:'');if(location.hash.slice(1)!==h)history.replaceState(null,'','#'+h)}catch(e){}}
 function go(v,id,keep){S.view=v;if(v==='branches'){S.br=id||null;S.bt='learn'}render();setHash();if(!keep)window.scrollTo({top:0})}
 const keepScroll=fn=>{const y=window.scrollY;fn();render();window.scrollTo({top:y})};
