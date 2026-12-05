@@ -103,6 +103,7 @@ R = [
     ('class11_12', 'Class 12 PCM Analytics', 'Your marks against 11 entrance routes, a chapter priority map and a study plan.', '📈', 'pcm12.hub'),
     ('class11_12', 'Class 12 PCB Analytics', 'NEET and state medical routes, Biology thumb rules and a study plan.', '🧬', 'pcb12.hub'),
     ('class11_12', 'TN Board 12 vs JEE & NEET', 'TN Class 11 and 12 chapters mapped to JEE Main and NEET, with the gaps.', '📘', 'main.tn_board_analytics'),
+    ('class11_12', 'Organic Chemistry Studio', 'Board and JEE organic chemistry: thumb rules, memory hooks, seven simulations, mechanism labs and reaction maps.', '⚗️', 'main.organic_studio'),
     ('class11_12', 'Entrance Exam Equivalency', 'How boards and entrance exams line up, chapter by chapter.', '🔗', 'equivalency.hub'),
     ('class11_12', 'Board Score Playbook', 'How to lift board marks where they count for admissions.', '🎯', 'pcm12.board_playbook'),
     ('class11_12', 'Thumb Rules Handbook', 'Quick rules of thumb for Physics, Chemistry and Maths.', '👍', 'pcm12.thumb_rules'),
@@ -173,7 +174,7 @@ _PREMIUM = {
     'main.stream_selection', 'planner.home', 'planner.self_assessment', 'main.dasa_2026_analytics',
     'main.dasa_prediction_report', 'main.gulf_caet_guide', 'main.europe_atlas', 'main.asia_atlas', 'main.anz_atlas',
     'main.tnea_expert', 'main.uceed_2027_roadmap', 'pulse.mock_home', 'nid_mock.home', 'nift_mock.home', 'iat.home',
-    'sat_mock.home', 'main.barch_mentorship',
+    'sat_mock.home', 'main.barch_mentorship', 'main.organic_studio',
 }
 _ACCOUNT = set()
 

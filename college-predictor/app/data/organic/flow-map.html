@@ -1,0 +1,1035 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Organic Chemistry Reaction Flow Map</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..900;1,9..144,500&family=Plus+Jakarta+Sans:wght@300..800&family=JetBrains+Mono:wght@400..600&display=swap" rel="stylesheet">
+<style>
+/* EduAakashaa design system. Layout idea: left-aligned editorial lab pages, a navy workhorse with a single orange accent pop. */
+:root{
+  --navy:#0E3A8A; --navy-deep:#0A2560; --navy-ink:#071A44;
+  --orange:#FF6B0A; --orange-soft:#FF8A3D;
+  --cream:#FBF7EE; --cream-2:#F5EFDF; --paper:#FFFDF7;
+  --ink:#0E1B3D; --muted:#5A6278; --hairline:#E8DFC8;
+  --green:#1F8B5C; --red:#C23A3A; --amber:#E89A1C;
+  --shadow-1:0 1px 2px rgba(14,27,61,.05),0 4px 12px rgba(14,27,61,.04);
+  --shadow-2:0 10px 30px rgba(14,27,61,.10),0 2px 6px rgba(14,27,61,.06);
+  --radius:18px; --radius-sm:10px; --max:1240px;
+  --f-head:'Fraunces',Georgia,'Times New Roman',serif;
+  --f-body:'Plus Jakarta Sans','Segoe UI',Helvetica,Arial,sans-serif;
+  --f-mono:'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;
+  color-scheme:light;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:var(--f-body);background:var(--cream);color:var(--ink);line-height:1.6;font-size:16px;overflow-x:hidden;min-height:100%}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background-image:radial-gradient(rgba(14,27,61,.09) 1px,transparent 1.3px);background-size:3px 3px;opacity:.35;mix-blend-mode:multiply}
+header,main,footer,.subnav{position:relative;z-index:1}
+h1,h2,h3,h4{font-family:var(--f-head);color:var(--navy-ink);line-height:1.12;letter-spacing:-.025em;text-wrap:balance}
+h1{font-size:clamp(40px,7vw,96px);font-weight:700;letter-spacing:-.035em}
+h2{font-size:clamp(32px,4.5vw,60px);font-weight:600}
+h3{font-size:clamp(22px,2.6vw,30px);font-weight:600}
+h4{font-size:19px;font-weight:600;letter-spacing:-.015em}
+em{font-family:var(--f-head);font-style:italic;font-weight:500;color:var(--orange)}
+a{color:var(--navy)}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+button:focus-visible,a:focus-visible,summary:focus-visible,select:focus-visible,input:focus-visible{outline:none;box-shadow:0 0 0 4px rgba(14,58,138,.18);border-color:var(--navy)}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 28px}
+.mono{font-family:var(--f-mono);text-transform:uppercase;letter-spacing:.2em;font-size:12px}
+.muted{color:var(--muted)}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-family:var(--f-mono);font-size:12px;text-transform:uppercase;letter-spacing:.2em;color:var(--navy);background:var(--paper);border:1px solid var(--hairline);border-radius:999px;padding:7px 14px;margin-bottom:18px}
+.eyebrow::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--orange);box-shadow:0 0 0 3px rgba(255,107,10,.15);flex:none}
+.sub{font-size:18px;color:var(--muted);max-width:680px;margin-top:14px}
+.head{max-width:780px;margin-bottom:34px}
+.highlight{position:relative;display:inline-block;z-index:0}
+.highlight::after{content:"";position:absolute;left:-4px;right:-4px;bottom:.06em;height:14px;background:var(--orange);opacity:.22;transform:skew(-6deg);z-index:-1}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:60;background:rgba(251,247,238,.85);backdrop-filter:saturate(150%) blur(12px);-webkit-backdrop-filter:saturate(150%) blur(12px);border-bottom:1px solid var(--hairline)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;gap:18px;height:68px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--navy-ink)}
+.logo{position:relative;width:42px;height:42px;flex:none;display:block}
+.logo img,.logo svg{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.logo.has-img svg{display:none}
+.brand-t{display:flex;flex-direction:column;line-height:1.1}
+.brand-t b{font-family:var(--f-head);font-size:21px;font-weight:700;letter-spacing:-.02em}
+.brand-t b i{font-style:normal;color:var(--orange)}
+.brand-t small{font-family:var(--f-mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-top:3px}
+.links{display:flex;align-items:center;gap:4px}
+.links a{font-size:14px;font-weight:600;color:var(--ink);text-decoration:none;padding:9px 14px;border-radius:999px;transition:background .2s,color .2s}
+.links a:hover{background:var(--cream-2)}
+.links a.on{background:var(--navy);color:#fff}
+.burger{display:none;width:44px;height:44px;border-radius:12px;border:1px solid var(--hairline);background:var(--paper);align-items:center;justify-content:center}
+.burger span,.burger span::before,.burger span::after{display:block;width:18px;height:2px;background:var(--navy-ink);border-radius:2px;position:relative;content:""}
+.burger span::before{position:absolute;top:-6px}.burger span::after{position:absolute;top:6px}
+.subnav{border-bottom:1px solid var(--hairline);background:rgba(255,253,247,.7)}
+.subnav .wrap{display:flex;gap:8px;overflow-x:auto;padding-top:12px;padding-bottom:12px;scrollbar-width:thin}
+.subnav a{flex:none;font-size:13.5px;font-weight:600;color:var(--muted);text-decoration:none;padding:8px 15px;border:1px solid var(--hairline);border-radius:999px;background:var(--paper);white-space:nowrap;transition:all .2s}
+.subnav a:hover{border-color:var(--navy);color:var(--navy)}
+.subnav a.on{background:var(--navy-ink);border-color:var(--navy-ink);color:#fff}
+
+/* buttons, chips, segmented */
+.btn-primary,.btn-ghost{display:inline-flex;align-items:center;gap:10px;border-radius:999px;font-weight:700;font-size:15px;text-decoration:none;transition:all .2s;line-height:1.2}
+.btn-primary{background:var(--navy);color:#fff;padding:16px 28px}
+.btn-primary:hover{background:var(--orange);transform:translateY(-2px);box-shadow:var(--shadow-2)}
+.btn-primary span,.btn-ghost span{transition:transform .2s}
+.btn-primary:hover span,.btn-ghost:hover span{transform:translateX(4px)}
+.btn-ghost{border:1.5px solid var(--navy-ink);color:var(--navy-ink);padding:14.5px 26px}
+.btn-ghost:hover{background:var(--navy-ink);color:#fff}
+.sm{padding:9px 16px!important;font-size:13.5px!important}
+.btn-primary[disabled],.btn-ghost[disabled]{opacity:.4;pointer-events:none}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font-size:13.5px;font-weight:600;padding:8px 14px;border-radius:999px;border:1px solid var(--hairline);background:var(--paper);color:var(--ink);transition:all .18s;line-height:1.25}
+.chip:hover{border-color:var(--navy);color:var(--navy)}
+.chip.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.chip small{font-family:var(--f-mono);font-size:10px;opacity:.7;margin-left:6px;letter-spacing:.08em}
+.seg{display:inline-flex;background:var(--cream-2);border:1px solid var(--hairline);border-radius:999px;padding:3px;gap:2px}
+.seg button{padding:7px 15px;border-radius:999px;font-size:13px;font-weight:700;color:var(--muted);transition:all .2s}
+.seg button.on{background:var(--navy);color:#fff}
+select,input[type=text],input[type=search]{font:inherit;font-size:14.5px;padding:11px 14px;border:1.5px solid var(--hairline);border-radius:var(--radius-sm);background:var(--cream);color:var(--ink);width:100%;max-width:100%}
+select:focus,input:focus{border-color:var(--navy);box-shadow:0 0 0 4px rgba(14,58,138,.08)}
+input[type=range]{width:100%;accent-color:var(--navy)}
+label.lbl{display:block;font-family:var(--f-mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin:14px 0 7px}
+
+/* cards, grids */
+.card{background:var(--paper);border:1px solid var(--hairline);border-radius:var(--radius);box-shadow:var(--shadow-2);padding:26px;position:relative;overflow:hidden;min-width:0}
+.card.glow::before{content:"";position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,107,10,.15),transparent 50%);pointer-events:none}
+.card>*{position:relative}
+.card.flat{box-shadow:var(--shadow-1)}
+.card h4{margin-bottom:8px}
+.card p{color:var(--muted);font-size:15px}
+.g2{display:grid;grid-template-columns:1.2fr .9fr;gap:22px}
+.g2r{display:grid;grid-template-columns:.9fr 1.2fr;gap:22px}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.gx{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:18px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.stats{display:grid;grid-template-columns:repeat(4,1fr)}
+.stats>div{padding:6px 22px;border-left:1px solid var(--hairline)}
+.stats>div:first-child{border-left:0;padding-left:0}
+.stats b{display:block;font-family:var(--f-head);font-size:clamp(32px,4vw,44px);font-weight:600;color:var(--navy-ink);letter-spacing:-.03em;line-height:1.1}
+.stats b span{color:var(--orange)}
+.stats small{font-family:var(--f-mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.svc{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--hairline);border:1px solid var(--hairline);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow-1)}
+.svc>a,.svc>div{background:var(--paper);padding:26px;position:relative;text-decoration:none;color:inherit;transition:background .2s;display:block}
+.svc>a:hover{background:var(--cream-2)}
+.svc .no{position:absolute;right:20px;top:18px;font-family:var(--f-mono);font-size:11px;color:var(--muted);letter-spacing:.14em}
+.ico{width:44px;height:44px;border-radius:12px;background:var(--cream-2);display:grid;place-items:center;margin-bottom:14px}
+.ico svg{width:22px;height:22px;stroke:var(--navy);stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.svc h4{margin-bottom:6px}.svc p{font-size:14.5px;color:var(--muted)}
+.svc .go{display:inline-block;margin-top:12px;font-weight:700;font-size:13.5px;color:var(--navy)}
+.pill{display:inline-block;font-family:var(--f-mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;padding:3px 9px;border-radius:999px;border:1px solid var(--hairline);color:var(--muted);background:var(--cream)}
+.pill.live{color:var(--green);border-color:rgba(31,139,92,.35);background:rgba(31,139,92,.07)}
+.pill.next{color:var(--amber);border-color:rgba(232,154,28,.4);background:rgba(232,154,28,.08)}
+.pill.jee{color:var(--orange);border-color:rgba(255,107,10,.4);background:rgba(255,107,10,.07)}
+section.block{padding:70px 0}
+section.dark{background:linear-gradient(135deg,var(--navy) 0%,var(--navy-deep) 100%);color:#fff;position:relative;overflow:hidden}
+section.dark::before{content:"";position:absolute;right:-120px;top:-120px;width:400px;height:400px;border-radius:50%;background:radial-gradient(circle,rgba(255,107,10,.18) 0%,transparent 65%)}
+section.dark h2,section.dark h3,section.dark h4{color:#fff}
+section.dark .eyebrow{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.2);color:#fff}
+section.dark p,section.dark .sub{color:rgba(255,255,255,.78)}
+.path{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;position:relative}
+.path>div{border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:16px;background:rgba(255,255,255,.05)}
+.path b{font-family:var(--f-mono);font-size:11px;letter-spacing:.16em;color:var(--orange-soft);display:block;margin-bottom:6px}
+.path span{font-size:13.5px;color:rgba(255,255,255,.82);line-height:1.45;display:block}
+
+/* lab layout */
+.lesson{padding-top:46px;padding-bottom:60px}
+.lesson>*+*{margin-top:22px}
+.sim{padding:0;overflow:hidden}
+.sim-in{display:grid;grid-template-columns:300px 1fr;min-height:420px}
+.sim-in>.ctrl{padding:22px;border-right:1px solid var(--hairline);background:var(--cream)}
+.sim-in>.stage{padding:20px;min-width:0}
+.sim-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:14px 20px;border-bottom:1px solid var(--hairline);background:var(--paper)}
+.sim-top h4{margin:0;font-size:17px}
+.svgbox{background:linear-gradient(180deg,#fff 0%,#FBF8EF 100%);border:1px solid var(--hairline);border-radius:14px;overflow:hidden}
+.svgbox svg{display:block;width:100%;height:auto}
+.tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:14px}
+.ibtn{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--navy-ink);display:grid;place-items:center;color:var(--navy-ink);transition:all .18s;font-size:15px;font-weight:800}
+.ibtn:hover{background:var(--navy-ink);color:#fff}
+.ibtn.pri{background:var(--navy);border-color:var(--navy);color:#fff}.ibtn.pri:hover{background:var(--orange);border-color:var(--orange)}
+.ibtn[disabled]{opacity:.35;pointer-events:none}
+.capbox{margin-top:14px;border-left:3px solid var(--orange);background:var(--paper);border-radius:0 12px 12px 0;padding:14px 18px;font-size:15px;color:var(--ink);animation:fade .4s ease}
+.capbox b{color:var(--navy-ink)}
+.capbox .src{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.capbox .src span{font-family:var(--f-mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;padding:4px 10px;border-radius:999px;background:var(--cream-2);color:var(--navy)}
+.stepdots{display:flex;gap:6px;align-items:center}
+.stepdots i{width:9px;height:9px;border-radius:50%;background:var(--hairline);transition:all .3s}
+.stepdots i.on{background:var(--orange);width:22px;border-radius:6px}
+.stepdots i.done{background:var(--navy)}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--muted);margin-top:10px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:5px;vertical-align:-2px;border:1px solid rgba(0,0,0,.2)}
+.msg{font-size:14px;min-height:22px;margin-top:10px;color:var(--navy-ink);font-weight:600}
+.msg.bad{color:var(--red)}.msg.good{color:var(--green)}
+.shake{animation:shake .35s}
+@keyframes shake{20%,60%{transform:translateX(-5px)}40%,80%{transform:translateX(5px)}}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes pop{to{opacity:1}}
+@keyframes rise{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+.rv.in{animation:rise .7s ease both}
+.fadein{animation:fade .4s ease}
+
+/* svg molecule + arrows */
+.arw .shaft{fill:none;stroke:var(--orange);stroke-width:3.4;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;animation:draw .9s ease forwards;animation-delay:var(--d,0s)}
+.arw .ah{fill:var(--orange);stroke:var(--orange);stroke-width:1.5;stroke-linejoin:round;opacity:0;animation:pop .2s ease forwards;animation-delay:calc(var(--d,0s) + .8s)}
+.arw .ah.half{fill:none;stroke-width:3.4;stroke-linecap:round}
+.arw .nb{opacity:0;animation:pop .3s ease forwards;animation-delay:calc(var(--d,0s) + .2s)}
+.hs{fill:transparent;stroke:transparent;cursor:pointer;transition:fill .15s,stroke .15s}
+.hs:hover{fill:rgba(255,107,10,.18)}
+line.hs:hover{stroke:rgba(255,107,10,.3);fill:none}
+.hs.sel{fill:rgba(255,107,10,.3)}
+line.hs.sel{stroke:rgba(255,107,10,.45)}
+.svgbox text{font-family:var(--f-body)}
+
+/* quiz */
+.qcard{background:var(--paper);border:1px solid var(--hairline);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow-1)}
+.qcard+.qcard{margin-top:14px}
+.qmeta{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.tag{font-family:var(--f-mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;padding:3px 9px;border-radius:999px;background:var(--cream-2);color:var(--navy)}
+.tag.lv{color:var(--orange)}
+.qtext{font-size:17px;font-weight:600;color:var(--navy-ink);line-height:1.5;margin-bottom:14px}
+.qtext small{display:block;font-weight:500;color:var(--muted);font-size:14px;margin-top:6px}
+.opts{display:grid;gap:9px}
+.opt{display:flex;gap:12px;align-items:flex-start;text-align:left;padding:12px 14px;border:1.5px solid var(--hairline);border-radius:12px;background:var(--cream);font-size:15px;transition:all .18s;width:100%}
+.opt b{font-family:var(--f-mono);font-size:12px;width:24px;height:24px;border-radius:50%;background:var(--paper);border:1px solid var(--hairline);display:grid;place-items:center;flex:none;margin-top:1px}
+.opt:hover:not([disabled]){border-color:var(--navy);background:#fff}
+.opt.ok{border-color:var(--green);background:rgba(31,139,92,.09)}.opt.ok b{background:var(--green);color:#fff;border-color:var(--green)}
+.opt.bad{border-color:var(--red);background:rgba(194,58,58,.07)}.opt.bad b{background:var(--red);color:#fff;border-color:var(--red)}
+.opt[disabled]{cursor:default}
+.conf{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px;font-size:13px;color:var(--muted)}
+.conf button{padding:5px 12px;border-radius:999px;border:1px solid var(--hairline);font-size:12.5px;font-weight:700;background:var(--cream)}
+.conf button.on{background:var(--navy-ink);color:#fff;border-color:var(--navy-ink)}
+.qbar{display:flex;gap:10px;align-items:center;margin-top:12px;flex-wrap:wrap}
+.hint{font-size:14px;color:var(--navy);background:rgba(14,58,138,.06);padding:8px 12px;border-radius:10px}
+.fb{margin-top:14px;border-top:1px dashed var(--hairline);padding-top:14px;animation:fade .4s}
+.fb .verdict{font-family:var(--f-head);font-size:22px;font-weight:600;margin-bottom:6px}
+.fb .verdict.ok{color:var(--green)}.fb .verdict.bad{color:var(--red)}
+.fb p{font-size:14.5px;color:var(--ink);margin-top:6px}
+.fb ul{margin:8px 0 0 18px;font-size:14px;color:var(--muted)}
+.trick{background:rgba(255,107,10,.08);border:1px solid rgba(255,107,10,.25);border-radius:12px;padding:10px 14px;font-size:14px;margin-top:10px}
+.trick b{font-family:var(--f-mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--orange);display:block;margin-bottom:2px}
+
+/* tabs inside lessons */
+.tabbar{display:flex;gap:6px;flex-wrap:wrap;border-bottom:1px solid var(--hairline);margin-bottom:18px}
+.tabbar button{padding:11px 16px;font-weight:700;font-size:14px;color:var(--muted);border-bottom:2.5px solid transparent;margin-bottom:-1px}
+.tabbar button.on{color:var(--navy-ink);border-color:var(--orange)}
+.ul{display:grid;gap:10px;list-style:none}
+.ul li{position:relative;padding:12px 16px 12px 40px;background:var(--paper);border:1px solid var(--hairline);border-radius:12px;font-size:15px}
+.ul li::before{content:"";position:absolute;left:16px;top:20px;width:9px;height:9px;border-radius:50%;background:var(--orange)}
+.ul li b{color:var(--navy-ink)}
+.qa{margin-top:18px;border:1px solid var(--hairline);border-radius:12px;background:var(--paper)}
+.qa summary{padding:12px 16px;font-weight:700;font-size:14px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:10px}
+.qa summary::after{content:"+";font-size:20px;line-height:1;color:var(--orange)}
+.qa[open] summary::after{content:"–"}
+.qa div{padding:0 16px 14px;font-size:14px;color:var(--muted)}
+.qa li{margin:4px 0 4px 18px}
+
+/* rank tiles */
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:12px 0}
+.tile{padding:14px 12px;border-radius:14px;border:1.5px solid var(--hairline);background:var(--paper);text-align:center;font-family:var(--f-head);font-size:19px;font-weight:600;color:var(--navy-ink);transition:all .2s;min-height:64px;display:flex;flex-direction:column;justify-content:center;gap:4px}
+.tile small{font-family:var(--f-body);font-size:11.5px;font-weight:500;color:var(--muted)}
+.tile:hover:not(.placed){border-color:var(--navy);transform:translateY(-2px)}
+.tile.placed{background:rgba(31,139,92,.08);border-color:var(--green);cursor:default}
+.slots{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0}
+.slots .slot{min-width:46px;height:42px;padding:0 12px;border-radius:12px;border:1.5px dashed var(--hairline);display:grid;place-items:center;font-family:var(--f-mono);font-size:12px;color:var(--muted)}
+.slots .slot.f{border-style:solid;border-color:var(--green);color:var(--navy-ink);background:rgba(31,139,92,.08);font-family:var(--f-head);font-size:16px;font-weight:600}
+.slots .gt{color:var(--orange);font-weight:800}
+
+/* flip cards */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
+.flip{perspective:1100px;min-height:270px}
+.flip-in{position:relative;width:100%;height:100%;min-height:270px;transition:transform .55s;transform-style:preserve-3d;cursor:pointer}
+.flip.on .flip-in{transform:rotateY(180deg)}
+.flip-f,.flip-b{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:var(--radius);border:1px solid var(--hairline);padding:20px;overflow:auto;box-shadow:var(--shadow-1)}
+.flip-f{background:var(--paper);display:flex;flex-direction:column;justify-content:space-between}
+.flip-f h4{font-size:22px}
+.flip-f .fm{font-family:var(--f-mono);font-size:13px;color:var(--navy);margin-top:8px;word-break:break-word}
+.flip-b{background:linear-gradient(135deg,var(--navy) 0%,var(--navy-deep) 100%);color:#fff;transform:rotateY(180deg);font-size:13.5px}
+.flip-b dt{font-family:var(--f-mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--orange-soft);margin-top:9px}
+.flip-b dd{color:rgba(255,255,255,.92);line-height:1.45}
+.flip-f .tap{font-family:var(--f-mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+
+/* tables */
+.tbl{width:100%;border-collapse:collapse;font-size:14px}
+.tbl th{font-family:var(--f-mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);text-align:left;padding:10px 12px;border-bottom:1.5px solid var(--hairline);background:var(--cream)}
+.tbl td{padding:10px 12px;border-bottom:1px solid var(--hairline);vertical-align:top}
+.tbl tr:last-child td{border-bottom:0}
+.tbl td:first-child{font-weight:700;color:var(--navy-ink)}
+.scroll-x{overflow-x:auto;border:1px solid var(--hairline);border-radius:12px;background:var(--paper)}
+.blur{filter:blur(6px);cursor:pointer;user-select:none;transition:filter .25s;display:inline-block}
+.blur.rev{filter:none;user-select:text}
+.bar{height:10px;border-radius:6px;background:var(--cream-2);overflow:hidden}
+.bar i{display:block;height:100%;border-radius:6px;background:var(--navy);transition:width .5s}
+.bar.or i{background:var(--orange)}.bar.gr i{background:var(--green)}.bar.rd i{background:var(--red)}
+.mrow{display:grid;grid-template-columns:130px 1fr 70px;gap:12px;align-items:center;font-size:13.5px;margin:9px 0}
+.mrow small{font-family:var(--f-mono);font-size:11px;color:var(--muted);text-align:right}
+.verdict-big{font-family:var(--f-head);font-size:clamp(26px,3.4vw,38px);font-weight:600;color:var(--navy-ink);line-height:1.1}
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.flow .n{padding:9px 14px;border-radius:12px;background:var(--navy);color:#fff;font-weight:700;font-size:14px}
+.flow .r{padding:8px 12px;border-radius:10px;border:1.5px dashed var(--orange);color:var(--navy-ink);font-size:12.5px;max-width:300px;background:#fff}
+.flow .r b{display:block;font-family:var(--f-mono);font-size:10px;letter-spacing:.1em;color:var(--orange);text-transform:uppercase}
+.flow .ar{color:var(--orange);font-weight:800}
+.rulecard{border:1px solid var(--hairline);border-radius:14px;background:var(--paper);padding:0;box-shadow:var(--shadow-1)}
+.rulecard>summary{list-style:none;cursor:pointer;padding:16px 18px;display:grid;grid-template-columns:44px 1fr auto;gap:12px;align-items:start}
+.rulecard>summary::-webkit-details-marker{display:none}
+.rulecard .rn{font-family:var(--f-mono);font-size:12px;color:var(--orange);letter-spacing:.1em;padding-top:3px}
+.rulecard .rt{font-weight:700;color:var(--navy-ink);font-size:15.5px;line-height:1.45}
+.rulecard .tg{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.rulecard .tg .pill{font-size:10px}
+.rulecard .x{width:28px;height:28px;border-radius:50%;background:var(--cream-2);display:grid;place-items:center;color:var(--navy);transition:all .25s;font-weight:800}
+.rulecard[open] .x{transform:rotate(45deg);background:var(--orange);color:#fff}
+.rulecard .body{padding:0 18px 18px 74px;display:grid;gap:10px;font-size:14.5px}
+.rulecard .body div b{display:block;font-family:var(--f-mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+.lad{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:10px}
+.lad span{font-family:var(--f-head);font-size:15px;font-weight:600;padding:4px 11px;border-radius:9px;background:var(--cream-2);color:var(--navy-ink)}
+.lad i{font-style:normal;color:var(--orange);font-weight:800}
+.tube-wrap{display:grid;grid-template-columns:230px 1fr;gap:18px;align-items:start}
+.obslog{display:grid;gap:8px;margin-top:12px}
+.obs{display:grid;grid-template-columns:auto 1fr;gap:10px;padding:10px 12px;border-radius:12px;border:1px solid var(--hairline);background:var(--paper);font-size:14px;animation:fade .4s}
+.obs .dot{width:12px;height:12px;border-radius:50%;margin-top:5px}
+.obs .eq{font-family:var(--f-mono);font-size:12px;color:var(--muted);margin-top:3px;word-break:break-word}
+footer{background:var(--navy-ink);color:rgba(255,255,255,.78);padding:48px 0 34px;margin-top:40px}
+footer .wrap{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:28px}
+footer h4{color:#fff;font-size:18px;margin-bottom:10px}
+footer b{font-family:var(--f-mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--orange-soft);display:block;margin-top:10px}
+footer p,footer a{font-size:14px;color:rgba(255,255,255,.82);text-decoration:none}
+footer .fine{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.14);padding-top:16px;font-size:12.5px;color:rgba(255,255,255,.6);line-height:1.55}
+.tw{font-size:12.5px;color:var(--muted);margin-top:8px}
+
+/* page additions: flashcards, daily, shortcuts, dashboard, home */
+.flip,.flip-in{min-height:340px}
+.flip-in:focus-visible,.dpair:focus-visible{outline:none;box-shadow:0 0 0 4px rgba(14,58,138,.18)}
+.cardwrap{display:flex;flex-direction:column;gap:8px}
+.grade{display:flex;gap:8px;flex-wrap:wrap}
+.grade button{flex:1 1 0;min-width:84px;padding:10px 12px;border-radius:999px;border:1.5px solid var(--hairline);background:var(--paper);font-weight:700;font-size:13px;transition:all .18s}
+.grade button:hover{border-color:var(--navy);color:var(--navy)}
+.grade button[data-g="2"]:hover{border-color:var(--green);color:var(--green)}
+.grade button[data-g="1"]:hover{border-color:var(--amber);color:#9a6208}
+.grade button[data-g="0"]:hover{border-color:var(--red);color:var(--red)}
+.pill.low{color:var(--red);border-color:rgba(194,58,58,.35);background:rgba(194,58,58,.07)}
+.mrow.mx{grid-template-columns:minmax(120px,200px) 1fr 64px}
+.callout{border:1px solid var(--hairline);border-left:3px solid var(--amber);background:var(--paper);border-radius:0 12px 12px 0;padding:14px 18px;font-size:14.5px;color:var(--ink)}
+.callout b{color:var(--navy-ink)}
+.filters{display:grid;gap:4px}
+.filters .chips{margin-bottom:6px}
+.qtext.big{font-size:19px;font-weight:500;color:var(--ink)}
+.sc h4{margin-bottom:8px}
+.sc p{color:var(--ink);font-size:14.5px}
+.sc .careful{background:rgba(194,58,58,.06);border:1px solid rgba(194,58,58,.2);border-radius:10px;padding:9px 12px;font-size:13.5px;margin-top:12px;color:var(--ink)}
+.sc .careful b{display:block;font-family:var(--f-mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--red);margin-bottom:2px}
+.dpair{background:var(--paper);border:1px solid var(--hairline);border-radius:14px;padding:16px 18px;cursor:pointer;box-shadow:var(--shadow-1)}
+.dpair h4{font-size:17px;margin-bottom:8px}
+.dpair p{font-size:14px;margin-top:6px;color:var(--ink)}
+.dpair p b{font-family:var(--f-mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-right:6px}
+.dg-stage{display:grid;grid-template-columns:300px 1fr;gap:20px;align-items:start}
+.dg-facts{display:grid;gap:10px;font-size:14.5px}
+.dg-facts>div>b{display:block;font-family:var(--f-mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+.hero-sub{font-size:19px;color:var(--muted);max-width:620px;margin-top:20px}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.card p.rod,.rod{font-family:var(--f-head);font-size:22px;font-weight:600;color:var(--navy-ink);line-height:1.3;letter-spacing:-.015em}
+@media (max-width:920px){.dg-stage{grid-template-columns:1fr}}
+@media (max-width:720px){.mrow.mx{grid-template-columns:104px 1fr 54px}}
+@media (max-width:920px){
+  .links{position:fixed;left:0;right:0;top:68px;flex-direction:column;align-items:stretch;background:rgba(251,247,238,.98);padding:14px 20px 22px;border-bottom:1px solid var(--hairline);opacity:0;pointer-events:none;transform:translateY(-8px);transition:all .25s;box-shadow:var(--shadow-2)}
+  .links.open{opacity:1;pointer-events:auto;transform:none}
+  .links a{padding:13px 16px;font-size:16px}
+  .burger{display:flex}
+  .g2,.g2r,.g3,.gx,.sim-in,.tube-wrap{grid-template-columns:1fr}
+  .sim-in>.ctrl{border-right:0;border-bottom:1px solid var(--hairline)}
+  .svc{grid-template-columns:1fr 1fr}
+  .path{grid-template-columns:repeat(3,1fr)}
+  section.block{padding:54px 0}
+  footer .wrap{grid-template-columns:1fr}
+}
+@media (max-width:720px){
+  .wrap{padding:0 18px}
+  .stats{grid-template-columns:1fr 1fr;row-gap:20px}
+  .stats>div:nth-child(3){border-left:0;padding-left:0}
+  .svc{grid-template-columns:1fr}
+  .path{grid-template-columns:1fr 1fr}
+  .rulecard .body{padding-left:18px}
+  .mrow{grid-template-columns:96px 1fr 56px}
+  .card{padding:20px}
+  .sub{font-size:16.5px}
+}
+@media (max-width:560px){
+  .brand-t small{display:none}
+  .sim-top,.sim-in>.ctrl,.sim-in>.stage{padding-left:14px;padding-right:14px}
+  .tabbar button{padding:10px 11px;font-size:13px}
+  .rulecard>summary{grid-template-columns:34px 1fr auto}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+  .arw .shaft{stroke-dashoffset:0}.arw .ah,.arw .nb{opacity:1}
+}
+
+/* ---- reaction flow map additions ---- */
+.hero{padding:56px 0 22px}
+.hero h1{max-width:1000px}
+.legend{display:flex;flex-wrap:wrap;gap:12px 26px;margin-top:28px;align-items:center}
+.legend>span{display:inline-flex;align-items:center;gap:10px;font-size:14px;color:var(--muted);line-height:1.3}
+.legend svg{width:50px;height:16px;flex:none;overflow:visible}
+.maps{padding:26px 0 10px}
+.maps .wrap{display:grid;gap:26px}
+.mapcard{padding:28px 28px 24px}
+.mapcard h3{margin:2px 0 8px}
+.mapcard>p{max-width:760px}
+.mapscroll{margin-top:20px;overflow-x:auto;overflow-y:hidden;border:1px solid var(--hairline);border-radius:14px;background:var(--cream);-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+.mapsvg{display:block;width:100%;height:auto}
+.hint{display:none;margin-top:12px;font-family:var(--f-mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.hint b{color:var(--orange)}
+.mapsvg .ln{fill:none;stroke:var(--navy);stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round}
+.mapsvg .cx .ln{stroke:var(--orange)}
+.mapsvg .hit{fill:none;stroke:transparent;stroke-width:26;pointer-events:stroke}
+.mapsvg .edge,.mapsvg .node{cursor:pointer;outline:none;transition:opacity .25s ease}
+.mapsvg .edge.on .ln{stroke-width:3.6}
+.mapsvg .lb{font:600 14.5px var(--f-body);fill:var(--navy-ink);paint-order:stroke;stroke:var(--cream);stroke-width:5px;stroke-linejoin:round}
+.mapsvg .cx .lb{fill:#B34700}
+.mapsvg .node rect{fill:var(--paper);stroke:var(--navy);stroke-width:1.6;transition:fill .2s,stroke .2s}
+.mapsvg .node.ghost rect{fill:var(--cream-2);stroke-dasharray:6 5}
+.mapsvg .node text{font:600 17px var(--f-body);fill:var(--navy-ink);text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.mapsvg .node:hover rect{stroke:var(--orange)}
+.mapsvg .node.sel rect{fill:var(--navy);stroke:var(--navy)}
+.mapsvg .node.sel text{fill:#fff}
+.mapsvg .node:focus-visible rect,.mapsvg .edge:focus-visible .ln{stroke:var(--orange);stroke-width:3.4}
+.mapsvg .dim{opacity:.2}
+.cstrip{display:grid;grid-template-columns:repeat(3,1fr);margin-top:8px}
+.cstrip>div{padding:6px 26px;border-left:1px solid var(--hairline)}
+.cstrip>div:first-child{border-left:0;padding-left:0}
+.cstrip b{display:block;font-family:var(--f-head);font-size:clamp(30px,3.6vw,42px);font-weight:600;color:var(--navy-ink);letter-spacing:-.03em;line-height:1.1}
+.cstrip b span{color:var(--orange)}
+.cstrip small{display:block;font-family:var(--f-mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin:4px 0 6px}
+.cstrip p{font-size:14.5px;color:var(--muted);max-width:340px}
+.sect{padding:64px 0 10px}
+.trap .mono{color:var(--orange);display:block;margin-bottom:10px;font-size:11px}
+.trap p{margin-top:2px}
+.sheet{position:fixed;left:12px;right:12px;bottom:12px;z-index:80;max-width:800px;margin:0 auto;background:var(--paper);border:1px solid var(--hairline);border-radius:var(--radius);box-shadow:var(--shadow-2);padding:20px 22px 22px;max-height:40vh;overflow:auto;transform:translateY(130%);opacity:0;pointer-events:none;transition:transform .35s ease,opacity .25s ease}
+.sheet.open{transform:none;opacity:1;pointer-events:auto}
+.sheet::before{content:"";position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,107,10,.12),transparent 45%);pointer-events:none;border-radius:inherit}
+.sheet>*{position:relative}
+.sh-x{position:absolute!important;z-index:3;right:10px;top:10px;width:44px;height:44px;border-radius:50%;border:1px solid var(--hairline);background:var(--cream);display:grid;place-items:center;font-size:20px;line-height:1;color:var(--navy-ink)}
+.sh-x:hover{background:var(--navy);color:#fff}
+.sheet h4{font-size:24px;padding-right:50px;margin-top:2px}
+.sheet .fm{font-family:var(--f-mono);font-size:13px;color:var(--navy);margin-top:4px;display:block}
+.sheet h5{font-family:var(--f-mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);font-weight:500;margin:18px 0 8px}
+.sheet ul{list-style:none;display:grid;gap:10px}
+.sheet li{border:1px solid var(--hairline);border-radius:var(--radius-sm);background:var(--cream);padding:10px 14px}
+.sheet li b{font-weight:700;color:var(--navy-ink)}
+.sheet li .rg{font-family:var(--f-mono);font-size:12.5px;color:var(--navy);margin-left:6px}
+.sheet li p{font-size:14.5px;color:var(--ink);margin-top:4px}
+.sheet .none{font-size:14.5px;color:var(--muted)}
+.ctag{display:inline-block;font-family:var(--f-mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:#fff;background:var(--orange);border-radius:999px;padding:2px 9px;margin-left:8px;vertical-align:1px}
+.sheet .big{font-size:15.5px;color:var(--ink);margin-top:12px}
+.cta2{margin-top:30px;display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+@media(max-width:920px){
+  .hint{display:block}
+  .cstrip{grid-template-columns:1fr;gap:18px}
+  .cstrip>div{border-left:0;padding:0}
+  .hero{padding:36px 0 14px}
+  .mapcard{padding:22px 18px 18px}
+  .sect{padding:46px 0 6px}
+}
+@media(max-width:560px){
+  .sheet{left:8px;right:8px;bottom:8px;padding:18px 16px 18px;max-height:44vh}
+  .legend{gap:10px 18px}
+}
+@media (prefers-reduced-motion:reduce){.sheet,.mapsvg .edge,.mapsvg .node,.mapsvg .node rect{transition:none}}
+
+/* ---- summary sheets, flags, library ---- */
+.mapsvg .fl{display:none;pointer-events:none}
+.mapsvg .edge.flg .fl{display:block}
+.mapsvg .fl circle{fill:var(--red);stroke:var(--cream);stroke-width:2}
+.mapsvg .fl path{fill:#fff;stroke:#fff;stroke-width:1.3;stroke-linejoin:round;stroke-linecap:round}
+.flagbtn{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;border:1.5px solid var(--hairline);border-radius:999px;padding:8px 15px;background:var(--paper);color:var(--navy-ink);transition:all .18s;line-height:1.2}
+.flagbtn svg{width:16px;height:16px;flex:none;stroke:currentColor;stroke-width:1.7;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.flagbtn:hover{border-color:var(--red);color:var(--red)}
+.flagbtn[aria-pressed="true"]{background:var(--red);border-color:var(--red);color:#fff}
+.flagbtn[aria-pressed="true"] svg{fill:#fff}
+.flagbtn.io{width:40px;height:40px;padding:0;justify-content:center}
+.fwrap{margin:10px 0 2px}
+.scrim{position:fixed;inset:0;z-index:70;background:rgba(7,26,68,.42);opacity:0;pointer-events:none;transition:opacity .25s ease}
+.scrim.on{opacity:1;pointer-events:auto}
+.sheet{overscroll-behavior:contain}
+.sheet.rx{max-width:900px;max-height:88vh;padding:24px 28px 24px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px}
+.tg{font-family:var(--f-mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;border:1px solid var(--hairline);background:var(--cream);color:var(--navy);padding:4px 10px;border-radius:999px;line-height:1.35}
+.tg.nm{background:rgba(255,107,10,.12);border-color:rgba(255,107,10,.45);color:#8A3300}
+.tg.hi{background:var(--navy);border-color:var(--navy);color:#fff}
+.tg.c{background:var(--orange);border-color:var(--orange);color:#fff}
+.scheme{--ac:var(--navy);display:grid;grid-template-columns:1fr auto 1fr;gap:14px;align-items:center;margin-top:16px;background:var(--cream);border:1px solid var(--hairline);border-radius:14px;padding:18px}
+.scheme.cx{--ac:var(--orange)}
+.zone{transition:opacity .35s ease}
+.scheme[data-f] .zone{opacity:.28}
+.scheme[data-f="r"] .zr,.scheme[data-f="a"] .za,.scheme[data-f="p"] .zp{opacity:1}
+.sp{background:var(--paper);border:1.5px solid var(--navy);border-radius:12px;padding:14px 12px;text-align:center;min-width:0}
+.sp small{display:block;font-family:var(--f-mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.sp b{display:block;font-family:var(--f-body);font-size:clamp(17px,2.3vw,24px);font-weight:700;color:var(--navy-ink);letter-spacing:-.01em;overflow-wrap:anywhere}
+.hl{color:#E05A00}
+.ar{display:flex;flex-direction:column;align-items:center;gap:7px;min-width:140px;text-align:center}
+.ar .rg{font-family:var(--f-mono);font-size:12px;font-weight:600;color:var(--navy-ink);max-width:190px;line-height:1.35}
+.ar .cd{font-family:var(--f-mono);font-size:10.5px;color:var(--muted);letter-spacing:.05em;min-height:1em}
+.ar .sh{position:relative;display:block;width:100%;min-width:120px;height:2px;background:var(--ac)}
+.ar .sh::after{content:"";position:absolute;right:-1px;top:-5px;border-left:10px solid var(--ac);border-top:6px solid transparent;border-bottom:6px solid transparent}
+.stp{margin-top:14px;display:grid;grid-template-columns:44px 1fr 44px;gap:12px;align-items:center}
+.stp button{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--navy-ink);display:grid;place-items:center;font-size:22px;line-height:1;color:var(--navy-ink);background:var(--paper);transition:all .18s}
+.stp button:hover{background:var(--navy-ink);color:#fff}
+.stp button[disabled]{opacity:.3;pointer-events:none}
+.stc{min-height:92px}
+.stc p{font-size:15.5px;color:var(--ink);margin-top:3px}
+.dots{display:flex;gap:6px;margin-top:10px}
+.dots i{width:24px;height:4px;border-radius:2px;background:var(--hairline)}
+.dots i.on{background:var(--orange)}
+.exl{margin-top:14px;font-family:var(--f-mono);font-size:13px;color:var(--navy);line-height:1.55;overflow-wrap:anywhere}
+.sheet .box{margin-top:14px;border-radius:12px;padding:14px 16px;border:1px solid var(--hairline);background:var(--cream)}
+.sheet .box h5{margin:0 0 8px}
+.sheet .box.tip{border-left:4px solid var(--orange)}
+.sheet .box.pts{border-left:4px solid var(--navy)}
+.sheet .box.warn{border-left:4px solid var(--red);background:#FBF1EC}
+.sheet .box ul{list-style:disc;padding-left:20px;display:grid;gap:6px;font-size:14.5px}
+.sheet .box li{border:0;background:none;padding:0;border-radius:0}
+.rxf{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px;justify-content:space-between}
+.lnk{font-size:13px;font-weight:700;color:var(--navy);text-decoration:underline;margin-top:6px}
+.lnk:hover{color:var(--orange)}
+.libf{margin-bottom:22px}
+.rxc{cursor:pointer;display:flex;flex-direction:column;gap:8px;transition:transform .2s ease,background .2s ease;padding:20px 22px}
+.rxc:hover{background:var(--cream-2);transform:translateY(-2px)}
+.rxc:focus-visible{box-shadow:0 0 0 4px rgba(14,58,138,.18);border-color:var(--navy);outline:none}
+.rxc .top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.rxc h4{margin:0;font-size:19px}
+.rxc .rgx{font-family:var(--f-mono);font-size:12.5px;color:var(--navy)}
+.rxc .tags{margin:2px 0 0}
+.legend .fb{width:22px;height:22px}
+.flagc{display:inline-flex;align-items:center;gap:8px}
+.flagc svg{width:15px;height:15px;stroke:currentColor;stroke-width:1.7;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.note2{font-size:14px;color:var(--muted);max-width:720px;margin-top:10px}
+@media(max-width:700px){
+  .scheme{grid-template-columns:1fr;gap:10px;padding:14px}
+  .ar{flex-direction:row;gap:12px;min-width:0;justify-content:center;text-align:left}
+  .ar .sh{width:2px;min-width:0;height:44px}
+  .ar .sh::after{right:auto;left:-5px;top:auto;bottom:-1px;border-left:6px solid transparent;border-right:6px solid transparent;border-top:10px solid var(--ac);border-bottom:0}
+  .ar .rg,.ar .cd{max-width:none}
+  .ar>div{display:contents}
+  .sheet.rx{padding:20px 16px 20px;max-height:90vh}
+  .stp{grid-template-columns:40px 1fr 40px;gap:8px}
+  .stp button{width:40px;height:40px}
+}
+@media (prefers-reduced-motion:reduce){.zone,.scrim,.rxc{transition:none}}
+</style></head><body>
+<header class="nav" id="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="#top" aria-label="EduAakashaa reaction flow map">
+      <span class="logo"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4 42 14v20L24 44 6 34V14z" fill="#0E3A8A"/><path d="M24 4 42 14 24 24 6 14z" fill="#1B56C2"/><path d="M24 24v20L6 34V14z" fill="#0A2560"/><path d="M24 24 42 14v20L24 44z" fill="#FF6B0A"/></svg><img src="./eduaakashaa_logo.png" alt="EduAakashaa" onload="this.parentNode.classList.add('has-img')" onerror="this.remove()"></span>
+      <span class="brand-t"><b>Edu<i>Aakashaa</i></b><small>Organic Chemistry Studio</small></span>
+    </a>
+    <span class="mono muted" style="font-size:11px">Reaction flow map</span>
+  </div>
+</header>
+<main id="top" tabindex="-1">
+  <section class="hero">
+    <div class="wrap">
+      <span class="eyebrow">Reaction map · CBSE Class 12 + JEE</span>
+      <h1>Every conversion on <em>one map</em></h1>
+      <p class="sub">Follow the arrows from haloalkanes to amines. Tap a compound to see how to make it and what it turns into. Tap an arrow to open its summary sheet: a step-by-step scheme, tips, important points and a flag for revision.</p>
+      <div class="legend" aria-label="How to read the map">
+        <span><svg viewBox="0 0 50 16" aria-hidden="true"><path d="M2 8H40" stroke="#0E3A8A" stroke-width="2.2" stroke-linecap="round"/><path d="M38 3 47 8 38 13z" fill="#0E3A8A"/></svg>Same number of carbons</span>
+        <span><svg viewBox="0 0 50 16" aria-hidden="true"><path d="M2 8H40" stroke="#FF6B0A" stroke-width="2.2" stroke-linecap="round"/><path d="M38 3 47 8 38 13z" fill="#FF6B0A"/></svg>Carbon count changes (+1 or −1)</span>
+        <span><svg viewBox="0 0 50 16" aria-hidden="true"><rect x="2" y="2" width="46" height="12" rx="4" fill="#F5EFDF" stroke="#0E3A8A" stroke-width="1.5" stroke-dasharray="5 4"/></svg>Compound repeated from another map</span>
+        <span><svg class="fb" viewBox="-12 -12 24 24" aria-hidden="true"><circle r="10" fill="#C23A3A"/><path d="M-3.5 5.5V-5.5M-3.5-5H4.5L2.3-2.3 4.5 0.4H-3.5" fill="#fff" stroke="#fff" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"/></svg>Flagged by you</span>
+        <button class="chip flagc" id="flagc" type="button"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 14.5V2M3.5 2.5h8.5l-2.2 3 2.2 3H3.5"/></svg>My flags <small id="fcnt">0</small></button>
+      </div>
+    </div>
+  </section>
+
+  <section class="maps" aria-label="Reaction maps">
+    <div class="wrap" id="maps"></div>
+  </section>
+
+  <section class="sect" id="lib">
+    <div class="wrap">
+      <div class="head">
+        <span class="eyebrow">Summary sheets · 26 reactions</span>
+        <h2>One sheet for <em>every</em> arrow</h2>
+        <p class="sub">Each sheet has a step-by-step scheme, tips and tricks, important points and a watch-out. Flag the reactions you want to revise.</p>
+        <p class="note2">Board and JEE priority tags are our teaching judgement, not exam statistics. Flags are saved on this device only.</p>
+      </div>
+      <div class="chips libf" id="libf"></div>
+      <div class="g3" id="lib-g"></div>
+    </div>
+  </section>
+
+  <section class="sect">
+    <div class="wrap">
+      <div class="head">
+        <span class="eyebrow">Carbon counter · chain length</span>
+        <h2>Does the chain grow, shrink or <em>stay put</em>?</h2>
+        <p class="sub">Questions often ask for the number of carbons in the product. These are the only steps on the map that change it.</p>
+      </div>
+      <div class="cstrip">
+        <div><b><span>+1</span> C</b><small>Chain grows</small><p>KCN on an alkyl halide gives a nitrile. A Grignard reagent plus CO₂ gives an acid.</p></div>
+        <div><b>Same C</b><small>Chain unchanged</small><p>Every oxidation, reduction, ester or amide step, nitrile hydrolysis and nitrile reduction.</p></div>
+        <div><b><span>−1</span> C</b><small>Chain shrinks</small><p>Hofmann bromamide degradation turns an amide into an amine with one carbon fewer.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sect">
+    <div class="wrap">
+      <div class="head">
+        <span class="eyebrow">Exam traps · read before you write</span>
+        <h2>Six places the map <em>catches</em> students</h2>
+        <p class="sub">Thumb rules save time, but each has exceptions. Check the NCERT text for your syllabus year.</p>
+      </div>
+      <div class="g3" id="traps"></div>
+      <div class="cta2"><button class="btn-ghost" id="clr" type="button">Clear highlight <span>→</span></button></div>
+    </div>
+  </section>
+</main>
+<div class="scrim" id="scrim"></div>
+<aside class="sheet" id="sheet" role="dialog" aria-live="polite" aria-label="Reaction details"><button class="sh-x" id="shx" type="button" aria-label="Close details">×</button><div id="shc"></div></aside>
+<footer>
+  <div class="wrap">
+    <div><h4>Edu<span style="color:var(--orange)">Aakashaa</span></h4><p>Guiding students towards the right future. Making difficult concepts simple.</p></div>
+    <div><b>Call</b><p>India: +91-80157 22706</p><b>Email</b><p>info@eduaakashaa.com</p></div>
+    <div><b>Website</b><p>www.eduaakashaa.com</p><b>Location</b><p>Coimbatore, Tamil Nadu</p></div>
+    <p class="fine">Aligned to the CBSE Class 12 Chemistry syllabus and NCERT, with JEE Main level extensions. Reagents are the standard textbook ones; real yields and conditions vary. Content was built with AI assistance and should be reviewed with your chemistry teacher; always cross-check with the current NCERT textbook and the latest CBSE syllabus.</p>
+  </div>
+</footer>
+<script>
+(function(){
+'use strict';
+var W=170,H=54;
+var CMP={
+ alkene:{n:'Alkene',f:'C=C'},
+ halide:{n:'Alkyl halide',f:'R–X'},
+ alcohol:{n:'Alcohol',f:'R–OH'},
+ aldehyde:{n:'Aldehyde',f:'R–CHO'},
+ ketone:{n:'Ketone',f:'R–CO–R′'},
+ acid:{n:'Carboxylic acid',f:'R–COOH'},
+ grignard:{n:'Grignard reagent',f:'R–MgX'},
+ nitrile:{n:'Nitrile',f:'R–C≡N'},
+ ester:{n:'Ester',f:'R–COOR′'},
+ acyl:{n:'Acyl chloride',f:'R–COCl'},
+ amide:{n:'Amide',f:'R–CONH₂'},
+ amine:{n:'Primary amine',f:'R–NH₂'},
+ nitrobenzene:{n:'Nitrobenzene',f:'C₆H₅NO₂',o:'Made by nitrating benzene with the nitrating mixture (conc. HNO₃ and conc. H₂SO₄). That step is not drawn on this map.'},
+ aniline:{n:'Aniline',f:'C₆H₅NH₂'},
+ diazo:{n:'Benzenediazonium chloride',f:'C₆H₅N₂⁺ Cl⁻',l:['Benzenediazonium','chloride']},
+ chloro:{n:'Chlorobenzene',f:'C₆H₅Cl'},
+ iodo:{n:'Iodobenzene',f:'C₆H₅I'},
+ phenol:{n:'Phenol',f:'C₆H₅OH'},
+ benzene:{n:'Benzene',f:'C₆H₆'},
+ azo:{n:'Azo dye',f:'Ar–N=N–Ar′'}
+};
+function N(k,x,y,g,w){return {k:k,x:x,y:y,w:w||W,h:H,g:!!g}}
+function E(id,a,b,pts,lab,lx,ly,o,note){o=o||{};return {id:id,a:a,b:b,pts:pts,lab:[].concat(lab),lx:lx,ly:ly,an:o.an||'middle',dn:!!o.dn,c:o.c||0,rg:o.rg,note:note}}
+
+var PANELS=[
+{id:'a',vb:[1420,462],min:1040,aria:'Map 1: haloalkanes, alcohols and carbonyl compounds',
+ eyebrow:'Map 1 of 3 · Haloalkanes, alcohols, carbonyls',title:'From alkene to carboxylic acid',
+ intro:'The hub is the alkyl halide. Reversible pairs run in both directions, with the reagent for each direction above or below its arrow.',
+ nodes:[N('alkene',20,230),N('halide',310,230),N('alcohol',600,230),N('aldehyde',890,230),N('acid',1220,230),N('grignard',310,70),N('ketone',600,70),N('nitrile',310,390)],
+ edges:[
+  E('a1','alkene','halide',[[190,247],[310,247]],'HX',250,239,0,'Markovnikov addition: H goes to the carbon that already has more H atoms. With HBr and a peroxide the addition turns anti-Markovnikov (HBr only).'),
+  E('a2','halide','alkene',[[310,267],[190,267]],'alc. KOH, Δ',250,286,{dn:1},'Elimination (E2). Where two alkenes are possible, the more substituted one is the major product (Saytzeff rule).'),
+  E('a3','halide','alcohol',[[480,247],[600,247]],'aq. KOH',540,239,0,'Nucleophilic substitution: OH⁻ replaces X. Aqueous KOH favours substitution; alcoholic KOH favours elimination.'),
+  E('a4','alcohol','halide',[[600,267],[480,267]],'SOCl₂',540,286,{dn:1},'Preferred method: the by-products SO₂ and HCl are gases, so the halide is easy to purify. PCl₅, PCl₃ or HX also work.'),
+  E('a5','alcohol','aldehyde',[[770,247],[890,247]],'PCC (1°)',830,239,{rg:'PCC (for a primary alcohol)'},'Pyridinium chlorochromate stops at the aldehyde. Stronger oxidants such as KMnO₄ or K₂Cr₂O₇ carry a primary alcohol on to the acid.'),
+  E('a6','aldehyde','alcohol',[[890,267],[770,267]],'NaBH₄',830,286,{dn:1},'Reduction gives a primary alcohol. LiAlH₄ and H₂/Ni also work.'),
+  E('a7','alcohol','ketone',[[675,230],[675,124]],'CrO₃ (2°)',663,181,{an:'end',rg:'CrO₃ (for a secondary alcohol)'},'A secondary alcohol oxidises to a ketone and stops there. Tertiary alcohols resist oxidation under mild conditions.'),
+  E('a8','ketone','alcohol',[[695,124],[695,230]],'NaBH₄',707,181,{an:'start'},'Reduction gives a secondary alcohol. LiAlH₄ and H₂/Ni also work.'),
+  E('a9','halide','grignard',[[395,230],[395,124]],'Mg, dry ether',407,181,{an:'start'},'The ether must be dry: a Grignard reagent reacts with water or any acidic hydrogen and is destroyed.'),
+  E('a10','halide','nitrile',[[395,284],[395,390]],'KCN',407,341,{an:'start',c:1},'Chain grows by one carbon. KCN gives the nitrile (R–CN); AgCN gives the isocyanide (R–NC) instead.'),
+  E('a11','aldehyde','acid',[[1060,257],[1220,257]],'KMnO₄ / Tollens’',1140,249,{rg:'KMnO₄ or Tollens’ reagent'},'Aldehydes oxidise easily: even mild Tollens’ reagent (silver mirror) or Fehling’s solution does it, which is how aldehydes are told apart from ketones.'),
+  E('a12','grignard','acid',[[395,70],[395,34],[1305,34],[1305,230]],'CO₂ (dry ice), then H₃O⁺',850,24,{c:1},'Adds one carbon: the Grignard carbon attacks CO₂ and acidic work-up releases R–COOH.'),
+  E('a13','nitrile','acid',[[480,417],[1305,417],[1305,284]],'H₃O⁺, Δ',890,409,0,'Hydrolysis goes through the amide to the acid. The carbon count matches the nitrile, so the acid has one more carbon than the alkyl halide you began with.')
+ ]},
+{id:'b',vb:[1230,262],min:820,aria:'Map 2: carboxylic acid and its derivatives to amines',
+ eyebrow:'Map 2 of 3 · Acid family and amines',title:'From carboxylic acid to primary amine',
+ intro:'Dashed boxes are compounds you met on Map 1. Two routes reach a primary amine, and they differ by one carbon.',
+ nodes:[N('acid',20,30,1),N('acyl',340,30),N('amide',660,30),N('amine',980,30),N('ester',20,190),N('aldehyde',340,190,1),N('nitrile',980,190,1)],
+ edges:[
+  E('b1','acid','acyl',[[190,57],[340,57]],'SOCl₂',265,49,0,'Preferred: the by-products SO₂ and HCl are gases, so the acyl chloride is left pure. PCl₅ and PCl₃ also work.'),
+  E('b2','acyl','amide',[[510,57],[660,57]],'NH₃',585,49,0,'Nucleophilic acyl substitution. Excess NH₃ (or a base such as pyridine) takes up the HCl formed.'),
+  E('b3','amide','amine',[[830,57],[980,57]],'Br₂, NaOH',905,49,{c:-1},'Hofmann bromamide degradation. The amine has one carbon fewer than the amide, because the C=O carbon is lost as carbonate.'),
+  E('b4','acid','ester',[[105,84],[105,190]],'R′OH, conc. H₂SO₄',117,141,{an:'start'},'Fischer esterification is reversible: use excess alcohol or remove the water to push it forward.'),
+  E('b5','acyl','aldehyde',[[425,84],[425,190]],'H₂, Pd–BaSO₄',437,141,{an:'start'},'Rosenmund reduction: BaSO₄ poisons the Pd catalyst so the reduction stops at the aldehyde.'),
+  E('b6','nitrile','amine',[[1065,190],[1065,84]],'H₂/Ni or LiAlH₄',1077,141,{an:'start',rg:'H₂/Ni or LiAlH₄'},'Gives a primary amine that keeps every carbon of the nitrile. Compare Hofmann, which removes one.')
+ ]},
+{id:'c',vb:[1280,440],min:880,aria:'Map 3: aniline and diazonium salts',
+ eyebrow:'Map 3 of 3 · Aromatic amines',title:'From nitrobenzene to diazonium salts',
+ intro:'The diazonium salt is the aromatic hub: one cold reaction makes it, then many groups can replace N₂⁺.',
+ nodes:[N('nitrobenzene',20,190),N('aniline',360,190),N('diazo',700,190,0,190),N('chloro',1070,10),N('iodo',1070,100),N('phenol',1070,190),N('benzene',1070,280),N('azo',1070,370)],
+ edges:[
+  E('c1','nitrobenzene','aniline',[[190,217],[360,217]],'Sn, conc. HCl',275,209,0,'Reduction of the nitro group. Fe/HCl is also used, and H₂ with a Pd catalyst works too.'),
+  E('c2','aniline','diazo',[[530,217],[700,217]],['NaNO₂ + HCl','273–278 K'],615,209,{rg:'NaNO₂ + HCl at 273–278 K'},'Diazotisation. Keep it cold: above about 278 K the salt starts to decompose.'),
+  E('c3','diazo','chloro',[[890,217],[915,217],[915,37],[1070,37]],'CuCl, HCl',992,29,0,'Sandmeyer reaction (CuCl, CuBr or CuCN). Copper powder with HX is the Gattermann variant.'),
+  E('c4','diazo','iodo',[[890,217],[915,217],[915,127],[1070,127]],'KI',992,119,0,'Iodine needs no copper catalyst: just add KI.'),
+  E('c5','diazo','phenol',[[890,217],[1070,217]],'H₂O, warm',980,209,0,'Warming the aqueous salt replaces N₂⁺ by OH and releases N₂ gas.'),
+  E('c6','diazo','benzene',[[890,217],[915,217],[915,307],[1070,307]],'H₃PO₂, H₂O',992,299,0,'Hypophosphorous acid (or ethanol) replaces N₂⁺ by H.'),
+  E('c7','diazo','azo',[[890,217],[915,217],[915,397],[1070,397]],'Phenol or aniline',992,389,{rg:'Phenol or aniline (coupling)'},'Coupling at the para position: phenol in mildly alkaline solution, aniline in mildly acidic solution. The product is a coloured azo dye.')
+ ]}
+];
+
+var ED=[],EBY={};
+PANELS.forEach(function(p){p.edges.forEach(function(e){e.p=p.id;ED.push(e);EBY[e.id]=e})});
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+function rgOf(e){return e.rg||e.lab.join(', ')}
+function dOf(pts){return 'M'+pts.map(function(q){return q[0]+' '+q[1]}).join(' L ')}
+
+function fpos(e){var q=e.pts,a=q[q.length-2],z=q[q.length-1],dx=z[0]-a[0],dy=z[1]-a[1],L=Math.sqrt(dx*dx+dy*dy),t=L>=60?22/L:.5;return [Math.round(a[0]+dx*t),Math.round(a[1]+dy*t)]}
+function fbadge(e){var f=fpos(e);return '<g class="fl" transform="translate('+f[0]+' '+f[1]+')"><circle r="10"/><path d="M-3.5 5.5V-5.5M-3.5-5H4.5L2.3-2.3 4.5 0.4H-3.5"/></g>'}
+function svgOf(p){
+  var s='<svg class="mapsvg" viewBox="0 0 '+p.vb[0]+' '+p.vb[1]+'" style="min-width:'+p.min+'px" role="group" aria-label="'+esc(p.aria)+'">';
+  s+='<defs><marker id="hn-'+p.id+'" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M1 1 9 5 1 9z" fill="#0E3A8A"/></marker><marker id="ho-'+p.id+'" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M1 1 9 5 1 9z" fill="#FF6B0A"/></marker></defs>';
+  p.edges.forEach(function(e){
+    var d=dOf(e.pts),n=e.lab.length,t='';
+    e.lab.forEach(function(l,i){
+      var y=e.dn?e.ly+i*17:e.ly-(n-1-i)*17;
+      t+='<text class="lb" x="'+e.lx+'" y="'+y+'" style="text-anchor:'+e.an+'">'+esc(l)+'</text>';
+    });
+    s+='<g class="edge'+(e.c?' cx':'')+'" data-e="'+e.id+'" tabindex="0" role="button" aria-label="'+esc(CMP[e.a].n+' to '+CMP[e.b].n+': '+rgOf(e))+'"><path class="hit" d="'+d+'"/><path class="ln" d="'+d+'" marker-end="url(#'+(e.c?'ho':'hn')+'-'+p.id+')"/>'+t+fbadge(e)+'</g>';
+  });
+  p.nodes.forEach(function(n){
+    var c=CMP[n.k],lines=c.l||[c.n],cx=n.x+n.w/2,cy=n.y+n.h/2,t='';
+    lines.forEach(function(l,i){var y=lines.length>1?cy+(i?10:-10):cy;t+='<text x="'+cx+'" y="'+y+'">'+esc(l)+'</text>'});
+    s+='<g class="node'+(n.g?' ghost':'')+'" data-k="'+n.k+'" tabindex="0" role="button" aria-label="'+esc(c.n+(n.g?' (repeated from another map)':''))+'"><rect x="'+n.x+'" y="'+n.y+'" width="'+n.w+'" height="'+n.h+'" rx="12"/>'+t+'</g>';
+  });
+  return s+'</svg>';
+}
+
+var host=document.getElementById('maps');
+host.innerHTML=PANELS.map(function(p){
+  return '<article class="card flat mapcard" id="map-'+p.id+'"><span class="eyebrow">'+esc(p.eyebrow)+'</span><h3>'+esc(p.title)+'</h3><p>'+esc(p.intro)+'</p><div class="mapscroll">'+svgOf(p)+'</div><div class="hint"><b>←</b> Swipe sideways to see the whole map <b>→</b></div></article>';
+}).join('');
+
+var TRAPS=[
+ ['Trap 01','aq. KOH or alc. KOH?','Same letters, opposite outcome. Aqueous KOH substitutes (alkyl halide to alcohol). Alcoholic KOH with heat eliminates (alkyl halide to alkene).'],
+ ['Trap 02','PCC stops, KMnO₄ does not','A primary alcohol stops at the aldehyde with PCC. With KMnO₄ or K₂Cr₂O₇ it goes on to the carboxylic acid.'],
+ ['Trap 03','Hofmann loses a carbon','Amide to amine by Br₂ and NaOH gives one carbon fewer. Reducing a nitrile keeps every carbon. Questions love this pair.'],
+ ['Trap 04','KCN or AgCN?','Ionic KCN attacks through carbon and gives the nitrile R–CN. Covalent AgCN attacks through nitrogen and gives the isocyanide R–NC.'],
+ ['Trap 05','Keep the diazonium cold','Benzenediazonium chloride is made at 273–278 K. Warm it in water and you get phenol and N₂ instead of your intended product.'],
+ ['Trap 06','Dry ether or nothing','A Grignard reagent reacts with water, alcohols or any acidic hydrogen. Without dry ether it turns back into the alkane.']
+];
+document.getElementById('traps').innerHTML=TRAPS.map(function(t){return '<div class="card flat trap"><span class="mono">'+t[0]+'</span><h4>'+esc(t[1])+'</h4><p>'+esc(t[2])+'</p></div>'}).join('');
+
+/* ---------- reaction summary sheets ---------- */
+var X={
+a1:{ty:'Electrophilic addition',nm:'Markovnikov rule',cd:'Markovnikov',r:'R–[CH=CH₂]',p:'R–[CHX–CH₃]',pr:'HH',
+ st:[['r','The π bond of the alkene is electron-rich, so it attacks the H of H–X. The H goes to the carbon that already has more hydrogens.'],['a','That gives the more stable (more substituted) carbocation. This is the reason behind Markovnikov’s rule.'],['p','X⁻ then attacks the carbocation, so X ends up on the more substituted carbon.']],
+ tp:['“The rich get richer”: the carbon with more H atoms receives the extra H.','Write the carbocation first. Whichever is more stable (3° > 2° > 1°) tells you where X goes.'],
+ pt:['Rate of addition: HI > HBr > HCl.','The alkene must be unsymmetrical for the rule to matter. Ethene and but-2-ene give one product.','A carbocation can rearrange (hydride or methyl shift), which can change the product (JEE).'],
+ wn:['HBr with a peroxide gives the anti-Markovnikov product by a radical path. Only HBr shows this peroxide effect; HCl and HI do not.'],
+ ex:'CH₃CH=CH₂ + HBr → CH₃CHBrCH₃ (2-bromopropane)'},
+a2:{ty:'β-Elimination (E2)',nm:'Saytzeff rule',cd:'heat',r:'R–CH₂–CH₂–[X]',p:'R–[CH=CH₂]',pr:'HH',
+ st:[['a','A strong base (alcoholic KOH) removes a β-hydrogen, the H on the carbon next to the C–X carbon.'],['r','As the C–H bond breaks, its electrons form the C=C and X⁻ leaves in the same step. That is E2.'],['p','If two β-carbons carry hydrogen, the more substituted alkene is the major product (Saytzeff rule).']],
+ tp:['Alc. KOH → Alkene. Aq. KOH → Alcohol.','Saytzeff: the H is taken from the β-carbon that has fewer hydrogens, giving the more substituted alkene.'],
+ pt:['A β-hydrogen is needed, so CH₃–X cannot undergo it.','Ease of elimination: 3° > 2° > 1° halide.','Higher temperature favours elimination over substitution.'],
+ wn:['Tertiary halides eliminate even in aqueous KOH, because OH⁻ also acts as a base.'],
+ ex:'2-Bromobutane + alc. KOH → but-2-ene (major) + but-1-ene (minor)'},
+a3:{ty:'Nucleophilic substitution (SN1 / SN2)',cd:'substitution',r:'R–[X]',p:'R–[OH]',pr:'HH',
+ st:[['a','OH⁻ is a strong nucleophile, and also a base. In water it substitutes more than it eliminates.'],['r','1° halides react by SN2: one step, back-side attack, inversion. 3° halides react by SN1: carbocation first, then attack, racemisation.'],['p','X⁻ leaves and the alcohol forms. The carbon skeleton is unchanged.']],
+ tp:['1° → SN2, 3° → SN1, 2° can do both.','Moist Ag₂O also converts R–X to R–OH.'],
+ pt:['Leaving-group order: R–I > R–Br > R–Cl > R–F (weaker C–X bond).','SN2 rate depends on halide and nucleophile; SN1 rate depends on the halide only.','The number of carbons does not change.'],
+ wn:['3° halides mostly eliminate with KOH. Aryl and vinyl halides do not undergo this substitution under ordinary conditions.'],
+ ex:'CH₃CH₂Br + aq. KOH → CH₃CH₂OH + KBr'},
+a4:{ty:'Nucleophilic substitution of –OH',cd:'pyridine optional',r:'R–[OH]',p:'R–[Cl]',pr:'HH',
+ st:[['a','–OH is a poor leaving group. SOCl₂ converts it to a chlorosulfite, R–O–S(=O)–Cl, which is a good one.'],['r','Cl⁻ then takes the place of the chlorosulfite on the carbon.'],['p','The leaving group falls apart into SO₂ and HCl. Both are gases, so pure R–Cl is left.']],
+ tp:['Thionyl chloride = “gas goodbye”: both by-products escape.','Choose SOCl₂ in any “best method” question.'],
+ pt:['With HX, reactivity of the alcohol is 3° > 2° > 1°, and of HX is HI > HBr > HCl.','Lucas test (conc. HCl + ZnCl₂): 3° turbid at once, 2° in about 5 minutes, 1° only on heating.','PCl₅ gives POCl₃ + HCl; PCl₃ gives H₃PO₃, which must be separated.'],
+ wn:['The HX method can rearrange the carbocation. SOCl₂ and PCl₅ avoid this. Phenols do not give aryl halides with these reagents.'],
+ ex:'CH₃CH₂OH + SOCl₂ → CH₃CH₂Cl + SO₂ + HCl'},
+a5:{ty:'Oxidation of a 1° alcohol',cd:'dry CH₂Cl₂',r:'R–CH₂–[OH]',p:'R–[CHO]',pr:'HH',
+ st:[['a','PCC (pyridinium chlorochromate) is a mild oxidant used in a dry solvent, with no water present.'],['r','It removes the O–H hydrogen and one hydrogen from the carbon.'],['p','With no water the aldehyde is not hydrated, so oxidation stops at the aldehyde.']],
+ tp:['PCC = “pause at aldehyde”. KMnO₄ or K₂Cr₂O₇ = “keep going to the acid”.','Cu at 573 K also stops at the aldehyde (dehydrogenation).'],
+ pt:['Only 1° alcohols give aldehydes; 2° alcohols give ketones.','Methanol gives methanal (HCHO).','The carbon count does not change.'],
+ wn:['In aqueous acidic K₂Cr₂O₇ the aldehyde hydrates and goes on to the acid, unless it is distilled out as it forms.'],
+ ex:'CH₃CH₂OH + PCC → CH₃CHO'},
+a6:{ty:'Reduction (hydride addition)',cd:'then H₃O⁺',r:'R–[CHO]',p:'R–[CH₂OH]',pr:'HH',
+ st:[['a','NaBH₄ supplies hydride, H⁻, a nucleophile.'],['r','H⁻ attacks the electrophilic carbon of C=O and the oxygen becomes O⁻.'],['p','Water or acid then protonates O⁻ to give the 1° alcohol.']],
+ tp:['NaBH₄ is selective: it reduces C=O of aldehydes and ketones but leaves C=C alone.','LiAlH₄ is the powerful one: it also reduces acids, esters and amides.'],
+ pt:['Aldehyde → 1° alcohol; ketone → 2° alcohol.','H₂ with Ni or Pd also works, but reduces C=C as well.','LiAlH₄ needs dry ether; NaBH₄ works in alcohol or water.'],
+ wn:['NaBH₄ does not reduce carboxylic acids or esters. Do not mix up the two hydrides.'],
+ ex:'CH₃CHO + NaBH₄ → CH₃CH₂OH'},
+a7:{ty:'Oxidation of a 2° alcohol',cd:'acetone, dil. H₂SO₄',r:'R–CH([OH])–R′',p:'R–[CO]–R′',pr:'HH',
+ st:[['a','CrO₃ (Jones reagent: CrO₃ in dilute H₂SO₄ and acetone) is a strong oxidant.'],['r','It removes the O–H hydrogen and the hydrogen on the carbinol carbon.'],['p','A ketone forms. It has no H on the C=O carbon, so mild oxidants cannot go further.']],
+ tp:['2° alcohol → ketone and STOP.','K₂Cr₂O₇/H₂SO₄, PCC or Cu at 573 K do the same job.'],
+ pt:['3° alcohols have no H on the carbinol carbon, so they do not oxidise easily.','Under vigorous conditions a ketone breaks at the C–C bond to give acids with fewer carbons (JEE).','The carbon count does not change.'],
+ wn:['Do not write a ketone for a 3° alcohol. Under acid it dehydrates instead.'],
+ ex:'CH₃CH(OH)CH₃ → CH₃COCH₃ (propanone)'},
+a8:{ty:'Reduction (hydride addition)',cd:'then H₃O⁺',r:'R–[CO]–R′',p:'R–CH([OH])–R′',pr:'HM',
+ st:[['a','NaBH₄ supplies hydride, H⁻.'],['r','H⁻ attacks the carbonyl carbon and the oxygen becomes O⁻.'],['p','Protonation gives the 2° alcohol.']],
+ tp:['Count the R groups on the carbonyl carbon: 1 R gives a 1° alcohol, 2 R give a 2° alcohol (HCHO, with none, gives methanol).','Clemmensen or Wolff–Kishner go further to the alkane. NaBH₄ stops at the alcohol.'],
+ pt:['LiAlH₄ and H₂/Ni also reduce ketones to 2° alcohols.','When the two R groups differ, a new stereocentre forms and the product is racemic (no chiral reagent).','Clemmensen: Zn–Hg and conc. HCl. Wolff–Kishner: NH₂NH₂, then KOH in ethylene glycol, heat.'],
+ wn:['Do not confuse reduction to the alcohol (NaBH₄) with reduction to the alkane (Clemmensen, Wolff–Kishner).'],
+ ex:'CH₃COCH₃ + NaBH₄ → CH₃CH(OH)CH₃'},
+a9:{ty:'Organometallic preparation',nm:'Grignard reagent',cd:'dry ether',r:'R–[X]',p:'R–[MgX]',pr:'HH',
+ st:[['a','Magnesium inserts into the C–X bond in dry ether, which also solvates and stabilises the product.'],['r','In R–X the carbon is δ⁺ because X pulls electrons away.'],['p','In R–MgX the carbon is δ⁻. The carbon has changed from electrophile to a strong nucleophile and base.']],
+ tp:['Polarity reversal: R–X carbon is δ⁺, R–MgX carbon is δ⁻.','Dry glassware, dry ether, every time.'],
+ pt:['Reactivity of the halide: R–I > R–Br > R–Cl.','With HCHO it gives a 1° alcohol, other aldehydes give 2° alcohols, ketones give 3° alcohols, CO₂ gives an acid (after H₃O⁺).','Anything with an acidic H (water, alcohol, acid, terminal alkyne) destroys it and gives the alkane.'],
+ wn:['A trace of water is enough to ruin it: R–MgX + H₂O gives R–H.'],
+ ex:'CH₃CH₂Br + Mg → CH₃CH₂MgBr (in dry ether)'},
+a10:{ty:'Nucleophilic substitution (SN2)',cd:'ethanol, heat',r:'R–[X]',p:'R–[C≡N]',pr:'HH',
+ st:[['a','KCN is ionic, so the cyanide ion attacks through its carbon atom.'],['r','SN2: the new C–C bond forms as X⁻ leaves.'],['p','A carbon has been added to the chain: R–CN has one carbon more than R–X.']],
+ tp:['KCN → nitrile (C end attacks). AgCN → isocyanide (N end attacks, because Ag–CN is covalent).','Use R–X → R–CN whenever a question says “increase the chain by one carbon”.'],
+ pt:['Nitrile can then be hydrolysed to R–COOH or reduced to R–CH₂NH₂.','Works best with 1° halides; 3° halides eliminate.','The nitrile’s carbon count is one more than the halide’s.'],
+ wn:['Alcoholic KCN is standard. In water, OH⁻ can compete and give some alcohol.'],
+ ex:'CH₃CH₂Br + KCN → CH₃CH₂CN + KBr (propanenitrile)'},
+a11:{ty:'Oxidation',cd:'warm',r:'R–C(=O)–[H]',p:'R–C(=O)–[OH]',pr:'HH',
+ st:[['r','The aldehyde C–H is easy to oxidise because that H sits on the carbonyl carbon.'],['a','Even weak oxidants work: Tollens’ reagent (Ag⁺), Fehling’s solution (Cu²⁺), as well as KMnO₄ and K₂Cr₂O₇.'],['p','The oxidant is itself reduced: Ag⁺ to a silver mirror, Cu²⁺ to red-brown Cu₂O. The aldehyde becomes the acid (as its salt in alkali).']],
+ tp:['Aldehydes are reducing agents; ketones are not. Tollens’ and Fehling’s are the tests.','Silver mirror = Tollens’. Red-brown precipitate = Fehling’s.'],
+ pt:['The acid has the same number of carbons as the aldehyde.','Benzaldehyde gives Tollens’ test but not Fehling’s (aromatic aldehydes do not react with Fehling’s).','Ketones give neither test, except α-hydroxy ketones such as fructose, which give Tollens’ (JEE).'],
+ wn:['Formic acid (HCOOH) also gives both tests, because it still has an aldehyde-type C–H.'],
+ ex:'CH₃CHO + 2[Ag(NH₃)₂]⁺ + 3OH⁻ → CH₃COO⁻ + 2Ag↓ + 4NH₃ + 2H₂O'},
+a12:{ty:'Nucleophilic addition to CO₂',cd:'dry ether, then acid',r:'R–[MgX]',p:'R–[COOH]',pr:'HH',
+ st:[['r','The carbanion-like carbon of R–MgX attacks the electrophilic carbon of CO₂ (solid CO₂, dry ice).'],['a','This gives the magnesium carboxylate, R–COO⁻ MgX⁺.'],['p','Dilute acid work-up (H₃O⁺) releases R–COOH, with one carbon more than R–X.']],
+ tp:['Grignard + CO₂ adds “one C, one COOH”. Remember: dry ice, then acid.','The same reagent with other electrophiles: HCHO → 1° alcohol, RCHO → 2°, R₂CO → 3°.'],
+ pt:['Net change: R–X → R–COOH with one more carbon.','The other +1 C route to an acid is R–X → R–CN → R–COOH.','Keep everything dry until the acid work-up step.'],
+ wn:['Use excess solid CO₂ so each Grignard molecule meets CO₂ first. Otherwise the product can react again.'],
+ ex:'CH₃MgBr + CO₂, then H₃O⁺ → CH₃COOH'},
+a13:{ty:'Hydrolysis',cd:'heat',r:'R–[C≡N]',p:'R–[COOH]',pr:'HH',
+ st:[['a','Acid and heat add water across the C≡N bond, first giving the amide R–CONH₂.'],['r','Continued heating hydrolyses the amide’s C–N bond.'],['p','NH₃ leaves as NH₄⁺ and R–COOH remains.']],
+ tp:['The nitrile carbon becomes the carboxyl carbon: no carbon is lost or gained in this step.','Think “C≡N → COOH”.'],
+ pt:['Controlled hydrolysis (alkaline H₂O₂, or cold conc. H₂SO₄) can stop at the amide.','Alkaline hydrolysis (NaOH, heat) gives the carboxylate and NH₃; acidify to get the acid.','R–X → R–CN → R–COOH is the standard way to add one carbon.'],
+ wn:['Count carbons from the alkyl halide, not the nitrile: nitrile → acid keeps the same count, but the acid is one carbon more than the halide.'],
+ ex:'CH₃CN + 2H₂O + H⁺ → CH₃COOH + NH₄⁺'},
+b1:{ty:'Nucleophilic acyl substitution',cd:'warm',r:'R–CO–[OH]',p:'R–CO–[Cl]',pr:'HH',
+ st:[['a','SOCl₂ turns the –OH into a good leaving group (an acyl chlorosulfite).'],['r','Cl⁻ attacks the carbonyl carbon and the leaving group departs.'],['p','SO₂ and HCl escape as gases, leaving pure R–COCl.']],
+ tp:['Thionyl chloride = “gas goodbye”, the same trick as with alcohols.','Acyl chloride is the gateway to amides, esters, anhydrides and aldehydes.'],
+ pt:['PCl₅ gives POCl₃ + HCl; PCl₃ gives H₃PO₃, so separation is needed.','Reactivity of acid derivatives: acyl chloride > anhydride > ester > amide.','Acyl chlorides hydrolyse back to the acid in moist air, so keep them dry.'],
+ wn:['You cannot make an acyl chloride in water. Any moisture sends it back to the acid.'],
+ ex:'CH₃COOH + SOCl₂ → CH₃COCl + SO₂ + HCl'},
+b2:{ty:'Nucleophilic acyl substitution',cd:'excess NH₃',r:'R–CO–[Cl]',p:'R–CO–[NH₂]',pr:'HM',
+ st:[['r','NH₃ attacks the electrophilic carbonyl carbon.'],['a','Cl⁻ leaves, and a second NH₃ (or a base such as pyridine) takes up the H⁺ as NH₄Cl.'],['p','R–CONH₂ forms. With R′NH₂ you get an N-substituted amide.']],
+ tp:['It is an acylation: the acyl group replaces an H on nitrogen.','A base is always needed to mop up the HCl.'],
+ pt:['Anhydrides and esters also give amides, more slowly.','Acetylation of aniline gives acetanilide, which protects –NH₂ during nitration or bromination.','Amides are neutral, not basic: the N lone pair is delocalised into C=O.'],
+ wn:['Use at least two equivalents of NH₃, or add pyridine. One equivalent is used up as NH₄Cl.'],
+ ex:'CH₃COCl + 2NH₃ → CH₃CONH₂ + NH₄Cl'},
+b3:{ty:'Rearrangement',nm:'Hofmann bromamide degradation',cd:'heat',r:'R–[CO]–NH₂',p:'R–[NH₂]',pr:'HH',
+ st:[['a','Br₂ in NaOH (that is, NaOBr) brominates the amide nitrogen, and base removes the next N–H.'],['r','R migrates from carbon to nitrogen as Br⁻ leaves, forming an isocyanate, R–N=C=O.'],['p','Hydroxide hydrolyses the isocyanate to R–NH₂. The carbonyl carbon leaves as carbonate, CO₃²⁻.']],
+ tp:['Hofmann: R hops onto N, and one carbon drops off.','Compare: nitrile reduction keeps every carbon; Hofmann loses one.'],
+ pt:['The amine has one carbon fewer than the amide. Only 1° amines form.','Only a primary amide, R–CONH₂, undergoes it.','Overall: RCONH₂ + Br₂ + 4NaOH → RNH₂ + Na₂CO₃ + 2NaBr + 2H₂O.'],
+ wn:['A favourite exam pair: Hofmann (−1 C) versus nitrile reduction (same C). Check the carbon count in every conversion question.'],
+ ex:'CH₃CONH₂ → CH₃NH₂ (ethanamide to methanamine)'},
+b4:{ty:'Nucleophilic acyl substitution',nm:'Fischer esterification',cd:'heat, reversible',r:'R–CO–[OH]',p:'R–CO–[OR′]',pr:'HH',
+ st:[['a','Conc. H₂SO₄ protonates the carbonyl oxygen, making the carbon more electrophilic.'],['r','R′OH attacks the carbonyl carbon and a tetrahedral intermediate forms.'],['p','Water is lost and the ester forms. The O in OR′ comes from the alcohol.']],
+ tp:['Acid + Alcohol ⇌ Ester + Water. Conc. H₂SO₄ is catalyst and dehydrating agent in one.','Esters smell fruity.'],
+ pt:['It is reversible: use excess alcohol or remove water to raise the yield.','Reactivity of the alcohol: 1° > 2° > 3°.','Acid hydrolysis is the reverse. Alkaline hydrolysis (saponification) is irreversible.'],
+ wn:['¹⁸O labelling shows the ester’s R′O– comes from the alcohol. The acid loses its –OH.'],
+ ex:'CH₃COOH + C₂H₅OH ⇌ CH₃COOC₂H₅ + H₂O'},
+b5:{ty:'Catalytic hydrogenation (partial)',nm:'Rosenmund reduction',cd:'poisoned catalyst',r:'R–CO–[Cl]',p:'R–CO–[H]',pr:'HH',
+ st:[['a','H₂ over Pd supported on BaSO₄ replaces Cl by H.'],['r','The BaSO₄ support (often with a little quinoline or sulfur) poisons the Pd and lowers its activity.'],['p','The aldehyde is not reduced further to the alcohol.']],
+ tp:['Poisoned catalyst = stops at the aldehyde.','Rosenmund starts from an acyl chloride; Stephen starts from a nitrile.'],
+ pt:['Works for aromatic and aliphatic acyl chlorides: benzoyl chloride gives benzaldehyde.','Formyl chloride is unstable, so HCHO cannot be made this way.','Stephen reduction: R–CN with SnCl₂ and HCl, then H₃O⁺, gives R–CHO.'],
+ wn:['Unpoisoned Pd, LiAlH₄ or NaBH₄ carry the reduction on to the 1° alcohol.'],
+ ex:'C₆H₅COCl + H₂ → C₆H₅CHO + HCl (Pd–BaSO₄)'},
+b6:{ty:'Reduction',cd:'dry ether if LiAlH₄',r:'R–[C≡N]',p:'R–[CH₂–NH₂]',pr:'HH',
+ st:[['a','H₂/Ni, Na in ethanol, or LiAlH₄ adds four hydrogen atoms across the C≡N bond.'],['r','The triple bond becomes a single bond: C≡N turns into CH₂–NH₂.'],['p','The primary amine keeps every carbon of the nitrile.']],
+ tp:['Reduce = retain: every nitrile carbon stays. Hofmann = hop off: one carbon is lost.','If the nitrile came from R–X, the amine has one carbon more than R–X.'],
+ pt:['It is a standard way to add a carbon while making a 1° amine.','Direct ammonolysis of R–X gives a mixture of 1°, 2°, 3° amines and a quaternary salt.','Hydrolysis of the same nitrile gives the acid instead.'],
+ wn:['Aromatic amines cannot be made by ammonolysis or Gabriel synthesis from aryl halides. Reduce a nitro compound instead.'],
+ ex:'CH₃CN + 2H₂ → CH₃CH₂NH₂ (Ni or LiAlH₄)'},
+c1:{ty:'Reduction',cd:'then NaOH',r:'Ar–[NO₂]',p:'Ar–[NH₂]',pr:'HH',
+ st:[['a','Sn in conc. HCl generates nascent hydrogen, which reduces –NO₂ in stages.'],['r','The nitro group passes through nitroso and hydroxylamine on its way to the amine.'],['p','In acid the product is anilinium chloride. Adding NaOH frees the aniline.']],
+ tp:['Any metal in acid works: Sn/HCl, Fe/HCl, Zn/HCl. H₂ with Pd also works.','Fe/HCl is the cheap, industrial choice, and needs only a little HCl.'],
+ pt:['Neutral Zn/NH₄Cl stops at phenylhydroxylamine (JEE).','Aniline is manufactured this way from nitrobenzene.','The carbon skeleton is unchanged; only the nitrogen group changes.'],
+ wn:['Do not nitrate aniline directly. The acid protonates –NH₂ to –NH₃⁺ (a meta director), giving meta product as well. Protect it by acetylation first.'],
+ ex:'C₆H₅NO₂ + 6[H] → C₆H₅NH₂ + 2H₂O'},
+c2:{ty:'Diazotisation',nm:'Diazotisation',cd:'ice bath',r:'Ar–[NH₂]',p:'Ar–[N₂⁺ Cl⁻]',pr:'HH',
+ st:[['a','NaNO₂ and HCl make nitrous acid in the flask, which gives the nitrosonium ion, NO⁺.'],['r','The amine nitrogen attacks NO⁺, and water is lost in steps.'],['p','Ar–N₂⁺Cl⁻ forms. Keep it at 273–278 K, because it decomposes on warming.']],
+ tp:['Zero to five degrees: an ice bath.','Make nitrous acid inside the flask. Never store it.'],
+ pt:['Only primary aromatic amines give diazonium salts that survive at 273–278 K.','Resonance with the ring stabilises Ar–N₂⁺.','Use the solution straight away. Dry diazonium salts are explosive.'],
+ wn:['Aliphatic primary amines give alcohols and N₂ with HNO₂, not a stable diazonium salt.'],
+ ex:'C₆H₅NH₂ + NaNO₂ + 2HCl → C₆H₅N₂⁺Cl⁻ + NaCl + 2H₂O'},
+c3:{ty:'Substitution (copper-catalysed)',nm:'Sandmeyer reaction',cd:'N₂ released',r:'Ar–[N₂⁺ Cl⁻]',p:'Ar–[Cl]',pr:'HH',
+ st:[['a','A copper(I) salt (here CuCl in HCl) supplies the chlorine and catalyses the replacement.'],['r','Nitrogen leaves as N₂ gas.'],['p','Cl is now on the ring. This is a reliable route to aryl chlorides, bromides and nitriles.']],
+ tp:['Sandmeyer = Cu(I) salts: CuCl, CuBr, CuCN.','Gattermann = Cu powder with HX.'],
+ pt:['With CuCN the product is benzonitrile, which hydrolyses to benzoic acid.','Fluoride: heat Ar–N₂⁺BF₄⁻ (Balz–Schiemann).','The same diazonium salt feeds every reaction on Map 3.'],
+ wn:['Do not swap them: Sandmeyer uses Cu(I) salts, Gattermann uses copper powder and gives lower yields.'],
+ ex:'C₆H₅N₂⁺Cl⁻ + CuCl/HCl → C₆H₅Cl + N₂'},
+c4:{ty:'Substitution (no catalyst)',cd:'N₂ released',r:'Ar–[N₂⁺ Cl⁻]',p:'Ar–[I]',pr:'MM',
+ st:[['a','I⁻ is a good enough nucleophile, so no copper salt is needed.'],['r','Nitrogen leaves as N₂ gas.'],['p','Ar–I forms. This is the usual route, because direct iodination of benzene is reversible.']],
+ tp:['K–I: just potassium iodide, no copper needed.','Sandmeyer needs copper for Cl, Br and CN, but not for I.'],
+ pt:['Aryl fluorides come from the Balz–Schiemann route (HBF₄, then heat).','Aryl iodides are useful in coupling reactions.','Same diazonium salt, different nucleophile.'],
+ wn:['Do not write a copper catalyst for iodide. It is not needed.'],
+ ex:'C₆H₅N₂⁺Cl⁻ + KI → C₆H₅I + N₂ + KCl'},
+c5:{ty:'Hydrolysis of the diazonium ion',cd:'N₂ released',r:'Ar–[N₂⁺ Cl⁻]',p:'Ar–[OH]',pr:'HM',
+ st:[['a','Warm water acts as the nucleophile (not strong heating).'],['r','Nitrogen escapes as bubbles of N₂.'],['p','Phenol forms. The same reaction is the unwanted side reaction if diazotisation gets warm.']],
+ tp:['Warm water on a diazonium salt: phenol plus bubbles of N₂.','Aniline → phenol in two steps: NaNO₂/HCl at 273–278 K, then warm water.'],
+ pt:['This is why diazotisation is done at 273–278 K.','Warming with dilute H₂SO₄ is a common way to run it.','The carbon skeleton is unchanged.'],
+ wn:['Do not warm during diazotisation, or you form phenol instead of the diazonium salt.'],
+ ex:'C₆H₅N₂⁺Cl⁻ + H₂O → C₆H₅OH + N₂ + HCl'},
+c6:{ty:'Replacement of N₂⁺ by H',cd:'N₂ released',r:'Ar–[N₂⁺ Cl⁻]',p:'Ar–[H]',pr:'MH',
+ st:[['a','Hypophosphorous acid, H₃PO₂ (or ethanol), is the hydrogen source.'],['r','Nitrogen leaves as N₂ gas.'],['p','N₂⁺ is replaced by H, so the original –NH₂ is removed from the ring entirely.']],
+ tp:['Use –NH₂ as a temporary director: brominate or nitrate, then diazotise and remove it with H₃PO₂.','Example: aniline → 2,4,6-tribromoaniline → 1,3,5-tribromobenzene.'],
+ pt:['It makes meta-patterns that direct substitution cannot.','Ethanol also replaces N₂⁺ by H, giving ethanal as the by-product.','The reagent is a reducing agent.'],
+ wn:['Not a Sandmeyer: no copper, and the product has H, not a halogen.'],
+ ex:'C₆H₅N₂⁺Cl⁻ + H₃PO₂ + H₂O → C₆H₆ + N₂ + H₃PO₃ + HCl'},
+c7:{ty:'Electrophilic aromatic substitution',nm:'Azo coupling',cd:'para position',r:'Ar–[N₂⁺ Cl⁻]',p:'Ar–[N=N]–Ar′–OH',pr:'HH',
+ st:[['a','The diazonium ion is a weak electrophile, so it attacks only activated rings such as phenol and aniline, at the para position.'],['r','pH matters. Phenol couples in mildly alkaline solution (pH 9–10, as the more reactive phenoxide). Aniline couples in mildly acidic solution (pH 4–5).'],['p','Ar–N=N–Ar′ forms: a conjugated, coloured azo dye.']],
+ tp:['Phenol: alkaline. Aniline: mildly acidic. Always para first.','The coloured –N=N– link joining two rings is the chromophore.'],
+ pt:['p-Hydroxyazobenzene is orange; p-aminoazobenzene is yellow.','If the para position is blocked, coupling goes ortho.','Azo dyes and indicators such as methyl orange are made this way.'],
+ wn:['Too acidic: aniline is protonated and does not couple. Too alkaline: the diazonium ion is converted to an unreactive diazotate.'],
+ ex:'C₆H₅N₂⁺Cl⁻ + C₆H₅OH → C₆H₅–N=N–C₆H₄–OH (p-hydroxyazobenzene)'}
+};
+
+var FK='eduaakashaa-flow-flags-v1',flags={};
+try{flags=JSON.parse(localStorage.getItem(FK)||'{}')||{}}catch(x){flags={}}
+function saveFlags(){try{localStorage.setItem(FK,JSON.stringify(flags))}catch(x){}}
+var FLAG='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 14.5V2M3.5 2.5h8.5l-2.2 3 2.2 3H3.5"/></svg>';
+function hl(s){return esc(s).replace(/\[([^\]]+)\]/g,'<span class="hl">$1</span>')}
+function ttl(e){return CMP[e.a].n+' → '+CMP[e.b].n}
+function mapNo(e){return {a:1,b:2,c:3}[e.p]}
+function lvl(c){return c==='H'?'high':'medium'}
+function tagsOf(e,x,small){
+  var h='<span class="tg">'+esc(x.ty)+'</span>';
+  if(x.nm)h+='<span class="tg nm">'+esc(x.nm)+'</span>';
+  h+='<span class="tg'+(x.pr.charAt(0)==='H'?' hi':'')+'">Board '+lvl(x.pr.charAt(0))+'</span><span class="tg'+(x.pr.charAt(1)==='H'?' hi':'')+'">JEE '+lvl(x.pr.charAt(1))+'</span>';
+  if(e.c)h+='<span class="tg c">'+(e.c>0?'+1':'−1')+' carbon</span>';
+  return h;
+}
+var sheet=document.getElementById('sheet'),shc=document.getElementById('shc'),scrim=document.getElementById('scrim'),sel=null,step=0;
+function tag(c){return c?'<span class="ctag">'+(c>0?'+1':'−1')+' carbon</span>':''}
+function li(e,other,dir){return '<li><b>'+dir+' '+esc(CMP[other].n)+'</b><span class="rg">'+esc(rgOf(e))+'</span>'+tag(e.c)+'<p>'+esc(e.note)+'</p><button type="button" class="lnk" data-open="'+e.id+'">Open the summary sheet →</button></li>'}
+function stepInner(x){
+  var n=x.st.length,d='';
+  for(var i=0;i<n;i++)d+='<i class="'+(i===step?'on':'')+'"></i>';
+  return '<span class="mono muted" style="font-size:11px">Step '+(step+1)+' of '+n+'</span><p>'+esc(x.st[step][1])+'</p><div class="dots">'+d+'</div>';
+}
+function flagBtn(id,withText){
+  var on=!!flags[id];
+  return '<button type="button" class="flagbtn'+(withText?'':' io')+'" data-flag="'+id+'" aria-pressed="'+on+'" aria-label="'+(on?'Remove flag from ':'Flag for revision: ')+esc(ttl(EBY[id]))+'">'+FLAG+(withText?'<span>'+(on?'Flagged for revision':'Flag for revision')+'</span>':'')+'</button>';
+}
+function box(cls,h,arr){return '<div class="box '+cls+'"><h5>'+h+'</h5><ul>'+arr.map(function(t){return '<li>'+esc(t)+'</li>'}).join('')+'</ul></div>'}
+function rxHTML(e){
+  var x=X[e.id],n=x.st.length,s=x.st[step],idx=ED.indexOf(e)+1;
+  var h='<span class="mono muted" style="font-size:11px">Reaction summary · Map '+mapNo(e)+' · '+idx+' of '+ED.length+'</span><h4>'+esc(ttl(e))+'</h4>';
+  h+='<div class="tags">'+tagsOf(e,x)+'</div><div class="fwrap">'+flagBtn(e.id,true)+'</div>';
+  h+='<div class="scheme'+(e.c?' cx':'')+'" data-f="'+s[0]+'"><div class="zone zr sp"><small>Reactant</small><b>'+hl(x.r)+'</b></div><div class="zone za ar"><span class="rg">'+esc(rgOf(e))+'</span><span class="sh"></span><span class="cd">'+esc(x.cd||'')+'</span></div><div class="zone zp sp"><small>Product</small><b>'+hl(x.p)+'</b></div></div>';
+  h+='<div class="stp"><button type="button" data-st="-1" aria-label="Previous step"'+(step===0?' disabled':'')+'>‹</button><div class="stc" id="stc">'+stepInner(x)+'</div><button type="button" data-st="1" aria-label="Next step"'+(step===n-1?' disabled':'')+'>›</button></div>';
+  h+='<p class="exl"><span class="mono muted" style="font-size:11px">Example</span><br>'+esc(x.ex)+'</p>';
+  h+=box('tip','Tips and tricks',x.tp)+box('pts','Important points',x.pt)+box('warn','Watch out',x.wn);
+  h+='<div class="rxf"><button type="button" class="btn-ghost sm" data-nav="-1">← Previous</button><button type="button" class="btn-ghost sm" data-copy="1">Copy summary</button><button type="button" class="btn-ghost sm" data-nav="1">Next →</button></div>';
+  return h;
+}
+function sheetHTML(){
+  var c=CMP[sel.id],inn=ED.filter(function(e){return e.b===sel.id}),out=ED.filter(function(e){return e.a===sel.id});
+  var h='<span class="mono muted" style="font-size:11px">Compound</span><h4>'+esc(c.n)+'</h4><span class="fm">'+esc(c.f)+'</span>';
+  h+='<h5>How to make it</h5>'+(inn.length?'<ul>'+inn.map(function(e){return li(e,e.a,'from')}).join('')+'</ul>':'<p class="none">'+esc(c.o||'No step on this map makes it.')+'</p>');
+  h+='<h5>What it turns into</h5>'+(out.length?'<ul>'+out.map(function(e){return li(e,e.b,'to')}).join('')+'</ul>':'<p class="none">It ends here on this map. Many of these can react further.</p>');
+  return h;
+}
+function updStep(){
+  var e=EBY[sel.id],x=X[e.id],n=x.st.length;
+  shc.querySelector('.scheme').setAttribute('data-f',x.st[step][0]);
+  shc.querySelector('#stc').innerHTML=stepInner(x);
+  shc.querySelector('[data-st="-1"]').disabled=step===0;
+  shc.querySelector('[data-st="1"]').disabled=step===n-1;
+}
+function reveal(){
+  var s1=host.querySelector('.node.sel');if(!s1)return;
+  try{s1.scrollIntoView({block:'nearest',inline:'center'})}catch(x){}
+  var r=s1.getBoundingClientRect(),top=window.innerHeight-12-Math.min(sheet.scrollHeight+42,window.innerHeight*(window.innerWidth<=560?.44:.4));
+  if(r.bottom>top-16)window.scrollBy(0,r.bottom-(top-16));
+}
+function paint(){
+  var rel={},ons={};
+  if(sel){
+    if(sel.t==='k'){rel[sel.id]=2;ED.forEach(function(e){if(e.a===sel.id||e.b===sel.id){ons[e.id]=1;rel[e.a]=rel[e.a]||1;rel[e.b]=rel[e.b]||1}})}
+    else{var e0=EBY[sel.id];ons[e0.id]=1;rel[e0.a]=2;rel[e0.b]=2}
+  }
+  var i,q=host.querySelectorAll('.node');
+  for(i=0;i<q.length;i++){var k=q[i].getAttribute('data-k');q[i].classList.toggle('dim',!!sel&&!rel[k]);q[i].classList.toggle('sel',!!sel&&rel[k]===2)}
+  q=host.querySelectorAll('.edge');
+  for(i=0;i<q.length;i++){var id=q[i].getAttribute('data-e');q[i].classList.toggle('dim',!!sel&&!ons[id]);q[i].classList.toggle('on',!!sel&&!!ons[id])}
+  if(sel){
+    if(sel.t==='e'){shc.innerHTML=rxHTML(EBY[sel.id]);sheet.classList.add('rx');scrim.classList.add('on')}
+    else{shc.innerHTML=sheetHTML();sheet.classList.remove('rx');scrim.classList.remove('on')}
+    sheet.classList.add('open');sheet.scrollTop=0;
+    if(sel.t==='k')reveal();else document.getElementById('shx').focus({preventScroll:true});
+  }else{sheet.classList.remove('open');sheet.classList.remove('rx');scrim.classList.remove('on')}
+}
+function pick(t,id){if(sel&&sel.t===t&&sel.id===id)sel=null;else{sel={t:t,id:id};step=0}paint()}
+function openEdge(id){sel={t:'e',id:id};step=0;paint()}
+function clear(){sel=null;paint()}
+
+/* flags */
+var lf='all';
+function flagCount(){var n=0;for(var k in flags)if(flags[k])n++;return n}
+function renderFlags(){
+  var i,b=document.querySelectorAll('.flagbtn[data-flag]');
+  for(i=0;i<b.length;i++){
+    var id=b[i].getAttribute('data-flag'),on=!!flags[id],sp=b[i].querySelector('span');
+    b[i].setAttribute('aria-pressed',on);
+    b[i].setAttribute('aria-label',(on?'Remove flag from ':'Flag for revision: ')+ttl(EBY[id]));
+    if(sp)sp.textContent=on?'Flagged for revision':'Flag for revision';
+  }
+  var g=host.querySelectorAll('.edge');
+  for(i=0;i<g.length;i++)g[i].classList.toggle('flg',!!flags[g[i].getAttribute('data-e')]);
+  document.getElementById('fcnt').textContent=flagCount();
+  renderLib();
+}
+function toggleFlag(id){if(flags[id])delete flags[id];else flags[id]=1;saveFlags();renderFlags()}
+
+/* library */
+var LF=[['all','All reactions'],['flag','Flagged'],['named','Named'],['carbon','Carbon changes'],['a','Map 1'],['b','Map 2'],['c','Map 3']];
+function pass(e,f){var x=X[e.id];return f==='all'||(f==='flag'&&flags[e.id])||(f==='named'&&x.nm)||(f==='carbon'&&e.c)||e.p===f}
+var libf=document.getElementById('libf'),libg=document.getElementById('lib-g');
+function renderLib(){
+  libf.innerHTML=LF.map(function(f){var n=ED.filter(function(e){return pass(e,f[0])}).length;return '<button type="button" class="chip'+(lf===f[0]?' on':'')+'" data-lf="'+f[0]+'">'+f[1]+'<small>'+n+'</small></button>'}).join('');
+  var list=ED.filter(function(e){return pass(e,lf)});
+  if(!list.length){libg.innerHTML='<p class="none" style="grid-column:1/-1">Nothing flagged yet. Tap the flag on any reaction to keep it here for revision. Flags are saved on this device only.</p>';return}
+  libg.innerHTML=list.map(function(e){
+    var x=X[e.id],i=ED.indexOf(e)+1;
+    return '<article class="card flat rxc" data-open="'+e.id+'" tabindex="0" role="button" aria-label="Open summary sheet: '+esc(ttl(e))+'"><div class="top"><span class="mono muted" style="font-size:11px">'+i+' · Map '+mapNo(e)+'</span>'+flagBtn(e.id,false)+'</div><h4>'+esc(ttl(e))+'</h4><span class="rgx">'+esc(rgOf(e))+'</span><div class="tags">'+tagsOf(e,x)+'</div></article>';
+  }).join('');
+}
+libf.addEventListener('click',function(ev){var b=ev.target.closest('[data-lf]');if(b){lf=b.getAttribute('data-lf');renderLib()}});
+libg.addEventListener('click',function(ev){
+  var f=ev.target.closest('[data-flag]');if(f){ev.stopPropagation();toggleFlag(f.getAttribute('data-flag'));return}
+  var o=ev.target.closest('[data-open]');if(o)openEdge(o.getAttribute('data-open'));
+});
+libg.addEventListener('keydown',function(ev){
+  if((ev.key==='Enter'||ev.key===' ')&&ev.target.getAttribute&&ev.target.getAttribute('data-open')){ev.preventDefault();openEdge(ev.target.getAttribute('data-open'))}
+});
+document.getElementById('flagc').addEventListener('click',function(){lf='flag';renderLib();document.getElementById('lib').scrollIntoView({behavior:'smooth',block:'start'})});
+
+/* copy */
+function copyText(e){
+  var x=X[e.id];
+  return ttl(e)+'\nReagent: '+rgOf(e)+(x.cd?' ('+x.cd+')':'')+'\nType: '+x.ty+(x.nm?' · '+x.nm:'')+'\nExample: '+x.ex+'\n\nSteps:\n'+x.st.map(function(s,i){return (i+1)+'. '+s[1]}).join('\n')+'\n\nTips:\n- '+x.tp.join('\n- ')+'\n\nImportant points:\n- '+x.pt.join('\n- ')+'\n\nWatch out:\n- '+x.wn.join('\n- ')+'\n\nEduAakashaa Organic Chemistry Studio. Check with NCERT and your teacher.';
+}
+shc.addEventListener('click',function(ev){
+  var b=ev.target.closest('[data-st],[data-nav],[data-copy],[data-flag],[data-open]');if(!b||!sel)return;
+  if(b.hasAttribute('data-st')){var n=X[sel.id].st.length;step=Math.max(0,Math.min(n-1,step+parseInt(b.getAttribute('data-st'),10)));updStep();return}
+  if(b.hasAttribute('data-nav')){var i=ED.indexOf(EBY[sel.id]),d=parseInt(b.getAttribute('data-nav'),10);openEdge(ED[(i+d+ED.length)%ED.length].id);return}
+  if(b.hasAttribute('data-flag')){toggleFlag(b.getAttribute('data-flag'));return}
+  if(b.hasAttribute('data-open')){openEdge(b.getAttribute('data-open'));return}
+  if(b.hasAttribute('data-copy')){
+    var t=copyText(EBY[sel.id]),old=b.textContent;
+    var done=function(m){b.textContent=m;setTimeout(function(){b.textContent=old},1700)};
+    try{navigator.clipboard.writeText(t).then(function(){done('Copied')},function(){done('Copy blocked here')})}catch(x){done('Copy blocked here')}
+  }
+});
+
+host.addEventListener('click',function(ev){
+  var n=ev.target.closest('.node'),e=ev.target.closest('.edge');
+  if(n)pick('k',n.getAttribute('data-k'));else if(e)pick('e',e.getAttribute('data-e'));
+});
+host.addEventListener('keydown',function(ev){
+  if(ev.key==='Enter'||ev.key===' '){var g=ev.target.closest&&ev.target.closest('.node,.edge');if(g){ev.preventDefault();g.dispatchEvent(new MouseEvent('click',{bubbles:true}))}}
+});
+document.getElementById('shx').addEventListener('click',clear);
+document.getElementById('clr').addEventListener('click',clear);
+scrim.addEventListener('click',clear);
+document.addEventListener('keydown',function(ev){
+  if(ev.key==='Escape'&&sel)clear();
+  if(sel&&sel.t==='e'&&(ev.key==='ArrowRight'||ev.key==='ArrowLeft')&&!/INPUT|TEXTAREA|SELECT/.test((ev.target.tagName||''))){var n=X[sel.id].st.length;step=Math.max(0,Math.min(n-1,step+(ev.key==='ArrowRight'?1:-1)));updStep()}
+});
+renderFlags();
+})();
+</script>
+</body>
+</html>

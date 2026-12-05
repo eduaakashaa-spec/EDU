@@ -1147,6 +1147,54 @@ def arch_atlas_report():
     return resp
 
 
+@main_bp.route('/organic-chemistry-studio')
+@premium_required
+def organic_studio():
+    # members hub: the Study Guide (tips, memory hooks, thumb rules, simulations) and the six Organic Chemistry Studio tools (services/organic_studio.py)
+    from app.services import organic_studio as os_
+    return render_template('organic_studio.html', tools=os_.TOOLS)
+
+
+@main_bp.route('/organic-chemistry-studio/guide')
+@premium_required
+def organic_guide():
+    # members page: CBSE Class 12 organic chemistry study guide with chapter thumb rules, memory hooks, tips and seven simulations (static/js/organic_guide.js)
+    # plus past-paper analytics: CBSE sample papers tagged in data/organic_papers.py and the JEE Main 2026 chapter file
+    from app.data import organic_papers
+    from app.services import organic_studio as os_
+    from app.services import pulse_jee as pj
+    ana = organic_papers.build(_jee_syllabus_data())
+    ana['links'] = {'mock': url_for('pulse_jee.home'), 'mock_n': len(pj.papers()), 'analysis': url_for('pulse_jee.analysis'),
+                    'map': url_for('main.jee_syllabus_map'), 'reinforce': url_for('reinforce.home'), 'boards': url_for('main.cbse12_boards'),
+                    'free': url_for('free_mock.home'), 'qbank': url_for('main.organic_tool_raw', slug='studio') + '#prac-qbank'}
+    return render_template('organic_guide.html', tools=os_.TOOLS, ana=ana)
+
+
+@main_bp.route('/organic-chemistry-studio/<slug>')
+@premium_required
+def organic_tool(slug):
+    from flask import abort
+    from app.services import organic_studio as os_
+    tool = os_.BY_SLUG.get(slug) or abort(404)
+    return render_template('organic_tool.html', tool=tool, tools=os_.TOOLS)
+
+
+@main_bp.route('/organic-chemistry-studio/<slug>/raw')
+@premium_required
+def organic_tool_raw(slug):
+    """One self-contained Organic Chemistry Studio tool (app/data/organic/). Sandboxed in its own opaque origin, like the atlases,
+    so its scripts cannot read this site's cookies or pages; its flags and progress then last for the visit only."""
+    import os
+    from flask import abort, current_app, send_file
+    from app.services import organic_studio as os_
+    tool = os_.BY_SLUG.get(slug) or abort(404)
+    resp = send_file(os.path.join(current_app.root_path, 'data', 'organic', tool['file']), mimetype='text/html', max_age=0)
+    resp.headers['Content-Security-Policy'] = 'sandbox allow-scripts allow-popups allow-popups-to-escape-sandbox allow-downloads allow-forms'
+    resp.headers['X-Content-Type-Options'] = 'nosniff'
+    resp.headers['Cache-Control'] = 'private, no-cache'
+    return resp
+
+
 @main_bp.route('/uceed-2027-roadmap')
 @premium_required
 def uceed_2027_roadmap():

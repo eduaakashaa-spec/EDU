@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}{{ tool.title }} · Organic Chemistry Studio · EduAakashaA{% endblock %}
+{% block meta_description %}<meta name="description" content="{{ tool.title }}: {{ tool.desc }} Part of the EduAakashaA Organic Chemistry Studio for CBSE Class 12 and JEE. Members only.">{% endblock %}
+{% block premium_notice %}{% endblock %}
+{% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='css/organic_guide.css') }}">{% endblock %}
+{% block content %}
+<div class="oc" data-no-rail>
+  <div class="oc-wrap">
+    <div class="oc-tooltop">
+      <div><h1>{{ tool.icon }} {{ tool.title }}</h1><p>{{ tool.desc }}</p></div>
+      <div class="oc-btns" style="margin:0">
+        <a class="oc-btn or" href="{{ url_for('main.organic_tool_raw', slug=tool.slug) }}" target="_blank" rel="noopener">Open full screen ↗</a>
+        <a class="oc-btn ghost" href="{{ url_for('main.organic_studio') }}">← Studio</a>
+      </div>
+    </div>
+    <nav class="oc-switch" aria-label="Studio tools">
+      <a href="{{ url_for('main.organic_guide') }}">📘 Study Guide</a>
+      {% for t in tools %}<a href="{{ url_for('main.organic_tool', slug=t.slug) }}"{% if t.slug == tool.slug %} class="on" aria-current="page"{% endif %}>{{ t.icon }} {{ t.title }}</a>{% endfor %}
+    </nav>
+    <!-- sandboxing comes from the Content-Security-Policy header on the raw response (opaque origin: no access to this site's cookies or pages) -->
+    <iframe class="oc-frame" style="margin-top:12px" src="{{ url_for('main.organic_tool_raw', slug=tool.slug) }}" title="{{ tool.title }}" loading="eager"></iframe>
+    <p class="oc-small" style="margin-top:10px">Flags and progress made in this tool last for the visit only. Aligned to the CBSE Class 12 Chemistry syllabus and NCERT, with JEE Main extensions; built with AI assistance, so check it with your chemistry teacher.</p>
+  </div>
+</div>
+{% endblock %}

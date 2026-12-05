@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}Organic Chemistry Study Guide: thumb rules, memory hooks and simulations for CBSE Class 12 and JEE · EduAakashaA{% endblock %}
+{% block meta_description %}<meta name="description" content="CBSE Class 12 organic chemistry study guide for board and JEE Main: chapter thumb rules with exceptions, memory hooks, tips and tricks, named reactions, common mistakes and seven simulations. Members only.">{% endblock %}
+{% block premium_notice %}{% endblock %}
+{% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='css/organic_guide.css') }}">{% endblock %}
+{% block content %}
+<div class="oc" id="oc" data-no-rail>
+  <div class="oc-wrap">
+    <header class="oc-hero">
+      <div class="oc-eyebrow">Organic Chemistry Studio · Study Guide · Board + JEE</div>
+      <h1>Understand it once. <em>Remember it</em> for the exam.</h1>
+      <p>Every Class 12 organic chapter in one guide: the idea behind it, thumb rules with their exceptions, memory hooks, tricks that save time, the named reactions and the mistakes examiners see most. Then play with seven simulations until the rules feel obvious.</p>
+      <div class="oc-kpis" id="kpis"></div>
+      <div class="oc-btns">
+        <button type="button" class="oc-btn or" data-goto="chapters">📚 Start with the chapters</button>
+        <button type="button" class="oc-btn" data-goto="sims">🧪 Try a simulation</button>
+        <button type="button" class="oc-btn" data-goto="papers">📈 Past papers</button>
+        <a class="oc-btn" href="{{ url_for('main.organic_studio') }}">← Studio home</a>
+      </div>
+    </header>
+  </div>
+
+  <div class="oc-tabs"><nav role="tablist" aria-label="Guide sections" id="tabs">
+    <button class="oc-tab" role="tab" data-tab="start" aria-selected="true">🧭 Start here</button>
+    <button class="oc-tab" role="tab" data-tab="chapters" aria-selected="false">📚 Chapters</button>
+    <button class="oc-tab" role="tab" data-tab="papers" aria-selected="false">📈 Past papers</button>
+    <button class="oc-tab" role="tab" data-tab="sims" aria-selected="false">🧪 Simulations</button>
+    <button class="oc-tab" role="tab" data-tab="cards" aria-selected="false">🃏 Memory cards</button>
+    <button class="oc-tab" role="tab" data-tab="exam" aria-selected="false">✍️ Exam strategy</button>
+    <button class="oc-tab" role="tab" data-tab="tools" aria-selected="false">⚗️ Studio tools</button>
+  </nav></div>
+
+  <main class="oc-wrap oc-main">
+    <section class="oc-panel" data-panel="start" id="p-start"></section>
+    <section class="oc-panel" data-panel="chapters" id="p-chapters" hidden></section>
+    <section class="oc-panel" data-panel="papers" id="p-papers" hidden></section>
+    <section class="oc-panel" data-panel="sims" id="p-sims" hidden></section>
+    <section class="oc-panel" data-panel="cards" id="p-cards" hidden></section>
+    <section class="oc-panel" data-panel="exam" id="p-exam" hidden></section>
+    <section class="oc-panel" data-panel="tools" id="p-tools" hidden>
+      <h2 class="oc-sec">The Studio tools</h2>
+      <p class="oc-lead">Use these after a chapter to map, recall and practise every reaction.</p>
+      <div class="oc-grid oc-g3">
+        {% for t in tools %}
+        <a class="oc-card oc-tool" href="{{ url_for('main.organic_tool', slug=t.slug) }}"><span class="oc-ico">{{ t.icon }}</span><h3>{{ t.title }}</h3><p>{{ t.desc }}</p><span class="oc-go">Open →</span></a>
+        {% endfor %}
+      </div>
+    </section>
+    <p class="oc-foot">Aligned to the CBSE Class 12 Chemistry curriculum (units 6 to 10, 33 of 70 theory marks) and the NCERT textbook, with JEE Main extensions marked JEE. Reagents and conditions are the standard textbook ones; pKb values are the NCERT table values. Thumb rules are teaching shortcuts and each lists its exception. Built with AI assistance: check it with your chemistry teacher against the current NCERT textbook and CBSE curriculum.</p>
+  </main>
+</div>
+<script id="oc-ana" type="application/json">{{ ana|tojson }}</script>
+<script src="{{ url_for('static', filename='js/organic_guide.js') }}" defer></script>
+{% endblock %}
