@@ -55,10 +55,10 @@ MESSAGE = """Hello {name},
 
 Thank you for your enquiry through the EduAakashaA Facebook campaign on DASA and NRI engineering admissions. We are happy to share the Engineering College Admission Map (free edition) with you and your family.
 
-📘 Free guides, including the admission map: https://www.eduaakashaa.com/free-guides
-📅 Exam schedule and key dates: https://www.eduaakashaa.com/exam-schedule
-🎬 Video library: https://www.eduaakashaa.com/videos-library
-👥 EduAakashaA WhatsApp group for NRI admission updates: """ + GROUP + """
+⭐ Free guides, including the admission map: https://www.eduaakashaa.com/free-guides
+⏰ Exam schedule and key dates: https://www.eduaakashaa.com/exam-schedule
+▶️ Video library: https://www.eduaakashaa.com/videos-library
+✅ EduAakashaA WhatsApp group for NRI admission updates: """ + GROUP + """
 
 Reply here with your child's class, board and the courses you are considering, and our mentor will guide you on the next steps.
 
@@ -112,15 +112,21 @@ def key(created, raw_phone):
     return re.sub(r'\D', '', str(raw_phone or '')) + '|' + (created or '').strip()
 
 
+def wa_link(num, text):
+    """Click-to-send link. api.whatsapp.com/send keeps emoji intact; wa.me links turned the icons into "�" in WhatsApp.
+    The icons in MESSAGE are also kept to emoji inside the Basic Multilingual Plane (⭐ ⏰ ▶️ ✅), which survive any link handling."""
+    return 'https://api.whatsapp.com/send?phone=%s&text=%s' % (num, quote(text, safe=''))
+
+
 def send_link(r):
     """-> (label, wa.me link) for the message this lead should get next, or ('', None)."""
     num = (r.get('Phone') or '').lstrip('+')
     if not (r.get('Phone') or '').startswith('+') or not num.isdigit():
         return '', None
     if r.get('Response') == PREPARED:
-        return 'Send welcome', 'https://wa.me/%s?text=%s' % (num, quote(fill(MESSAGE, r.get('Name'))))
+        return 'Send welcome', wa_link(num, fill(MESSAGE, r.get('Name')))
     if r.get('Response') == NOT_INTERESTED and r.get('Group link prepared on'):
-        return 'Send group link', 'https://wa.me/%s?text=%s' % (num, quote(fill(GROUP_MESSAGE, r.get('Name'))))
+        return 'Send group link', wa_link(num, fill(GROUP_MESSAGE, r.get('Name')))
     return '', None
 
 
@@ -228,12 +234,12 @@ def main():
     for r, ld, num, note in welcome:
         m = fill(MESSAGE, ld.get('name'))
         body_w.append(row_html(len(msgs), r['Name'], '%s · %s · %s' % (r['Lead date'], r['Form'], r['Country'] or 'country not recognised'),
-                               ('+' + num) if num else r['Phone'], note, ('https://wa.me/%s?text=%s' % (num, quote(m))) if num else None))
+                               ('+' + num) if num else r['Phone'], note, wa_link(num, m) if num else None))
         msgs.append(m)
     for r in group:
         m = fill(GROUP_MESSAGE, r.get('Name'))
         body_g.append(row_html(len(msgs), r['Name'], 'Not interested · %s · %s' % (r.get('Response date') or 'reply date not noted', r['Country']), r['Phone'], '',
-                               'https://wa.me/%s?text=%s' % (r['Phone'].lstrip('+'), quote(m))))
+                               wa_link(r['Phone'].lstrip('+'), m)))
         msgs.append(m)
 
     counts = {x: sum(1 for r in track if r.get('Response') == x) for x in RESPONSES}
