@@ -45,18 +45,19 @@ CH4 = [
     ('2022-23', '5', 1, 'MCQ', False, 'Ratio of the field at a/2 above and a/2 below the surface of a long wire carrying uniformly distributed current (Ampère’s law)'),
     ('2022-23', '26', 3, 'SA', False, 'Force between two long parallel current-carrying conductors, why it is attractive for same-direction currents, and the definition of 1 ampere'),
     ('2023-24', '5', 1, 'MCQ', False, 'Direction of the magnetic force on an electron moving along +x in a field along +y'),
+    ('2023-24', '7', 1, 'MCQ', False, 'Shunt needed to extend a 0.81 Ω, 1 A ammeter to read 10 A (0.09 Ω)'),
     ('2023-24', '26', 3, 'SA', False, 'Magnetic field inside (r < a) and outside (r > a) a long straight wire of circular cross-section carrying uniformly distributed current'),
     ('2023-24', '28 (or)', 3, 'SA', True, 'Force per unit length between two parallel conductors carrying current in the same direction, and the definition of one ampere (main option: mutual inductance of two coaxial loops)'),
     ('2024-25', '3', 1, 'MCQ', False, 'Ratio of the field at a/2 above and a/2 below the surface of a long current-carrying wire'),
     ('2024-25', '13', 1, 'AR', False, 'Why raising a galvanometer’s current sensitivity by adding turns need not raise its voltage sensitivity'),
-    ('2024-25', '19', 2, 'SA', False, 'Direction and magnitude of the field that makes two identical charges collide head-on (or: pitch of the helix and kinetic energy of a proton entering a 1.5 T field at 30°)'),
+    ('2024-25', '19', 2, 'SA', False, 'Direction and magnitude of the field that makes two identical charges collide head-on (for visually impaired candidates: pitch of the helix and kinetic energy of a proton entering a 1.5 T field at 30°)'),
     ('2024-25', '26', 3, 'SA', False, 'Minimum speed of a pipe moved East to West in a 2 T field so that a charged ball inside does not slide along it, and the field direction'),
     ('2024-25', '29', 4, 'CASE', False, 'Case study on motion of an electron in a magnetic field: radius and period when the speed doubles, acceleration from B, helical path, force when moving parallel to B'),
 ]
 CH5 = [
     ('2022-23', '6', 1, 'MCQ', False, 'What happens to the permeability of a ferromagnetic material when the magnetising field is increased (it decreases)'),
     ('2022-23', '20', 2, 'SA', False, 'Identify two specimens from the way a uniform field is modified around them (diamagnetic and paramagnetic) and compare their susceptibilities'),
-    ('2023-24', '6', 1, 'MCQ', False, 'Name the materials from relative permeability slightly below and slightly above unity (diamagnetic, and paramagnetic or ferromagnetic)'),
+    ('2023-24', '6', 1, 'MCQ', False, 'Name the materials from relative permeability slightly below and slightly above unity (diamagnetic below unity, paramagnetic slightly above unity)'),
     ('2023-24', '8', 1, 'MCQ', False, 'Magnetic moment of an electron orbiting the nucleus with angular momentum L (eL/2m)'),
 ]
 CH = {'ch1': CH1, 'ch2': CH2, 'ch3': CH3, 'ch4': CH4, 'ch5': CH5}

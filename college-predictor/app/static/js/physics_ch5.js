@@ -22,7 +22,7 @@
       f: [['∮ B · dA = 0', 'Gauss’s law for magnetism: no isolated magnetic poles'], ['m = N I A', 'a current loop or solenoid acts as a bar magnet of this moment'], ['B_axial = (μ₀ / 4π) 2m / r³', 'on the axis, far from the magnet (r ≫ length)'], ['B_equatorial = (μ₀ / 4π) m / r³', 'on the perpendicular bisector: half the axial value at the same distance'], ['m = q_m × 2l', 'pole strength times magnetic length']],
       rules: [['Field lines are closed loops: outside from N to S, inside from S to N', 'Never say the lines start at N and end at S.'],
         ['Field lines never cross, and closer lines mean a stronger field', 'A crossing would give two directions of B at one point.'],
-        ['Cutting a magnet gives two magnets, each with a north and a south pole', 'The pole strength stays the same and the moment halves, because the length halves.']],
+        ['Cutting a magnet gives two magnets, each with a north and a south pole', 'Cut across its length, the pole strength stays the same and the moment halves, because the length halves. A cut along its length halves the pole strength instead.']],
       hooks: [['“No monopoles: every line that leaves comes back”', 'The flux through a closed surface is zero.'], ['“Axial is twice equatorial”', 'B_axial = 2 B_equatorial at the same distance.']],
       mist: ['Drawing the field lines of a bar magnet as stopping at the poles.', 'Comparing electric flux (not zero for a charge) with magnetic flux (always zero).'],
       board: 'Field lines of a bar magnet, equivalence of a solenoid and a bar magnet, Gauss’s law statement.', jee: 'Axial and equatorial fields, force between two magnets, the field of a magnet cut or bent into a ring.', sim: 'field' },
@@ -35,7 +35,7 @@
       hooks: [['“Torque turns it home, energy is lowest at home”', 'Home means m along B.']],
       mist: ['Using the angle between the magnet and the perpendicular instead of the field.', 'Treating the period of oscillation as independent of B.'],
       board: 'Torque on a magnetic dipole, potential energy and work done in rotating it; oscillating magnet numericals.', jee: 'Vibration magnetometer, two magnets oscillating together or in opposition, work to turn a magnet through an angle.', sim: 'dipole' },
-    { id: 'earth', icon: '🌍', name: 'Earth’s magnetism',
+    { id: 'earth', icon: '🌍', name: 'Earth’s magnetism (enrichment, beyond CBSE 2025-26)',
       idea: 'The Earth behaves like a huge bar magnet whose south pole is near the geographic north. At any place the field is described by three elements: the declination, the dip and the horizontal component.',
       f: [['B_H = B_E cos δ', 'horizontal component'], ['B_V = B_E sin δ', 'vertical component'], ['tan δ = B_V / B_H', 'angle of dip from the two components'], ['B_E = √(B_H² + B_V²)', 'total field'], ['tan δ = 2 tan λ', 'dipole model, λ the geomagnetic latitude']],
       rules: [['At the magnetic equator the dip is 0° (needle horizontal); at the magnetic poles it is 90° (needle vertical)', 'B_V is zero at the equator and B_H is zero at the poles.'],
@@ -62,7 +62,7 @@
       hooks: [['“Dia = denied (repelled), Para = pulled weakly, Ferro = fiercely pulled”', 'The three families in one line.'], ['“Para: hotter, weaker”', 'χ = C/T.']],
       mist: ['Saying a diamagnet’s χ depends on temperature.', 'Describing the field lines as entering a diamagnet.'],
       board: 'Identify specimens A and B from field lines and compare their susceptibilities (2022-23), the three families with examples and properties.', jee: 'Curie’s law numericals, force on a sample in a non-uniform field, levitation of a superconductor.', sim: 'curie' },
-    { id: 'ferro', icon: '🧲', name: 'Ferromagnetism and the hysteresis loop',
+    { id: 'ferro', icon: '🧲', name: 'Ferromagnetism and the hysteresis loop (hysteresis is enrichment)',
       idea: 'In iron, cobalt and nickel, neighbouring atoms line up in domains, which grow in a field and give a very large magnetisation that stays after the field is removed. Plotting B against H gives a loop, and its shape decides what the material is good for.',
       f: [['Retentivity: B left when H = 0', 'the loop crossing on the B axis'], ['Coercivity: reverse H that brings B to zero', 'the loop crossing on the H axis'], ['Energy lost per cycle per unit volume = area of the loop', '∮ H dB, released as heat'], ['T_C: Curie temperature', 'above it a ferromagnet becomes paramagnetic'], ['χ = C / (T − T_C)', 'Curie–Weiss law above T_C']],
       rules: [['As H increases, a ferromagnet’s permeability first rises, then falls toward saturation', 'In the 2022-23 paper: the permeability decreases as the field is increased well beyond the steep part of the curve.'],
@@ -71,7 +71,7 @@
       hooks: [['“Soft is thin, hard is fat”', 'Soft iron has a thin loop, steel a fat one.'], ['“Curie: ferro fades to para”', 'Above T_C the domains break up.']],
       mist: ['Confusing retentivity (on the B axis) with coercivity (on the H axis).', 'Choosing steel for a transformer core.'],
       board: 'Domains, hysteresis loop with retentivity and coercivity, why soft iron suits electromagnets and steel suits permanent magnets, effect of increasing the field on permeability (2022-23).', jee: 'Loop-area energy loss, Curie temperature, the choice of material for a given job.', sim: 'hyst' },
-    { id: 'atom', icon: '⚛️', name: 'Origin of magnetism in atoms',
+    { id: 'atom', icon: '⚛️', name: 'Origin of magnetism in atoms (enrichment; the orbital moment was asked in the 2023-24 sample paper)',
       idea: 'A circulating electron is a tiny current loop, so it has a magnetic moment tied to its angular momentum. Together with the electron’s spin, this gives each atom its magnetic behaviour.',
       f: [['m = I A = (e / T) π r²', 'orbiting electron as a current loop'], ['m = e L / 2 mₑ', 'orbital magnetic moment; L = mₑ v r (2023-24)'], ['L = n h / 2π', 'Bohr quantisation'], ['μ_B = e h / 4π mₑ = 9.27 × 10⁻²⁴ A m²', 'Bohr magneton: the smallest orbital moment unit']],
       rules: [['The moment is directed opposite to L for an electron (negative charge)', 'The magnitude is e/2mₑ times L.'],
@@ -86,10 +86,10 @@
   var SIMS = [
     { id: 'field', icon: '🧲', title: 'Bar magnet field lines', desc: 'Field lines of a bar magnet, the axial and equatorial fields at a distance, and what happens when you cut the magnet in two.' },
     { id: 'dipole', icon: '🧭', title: 'Dipole in a field', desc: 'Torque, potential energy and the oscillation period of a magnet in a uniform field.' },
-    { id: 'earth', icon: '🌍', title: 'Earth’s magnetic field', desc: 'Dip angle, horizontal and vertical components against latitude, and the compass needle.' },
+    { id: 'earth', icon: '🌍', title: 'Earth’s magnetic field (enrichment)', desc: 'Dip angle, horizontal and vertical components against latitude, and the compass needle.' },
     { id: 'mag', icon: '📏', title: 'Magnetisation lab', desc: 'Put a diamagnetic, paramagnetic or ferromagnetic core in a field: M, B and μ_r, with the field lines bending in or out.' },
-    { id: 'curie', icon: '🌡️', title: 'Susceptibility and temperature', desc: 'Curie’s law for a paramagnet, a constant diamagnet, and the Curie temperature of a ferromagnet.' },
-    { id: 'hyst', icon: '➰', title: 'Hysteresis loop', desc: 'Compare soft iron and steel: retentivity, coercivity and the energy lost per cycle.' }
+    { id: 'curie', icon: '🌡️', title: 'Susceptibility and temperature (Curie laws are enrichment)', desc: 'Curie’s law for a paramagnet, a constant diamagnet, and the Curie temperature of a ferromagnet.' },
+    { id: 'hyst', icon: '➰', title: 'Hysteresis loop (enrichment)', desc: 'Compare soft iron and steel: retentivity, coercivity and the energy lost per cycle.' }
   ];
   var S = { fm: 2, fr: 20, fmode: 'whole', dm: 2, dB: 0.5, dth: 30, dI: 20, el: 30, eB: 30, hmat: 'para', hH: 1000, cmode: 'para', cT: 300, hsoft: 'soft', hm: 5 };
   var state = { tab: 'start', topic: 'magnet', sim: 'field' }, raf = 0, phase = 0;
@@ -146,8 +146,8 @@
       var tau = m * B * Math.sin(th), U = -m * B * (S.dth === 90 ? 0 : Math.cos(th)), Tp = 2 * Math.PI * Math.sqrt(I / (m * B));
       var cx = W * 0.25, cy = H / 2;
       for (i = 0; i < 4; i++) arrow(g, 12, 30 + i * 50, W * 0.5 - 10, 30 + i * 50, 'rgba(42,107,224,.5)', 1.5); g.fillStyle = '#2a6be0'; g.font = '12px sans-serif'; g.textAlign = 'left'; g.fillText('B', W * 0.5 - 8, 24);
-      g.save(); g.translate(cx, cy); g.rotate(-th); g.fillStyle = '#2a6be0'; g.fillRect(-4, -70, 8, 70); g.fillStyle = '#e5484d'; g.fillRect(-4, 0, 8, 70); g.restore();
-      g.fillStyle = '#c2410c'; g.beginPath(); g.arc(cx, cy, 5, 0, 7); g.fill(); arrow(g, cx, cy, cx - 55 * Math.sin(th), cy - 55 * Math.cos(th), '#1a8f5a', 2.5); g.fillStyle = '#1a8f5a'; g.fillText('m', cx - 62 * Math.sin(th) - 6, cy - 62 * Math.cos(th));
+      g.save(); g.translate(cx, cy); g.rotate(-th); g.fillStyle = '#2a6be0'; g.fillRect(-70, -4, 70, 8); g.fillStyle = '#e5484d'; g.fillRect(0, -4, 70, 8); g.restore();
+      g.fillStyle = '#c2410c'; g.beginPath(); g.arc(cx, cy, 5, 0, 7); g.fill(); arrow(g, cx, cy, cx + 55 * Math.cos(th), cy - 55 * Math.sin(th), '#1a8f5a', 2.5); g.fillStyle = '#1a8f5a'; g.fillText('m (S to N)', cx + 62 * Math.cos(th) - 6, cy - 62 * Math.sin(th) - 4);
       var x0 = W * 0.6, xw = W * 0.35, y0 = H - 34, yh = H - 70, ym = y0 - yh / 2; axes(g, x0, y0, xw, yh, 'angle θ (0 to 180°)', 'U', H);
       g.strokeStyle = '#ccd3e3'; g.lineWidth = 1; g.beginPath(); g.moveTo(x0, ym); g.lineTo(x0 + xw, ym); g.stroke(); g.strokeStyle = '#2a6be0'; g.lineWidth = 2.5; g.beginPath(); for (i = 0; i <= 90; i++) { var t = i / 90 * Math.PI; var X = x0 + i / 90 * xw, Y = ym + Math.cos(t) * yh * 0.45; if (i) g.lineTo(X, Y); else g.moveTo(X, Y); } g.stroke();
       g.fillStyle = '#e5484d'; g.beginPath(); g.arc(x0 + th / Math.PI * xw, ym + Math.cos(th) * yh * 0.45, 5.5, 0, 7); g.fill(); g.fillStyle = '#5b6785'; g.textAlign = 'center'; g.fillText('−mB', x0 - 18, ym + yh * 0.45); g.fillText('+mB', x0 - 18, ym - yh * 0.45 + 10);
@@ -195,7 +195,7 @@
       function X(t) { return x0 + (t - 100) / 1300 * xw; }
       g.lineWidth = 2.5; g.strokeStyle = '#2a6be0'; g.beginPath();
       if (mode === 'dia') { chi = -1e-5; g.moveTo(X(100), y0 - yh * 0.5); g.lineTo(X(1400), y0 - yh * 0.5); g.stroke(); g.fillStyle = '#5b6785'; g.textAlign = 'left'; g.fillText('χ ≈ −10⁻⁵, the same at every temperature', x0 + 10, y0 - yh * 0.5 - 8); txt = 'Diamagnetic: χ is a small negative number that does not depend on temperature, so heating changes nothing.'; }
-      else if (mode === 'para') { chi = Cp / T; for (i = 0; i <= 100; i++) { var t = 100 + i * 13; g.lineTo(X(t), y0 - Cp / t / (Cp / 100) * yh * 0.9); } g.stroke(); g.fillStyle = '#5b6785'; g.textAlign = 'left'; g.fillText('χ = C/T: halve the temperature, double χ', x0 + 40, y0 - yh * 0.85); txt = 'Paramagnetic (Curie’s law): thermal motion works against the alignment, so χ falls as 1/T. Here C = ' + sci(Cp) + ' K (aluminium-like).'; }
+      else if (mode === 'para') { chi = Cp / T; for (i = 0; i <= 100; i++) { var t = 100 + i * 13; g.lineTo(X(t), y0 - Cp / t / (Cp / 100) * yh * 0.9); } g.stroke(); g.fillStyle = '#5b6785'; g.textAlign = 'left'; g.fillText('χ = C/T: halve the temperature, double χ', x0 + 40, y0 - yh * 0.85); txt = 'Paramagnetic (Curie’s law): thermal motion works against the alignment, so χ falls as 1/T. Here C = ' + sci(Cp) + ' K (a generic paramagnetic salt; aluminium is only an example of the family, its paramagnetism is nearly temperature independent).'; }
       else { chi = T < Tc ? NaN : Cf / (T - Tc); g.fillStyle = 'rgba(26,143,90,.15)'; g.fillRect(x0, y0 - yh, X(Tc) - x0, yh); g.fillStyle = '#1a8f5a'; g.textAlign = 'left'; g.fillText('ferromagnetic: χ ≫ 1, domains aligned', x0 + 10, y0 - yh + 18); g.strokeStyle = '#2a6be0'; g.beginPath(); var f = true; for (i = 0; i <= 100; i++) { var t2 = Tc + 4 + i * 3.5, yy = y0 - Math.min(1, Cf / (t2 - Tc) / 0.3) * yh * 0.9; if (f) { g.moveTo(X(t2), yy); f = false; } else g.lineTo(X(t2), yy); } g.stroke(); g.setLineDash([4, 4]); g.strokeStyle = '#ff6b0a'; g.beginPath(); g.moveTo(X(Tc), y0); g.lineTo(X(Tc), y0 - yh); g.stroke(); g.setLineDash([]); g.fillStyle = '#c2410c'; g.fillText('T_C = 1043 K', X(Tc) + 6, y0 - 8); txt = T < Tc ? 'Below the Curie temperature (1043 K for iron) the domains are aligned: strongly ferromagnetic, χ in the thousands.' : 'Above T_C thermal motion breaks up the domains and iron becomes paramagnetic: χ = C/(T − T_C) (Curie–Weiss).'; }
       var mk = mode === 'dia' ? [X(T), y0 - yh * 0.5] : mode === 'para' ? [X(T), y0 - Cp / T / (Cp / 100) * yh * 0.9] : [X(T), T < Tc ? y0 - yh * 0.5 : y0 - Math.min(1, Cf / (T - Tc) / 0.3) * yh * 0.9];
       g.fillStyle = '#e5484d'; g.beginPath(); g.arc(mk[0], mk[1], 5.5, 0, 7); g.fill();

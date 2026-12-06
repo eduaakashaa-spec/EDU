@@ -35,14 +35,14 @@
       hooks: [['“r = mv over qB, T has no v”', 'Radius grows with speed; time for one turn stays fixed.'], ['“Perpendicular: circle. Slanted: helix. Parallel: straight”', 'Three cases by the angle between v and B.']],
       mist: ['Saying the period depends on the speed.', 'Using v instead of v sin θ in the radius, or v instead of v cos θ in the pitch.'],
       board: 'Case study of an electron in a field (2024-25: radius and period when the speed doubles, helical path); pitch of a proton’s helix (2024-25 alternative).', jee: 'Time spent in a field region, angle of deflection, particles of different mass and charge entering the same field.', sim: 'motion' },
-    { id: 'selector', icon: '🚀', name: 'Velocity selector and cyclotron',
+    { id: 'selector', icon: '🚀', name: 'Velocity selector and cyclotron (enrichment, beyond CBSE 2025-26)',
       idea: 'Crossed E and B fields let only particles of one speed go straight: the electric and magnetic forces cancel. A cyclotron uses a magnetic field to bend ions in circles and an alternating electric field to boost them every half-turn.',
       f: [['qE = q v B, so v = E / B', 'velocity selector: electric and magnetic forces balance'], ['f = q B / 2π m', 'cyclotron frequency, fixed for a given ion and B'], ['K_max = q² B² R² / 2 m', 'greatest kinetic energy for dee radius R'], ['v_max = q B R / m', 'final speed']],
       rules: [['The selector passes the right speed whatever the charge or mass', 'v = E/B does not contain q or m.'],
         ['The cyclotron works because the period does not depend on speed', 'So the same alternating-voltage frequency stays in step with the ion.'],
-        ['Maximum energy depends on B and the dee radius, not on the accelerating voltage', 'A higher voltage only means fewer turns.']],
+        ['Maximum energy depends on q, m, B and the dee radius, but not on the accelerating voltage', 'A higher voltage only means fewer turns.']],
       hooks: [['“E over B is the speed that goes free”', 'v = E/B.'], ['“Cyclotron: same beat for every lap”', 'The period is independent of speed.']],
-      mist: ['Thinking a larger accelerating voltage increases the final energy.', 'Using the cyclotron for electrons at high energy: relativistic mass breaks the timing, which is why it suits heavy ions.'],
+      mist: ['Thinking a larger accelerating voltage increases the final energy.', 'Using a fixed-frequency cyclotron beyond non-relativistic speeds (v above about 0.1c): the mass rises, T = 2πγm/(qB) grows and the particle falls out of step. Electrons fail at very low energy, protons at tens of MeV.'],
       board: 'Cyclotron principle, working and the frequency formula; velocity selector derivation.', jee: 'Maximum energy and frequency for protons, deuterons and alpha particles, E and B at right angles.', sim: 'cyc' },
     { id: 'biot', icon: '⭕', name: 'Biot–Savart law and the circular loop',
       idea: 'A small piece of wire carrying current produces a small field. The law gives its size and direction, and adding the pieces gives the field of a straight wire or a circular loop.',
@@ -94,7 +94,7 @@
   /* ------------------------------------------------------------------ simulations */
   var SIMS = [
     { id: 'motion', icon: '🌀', title: 'Charge in a magnetic field', desc: 'Send an electron, proton or alpha particle into a field. Watch the circle or helix and read the radius, period, pitch and energy.' },
-    { id: 'cyc', icon: '🚀', title: 'Velocity selector and cyclotron', desc: 'Find the speed that goes straight in crossed fields, then build a cyclotron and read its frequency and final energy.' },
+    { id: 'cyc', icon: '🚀', title: 'Velocity selector and cyclotron (enrichment)', desc: 'Find the speed that goes straight in crossed fields, then build a cyclotron and read its frequency and final energy.' },
     { id: 'biot', icon: '⭕', title: 'Fields of wires, loops and solenoids', desc: 'Straight wire, circular loop and solenoid, plus the two-concentric-loops question from the CBSE paper.' },
     { id: 'amp', icon: '🔁', title: 'Field of a thick wire', desc: 'B against distance inside and outside a wire carrying uniform current. Check the 4 : 3 ratio asked in two papers.' },
     { id: 'par', icon: '↔️', title: 'Force between parallel wires', desc: 'Change the currents and the gap. See attract or repel, and the force per metre that defines the ampere.' },
@@ -122,11 +122,11 @@
     html: function () { return '<div class="oc-ctl"><label>Particle</label>' + pills('pm', [['e', 'Electron'], ['p', 'Proton'], ['a', 'Alpha particle']], S.pm, 'or') + '</div>' + slider('mv', 'speed v (× 10⁵ m/s)', 0.5, 20, 0.5) + slider('mB', 'field B (T)', 0.1, 3, 0.1) + slider('mth', 'angle θ between v and B (°)', 0, 90, 5) + canvas('cv-m', 230) + '<div class="oc-out" id="o-m"></div>'; },
     update: function () {
       var P = PART[S.pm], m = P[1], q = P[2], v = S.mv * 1e5, B = S.mB, th = S.mth * Math.PI / 180, o = $('#o-m'); if (!o) return;
-      var r = m * v * Math.sin(th) / (q * B), Tp = 2 * Math.PI * m / (q * B), pitch = v * Math.cos(th) * Tp, K = 0.5 * m * v * v;
+      var r = m * v * Math.sin(th) / (q * B), Tp = 2 * Math.PI * m / (q * B), pitch = Math.abs(Math.cos(th)) < 1e-9 ? 0 : v * Math.cos(th) * Tp, K = 0.5 * m * v * v;
       window.__mot = { r: r, pitch: pitch, sign: P[3], th: S.mth };
       o.innerHTML = '<div class="oc-eq">r = m v sin θ / (qB) = <b>' + sci(r) + ' m</b> · T = 2πm/(qB) = <b>' + sci(Tp) + ' s</b> (f = ' + sci(1 / Tp) + ' Hz) · pitch = v cos θ · T = <b>' + sci(pitch) + ' m</b></div>' +
         '<div class="oc-eq" style="margin-top:6px">Kinetic energy = ½mv² = ' + sci(K) + ' J = ' + sci(K / QE) + ' eV, the same before, during and after: the magnetic force does no work.</div>' +
-        '<div class="oc-good">' + (S.mth >= 89 ? 'v ⟂ B: a circle (top view, field out of the page). ' : S.mth <= 1 ? 'v ∥ B: no force, the particle goes straight. ' : 'v is slanted to B: a helix. ') + 'Try doubling the speed: the radius doubles but T stays the same. Try the proton at 2 × 10⁵ m/s, 1.5 T, 30°: pitch about 7.6 mm (CBSE 2024-25 alternative).</div>' +
+        '<div class="oc-good">' + (S.mth >= 89 ? 'v ⟂ B: a circle (top view, field out of the page). ' : S.mth <= 1 ? 'v ∥ B: no force, the particle goes straight. ' : 'v is slanted to B: a helix. ') + 'Try doubling the speed: the radius doubles but T stays the same. Try the proton at 2 × 10⁵ m/s, 1.5 T, 30°: pitch about 7.6 mm with m = 1.67 × 10⁻²⁷ kg (the 2024-25 key prints 7.7 mm using 1.7 × 10⁻²⁷ kg; this was the alternative for visually impaired candidates).</div>' +
         '<p class="oc-small">Positive charges circle clockwise and negative ones anticlockwise when B points out of the page. The animation speed is not real: the helix is drawn to scale in side view; the circle is drawn at a fixed size in the top view.</p>';
       if (!raf) loop();
     }
@@ -203,7 +203,7 @@
       if (m === 'wire') {
         var r = S.br / 100, B = MU0 * S.bI / (2 * Math.PI * r), cx = W * 0.3, cy = H / 2;
         g.fillStyle = '#14213d'; g.beginPath(); g.arc(cx, cy, 8, 0, 7); g.fill(); g.fillStyle = '#fff'; g.fillText('•', cx, cy + 4);
-        for (i = 1; i <= 4; i++) { g.strokeStyle = 'rgba(42,107,224,' + (0.9 - i * 0.15) + ')'; g.beginPath(); g.arc(cx, cy, i * 22, 0, 7); g.stroke(); arrow(g, cx + i * 22, cy, cx + i * 22, cy + 10, '#2a6be0', 2); }
+        for (i = 1; i <= 4; i++) { g.strokeStyle = 'rgba(42,107,224,' + (0.9 - i * 0.15) + ')'; g.beginPath(); g.arc(cx, cy, i * 22, 0, 7); g.stroke(); arrow(g, cx + i * 22, cy, cx + i * 22, cy - 10, '#2a6be0', 2); }
         g.fillStyle = '#5b6785'; g.fillText('current out of the page: field lines circle anticlockwise', cx + 110, 16);
         var x0 = W * 0.62, xw = W * 0.34, yh = H - 60, y0 = H - 30; axes(g, x0, y0, xw, yh, 'distance r (1 to 30 cm)', 'B', H); g.strokeStyle = '#2a6be0'; g.beginPath(); for (i = 1; i <= 120; i++) { var rr = i / 4 / 100, bb = MU0 * S.bI / (2 * Math.PI * rr), X = x0 + (i / 4 - 1) / 29 * xw, Y = y0 - Math.min(1, bb / (MU0 * S.bI / (2 * Math.PI * 0.01))) * yh; if (i > 4) g.lineTo(X, Y); else g.moveTo(X, Y); } g.stroke(); g.fillStyle = '#e5484d'; g.beginPath(); g.arc(x0 + (S.br - 1) / 29 * xw, y0 - Math.min(1, B / (MU0 * S.bI / (2 * Math.PI * 0.01))) * yh, 5, 0, 7); g.fill();
         o.innerHTML = '<div class="oc-eq">B = μ₀I / 2πr = 2 × 10⁻⁷ × ' + S.bI + ' / ' + sci(r) + ' = <b>' + sci(B) + ' T</b></div><p class="oc-why">Double the distance and the field halves (B ∝ 1/r). Compare: Earth’s field is about 5 × 10⁻⁵ T.</p>';
@@ -221,7 +221,7 @@
       } else {
         var rp = S.rP / 100, rq = S.rQ / 100, bq = MU0 * S.iQ / (2 * rq), bp = MU0 * S.iP / (2 * rp), net = bq - bp, bal = Math.abs(net) < 1e-9 * bq,  need = S.iQ * rp / rq, cx3 = W / 2, cy3 = H / 2, sk = Math.min(H * 0.4, W * 0.25) / Math.max(rp, rq);
         g.strokeStyle = '#2a6be0'; g.beginPath(); g.arc(cx3, cy3, rq * sk, 0, 7); g.stroke(); g.strokeStyle = '#e5484d'; g.beginPath(); g.arc(cx3, cy3, rp * sk, 0, 7); g.stroke();
-        arrow(g, cx3 + rq * sk, cy3 + 4, cx3 + rq * sk, cy3 - 16, '#2a6be0', 2.5); arrow(g, cx3 - rp * sk, cy3 - 4, cx3 - rp * sk, cy3 + 16, '#e5484d', 2.5);
+        arrow(g, cx3 + rq * sk, cy3 + 4, cx3 + rq * sk, cy3 - 16, '#2a6be0', 2.5); arrow(g, cx3 - rp * sk, cy3 + 4, cx3 - rp * sk, cy3 - 16, '#e5484d', 2.5);
         g.fillStyle = '#2a6be0'; g.fillText('Q: ' + S.iQ + ' A anticlockwise', cx3 + rq * sk + 70, cy3 - 20); g.fillStyle = '#e5484d'; g.fillText('P: ' + S.iP + ' A clockwise', cx3 - rq * sk - 60, cy3 + 30);
         o.innerHTML = '<div class="oc-eq">B<sub>Q</sub> = μ₀I<sub>Q</sub>/2r<sub>Q</sub> = ' + sci(bq) + ' T (out of the page) · B<sub>P</sub> = μ₀I<sub>P</sub>/2r<sub>P</sub> = ' + sci(bp) + ' T (into the page) · net = <b>' + sci(bal ? 0 : net) + ' T</b></div>' +
           (bal ? '<div class="oc-good">Balanced: the field at the common centre is zero.</div>' : '<div class="oc-alert">Not zero. Zero field needs I<sub>P</sub>/r<sub>P</sub> = I<sub>Q</sub>/r<sub>Q</sub>, so I<sub>P</sub> = ' + sci(need) + ' A, clockwise.</div>') +
@@ -251,7 +251,7 @@
   SIM.par = {
     html: function () { return slider('pI1', 'current I₁ (A)', 1, 20, 1) + slider('pI2', 'current I₂ (A, negative = opposite direction)', -20, 20, 1) + slider('pd', 'separation d (cm)', 1, 20, 1) + canvas('cv-p', 190) + '<div class="oc-out" id="o-p"></div>'; },
     update: function () {
-      var o = $('#o-p'), C = ctx2d('cv-p'); if (!o || !C) return; var I1 = S.pI1, I2 = S.pI2 || 1, d = S.pd / 100, F = MU0 * I1 * Math.abs(I2) / (2 * Math.PI * d), same = I2 > 0, g = C.g, W = C.w, H = C.h, cx = W / 2, gap = 40 + S.pd * 8, x1 = cx - gap / 2, x2 = cx + gap / 2;
+      var o = $('#o-p'), C = ctx2d('cv-p'); if (!o || !C) return; var I1 = S.pI1, I2 = S.pI2, d = S.pd / 100, F = MU0 * I1 * Math.abs(I2) / (2 * Math.PI * d), same = I2 > 0, g = C.g, W = C.w, H = C.h, cx = W / 2, gap = 40 + S.pd * 8, x1 = cx - gap / 2, x2 = cx + gap / 2;
       g.font = '12px sans-serif'; g.textAlign = 'center'; [[x1, I1 > 0, 'I₁'], [x2, I2 > 0, 'I₂']].forEach(function (w) { g.fillStyle = '#b8864b'; g.beginPath(); g.arc(w[0], H / 2, 16, 0, 7); g.fill(); g.fillStyle = '#fff'; g.fillText(w[1] ? '•' : '×', w[0], H / 2 + 4); g.fillStyle = '#14213d'; g.fillText(w[2] + (w[1] ? ' (out)' : ' (in)'), w[0], H / 2 - 28); });
       var len = Math.min(70, 20 + F * 4e4); if (same) { arrow(g, x1 + 20, H / 2 + 40, x1 + 20 + len, H / 2 + 40, '#e5484d', 3); arrow(g, x2 - 20, H / 2 + 40, x2 - 20 - len, H / 2 + 40, '#e5484d', 3); } else { arrow(g, x1 - 20, H / 2 + 40, x1 - 20 - len, H / 2 + 40, '#e5484d', 3); arrow(g, x2 + 20, H / 2 + 40, x2 + 20 + len, H / 2 + 40, '#e5484d', 3); }
       g.fillStyle = '#c2410c'; g.fillText(same ? 'attract' : 'repel', cx, H / 2 + 68);
@@ -376,7 +376,7 @@
 
   function renderExam() {
     $('#p-exam').innerHTML = '<h2 class="oc-sec">Exam strategy</h2><p class="oc-lead">Turn what you know into marks.</p><h3 class="oc-sub">The derivations to know by heart</h3><ol class="oc-steps">' +
-      ['Radius and period in a field: r = mv/qB and T = 2πm/qB, and the helical case with the pitch.', 'Force between two parallel current-carrying conductors, F/l = μ₀I₁I₂/2πd, and the definition of the ampere.', 'Field on the axis of a circular loop, and at its centre, from the Biot–Savart law.', 'Ampère’s law applied to a long wire (inside and outside), a solenoid and a toroid.', 'Torque on a rectangular loop in a uniform field, τ = NIAB sin θ.', 'Moving-coil galvanometer: principle, current sensitivity, and the conversion to an ammeter and a voltmeter.', 'Cyclotron: working, frequency and maximum energy.'].map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ol>' +
+      ['Radius and period in a field: r = mv/qB and T = 2πm/qB, and the helical case with the pitch.', 'Force between two parallel current-carrying conductors, F/l = μ₀I₁I₂/2πd, and the definition of the ampere.', 'Field on the axis of a circular loop, and at its centre, from the Biot–Savart law.', 'Ampère’s law applied to a long wire (inside and outside). The solenoid is qualitative in the CBSE syllabus; the toroid is enrichment.', 'Torque on a rectangular loop in a uniform field, τ = NIAB sin θ.', 'Moving-coil galvanometer: principle, current sensitivity, and the conversion to an ammeter and a voltmeter.', 'Enrichment (not in the CBSE 2025-26 syllabus): the cyclotron, its frequency and maximum energy.'].map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ol>' +
       '<div class="oc-two" style="margin-top:16px"><div class="oc-card"><span class="oc-chip ok">Board answers</span><ul class="oc-list" style="margin-top:10px">' +
       ['Draw the field, current and force directions, and name the rule you used.', 'For a derivation, state the law, draw the figure, define each symbol, then finish with the boxed result.', 'Write units for every number and convert cm, mm and gauss first.', 'For the ampere definition, give the numbers: 1 A, 1 m apart, 2 × 10⁻⁷ N per metre.', 'For direction in an electron question, reverse the positive-charge result.'].map(function (t) { return '<li>✅ ' + esc(t) + '</li>'; }).join('') + '</ul></div>' +
       '<div class="oc-card"><span class="oc-chip vio">JEE Main</span><ul class="oc-list" style="margin-top:10px">' +

@@ -292,7 +292,7 @@
     $('#p-start').innerHTML = '<h2 class="oc-sec">How to study this chapter</h2><p class="oc-lead">Chapter 1 is the foundation of everything electrical in Class 12. Learn three pictures (forces add as vectors, field lines, a Gaussian surface) and the rest follows.</p>' +
       '<ol class="oc-steps"><li><b>Charge and Coulomb’s law first.</b> Be fast with units: µC to C and cm to m. Use the Coulomb lab until “double r, quarter F” feels obvious.</li>' +
       '<li><b>Field and field lines.</b> Think of E as “force per unit positive charge”. Drag charges in the playground and predict the lines before they redraw.</li>' +
-      '<li><b>The dipole.</b> Learn the two field formulas and the torque formula as a set. These are the most common derivations in the board paper.</li>' +
+      '<li><b>The dipole.</b> Learn the two field formulas and the torque formula as a set. Check the Papers tab for how often each derivation has actually appeared.</li>' +
       '<li><b>Flux and Gauss’s law.</b> Only the charge inside counts. Then learn the three applications (wire, sheet, shell) with their E–r graphs.</li>' +
       '<li><b>Practise.</b> Past-paper questions in this Studio, then JEE mocks and your EduPulse Reinforcement set for Electrostatics.</li></ol>' +
       '<h3 class="oc-sub">How the field falls with distance</h3><div class="oc-grid oc-g4">' + [['Point charge', '1/r²'], ['Line of charge', '1/r'], ['Dipole (far away)', '1/r³'], ['Infinite sheet', 'r⁰ (constant)']].map(function (x) { return '<div class="oc-card" style="text-align:center"><div class="oc-big">' + x[1] + '</div><p>' + x[0] + '</p></div>'; }).join('') + '</div>' +

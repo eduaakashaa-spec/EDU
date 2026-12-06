@@ -83,14 +83,14 @@
       board: 'Define a dielectric and polarisation; why capacitance rises when a dielectric is inserted.', jee: 'Partly filled capacitors, dielectrics and field in each region.', sim: 'cap' },
     { id: 'capacitor', icon: '🔋', name: 'Capacitors and capacitance',
       idea: 'A capacitor stores charge. Its capacitance depends only on its shape and what is between the plates: C = Q/V. Plate area helps, gap hurts, a dielectric helps a lot.',
-      f: [['C = Q / V', 'farad (F); 1 F = 1 C/V'], ['C = ε₀ A / d', 'parallel plates in air'], ['C = K ε₀ A / d', 'gap completely filled with a dielectric'], ['C = ε₀ A / (d − t + t/K)', 'dielectric slab of thickness t'], ['C = ε₀ A / (d − t)', 'metal slab of thickness t'], ['C = 4πε₀ R', 'isolated conducting sphere'], ['Series: 1/C = 1/C₁ + 1/C₂ + …', 'same charge on each'], ['Parallel: C = C₁ + C₂ + …', 'same voltage across each']],
+      f: [['C = Q / V', 'farad (F); 1 F = 1 C/V'], ['C = ε₀ A / d', 'parallel plates in air'], ['C = K ε₀ A / d', 'gap completely filled with a dielectric'], ['C = ε₀ A / (d − t + t/K)', 'dielectric slab of thickness t'], ['C = ε₀ A / (d − t)', 'metal slab of thickness t'], ['C = 4πε₀ R', 'isolated conducting sphere (enrichment, beyond the core CBSE syllabus)'], ['Series: 1/C = 1/C₁ + 1/C₂ + …', 'same charge on each'], ['Parallel: C = C₁ + C₂ + …', 'same voltage across each']],
       rules: [['Series: same charge, the voltage splits (smaller C gets more V)', 'Equivalent C is smaller than the smallest.'],
         ['Parallel: same voltage, the charge splits in proportion to C', 'Equivalent C is the sum.'],
         ['Capacitors combine opposite to resistors', 'Parallel adds for capacitors; series adds for resistors.'],
         ['A metal slab raises C more than any dielectric', 'It acts like K → ∞, leaving only the gap d − t.']],
       hooks: [['“Capacitors are the mirror image of resistors”', 'Parallel adds; series is the reciprocal sum.'], ['“Series shares the charge, parallel shares the voltage”', 'Say it before you write the network equations.']],
       mist: ['Using the resistor rules for capacitors.', 'Forgetting the t/K term for a slab.', 'Not converting µF to F or mm to m.'],
-      board: 'The 5-mark derivation of the parallel-plate capacitance (with and without a slab), equivalent capacitance of a network with charges at a given voltage. Asked in 2022-23, 2023-24 and 2024-25.', jee: 'Mixed networks, shorted capacitors, half-filled capacitors, plates pulled apart, steady state in circuits.', sim: 'cap' },
+      board: 'The 5-mark derivation of the parallel-plate capacitance (with and without a slab), equivalent capacitance of a network with charges at a given voltage. The 5-mark derivation was asked in 2023-24; see the Papers tab for the other years.', jee: 'Mixed networks, shorted capacitors, half-filled capacitors, plates pulled apart, steady state in circuits.', sim: 'cap' },
     { id: 'stored', icon: '⚡', name: 'Energy stored in a capacitor',
       idea: 'Charging a capacitor stores energy in the field between its plates. What happens when you insert a dielectric depends on whether the battery stays connected.',
       f: [['U = ½ C V² = Q² / 2C = ½ Q V', 'energy stored'], ['u = ½ ε₀ E²', 'energy density in the field (per unit volume)'], ['V = (C₁V₁ + C₂V₂) / (C₁ + C₂)', 'common potential when two capacitors are joined'], ['ΔU = C₁C₂(V₁ − V₂)² / 2(C₁ + C₂)', 'energy lost when they are joined']],
@@ -148,7 +148,7 @@
       var zero = Math.abs(v) < 1, eZero = Math.abs(Ex) < 1;
       o.innerHTML = '<div class="oc-eq">V = kq₁/x + kq₂/(20−x) = <b>' + sci(v) + ' V</b> · E<sub>x</sub> = <b>' + sci(Ex) + ' N/C</b> (positive = towards q₂)</div>' +
         (zero && !eZero ? '<div class="oc-good">V = 0 but E ≠ 0: zero potential does not mean zero field.</div>' : '') + (eZero && !zero ? '<div class="oc-good">E = 0 but V ≠ 0: zero field does not mean zero potential.</div>' : '') +
-        '<p class="oc-why">Potential is added as numbers, with signs. The field is added as arrows. Work to take a 1 µC test charge from here to infinity: W = q₀V = ' + sci(1e-6 * v) + ' J.</p><p class="oc-small">The curve cuts off near the charges, where V → ±∞.</p>';
+        '<p class="oc-why">Potential is added as numbers, with signs. The field is added as arrows. Work done by the field when a 1 µC test charge goes from here to infinity: W = q₀V = ' + sci(1e-6 * v) + ' J.</p><p class="oc-small">The curve cuts off near the charges, where V → ±∞.</p>';
     }
   };
 
@@ -272,7 +272,7 @@
   function renderStart() {
     var cap = ANA && ANA.jee.Capacitors;
     $('#kpis').innerHTML = [[T.length, 'topics'], [T.reduce(function (a, t) { return a + t.f.length; }, 0), 'formulas'], [SIMS.length, 'simulations'], [cap ? cap.n : '–', 'JEE 2026 capacitor questions']].map(function (k) { return '<div class="oc-kpi"><b>' + k[0] + '</b><span>' + k[1] + '</span></div>'; }).join('');
-    $('#p-start').innerHTML = '<h2 class="oc-sec">How to study this chapter</h2><p class="oc-lead">Chapter 2 turns the forces of Chapter 1 into energy. Think of potential as height on a landscape and a capacitor as a store you fill with charge. Chapter 2 carries more board marks than Chapter 1 and has a capacitor derivation almost every year.</p>' +
+    $('#p-start').innerHTML = '<h2 class="oc-sec">How to study this chapter</h2><p class="oc-lead">Chapter 2 turns the forces of Chapter 1 into energy. Think of potential as height on a landscape and a capacitor as a store you fill with charge. Chapter 2 carries more board marks than Chapter 1 and a capacitor derivation appeared as a 5-mark question in 2023-24; see the Papers tab for each year.</p>' +
       '<ol class="oc-steps"><li><b>Potential first.</b> Learn V = W/q and V = kq/r, then add potentials with signs. Use the two-charge simulation until “V = 0 but E ≠ 0” is clear.</li>' +
       '<li><b>Equipotentials.</b> Draw them for a charge, a dipole and two like charges; field crosses them at right angles, downhill.</li>' +
       '<li><b>Energy of charges.</b> Count each pair once. Practise the three-charge question from 2022-23.</li>' +
