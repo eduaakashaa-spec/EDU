@@ -60,7 +60,7 @@ with app.app_context():
 with app.app_context():
     assert '/physics-studio' in anon.get('/').get_data(as_text=True)
 
-SIMS_BY = {'ch1': ('coulomb', 'field', 'dipole', 'gauss', 'graph', 'plates'), 'ch2': ('pot', 'equi', 'energy', 'cap', 'comb', 'share'), 'ch3': ('drift', 'ohm', 'combo', 'cell', 'kirch', 'bridge'), 'ch4': ('motion', 'cyc', 'biot', 'amp', 'par', 'gal'), 'ch5': ('field', 'dipole', 'earth', 'mag', 'curie', 'hyst'), 'ch6': ('flux', 'faraday', 'motional', 'induct', 'graph', 'lenz'), 'ch7': ('wave', 'phasor', 'lcr', 'res', 'pow', 'gentrans'), 'ch8': ('displacement', 'wave', 'spectrum', 'sources', 'medium', 'order')}
+SIMS_BY = {'ch1': ('coulomb', 'field', 'dipole', 'gauss', 'graph', 'plates'), 'ch2': ('pot', 'equi', 'energy', 'cap', 'comb', 'share'), 'ch3': ('drift', 'ohm', 'combo', 'cell', 'kirch', 'bridge'), 'ch4': ('motion', 'cyc', 'biot', 'amp', 'par', 'gal'), 'ch5': ('field', 'dipole', 'earth', 'mag', 'curie', 'hyst'), 'ch6': ('flux', 'faraday', 'motional', 'induct', 'graph', 'lenz'), 'ch7': ('wave', 'phasor', 'lcr', 'res', 'pow', 'gentrans'), 'ch8': ('displacement', 'wave', 'spectrum', 'sources', 'medium', 'order'), 'ch9': ('mirror', 'refract', 'surface', 'lens', 'lensmaker', 'combo', 'prism', 'instr'), 'ch10': ('huygens', 'phase', 'yds', 'beta', 'sslit', 'polar'), 'ch11': ('pe', 'einstein', 'photon', 'debroglie', 'threshold', 'graphs'), 'ch12': ('scatter', 'counts', 'closest', 'bohr', 'levels', 'series', 'trends'), 'ch13': ('decay', 'bea', 'defect', 'chain', 'qval', 'size', 'force'), 'ch14': ('bands', 'dope', 'junction', 'iv', 'rect', 'gates')}
 for c in live:
     js = open(os.path.join(ROOT, 'app', 'static', 'js', 'physics_%s.js' % c['id']), encoding='utf-8').read()
     for sim in SIMS_BY[c['id']]:
@@ -70,7 +70,7 @@ for c in live:
         pg = mem.get('/physics-studio/' + c['slug']).get_data(as_text=True)
         an = json.loads(re.search(r'<script id="oc-ana" type="application/json">(.*?)</script>', pg, re.S).group(1))
         assert an['chapter'] == c['id'] and an['jee'][an['main']]['n'] > 0 and any(p['marks'] > 0 for p in an['papers']), c['id']
-assert len(live) == 8
+assert len(live) == 14
 try:
     os.remove(_db)
 except OSError:

@@ -19,5 +19,17 @@ CHAPTERS = [
      'tag': 'phasors and power', 'desc': 'Peak and rms values, reactance and impedance, the series LCR circuit with phasors, resonance, power and power factor, the AC generator and the transformer.'},
     {'n': 8, 'slug': 'electromagnetic-waves', 'id': 'ch8', 'title': 'Electromagnetic Waves', 'unit': 'Unit V · Electromagnetic Waves', 'icon': '📡', 'live': True,
      'tag': 'light is a wave of fields', 'desc': 'Displacement current, the nature of electromagnetic waves and the electromagnetic spectrum with its uses.'},
+    {'n': 9, 'slug': 'ray-optics', 'id': 'ch9', 'title': 'Ray Optics and Optical Instruments', 'unit': 'Unit VI · Optics', 'icon': '🔭', 'live': True,
+     'tag': 'see with rays', 'desc': 'Reflection and refraction at plane and spherical surfaces, total internal reflection, lenses and the lens formula, the prism, and the microscope and telescope.'},
+    {'n': 10, 'slug': 'wave-optics', 'id': 'ch10', 'title': 'Wave Optics', 'unit': 'Unit VI · Optics', 'icon': '🌊', 'live': True,
+     'tag': 'waves add up', 'desc': 'Wavefronts and Huygens’ principle, refraction and reflection by wavefronts, interference and Young’s double slit, diffraction at a single slit, and polarisation (enrichment).'},
+    {'n': 11, 'slug': 'dual-nature-of-radiation-and-matter', 'id': 'ch11', 'title': 'Dual Nature of Radiation and Matter', 'unit': 'Unit VII · Dual Nature of Radiation and Matter', 'icon': '💫', 'live': True,
+     'tag': 'wave and particle', 'desc': 'The photoelectric effect and Einstein’s equation, the photon picture, and the de Broglie wavelength of matter.'},
+    {'n': 12, 'slug': 'atoms', 'id': 'ch12', 'title': 'Atoms', 'unit': 'Unit VIII · Atoms and Nuclei', 'icon': '⚛️', 'live': True,
+     'tag': 'inside the atom', 'desc': 'Rutherford’s model, the Bohr model of hydrogen with its energy levels and spectral series.'},
+    {'n': 13, 'slug': 'nuclei', 'id': 'ch13', 'title': 'Nuclei', 'unit': 'Unit VIII · Atoms and Nuclei', 'icon': '☢️', 'live': True,
+     'tag': 'inside the nucleus', 'desc': 'Nuclear size and composition, mass defect and binding energy, fission and fusion, and radioactivity with the decay law (enrichment).'},
+    {'n': 14, 'slug': 'semiconductor-electronics', 'id': 'ch14', 'title': 'Semiconductor Electronics', 'unit': 'Unit IX · Electronic Devices', 'icon': '🔌', 'live': True,
+     'tag': 'one-way current', 'desc': 'Energy bands, conductors, insulators and semiconductors, the p-n junction diode with its I–V curve and the diode as a rectifier.'},
 ]
 BY_SLUG = {c['slug']: c for c in CHAPTERS if c['live']}
