@@ -9,8 +9,10 @@ CHAPTERS = [
      'tag': 'follow the energy', 'desc': 'Potential and potential difference, equipotential surfaces, potential energy, conductors and dielectrics, capacitors in series and parallel, and the energy stored.'},
     {'n': 3, 'slug': 'current-electricity', 'id': 'ch3', 'title': 'Current Electricity', 'unit': 'Unit II · Current Electricity', 'icon': '💡', 'live': True,
      'tag': 'follow the current', 'desc': 'Drift velocity and Ohm’s law, resistivity and temperature, power, resistor and cell combinations, Kirchhoff’s rules, the Wheatstone bridge, meter bridge and potentiometer.'},
-    {'n': 4, 'slug': 'moving-charges-and-magnetism', 'title': 'Moving Charges and Magnetism', 'unit': 'Unit III', 'icon': '🧲', 'live': False},
-    {'n': 5, 'slug': 'magnetism-and-matter', 'title': 'Magnetism and Matter', 'unit': 'Unit III', 'icon': '🧭', 'live': False},
+    {'n': 4, 'slug': 'moving-charges-and-magnetism', 'id': 'ch4', 'title': 'Moving Charges and Magnetism', 'unit': 'Unit III · Magnetic Effects of Current and Magnetism', 'icon': '🧲', 'live': True,
+     'tag': 'bend the path', 'desc': 'The Lorentz force and circular and helical motion, velocity selector and cyclotron, Biot–Savart and Ampère’s laws, force between parallel currents, torque on a loop and the moving-coil galvanometer.'},
+    {'n': 5, 'slug': 'magnetism-and-matter', 'id': 'ch5', 'title': 'Magnetism and Matter', 'unit': 'Unit III · Magnetic Effects of Current and Magnetism', 'icon': '🧭', 'live': True,
+     'tag': 'read the material', 'desc': 'The bar magnet and Gauss’s law for magnetism, a dipole in a field, Earth’s magnetism, magnetisation and susceptibility, diamagnetic, paramagnetic and ferromagnetic materials, and hysteresis.'},
     {'n': 6, 'slug': 'electromagnetic-induction', 'title': 'Electromagnetic Induction', 'unit': 'Unit IV', 'icon': '🌀', 'live': False},
 ]
 BY_SLUG = {c['slug']: c for c in CHAPTERS if c['live']}
