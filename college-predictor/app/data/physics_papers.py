@@ -60,10 +60,35 @@ CH5 = [
     ('2023-24', '6', 1, 'MCQ', False, 'Name the materials from relative permeability slightly below and slightly above unity (diamagnetic below unity, paramagnetic slightly above unity)'),
     ('2023-24', '8', 1, 'MCQ', False, 'Magnetic moment of an electron orbiting the nucleus with angular momentum L (eL/2m)'),
 ]
-CH = {'ch1': CH1, 'ch2': CH2, 'ch3': CH3, 'ch4': CH4, 'ch5': CH5}
-JEE_CH = {'ch1': ('Electrostatics', 'Capacitors'), 'ch2': ('Capacitors', 'Electrostatics'), 'ch3': ('Current Electricity',), 'ch4': ('Moving Charges & Magnetism', 'Magnetism & Matter'), 'ch5': ('Magnetism & Matter', 'Moving Charges & Magnetism')}   # main chapter first, shared or neighbouring chapter second
-EST = {'ch1': 4.7, 'ch2': 4.7, 'ch3': 6.6, 'ch4': 6.0, 'ch5': 5.0}
-UNIT = {'ch1': 16, 'ch2': 16, 'ch3': 16, 'ch4': 17, 'ch5': 17}   # marks CBSE gives for the unit(s) the chapter sits in (Units I and II share 16; Unit III has 17 for Chapters 4 and 5)   # our Boards planner's estimate for each chapter within the 16 combined marks
+CH6 = [
+    ('2022-23', '9', 1, 'MCQ', False, 'Which of a rectangular, square, circular and elliptical loop leaving a uniform field at constant velocity do not give a constant induced emf (the circular and elliptical loops)'),
+    ('2022-23', '27', 3, 'SA', False, 'Current induced in a circular loop (radius 12 cm, resistance 8.5 Ω) from a field–time graph, and a graph of the induced current against time (about −2.6 mA, 0, +2.6 mA in the three intervals)'),
+    ('2023-24', '11', 1, 'MCQ', False, 'Magnitude of the change in flux through a 100 Ω coil from an induced current–time graph (250 Wb, from the area under the graph times R)'),
+    ('2023-24', '28', 3, 'SA', False, 'Define mutual inductance and its SI unit; mutual inductance of two coaxial circular loops with R ≫ r (the alternative part is the Chapter 4 force between parallel conductors)'),
+]
+CH7 = [
+    ('2022-23', '7', 1, 'MCQ', False, 'Brightness of a bulb in series with an iron-cored coil on an AC source when the iron is taken out (it increases: the reactance falls; shared with Chapter 6 through the coil’s inductance)'),
+    ('2022-23', '28', 3, 'SA', False, 'Current through a capacitor connected to an AC source, and graphs of emf and current showing the current leads the voltage by π/2'),
+    ('2022-23', '28 (or)', 3, 'SA', True, 'Current through a pure inductor on an AC source, showing mathematically that it lags the voltage by π/2, with graphs of V and i against t'),
+    ('2023-24', '9', 1, 'MCQ', False, 'Why the generator voltage is stepped up for long-distance transmission (smaller current and smaller power loss)'),
+    ('2023-24', '33', 5, 'LA', False, 'Graphs of inductive and capacitive reactance against frequency; phasor diagram of a series LRC circuit; naming an inductor and a resistor from their phase behaviour and finding the current in their series combination (0.177 A)'),
+    ('2023-24', '33 (or)', 5, 'LA', True, 'Impedance of a series LCR circuit from its phasor diagram, and a plot of current against frequency for two resistances R₁ < R₂ with the behaviour at resonance'),
+    ('2024-25', '6', 1, 'MCQ', False, 'Voltage across the inductor in a series LCR circuit when the capacitor is short-circuited (10 V across each of R, L and C initially; answer 10/√2 V)'),
+    ('2024-25', '32', 5, 'LA', False, 'Principle of the AC generator with a labelled diagram, the instantaneous emf of a coil of N turns rotating in a uniform field, and the source of energy'),
+    ('2024-25', '32 (or)', 5, 'LA', True, 'Principle of the transformer, the ratios of secondary to primary voltage and of primary to secondary current for an ideal one, two sources of energy loss, and why a step-up transformer does not violate energy conservation'),
+]
+CH8 = [
+    ('2022-23', '8', 1, 'MCQ', False, 'Pick the statement that is NOT true about electromagnetic waves (the field vectors are not parallel: E and B are perpendicular to each other)'),
+    ('2022-23', '19', 2, 'SA', False, 'Name the parts of the electromagnetic spectrum used for aircraft radar, killing germs in water purifiers and improving visibility in fog (microwave, ultraviolet, infrared) and arrange the wavelengths in ascending order'),
+    ('2023-24', '10', 1, 'MCQ', False, 'Direction of propagation of an electromagnetic wave from a diagram of its E and B vectors (perpendicular to both, along E x B)'),
+    ('2023-24', '27', 3, 'SA', False, 'Identify the part of the spectrum that produces heating (infrared), is absorbed by the ozone layer (ultraviolet) and is used to study crystal structure (X-rays), and give one method of production of each'),
+    ('2024-25', '5', 1, 'MCQ', False, 'Displacement current through a parallel-plate capacitor when the voltage across it changes at a given rate (about 8.85 x 10^-3 A)'),
+    ('2024-25', '7', 1, 'MCQ', False, 'Match infrared, radio, light and microwaves with their methods of production (vibration of atoms and molecules, rapid vibration of electrons in aerials, electron transitions in atoms, klystron valve)'),
+]
+CH = {'ch1': CH1, 'ch2': CH2, 'ch3': CH3, 'ch4': CH4, 'ch5': CH5, 'ch6': CH6, 'ch7': CH7, 'ch8': CH8}
+JEE_CH = {'ch1': ('Electrostatics', 'Capacitors'), 'ch2': ('Capacitors', 'Electrostatics'), 'ch3': ('Current Electricity',), 'ch4': ('Moving Charges & Magnetism', 'Magnetism & Matter'), 'ch5': ('Magnetism & Matter', 'Moving Charges & Magnetism'), 'ch6': ('Electromagnetic Induction', 'Alternating Current'), 'ch7': ('Alternating Current', 'Electromagnetic Induction'), 'ch8': ('Electromagnetic Waves',)}   # main chapter first, shared or neighbouring chapter second
+EST = {'ch1': 4.7, 'ch2': 4.7, 'ch3': 6.6, 'ch4': 6.0, 'ch5': 5.0, 'ch6': 2.7, 'ch7': 5.3, 'ch8': 3.0}
+UNIT = {'ch1': 16, 'ch2': 16, 'ch3': 16, 'ch4': 17, 'ch5': 17, 'ch6': 18, 'ch7': 18, 'ch8': 18}   # marks CBSE gives for the unit(s) the chapter sits in (Units I and II share 16; Unit III has 17 for Chapters 4 and 5)   # our Boards planner's estimate for each chapter within the 16 combined marks
 
 UNIT_MARKS = 16          # CBSE gives one figure for Units I and II (Electrostatics and Current Electricity)
 PLANNER_ESTIMATE = 4.7   # our Boards planner's estimate for Chapter 1 within those 16 marks

@@ -46,7 +46,7 @@ for u in URLS:
 with app.app_context():
     assert mem.get('/physics-studio/not-a-chapter').status_code == 404
     hub = mem.get('/physics-studio').get_data(as_text=True)
-    assert 'Electric Charges and Fields' in hub and 'planned' in hub
+    assert 'Electric Charges and Fields' in hub and 'Electromagnetic Waves' in hub
 with app.app_context():
     page = mem.get('/physics-studio/electric-charges-and-fields').get_data(as_text=True)
     assert 'physics_ch1.js' in page and 'id="oc-ana"' in page and 'data-tab="papers"' in page
@@ -60,7 +60,7 @@ with app.app_context():
 with app.app_context():
     assert '/physics-studio' in anon.get('/').get_data(as_text=True)
 
-SIMS_BY = {'ch1': ('coulomb', 'field', 'dipole', 'gauss', 'graph', 'plates'), 'ch2': ('pot', 'equi', 'energy', 'cap', 'comb', 'share'), 'ch3': ('drift', 'ohm', 'combo', 'cell', 'kirch', 'bridge'), 'ch4': ('motion', 'cyc', 'biot', 'amp', 'par', 'gal'), 'ch5': ('field', 'dipole', 'earth', 'mag', 'curie', 'hyst')}
+SIMS_BY = {'ch1': ('coulomb', 'field', 'dipole', 'gauss', 'graph', 'plates'), 'ch2': ('pot', 'equi', 'energy', 'cap', 'comb', 'share'), 'ch3': ('drift', 'ohm', 'combo', 'cell', 'kirch', 'bridge'), 'ch4': ('motion', 'cyc', 'biot', 'amp', 'par', 'gal'), 'ch5': ('field', 'dipole', 'earth', 'mag', 'curie', 'hyst'), 'ch6': ('flux', 'faraday', 'motional', 'induct', 'graph', 'lenz'), 'ch7': ('wave', 'phasor', 'lcr', 'res', 'pow', 'gentrans'), 'ch8': ('displacement', 'wave', 'spectrum', 'sources', 'medium', 'order')}
 for c in live:
     js = open(os.path.join(ROOT, 'app', 'static', 'js', 'physics_%s.js' % c['id']), encoding='utf-8').read()
     for sim in SIMS_BY[c['id']]:
@@ -70,7 +70,7 @@ for c in live:
         pg = mem.get('/physics-studio/' + c['slug']).get_data(as_text=True)
         an = json.loads(re.search(r'<script id="oc-ana" type="application/json">(.*?)</script>', pg, re.S).group(1))
         assert an['chapter'] == c['id'] and an['jee'][an['main']]['n'] > 0 and any(p['marks'] > 0 for p in an['papers']), c['id']
-assert len(live) == 5
+assert len(live) == 8
 try:
     os.remove(_db)
 except OSError:
