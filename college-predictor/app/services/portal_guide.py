@@ -13,7 +13,7 @@ added / updated (ISO dates; "New" shows for 30 days after `added`).
 """
 from datetime import date
 
-UPDATED = '2026-12-05'
+UPDATED = '2026-12-06'
 NEW_DAYS = 30
 
 ROLE_LABEL = {'student': 'Students & members', 'parent': 'Parents', 'mentor': 'Mentors', 'admin': 'Admins'}
@@ -67,6 +67,8 @@ COVERED_BLUEPRINTS = {
 }
 
 CHANGELOG = [
+    ('2026-12-06', 'Physics Studio: Chapter 2, Electrostatic Potential and Capacitance, is ready: nine topics with formulas, thumb rules and memory hooks, a printable formula sheet, six simulations (potential of two charges, equipotential map, energy of a charge system, capacitor lab, series and parallel networks, charge sharing), past papers from the CBSE sample papers and JEE Main 2026, memory cards and exam strategy.'),
+    ('2026-12-06', 'New members page Physics Studio (Member Home, School; School menu), starting with CBSE Class 12 Physics Chapter 1, Electric Charges and Fields: nine topics with formulas, thumb rules, memory hooks and common mistakes, a printable formula sheet, six simulations, past papers (CBSE sample papers and JEE Main 2026), memory cards, exam strategy and links to the mock tests and EduPulse Reinforcement.'),
     ('2026-12-05', 'Organic Chemistry Study Guide: new Past papers tab with the organic questions of the CBSE sample papers 2021-22 to 2024-25 tagged by chapter, marks and type, the organic chapters in JEE Main 2026, a board-and-JEE priority table, and links to the EduPulse-JEE mock tests and EduPulse Reinforcement; each chapter now shows its past-paper numbers.'),
     ('2026-12-05', 'New members page Organic Chemistry Studio (Member Home, School; School menu): a CBSE Class 12 and JEE organic chemistry study guide with thumb rules, memory hooks, tips, named reactions, common mistakes, memory cards, exam strategy and seven simulations, plus six interactive tools (Visual Learning Studio, Reaction Flow Map, Reaction Wheels, Mind Map, Type Charts and Study Roadmap).'),
     ('2026-12-05', 'NIRF engineering rankings page redesigned in the light Engineering Career Explorer style: cream background, a rounded blue header card with key numbers and quick buttons (search, top 10, compare), pill tabs that stay at the top and wrap so every tab is reachable, white cards, and charts recoloured for the light background.'),
@@ -459,6 +461,16 @@ GUIDE = [
                 'Parents and mentors can use the same page when choosing a board or an open school, so that the route to the wanted courses stays open.'],
          tips=['Rules come from the latest official notice of each exam and each one shows its source. The notice for the year you apply is final; minimum marks differ by exam, university and category.', 'Equivalence certificates for foreign or unlisted boards come from the AIU or the UGC; apply early.'],
          added='2026-11-07', updated='2026-11-07'),
+    dict(id='s-physics', role='student', group='Exams', title='Physics Studio', summary='For Class 12 students preparing CBSE boards and JEE Main: physics chapter by chapter. Chapter 1 (Electric Charges and Fields) and Chapter 2 (Electrostatic Potential and Capacitance) are ready. Premium members.',
+         where=[('Physics Studio', 'main.physics_studio')],
+         steps=['Open Physics Studio from Member Home (School) or the School menu (Class 11 to 12). Premium members only. Chapters 1 and 2 are ready; the next chapters are listed as planned.',
+                'In a chapter, Start here gives the study order. Topics has nine topics (charge, Coulomb’s law, superposition, field, field lines, dipole, continuous charge, flux and Gauss’s law, Gauss applications), each with its formulas, thumb rules with exceptions, memory hooks, common mistakes and board versus JEE focus. The Formula sheet puts every formula on one printable page.',
+                'Chapter 2 (Electrostatic Potential and Capacitance) has the same tabs: nine topics (potential, point charge and dipole potential, equipotential surfaces, potential energy, conductors, dielectrics, capacitors, energy stored) and six simulations: potential of two charges, an equipotential map, energy of a charge system, a capacitor lab with dielectric or metal slab and battery connected or not, series and parallel networks, and charge sharing. Its past-paper tab covers the CBSE sample papers and the JEE Main 2026 capacitor questions.',
+                'Simulations has six: a Coulomb force lab, a field-lines playground (drag charges, tap to read the field), a dipole lab (torque, axial versus equatorial field), a Gauss’s law flux lab (charge inside, outside or on a cube corner), field versus distance graphs, and a charge moving between plates.',
+                'Past papers lists every Chapter 1 question in the CBSE Physics sample papers 2022-23 to 2024-25 and the JEE Main 2026 Electrostatics figures, with links to the EduPulse-JEE mock tests and EduPulse Reinforcement (Electrostatics). Memory cards flip on tap; Exam strategy lists the six derivations to know.',
+                'To add a chapter: write static/js/physics_<id>.js, set live=True in app/services/physics_studio.py and tag its questions in app/data/physics_papers.py.'],
+         tips=['The simulations are teaching models using k = 9 × 10⁹. Content was built with AI assistance; a physics teacher should review it.'],
+         tiles=['Physics Studio'], added='2026-12-06', updated='2026-12-06'),
     dict(id='s-organic', role='student', group='Exams', title='Organic Chemistry Studio', summary='For Class 12 students preparing CBSE boards and JEE Main: a study guide with thumb rules, memory hooks, tips and seven simulations, plus six interactive organic chemistry tools. Premium members.',
          where=[('Organic Chemistry Studio', 'main.organic_studio'), ('Study Guide', 'main.organic_guide')],
          steps=['Open Organic Chemistry Studio from Member Home (School) or the School menu (Class 11 to 12). Premium members only.',

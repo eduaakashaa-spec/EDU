@@ -1170,6 +1170,28 @@ def organic_guide():
     return render_template('organic_guide.html', tools=os_.TOOLS, ana=ana)
 
 
+@main_bp.route('/physics-studio')
+@premium_required
+def physics_studio():
+    # members hub: CBSE Class 12 Physics, chapter by chapter, in the Organic Chemistry Studio style (services/physics_studio.py)
+    from app.services import physics_studio as ps
+    return render_template('physics_studio.html', chapters=ps.CHAPTERS)
+
+
+@main_bp.route('/physics-studio/<slug>')
+@premium_required
+def physics_chapter(slug):
+    # members page: one physics chapter with topics, formulas, thumb rules, simulations, past papers (data/physics_papers.py) and practice links
+    from flask import abort
+    from app.data import physics_papers
+    from app.services import physics_studio as ps
+    ch = ps.BY_SLUG.get(slug) or abort(404)
+    ana = physics_papers.build(_jee_syllabus_data(), ch['id'])
+    ana['links'] = {'mock': url_for('pulse_jee.home'), 'reinforce': url_for('reinforce.home'), 'map': url_for('main.jee_syllabus_map'),
+                    'boards': url_for('main.cbse12_boards'), 'pcm': url_for('pcm12.hub'), 'hub': url_for('main.physics_studio')}
+    return render_template('physics_chapter.html', ch=ch, ana=ana, chapters=ps.CHAPTERS)
+
+
 @main_bp.route('/organic-chemistry-studio/<slug>')
 @premium_required
 def organic_tool(slug):

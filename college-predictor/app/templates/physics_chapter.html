@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}Chapter {{ ch.n }}: {{ ch.title }} · Physics Studio · EduAakashaA{% endblock %}
+{% block meta_description %}<meta name="description" content="CBSE Class 12 Physics Chapter {{ ch.n }}, {{ ch.title }}: topics, formulas, thumb rules with exceptions, memory hooks, simulations, CBSE and JEE past-paper analytics and practice links. Members only.">{% endblock %}
+{% block premium_notice %}{% endblock %}
+{% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='css/organic_guide.css') }}">{% endblock %}
+{% block content %}
+<div class="oc" id="oc" data-no-rail>
+  <div class="oc-wrap">
+    <header class="oc-hero">
+      <div class="oc-eyebrow">Physics Studio · Chapter {{ ch.n }} · {{ ch.unit }} · Board + JEE</div>
+      <h1>{{ ch.icon }} {{ ch.title }}: <em>{{ ch.tag }}</em>, then solve it.</h1>
+      <p>Every idea in this chapter, the formula that goes with it and when to use it, thumb rules with their exceptions, memory hooks, six simulations, and the questions CBSE and JEE Main actually asked.</p>
+      <div class="oc-kpis" id="kpis"></div>
+      <div class="oc-btns">
+        <button type="button" class="oc-btn or" data-goto="topics">📚 Start with the topics</button>
+        <button type="button" class="oc-btn" data-goto="sims">🧪 Try a simulation</button>
+        <button type="button" class="oc-btn" data-goto="papers">📈 Past papers</button>
+        <a class="oc-btn" href="{{ url_for('main.physics_studio') }}">← Physics Studio</a>
+      </div>
+    </header>
+  </div>
+
+  <div class="oc-tabs"><nav role="tablist" aria-label="Chapter sections" id="tabs">
+    <button class="oc-tab" role="tab" data-tab="start" aria-selected="true">🧭 Start here</button>
+    <button class="oc-tab" role="tab" data-tab="topics" aria-selected="false">📚 Topics</button>
+    <button class="oc-tab" role="tab" data-tab="formulas" aria-selected="false">∑ Formula sheet</button>
+    <button class="oc-tab" role="tab" data-tab="sims" aria-selected="false">🧪 Simulations</button>
+    <button class="oc-tab" role="tab" data-tab="papers" aria-selected="false">📈 Past papers</button>
+    <button class="oc-tab" role="tab" data-tab="cards" aria-selected="false">🃏 Memory cards</button>
+    <button class="oc-tab" role="tab" data-tab="exam" aria-selected="false">✍️ Exam strategy</button>
+  </nav></div>
+
+  <main class="oc-wrap oc-main">
+    <section class="oc-panel" data-panel="start" id="p-start"></section>
+    <section class="oc-panel" data-panel="topics" id="p-topics" hidden></section>
+    <section class="oc-panel" data-panel="formulas" id="p-formulas" hidden></section>
+    <section class="oc-panel" data-panel="sims" id="p-sims" hidden></section>
+    <section class="oc-panel" data-panel="papers" id="p-papers" hidden></section>
+    <section class="oc-panel" data-panel="cards" id="p-cards" hidden></section>
+    <section class="oc-panel" data-panel="exam" id="p-exam" hidden></section>
+    <p class="oc-foot">Aligned to the CBSE Class 12 Physics syllabus and the NCERT textbook (Chapter {{ ch.n }}), with JEE Main extensions marked JEE. Simulations use k = 9 × 10⁹ N m² C⁻² and are teaching models, not measurements. Built with AI assistance: check it with your physics teacher against the current NCERT textbook and CBSE curriculum.</p>
+  </main>
+</div>
+<script id="oc-ana" type="application/json">{{ ana|tojson }}</script>
+<script src="{{ url_for('static', filename='js/physics_' ~ ch.id ~ '.js') }}" defer></script>
+{% endblock %}

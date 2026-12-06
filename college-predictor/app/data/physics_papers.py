@@ -1,0 +1,54 @@
+"""Chapter 1 (Electric Charges and Fields) in the official CBSE Class 12 Physics (042) sample question papers, tagged question by question
+by EduAakashaA, and the JEE Main 2026 Electrostatics figures.
+Source: cbseacademic.nic.in sample papers saved under Documents/CBSE12_Official_Extraction. The 2021-22 paper is Term 2 (electrostatics
+was in Term 1); the 2025-26 paper was only available in Hindi locally and CBSE says the 2024-25 scheme continues.
+Rows: (paper, question, marks, format, optional, what it asked). Formats: MCQ, AR, SA, CASE, LA. optional=True means an internal-choice part.
+JEE Main groups Chapters 1 and 2 as 'Electrostatics' (capacitors separately), read from app/data/jee_syllabus_2026.json."""
+
+PAPERS = [
+    {'id': '2022-23', 'label': '2022-23', 'url': 'https://cbseacademic.nic.in/web_material/SQP/ClassXII_2022_23/Physics-SQP.pdf'},
+    {'id': '2023-24', 'label': '2023-24', 'url': 'https://cbseacademic.nic.in/web_material/SQP/ClassXII_2023_24/Physics-SQP.pdf'},
+    {'id': '2024-25', 'label': '2024-25', 'url': 'https://cbseacademic.nic.in/web_material/SQP/ClassXII_2024_25/Physics-SQP.pdf'},
+]
+
+CH1 = [
+    ('2022-23', '1', 1, 'MCQ', False, 'Sign of q₁q₂ read from a Coulomb-force picture'),
+    ('2022-23', '25', 2, 'SA', False, 'Field outside and between two large plates with opposite surface charge'),
+    ('2022-23', '31 (or)', 3, 'LA', True, 'Field of a charged spherical shell by Gauss’s law, and the E–r graph inside and outside'),
+    ('2023-24', '2', 1, 'MCQ', False, 'Charge on a dipole found from its torque in a uniform field'),
+    ('2024-25', '2', 1, 'MCQ', False, 'Field ratio at the surfaces of two connected charged spheres (shared with Chapter 2)'),
+    ('2024-25', '28', 3, 'SA', False, 'Gauss’s law: field of a long charged wire (or electric flux and an infinite charged sheet)'),
+]
+
+CH2 = [
+    ('2022-23', '2', 1, 'MCQ', False, 'Potential on the equatorial line of a dipole compared with its axis'),
+    ('2022-23', '15', 1, 'MCQ', False, 'Electric-field graph worked out from a potential–distance graph'),
+    ('2022-23', '31', 5, 'LA', False, 'Equipotential surfaces of a dipole and of two like charges; capacitance, charge and the effect of a mica sheet with the supply connected (or: potential energy of three charges)'),
+    ('2023-24', '1', 1, 'MCQ', False, 'Which statement is not a property of equipotential surfaces'),
+    ('2023-24', '15', 1, 'AR', False, 'Potential energy of an electron at negative and positive potentials'),
+    ('2023-24', '23', 3, 'SA', False, 'Work done moving a charge along a semicircle between +q and −q'),
+    ('2023-24', '32', 5, 'LA', False, 'Capacitance of a parallel-plate capacitor; equivalent capacitance of a network and the charges at 300 V (or: dielectric slab, and the energy ratio when two capacitors are joined)'),
+    ('2024-25', '1', 1, 'MCQ', False, 'Order of the potentials at three points in a uniform field'),
+    ('2024-25', '23', 3, 'SA', False, 'Capacitance with a dielectric slab versus a metal slab: which is larger and why'),
+]
+CH = {'ch1': CH1, 'ch2': CH2}
+JEE_CH = {'ch1': ('Electrostatics', 'Capacitors'), 'ch2': ('Capacitors', 'Electrostatics')}   # main chapter first, shared or neighbouring chapter second
+
+UNIT_MARKS = 16          # CBSE gives one figure for Units I and II (Electrostatics and Current Electricity)
+PLANNER_ESTIMATE = 4.7   # our Boards planner's estimate for Chapter 1 within those 16 marks
+
+
+def build(jee, chid='ch1'):
+    papers = []
+    for p in PAPERS:
+        rows = [{'q': q, 'm': m, 'f': f, 'opt': o, 't': t} for pp, q, m, f, o, t in CH[chid] if pp == p['id']]
+        papers.append(dict(p, rows=rows, marks=sum(r['m'] for r in rows if not r['opt']), opt=sum(r['m'] for r in rows if r['opt'])))
+    chs = {c['ch']: c for c in jee['chs']}
+    out = {}
+    for name in JEE_CH[chid]:
+        c = chs.get(name)
+        if c:
+            out[name] = {'n': c['n'], 'jan': c['jan'], 'apr': c['apr'], 'e': c['e'], 'm': c['m'], 'h': c['h'], 'tier': c['tier'],
+                         'shifts': sum(1 for x in c.get('pp', []) if x), 'topics': c.get('topics', []), 'pp': c.get('pp', [])}
+    phys = jee['stats']['subtot'][1]
+    return {'chapter': chid, 'main': JEE_CH[chid][0], 'papers': papers, 'unit': UNIT_MARKS, 'est': PLANNER_ESTIMATE, 'jee': out, 'phys': phys, 'shifts': jee['stats']['NS'], 'shift_names': jee['papers']}
