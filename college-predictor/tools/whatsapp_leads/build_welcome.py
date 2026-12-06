@@ -55,16 +55,17 @@ MESSAGE = """Hello {name},
 
 Thank you for your enquiry through the EduAakashaA Facebook campaign on DASA and NRI engineering admissions. We are happy to share the Engineering College Admission Map (free edition) with you and your family.
 
-⭐ Free guides, including the admission map: https://www.eduaakashaa.com/free-guides
-⏰ Exam schedule and key dates: https://www.eduaakashaa.com/exam-schedule
-▶️ Video library: https://www.eduaakashaa.com/videos-library
-✅ EduAakashaA WhatsApp group for NRI admission updates: """ + GROUP + """
+- Free guides, including the admission map: https://www.eduaakashaa.com/free-guides
+- Exam schedule and key dates: https://www.eduaakashaa.com/exam-schedule
+- Video library: https://www.eduaakashaa.com/videos-library
+- EduAakashaA WhatsApp group for NRI admission updates: """ + GROUP + """
 
 Reply here with your child's class, board and the courses you are considering, and our mentor will guide you on the next steps.
 
 Warm regards,
 Team EduAakashaA
-www.eduaakashaa.com | +91 80157 22706"""
+www.eduaakashaa.com
++91 80157 22706"""
 
 GROUP_MESSAGE = """Hello {name},
 
@@ -74,7 +75,8 @@ Thank you for letting us know. If you would like to follow NRI college admission
 You can leave the group at any time. We wish your family all the best.
 
 Team EduAakashaA
-www.eduaakashaa.com | +91 80157 22706"""
+www.eduaakashaa.com
++91 80157 22706"""
 
 
 def first_name(name):
@@ -114,7 +116,7 @@ def key(created, raw_phone):
 
 def wa_link(num, text):
     """Click-to-send link. api.whatsapp.com/send keeps emoji intact; wa.me links turned the icons into "�" in WhatsApp.
-    The icons in MESSAGE are also kept to emoji inside the Basic Multilingual Plane (⭐ ⏰ ▶️ ✅), which survive any link handling."""
+    The messages are plain ASCII (dash bullets, no emoji): emoji still turned into "�" when the link passed through Excel/SharePoint."""
     return 'https://api.whatsapp.com/send?phone=%s&text=%s' % (num, quote(text, safe=''))
 
 

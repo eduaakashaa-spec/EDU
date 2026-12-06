@@ -31,8 +31,18 @@ CH2 = [
     ('2024-25', '1', 1, 'MCQ', False, 'Order of the potentials at three points in a uniform field'),
     ('2024-25', '23', 3, 'SA', False, 'Capacitance with a dielectric slab versus a metal slab: which is larger and why'),
 ]
-CH = {'ch1': CH1, 'ch2': CH2}
-JEE_CH = {'ch1': ('Electrostatics', 'Capacitors'), 'ch2': ('Capacitors', 'Electrostatics')}   # main chapter first, shared or neighbouring chapter second
+CH3 = [
+    ('2022-23', '3', 1, 'MCQ', False, 'Identify two materials from their resistivity–temperature graphs (copper, germanium, nichrome)'),
+    ('2022-23', '14', 1, 'MCQ', False, 'Reading of a second voltmeter in a resistor circuit when one reads 40 V'),
+    ('2022-23', '32', 5, 'LA', False, 'Drift velocity and the current in terms of it; two cells in parallel: equivalent emf and internal resistance (or: Kirchhoff’s rules and the Wheatstone bridge balance)'),
+    ('2023-24', '20', 2, 'SA', False, 'Steady temperature of a nichrome heating element from the fall in current (temperature coefficient of resistance)'),
+    ('2023-24', '25', 3, 'SA', False, 'Resistance of part of a square wire network when two points are at the same potential (balanced bridge)'),
+    ('2024-25', '21', 2, 'SA', False, 'Drift velocity against relaxation time; average drift velocity over a cycle of alternating current'),
+    ('2024-25', '31', 5, 'LA', False, 'Limitations of Ohm’s law with I–V plots; power used by a battery’s internal resistance when a heating element reaches its steady temperature (or: Wheatstone bridge balance and sensitivity, and current in a wire circle)'),
+]
+CH = {'ch1': CH1, 'ch2': CH2, 'ch3': CH3}
+JEE_CH = {'ch1': ('Electrostatics', 'Capacitors'), 'ch2': ('Capacitors', 'Electrostatics'), 'ch3': ('Current Electricity',)}   # main chapter first, shared or neighbouring chapter second
+EST = {'ch1': 4.7, 'ch2': 4.7, 'ch3': 6.6}   # our Boards planner's estimate for each chapter within the 16 combined marks
 
 UNIT_MARKS = 16          # CBSE gives one figure for Units I and II (Electrostatics and Current Electricity)
 PLANNER_ESTIMATE = 4.7   # our Boards planner's estimate for Chapter 1 within those 16 marks
@@ -51,4 +61,4 @@ def build(jee, chid='ch1'):
             out[name] = {'n': c['n'], 'jan': c['jan'], 'apr': c['apr'], 'e': c['e'], 'm': c['m'], 'h': c['h'], 'tier': c['tier'],
                          'shifts': sum(1 for x in c.get('pp', []) if x), 'topics': c.get('topics', []), 'pp': c.get('pp', [])}
     phys = jee['stats']['subtot'][1]
-    return {'chapter': chid, 'main': JEE_CH[chid][0], 'papers': papers, 'unit': UNIT_MARKS, 'est': PLANNER_ESTIMATE, 'jee': out, 'phys': phys, 'shifts': jee['stats']['NS'], 'shift_names': jee['papers']}
+    return {'chapter': chid, 'main': JEE_CH[chid][0], 'papers': papers, 'unit': UNIT_MARKS, 'est': EST[chid], 'jee': out, 'phys': phys, 'shifts': jee['stats']['NS'], 'shift_names': jee['papers']}
