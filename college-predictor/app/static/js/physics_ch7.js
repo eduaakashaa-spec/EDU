@@ -68,7 +68,7 @@
       rules: [['Power factor = cos φ = R/Z. It is 1 for a resistor and at resonance, and 0 for an ideal L or C', 'It never exceeds 1. Whether the current leads or lags must be stated separately, because cos φ does not show it.'],
         ['Power is used up only in R', 'Over a whole cycle an ideal L or C takes in energy and returns all of it: mean power zero, current wattless.'],
         ['A low power factor is wasteful: for the same power the current is I = P / (V cos φ)', 'The loss in the supply lines goes as I², so halving cos φ for the same power and voltage makes the line loss four times larger.'],
-        ['V_rms I_rms is the apparent power (volt-ampere), not the mean power', 'They are equal only when φ = 0.']],
+        ['V_rms I_rms is the apparent power (volt-ampere; enrichment), not the mean power', 'They are equal only when φ = 0.']],
       hooks: [['“cos φ is the resistive share of the impedance”', 'cos φ = R / Z.'], ['“Wattless: current without work”', 'The I sin φ part moves energy to and fro and does none.']],
       mist: ['Using peak values in P = V I cos φ: the answer is twice the mean power.', 'Calling the current in an ideal inductor zero. It is not zero; it is wattless.', 'Using P = V_rms I_rms with no cos φ for a circuit that has reactance.'],
       board: 'Mean power in an AC circuit and the power factor; why the mean power in a pure inductor or capacitor is zero; wattless current; numericals with P = V_rms I_rms cos φ.', jee: 'Power factor from the reactance difference (a 2026 tagged topic), power at and away from resonance, and what a capacitor does to an inductive load.', sim: 'pow' },

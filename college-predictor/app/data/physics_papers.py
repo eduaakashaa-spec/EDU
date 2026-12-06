@@ -62,7 +62,7 @@ CH5 = [
 ]
 CH6 = [
     ('2022-23', '9', 1, 'MCQ', False, 'Which of a rectangular, square, circular and elliptical loop leaving a uniform field at constant velocity do not give a constant induced emf (the circular and elliptical loops)'),
-    ('2022-23', '27', 3, 'SA', False, 'Current induced in a circular loop (radius 12 cm, resistance 8.5 Ω) from a field–time graph, and a graph of the induced current against time (about −2.6 mA, 0, +2.6 mA in the three intervals)'),
+    ('2022-23', '27', 3, 'SA', False, 'Current induced in a circular loop (radius 12 cm, resistance 8.5 Ω) from a field–time graph, and a graph of the induced current against time (about 2.7 mA in magnitude, zero in the middle interval, opposite signs in the other two)'),
     ('2023-24', '11', 1, 'MCQ', False, 'Magnitude of the change in flux through a 100 Ω coil from an induced current–time graph (250 Wb, from the area under the graph times R)'),
     ('2023-24', '28', 3, 'SA', False, 'Define mutual inductance and its SI unit; mutual inductance of two coaxial circular loops with R ≫ r (the alternative part is the Chapter 4 force between parallel conductors)'),
 ]

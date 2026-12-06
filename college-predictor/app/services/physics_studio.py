@@ -14,7 +14,7 @@ CHAPTERS = [
     {'n': 5, 'slug': 'magnetism-and-matter', 'id': 'ch5', 'title': 'Magnetism and Matter', 'unit': 'Unit III · Magnetic Effects of Current and Magnetism', 'icon': '🧭', 'live': True,
      'tag': 'read the material', 'desc': 'The bar magnet and Gauss’s law for magnetism, a dipole in a field, Earth’s magnetism, magnetisation and susceptibility, diamagnetic, paramagnetic and ferromagnetic materials, and hysteresis.'},
     {'n': 6, 'slug': 'electromagnetic-induction', 'id': 'ch6', 'title': 'Electromagnetic Induction', 'unit': 'Unit IV · Electromagnetic Induction and Alternating Currents', 'icon': '🌀', 'live': True,
-     'tag': 'change creates current', 'desc': 'Magnetic flux, Faraday’s law, Lenz’s law, motional emf, self and mutual induction and the energy stored in an inductor.'},
+     'tag': 'change creates current', 'desc': 'Magnetic flux, Faraday’s law, Lenz’s law, motional emf, self and mutual induction and the energy stored in an inductor (enrichment).'},
     {'n': 7, 'slug': 'alternating-current', 'id': 'ch7', 'title': 'Alternating Current', 'unit': 'Unit IV · Electromagnetic Induction and Alternating Currents', 'icon': '〰️', 'live': True,
      'tag': 'phasors and power', 'desc': 'Peak and rms values, reactance and impedance, the series LCR circuit with phasors, resonance, power and power factor, the AC generator and the transformer.'},
     {'n': 8, 'slug': 'electromagnetic-waves', 'id': 'ch8', 'title': 'Electromagnetic Waves', 'unit': 'Unit V · Electromagnetic Waves', 'icon': '📡', 'live': True,
