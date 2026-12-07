@@ -1,0 +1,21 @@
+"""Science Studio (members): CBSE Class 7 Science, chapter by chapter, following the NCERT textbook Curiosity (Grade 7).
+Each chapter is a page (templates/science_chapter.html) drawn by the shared engine static/js/science7_core.js from the chapter data
+file static/js/science7_<id>.js: ideas with pictures, infographics, on-screen activities, a quiz, memory cards and a word list.
+To add a chapter: write its data file and add its entry below with live=True."""
+
+CHAPTERS = [
+    {'n': 1, 'slug': 'the-ever-evolving-world-of-science', 'id': 'ch1', 'title': 'The Ever-Evolving World of Science', 'icon': '🔬', 'live': True, 'area': 'How science works', 'tag': 'ask, test, find out', 'desc': 'How scientists ask questions, observe, test ideas and link the topics of this year.'},
+    {'n': 2, 'slug': 'exploring-substances-acidic-basic-and-neutral', 'id': 'ch2', 'title': 'Exploring Substances: Acidic, Basic and Neutral', 'icon': '🍋', 'live': True, 'area': 'Materials', 'tag': 'test it with colour', 'desc': 'Indicators such as litmus, turmeric and red rose, acids and bases around us, and neutralisation.'},
+    {'n': 3, 'slug': 'electricity-circuits-and-their-components', 'id': 'ch3', 'title': 'Electricity: Circuits and their Components', 'icon': '💡', 'live': True, 'area': 'Physical world', 'tag': 'complete the path', 'desc': 'Cells and batteries, lamps and LEDs, switches, circuit diagrams, conductors and insulators.'},
+    {'n': 4, 'slug': 'the-world-of-metals-and-non-metals', 'id': 'ch4', 'title': 'The World of Metals and Non-metals', 'icon': '⚙️', 'live': True, 'area': 'Materials', 'tag': 'shiny, strong, useful', 'desc': 'Properties of metals and non-metals, rusting, and how they react with air and water.'},
+    {'n': 5, 'slug': 'changes-around-us-physical-and-chemical', 'id': 'ch5', 'title': 'Changes Around Us: Physical and Chemical', 'icon': '🔥', 'live': True, 'area': 'Materials', 'tag': 'same stuff or new stuff', 'desc': 'Physical and chemical changes, combustion, changes that can and cannot be reversed, weathering.'},
+    {'n': 6, 'slug': 'adolescence-a-stage-of-growth-and-change', 'id': 'ch6', 'title': 'Adolescence: A Stage of Growth and Change', 'icon': '🌱', 'live': True, 'area': 'Living world', 'tag': 'growing up well', 'desc': 'Changes during adolescence, and food, hygiene, exercise and habits that keep you healthy.'},
+    {'n': 7, 'slug': 'heat-transfer-in-nature', 'id': 'ch7', 'title': 'Heat Transfer in Nature', 'icon': '🌡️', 'live': True, 'area': 'Physical world', 'tag': 'heat is on the move', 'desc': 'Conduction, convection and radiation, sea and land breezes, the water cycle and groundwater.'},
+    {'n': 8, 'slug': 'measurement-of-time-and-motion', 'id': 'ch8', 'title': 'Measurement of Time and Motion', 'icon': '⏱️', 'live': True, 'area': 'Physical world', 'tag': 'how fast, how long', 'desc': 'Clocks old and new, the simple pendulum, speed, and uniform and non-uniform motion.'},
+    {'n': 9, 'slug': 'life-processes-in-animals', 'id': 'ch9', 'title': 'Life Processes in Animals', 'icon': '🫁', 'live': True, 'area': 'Living world', 'tag': 'food in, energy out', 'desc': 'Nutrition and digestion in humans and other animals, and breathing and respiration.'},
+    {'n': 10, 'slug': 'life-processes-in-plants', 'id': 'ch10', 'title': 'Life Processes in Plants', 'icon': '🌿', 'live': True, 'area': 'Living world', 'tag': 'food from light', 'desc': 'Photosynthesis, how leaves get what they need, transport of water and food, and respiration in plants.'},
+    {'n': 11, 'slug': 'light-shadows-and-reflections', 'id': 'ch11', 'title': 'Light: Shadows and Reflections', 'icon': '🔦', 'live': True, 'area': 'Physical world', 'tag': 'light travels straight', 'desc': 'Sources of light, straight-line travel, shadows, reflection in a plane mirror and the pinhole camera.'},
+    {'n': 12, 'slug': 'earth-moon-and-the-sun', 'id': 'ch12', 'title': 'Earth, Moon and the Sun', 'icon': '🌍', 'live': True, 'area': 'Earth and space', 'tag': 'spin, orbit, shadow', 'desc': 'Rotation and day and night, revolution and seasons, and solar and lunar eclipses.'},
+]
+BY_SLUG = {c['slug']: c for c in CHAPTERS if c['live']}
+AREAS = ['How science works', 'Materials', 'Physical world', 'Living world', 'Earth and space']

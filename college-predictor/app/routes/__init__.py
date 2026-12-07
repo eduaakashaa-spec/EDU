@@ -1192,6 +1192,26 @@ def physics_chapter(slug):
     return render_template('physics_chapter.html', ch=ch, ana=ana, chapters=ps.CHAPTERS)
 
 
+@main_bp.route('/science-studio')
+@premium_required
+def science_studio():
+    # members hub: CBSE Class 7 Science (NCERT Curiosity), chapter by chapter, with pictures, on-screen activities and quizzes (services/science_studio.py)
+    from app.services import science_studio as ss
+    return render_template('science_studio.html', chapters=ss.CHAPTERS, areas=ss.AREAS)
+
+
+@main_bp.route('/science-studio/<slug>')
+@premium_required
+def science_chapter(slug):
+    # members page: one Class 7 science chapter drawn by static/js/science7_core.js from static/js/science7_<id>.js
+    from flask import abort
+    from app.services import science_studio as ss
+    ch = ss.BY_SLUG.get(slug) or abort(404)
+    live = [c for c in ss.CHAPTERS if c['live']]
+    i = live.index(ch)
+    return render_template('science_chapter.html', ch=ch, prev=live[i - 1] if i else None, nxt=live[i + 1] if i + 1 < len(live) else None)
+
+
 @main_bp.route('/chemistry-studio')
 @premium_required
 def chemistry_studio():

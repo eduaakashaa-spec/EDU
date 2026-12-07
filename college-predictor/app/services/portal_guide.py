@@ -67,6 +67,7 @@ COVERED_BLUEPRINTS = {
 }
 
 CHANGELOG = [
+    ('2026-12-07', 'New members page Science Studio (Class 7) (Member Home, School; School menu): CBSE Class 7 Science, all twelve chapters of the NCERT textbook Curiosity, each with ideas and pictures, infographics, on-screen activities, a quiz that explains every answer, memory cards and a word list.'),
     ('2026-12-07', 'New members page Chemistry Studio (Member Home, School; School menu): CBSE Class 12 Chemistry in one place. Chapter pages for Solutions, Electrochemistry, Chemical Kinetics, the d- and f-Block Elements and Coordination Compounds (topics, formulas, thumb rules, memory hooks, simulations, a printable formula sheet, past papers from the CBSE sample papers and JEE Main 2026, memory cards and exam strategy), with the five organic chapters linked to the Organic Chemistry Studio.'),
     ('2026-12-07', 'Video Library: new video in Colleges, Hybrid Engineering Courses: Which Labels Are Worth It? (a mentor video on the 18 hybrid and specialised B.Tech branches), with a link to the Hybrid Engineering Courses analytics.'),
     ('2026-12-06', 'Physics Studio: Chapters 9 to 14 (Ray Optics, Wave Optics, Dual Nature of Radiation and Matter, Atoms, Nuclei, Semiconductor Electronics) are ready with topics, formulas, simulations, past papers and memory cards, completing the Class 12 syllabus. The Physics Studio and Organic Chemistry Studio hero now carries a 3D line-drawing logo.'),
@@ -483,6 +484,15 @@ GUIDE = [
                 'To add a chapter: write static/js/physics_<id>.js, set live=True in app/services/physics_studio.py and tag its questions in app/data/physics_papers.py.'],
          tips=['The simulations are teaching models using k = 9 × 10⁹. Content was built with AI assistance; a physics teacher should review it.'],
          tiles=['Physics Studio'], added='2026-12-06', updated='2026-12-06'),
+    dict(id='s-science7', role='student', group='Exams', title='Science Studio (Class 7)', summary='For CBSE Class 7 students: all twelve chapters of the NCERT science textbook Curiosity, each as a page with pictures, infographics, on-screen activities and a quiz. Premium members.',
+         where=[('Science Studio', 'main.science_studio')],
+         steps=['Open Science Studio (Class 7) from Member Home (School) or the School menu. Premium members only. The hub groups the twelve chapters into five areas: how science works, materials, the physical world, the living world, and Earth and space.',
+                'Open a chapter. Start here gives the big idea, a few facts, what you will learn and a chapter map; tap a box on the map to jump to that idea.',
+                'Explore has one card per idea: a short explanation, key points, a labelled picture, a safe activity to try at home with an adult, and a thinking question with its answer. Infographics shows larger pictures; tap one to enlarge it.',
+                'Try it has on-screen activities (for example testing substances with indicators, building a circuit, a pendulum timer, shadows and eclipses). Quiz gives ten questions in a new order each time, explains every answer and keeps the best score on that device. Memory cards flip on tap; Words to know is a searchable word list.',
+                'To add or change a chapter: edit static/js/science7_<id>.js (the data) and the entry in app/services/science_studio.py; the shared page engine is static/js/science7_core.js.'],
+         tips=['There is no past-paper section because Class 7 has no board examination. Quiz scores are stored only in the browser, not in the account. The content was built with AI assistance; a science teacher should review it against the textbook.'],
+         tiles=['Science Studio (Class 7)'], added='2026-12-07', updated='2026-12-07'),
     dict(id='s-chemistry', role='student', group='Exams', title='Chemistry Studio', summary='For Class 12 students preparing CBSE boards and JEE Main: all ten chemistry chapters in one place. Solutions, Electrochemistry, Chemical Kinetics, the d- and f-Block Elements and Coordination Compounds are chapter pages here; the five organic chapters open in the Organic Chemistry Studio. Premium members.',
          where=[('Chemistry Studio', 'main.chemistry_studio'), ('Organic Chemistry Studio', 'main.organic_studio')],
          steps=['Open Chemistry Studio from Member Home (School) or the School menu (Class 11 to 12). Premium members only. The hub lists the five physical and inorganic chapters and the five organic chapters (6 to 8 marks each).',
