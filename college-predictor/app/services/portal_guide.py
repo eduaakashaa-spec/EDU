@@ -13,7 +13,7 @@ added / updated (ISO dates; "New" shows for 30 days after `added`).
 """
 from datetime import date
 
-UPDATED = '2026-12-06'
+UPDATED = '2026-12-07'
 NEW_DAYS = 30
 
 ROLE_LABEL = {'student': 'Students & members', 'parent': 'Parents', 'mentor': 'Mentors', 'admin': 'Admins'}
@@ -67,6 +67,7 @@ COVERED_BLUEPRINTS = {
 }
 
 CHANGELOG = [
+    ('2026-12-07', 'Video Library: new video in Colleges, Hybrid Engineering Courses: Which Labels Are Worth It? (a mentor video on the 18 hybrid and specialised B.Tech branches), with a link to the Hybrid Engineering Courses analytics.'),
     ('2026-12-06', 'Physics Studio: Chapters 9 to 14 (Ray Optics, Wave Optics, Dual Nature of Radiation and Matter, Atoms, Nuclei, Semiconductor Electronics) are ready with topics, formulas, simulations, past papers and memory cards, completing the Class 12 syllabus. The Physics Studio and Organic Chemistry Studio hero now carries a 3D line-drawing logo.'),
     ('2026-12-06', 'Physics Studio: Chapters 6 to 8 (Electromagnetic Induction, Alternating Current, Electromagnetic Waves) are ready with topics, formulas, six simulations each, past papers and memory cards. Formulas are now typeset in LaTeX. Studio pages carry a subject banner. The App tab and EduPulse App section were removed from the navigation and home page.'),
     ('2026-12-06', 'Physics Studio: Chapter 5, Magnetism and Matter, is ready: seven topics with formulas, thumb rules and memory hooks, a printable formula sheet with the three-families table, six simulations (bar-magnet field lines, dipole in a field, Earth’s field and dip, magnetisation lab, Curie’s law, hysteresis loop), past papers from the CBSE sample papers and JEE Main 2026, memory cards and exam strategy.'),
