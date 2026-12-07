@@ -1192,6 +1192,29 @@ def physics_chapter(slug):
     return render_template('physics_chapter.html', ch=ch, ana=ana, chapters=ps.CHAPTERS)
 
 
+@main_bp.route('/chemistry-studio')
+@premium_required
+def chemistry_studio():
+    # members hub: CBSE Class 12 Chemistry: five physical and inorganic chapters here, five organic chapters in the Organic Chemistry Studio (services/chemistry_studio.py)
+    from app.services import chemistry_studio as cs
+    return render_template('chemistry_studio.html', chapters=cs.CHAPTERS, organic=cs.ORGANIC)
+
+
+@main_bp.route('/chemistry-studio/<slug>')
+@premium_required
+def chemistry_chapter(slug):
+    # members page: one chemistry chapter with topics, formulas, thumb rules, simulations, past papers (data/chemistry_papers.py) and practice links
+    from flask import abort
+    from app.data import chemistry_papers
+    from app.services import chemistry_studio as cs
+    ch = cs.BY_SLUG.get(slug) or abort(404)
+    ana = chemistry_papers.build(_jee_syllabus_data(), ch['id'])
+    ana['links'] = {'mock': url_for('pulse_jee.home'), 'reinforce': url_for('reinforce.home'), 'map': url_for('main.jee_syllabus_map'),
+                    'boards': url_for('main.cbse12_boards'), 'pcm': url_for('pcm12.hub'), 'hub': url_for('main.chemistry_studio'),
+                    'organic': url_for('main.organic_studio')}
+    return render_template('chemistry_chapter.html', ch=ch, ana=ana, chapters=cs.CHAPTERS)
+
+
 @main_bp.route('/organic-chemistry-studio/<slug>')
 @premium_required
 def organic_tool(slug):

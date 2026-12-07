@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}Chemistry Studio: CBSE Class 12 Chemistry, chapter by chapter · EduAakashaA{% endblock %}
+{% block meta_description %}<meta name="description" content="Chemistry Studio for CBSE Class 12 and JEE Main: Solutions, Electrochemistry, Chemical Kinetics, d- and f-Block and Coordination Compounds with formulas, thumb rules, memory hooks, simulations and past-paper analytics, plus the five organic chapters in the Organic Chemistry Studio. Members only.">{% endblock %}
+{% block premium_notice %}{% endblock %}
+{% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='css/organic_guide.css') }}">{% endblock %}
+{% block content %}
+<div class="oc" data-no-rail>
+  <div class="oc-wrap">
+    <img class="oc-banner" src="{{ url_for('static', filename='img/studio/chemistry-studio-banner.webp') }}" width="1800" height="450" alt="EduAakashaA Chemistry Studio banner: a flask, a galvanic cell, a rate curve and a coordination complex" decoding="async">
+    <header class="oc-hero">
+      <div class="oc-eyebrow">Members · CBSE Class 12 · JEE Main · Chemistry</div>
+      <h1>Chemistry you can <em>see</em>, then score.</h1>
+      <p>All ten Class 12 chapters in one place: the ideas in plain words, every formula or reaction with when to use it, thumb rules with their exceptions, memory hooks, simulations you can change, and the questions CBSE and JEE actually asked. The physical and inorganic chapters are below; the five organic chapters open in the Organic Chemistry Studio.</p>
+      <div class="oc-btns">
+        {% for c in chapters if c.live %}<a class="oc-btn or" href="{{ url_for('main.chemistry_chapter', slug=c.slug) }}">{{ c.icon }} Chapter {{ c.n }}: {{ c.title }}</a>{% endfor %}
+        <a class="oc-btn" href="{{ url_for('main.organic_studio') }}">⚗️ Organic Chemistry Studio</a>
+      </div>
+    </header>
+    <main class="oc-main">
+      <h2 class="oc-sec">Physical and inorganic chemistry</h2>
+      <p class="oc-lead">Units I to V: 37 of the 70 theory marks. Each chapter has topics, a formula sheet, simulations, past papers, memory cards and an exam strategy.</p>
+      <div class="oc-grid oc-g3">
+        {% for c in chapters %}
+          {% if c.live %}
+          <a class="oc-card oc-tool oc-feature" href="{{ url_for('main.chemistry_chapter', slug=c.slug) }}"><span class="oc-ico or">{{ c.icon }}</span><span class="oc-chip or">Chapter {{ c.n }} · ready</span><h3>{{ c.title }}</h3><p>{{ c.desc }}</p><span class="oc-go">Open →</span></a>
+          {% else %}
+          <div class="oc-card oc-tool" style="opacity:.7"><span class="oc-ico">{{ c.icon }}</span><span class="oc-chip">Chapter {{ c.n }} · planned</span><h3>{{ c.title }}</h3><p>{{ c.unit }}</p></div>
+          {% endif %}
+        {% endfor %}
+      </div>
+      <h2 class="oc-sec" style="margin-top:26px">Organic chemistry</h2>
+      <p class="oc-lead">Units VI to X: 33 of the 70 theory marks, with the study guide, seven simulations and six interactive tools in the Organic Chemistry Studio.</p>
+      <div class="oc-grid oc-g3">
+        {% for t, u, i, m, d in organic %}
+        <a class="oc-card oc-tool" href="{{ url_for('main.organic_guide') }}"><span class="oc-ico">{{ i }}</span><span class="oc-chip">{{ u }} · about {{ m }} marks</span><h3>{{ t }}</h3><p>{{ d }}</p><span class="oc-go">Open the Study Guide →</span></a>
+        {% endfor %}
+      </div>
+      <p class="oc-note">Aligned to the CBSE Class 12 Chemistry syllabus and the NCERT textbooks, with JEE Main extensions marked JEE. Built with AI assistance: check it with your chemistry teacher against the current NCERT textbook and CBSE curriculum.</p>
+    </main>
+  </div>
+</div>
+{% endblock %}
