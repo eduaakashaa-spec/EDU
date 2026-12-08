@@ -36,7 +36,7 @@
     var d = 0, i; for (i = 0; i < str.length; i++) { var c = str[i]; if ('([{'.indexOf(c) >= 0) d++; else if (')]}'.indexOf(c) >= 0) d--; else if (d === 0 && c === ch) return i; } return -1;
   }
   function stripPar(x) { x = x.trim(); if (x[0] === '(' && x[x.length - 1] === ')') { var d = 0, i; for (i = 0; i < x.length - 1; i++) { if (x[i] === '(') d++; else if (x[i] === ')') d--; if (d === 0) return x; } return x.slice(1, -1).trim(); } return x; }
-  var SHORT = { a: 1, an: 1, and: 1, at: 1, for: 1, 'in': 1, it: 1, of: 1, per: 1, so: 1, to: 1 };
+  var SHORT = { a: 1, an: 1, and: 1, at: 1, for: 1, 'in': 1, it: 1, of: 1, per: 1, so: 1, sum: 1, to: 1 };
   function isWord(x, i, w) { /* a short English word on its own ("0 in a uniform field"), not symbols multiplied (v = u + at) */
     if (!SHORT[w]) return false;
     var before = x.slice(0, i), after = x.slice(i + w.length);
@@ -46,7 +46,7 @@
     return true;
   }
   function math(x) { /* plain-text maths -> TeX, symbol by symbol */
-    x = ucsub(x); var out = '', i = 0, m;
+    x = ucsub(x).replace(/\^\(([^()]*)\)/g, '^{$1}'); var out = '', i = 0, m; /* ^(3/2) raises the whole bracket */
     x = x.replace(/√\(([^()]*(?:\([^()]*\)[^()]*)*)\)/g, function (_, a) { return '\\sqrt{' + math(a) + '}'; }).replace(/√([A-Za-z0-9α-ωΑ-Ω]+)/g, '\\sqrt{$1}');
     while (i < x.length) {
       var c = x[i];
@@ -58,21 +58,22 @@
       if (SYM[c] !== undefined && !(c === '{' || c === '}')) { out += SYM[c]; i++; continue; }
       out += c; i++;
     }
-    return out.replace(/ \} +\\text\{ /g, ' '); /* neighbouring words become one run, with single spaces */
+    /* neighbouring words become one run; no space before punctuation or after "(" */
+    return out.replace(/ \} +\\text\{ /g, ' ').replace(/ \}(?=[,;:.)])/g, '}').replace(/\(\\text\{ /g, '(\\text{');
   }
   function frac(part) { /* "a / b" with no top-level + or - becomes a fraction */
     if (part.indexOf(' / ') < 0) return math(part);
     var bits = clauses(part); /* "…/ (q B), f" : what follows a comma is not part of the denominator */
-    if (bits.length > 1) return bits.map(function (b, i) { return i % 2 ? b : frac(b.trim()); }).join(' ');
+    if (bits.length > 1) return bits.map(function (b, i) { return i % 2 ? (b === '≈' ? '\\approx ' : b) : frac(b.trim()); }).join(' ').replace(/ \} (?=[,;])/g, '} ');
     var k = topSlash(part); if (k < 0 || /[+−-]/.test(topStrip(part))) return math(part);
-    var den = part.slice(k + 3), tail = '', q = /\s+(?=(between|outside|inside|when|where|eV|MeV)\b)/.exec(den);
+    var den = part.slice(k + 3), tail = '', q = /\s+(?=(between|outside|inside|when|where|eV|MeV|nm|m\/s)\b)/.exec(den);
     if (q) { tail = math(den.slice(q.index).trim()); den = den.slice(0, q.index); }
     if (tail && tail.indexOf('\\text') !== 0) tail = '\\ ' + tail;
     return '\\dfrac{' + math(stripPar(part.slice(0, k))) + '}{' + math(stripPar(den)) + '}' + tail;
   }
-  function clauses(s) { /* [clause, separator, clause, …], split at commas and semicolons outside brackets */
+  function clauses(s) { /* [clause, separator, clause, …], split at commas, semicolons and ≈ outside brackets */
     var d = 0, o = [], last = 0, i;
-    for (i = 0; i < s.length; i++) { var c = s[i]; if ('([{'.indexOf(c) >= 0) d++; else if (')]}'.indexOf(c) >= 0) d--; else if (d === 0 && (c === ',' || c === ';') && s[i + 1] === ' ') { o.push(s.slice(last, i), c); last = i + 1; } }
+    for (i = 0; i < s.length; i++) { var c = s[i]; if ('([{'.indexOf(c) >= 0) d++; else if (')]}'.indexOf(c) >= 0) d--; else if (d === 0 && (c === ',' || c === ';' || c === '≈') && s[i + 1] === ' ') { o.push(s.slice(last, i), c); last = i + 1; } }
     o.push(s.slice(last)); return o;
   }
   function topSlash(s) { var d = 0, i, k = -1, n = 0; for (i = 0; i < s.length; i++) { var c = s[i]; if ('([{'.indexOf(c) >= 0) d++; else if (')]}'.indexOf(c) >= 0) d--; else if (d === 0 && c === '/' && s[i - 1] === ' ' && s[i + 1] === ' ') { k = i - 1; n++; } } return n === 1 ? k : -1; }
