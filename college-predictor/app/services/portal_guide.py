@@ -13,7 +13,7 @@ added / updated (ISO dates; "New" shows for 30 days after `added`).
 """
 from datetime import date
 
-UPDATED = '2026-12-07'
+UPDATED = '2026-12-08'
 NEW_DAYS = 30
 
 ROLE_LABEL = {'student': 'Students & members', 'parent': 'Parents', 'mentor': 'Mentors', 'admin': 'Admins'}
@@ -67,6 +67,8 @@ COVERED_BLUEPRINTS = {
 }
 
 CHANGELOG = [
+    ('2026-12-08', 'Maths Studio and Science Studio (Class 7): new Mock test page. The student selects chapters, a level (Beginner, Moderate, Hard or Mixed) and the number of questions, sits a timed or untimed paper, and gets marks by chapter and level with every answer explained, a retry of the missed questions and a printable paper. Every quiz question is now graded by level, with at least ten per level in each chapter.'),
+    ('2026-12-07', 'New members page Maths Studio (Class 7) (Member Home, School; School menu): CBSE Class 7 Mathematics, all fifteen chapters of the NCERT textbook Ganita Prakash (Parts 1 and 2), each with ideas, pictures and worked examples, infographics, on-screen activities, a quiz that explains every answer, memory cards and a word list.'),
     ('2026-12-07', 'New members page Science Studio (Class 7) (Member Home, School; School menu): CBSE Class 7 Science, all twelve chapters of the NCERT textbook Curiosity, each with ideas and pictures, infographics, on-screen activities, a quiz that explains every answer, memory cards and a word list.'),
     ('2026-12-07', 'New members page Chemistry Studio (Member Home, School; School menu): CBSE Class 12 Chemistry in one place. Chapter pages for Solutions, Electrochemistry, Chemical Kinetics, the d- and f-Block Elements and Coordination Compounds (topics, formulas, thumb rules, memory hooks, simulations, a printable formula sheet, past papers from the CBSE sample papers and JEE Main 2026, memory cards and exam strategy), with the five organic chapters linked to the Organic Chemistry Studio.'),
     ('2026-12-07', 'Video Library: new video in Colleges, Hybrid Engineering Courses: Which Labels Are Worth It? (a mentor video on the 18 hybrid and specialised B.Tech branches), with a link to the Hybrid Engineering Courses analytics.'),
@@ -484,15 +486,26 @@ GUIDE = [
                 'To add a chapter: write static/js/physics_<id>.js, set live=True in app/services/physics_studio.py and tag its questions in app/data/physics_papers.py.'],
          tips=['The simulations are teaching models using k = 9 × 10⁹. Content was built with AI assistance; a physics teacher should review it.'],
          tiles=['Physics Studio'], added='2026-12-06', updated='2026-12-06'),
+    dict(id='s-maths7', role='student', group='Exams', title='Maths Studio (Class 7)', summary='For CBSE Class 7 students: all fifteen chapters of the NCERT mathematics textbook Ganita Prakash (Parts 1 and 2), each as a page with pictures, worked examples, on-screen activities and a quiz. Premium members.',
+         where=[('Maths Studio', 'main.maths_studio'), ('Maths mock test', 'main.maths_mock')],
+         steps=['Open Maths Studio (Class 7) from Member Home (School) or the School menu. Premium members only. The hub groups the fifteen chapters into four areas: numbers, algebra, geometry and data. Each card shows the textbook part and chapter number.',
+                'Open a chapter. Start here gives the big idea, a few facts, what you will learn and a chapter map; tap a box on the map to jump to that idea.',
+                'Explore has one card per idea: a short explanation, key points, a picture, worked examples (try the problem first, then open Show the steps), a problem to try yourself and a thinking question with its answer. Infographics shows larger pictures; tap one to enlarge it.',
+                'Try it has on-screen activities (for example a place value builder, a number line for integers and decimals, angle and triangle explorers, a fraction multiplier, an equation balance). Quiz gives ten questions in a new order each time, explains every answer and keeps the best score on that device. Memory cards flip on tap; Words to know is a searchable word list.',
+                'Mock test (Build a mock test on the hub, or Mock test on a chapter page): select the chapters, a level (Beginner, Moderate, Hard, or Mixed, which gives about 4 Beginner, 4 Moderate and 2 Hard in every 10) and 10, 15, 20 or 30 questions, timed or untimed. Answers are not marked during the test; mark a question for review and move between questions with the numbered list. After Submit the result shows marks, time, a table by chapter and by level, chapters to revise first, and every question with the correct answer and the reason. Retry the ones I missed makes a new paper from the wrong answers; Print this paper gives a printable paper with an answer key. The last ten results are kept in that browser.',
+                'To add or change a chapter: edit static/js/maths7_<id>.js (the data) and the entry in app/services/maths_studio.py; the page engine static/js/science7_core.js is shared with the Science Studio. Every quiz question carries a level l (1 Beginner, 2 Moderate, 3 Hard); after editing a quiz run node tools/studio7/build_bank.js to rebuild the mock test question bank.'],
+         tips=['Quiz scores are stored only in the browser, not in the account. The content was built with AI assistance; a maths teacher should review it against the textbook.'],
+         tiles=['Maths Studio (Class 7)'], added='2026-12-07', updated='2026-12-08'),
     dict(id='s-science7', role='student', group='Exams', title='Science Studio (Class 7)', summary='For CBSE Class 7 students: all twelve chapters of the NCERT science textbook Curiosity, each as a page with pictures, infographics, on-screen activities and a quiz. Premium members.',
-         where=[('Science Studio', 'main.science_studio')],
+         where=[('Science Studio', 'main.science_studio'), ('Science mock test', 'main.science_mock')],
          steps=['Open Science Studio (Class 7) from Member Home (School) or the School menu. Premium members only. The hub groups the twelve chapters into five areas: how science works, materials, the physical world, the living world, and Earth and space.',
                 'Open a chapter. Start here gives the big idea, a few facts, what you will learn and a chapter map; tap a box on the map to jump to that idea.',
                 'Explore has one card per idea: a short explanation, key points, a labelled picture, a safe activity to try at home with an adult, and a thinking question with its answer. Infographics shows larger pictures; tap one to enlarge it.',
                 'Try it has on-screen activities (for example testing substances with indicators, building a circuit, a pendulum timer, shadows and eclipses). Quiz gives ten questions in a new order each time, explains every answer and keeps the best score on that device. Memory cards flip on tap; Words to know is a searchable word list.',
-                'To add or change a chapter: edit static/js/science7_<id>.js (the data) and the entry in app/services/science_studio.py; the shared page engine is static/js/science7_core.js.'],
+                'Mock test (Build a mock test on the hub, or Mock test on a chapter page): select the chapters, a level (Beginner, Moderate, Hard, or Mixed, which gives about 4 Beginner, 4 Moderate and 2 Hard in every 10) and 10, 15, 20 or 30 questions, timed or untimed. Answers are not marked during the test; mark a question for review and move between questions with the numbered list. After Submit the result shows marks, time, a table by chapter and by level, chapters to revise first, and every question with the correct answer and the reason. Retry the ones I missed makes a new paper from the wrong answers; Print this paper gives a printable paper with an answer key. The last ten results are kept in that browser.',
+                'To add or change a chapter: edit static/js/science7_<id>.js (the data) and the entry in app/services/science_studio.py; the shared page engine is static/js/science7_core.js. Every quiz question carries a level l (1 Beginner, 2 Moderate, 3 Hard); after editing a quiz run node tools/studio7/build_bank.js to rebuild the mock test question bank.'],
          tips=['There is no past-paper section because Class 7 has no board examination. Quiz scores are stored only in the browser, not in the account. The content was built with AI assistance; a science teacher should review it against the textbook.'],
-         tiles=['Science Studio (Class 7)'], added='2026-12-07', updated='2026-12-07'),
+         tiles=['Science Studio (Class 7)'], added='2026-12-07', updated='2026-12-08'),
     dict(id='s-chemistry', role='student', group='Exams', title='Chemistry Studio', summary='For Class 12 students preparing CBSE boards and JEE Main: all ten chemistry chapters in one place. Solutions, Electrochemistry, Chemical Kinetics, the d- and f-Block Elements and Coordination Compounds are chapter pages here; the five organic chapters open in the Organic Chemistry Studio. Premium members.',
          where=[('Chemistry Studio', 'main.chemistry_studio'), ('Organic Chemistry Studio', 'main.organic_studio')],
          steps=['Open Chemistry Studio from Member Home (School) or the School menu (Class 11 to 12). Premium members only. The hub lists the five physical and inorganic chapters and the five organic chapters (6 to 8 marks each).',

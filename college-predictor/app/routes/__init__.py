@@ -1192,6 +1192,56 @@ def physics_chapter(slug):
     return render_template('physics_chapter.html', ch=ch, ana=ana, chapters=ps.CHAPTERS)
 
 
+def _studio_mock(mod, key, name, subject, book, hub, chapter):
+    # shared by the Maths Studio and Science Studio mock test pages: chapter list for the picker and the question bank (static/data/<key>_bank.json, built by tools/studio7/build_bank.js)
+    import json
+    import os
+    from flask import current_app
+    live = [c for c in mod.CHAPTERS if c['live']]
+    path = os.path.join(current_app.static_folder, 'data', key + '_bank.json')
+    with open(path, encoding='utf-8') as f:
+        total = len(json.load(f)['q'])
+    cfg = {'key': key, 'name': name, 'home': url_for(hub), 'bank': url_for('static', filename='data/%s_bank.json' % key, v=int(os.path.getmtime(path))), 'areas': [a for a in mod.AREAS if any(c['area'] == a for c in live)],
+           'chapters': [{'id': c['id'], 'n': c['n'], 'title': c['title'], 'icon': c['icon'], 'area': c['area'], 'url': url_for(chapter, slug=c['slug'])} for c in live]}
+    return render_template('studio_mock.html', name=name, subject=subject, book=book, chapters=live, total=total, cfg=cfg)
+
+
+@main_bp.route('/maths-studio/mock-test')
+@premium_required
+def maths_mock():
+    # members page: build a Class 7 maths mock test by chapter and level (static/js/studio_mock.js)
+    from app.services import maths_studio as ms
+    return _studio_mock(ms, 'maths7', 'Maths Studio', 'Mathematics', 'Ganita Prakash', 'main.maths_studio', 'main.maths_chapter')
+
+
+@main_bp.route('/science-studio/mock-test')
+@premium_required
+def science_mock():
+    # members page: build a Class 7 science mock test by chapter and level (static/js/studio_mock.js)
+    from app.services import science_studio as ss
+    return _studio_mock(ss, 'science7', 'Science Studio', 'Science', 'Curiosity', 'main.science_studio', 'main.science_chapter')
+
+
+@main_bp.route('/maths-studio')
+@premium_required
+def maths_studio():
+    # members hub: CBSE Class 7 Mathematics (NCERT Ganita Prakash), chapter by chapter, with pictures, worked examples, on-screen activities and quizzes (services/maths_studio.py)
+    from app.services import maths_studio as ms
+    return render_template('maths_studio.html', chapters=ms.CHAPTERS, areas=ms.AREAS)
+
+
+@main_bp.route('/maths-studio/<slug>')
+@premium_required
+def maths_chapter(slug):
+    # members page: one Class 7 maths chapter drawn by static/js/science7_core.js from static/js/maths7_<id>.js
+    from flask import abort
+    from app.services import maths_studio as ms
+    ch = ms.BY_SLUG.get(slug) or abort(404)
+    live = [c for c in ms.CHAPTERS if c['live']]
+    i = live.index(ch)
+    return render_template('maths_chapter.html', ch=ch, prev=live[i - 1] if i else None, nxt=live[i + 1] if i + 1 < len(live) else None)
+
+
 @main_bp.route('/science-studio')
 @premium_required
 def science_studio():

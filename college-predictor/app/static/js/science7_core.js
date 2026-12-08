@@ -1,4 +1,6 @@
-/* Science Studio (CBSE Class 7): shared page engine. Each chapter file (science7_chN.js) sets window.SCI7 before this runs:
+/* Science Studio and Maths Studio (CBSE Class 7): shared page engine. Each chapter file (science7_chN.js, maths7_chN.js) sets window.SCI7 before this runs.
+   Optional for maths: maths: true (changes a few labels) and, in a topic, ex: [['problem', 'worked solution, steps separated by <br>'], ...].
+   Shape:
    { big: 'one-sentence big idea', learn: ['what you will learn', ...], facts: [['icon', 'number or word', 'label'], ...],
      topics: [{ id, icon, name, idea, points: ['...'], svg: '<svg ...>', tryit: 'safe activity at home', ask: 'question to think about' }],
      pics: [{ title, svg: '<svg ...>', cap: 'caption' }],
@@ -26,16 +28,17 @@
   function topicHtml(t, i) {
     return '<div class="oc-card s7-topic" id="t-' + t.id + '"><span class="oc-chip or">Idea ' + (i + 1) + ' of ' + D.topics.length + '</span><h3>' + t.icon + ' ' + t.name + '</h3>' +
       '<div class="s7-two"><div><p class="s7-idea">' + t.idea + '</p><ul class="oc-list">' + (t.points || []).map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>' +
-      (t.tryit ? '<div class="oc-good"><b>🏠 Try at home (with an adult nearby):</b> ' + t.tryit + '</div>' : '') +
+      (t.ex || []).map(function (x) { return '<div class="s7-ex"><b>✏️ Worked example</b><p>' + x[0] + '</p><details><summary>Show the steps</summary><p>' + x[1] + '</p></details></div>'; }).join('') +
+      (t.tryit ? '<div class="oc-good"><b>' + (D.maths ? '📝 Try it yourself:' : '🏠 Try at home (with an adult nearby):') + '</b> ' + t.tryit + '</div>' : '') +
       (t.ask ? '<details class="s7-ask"><summary>🤔 ' + t.ask[0] + '</summary><p>' + t.ask[1] + '</p></details>' : '') + '</div>' +
       (t.svg ? '<div class="s7-svg">' + t.svg + '</div>' : '') + '</div></div>';
   }
-  function renderLearn() { $('#p-learn').innerHTML = '<h2 class="oc-sec">Explore the ideas</h2><p class="oc-lead">One idea at a time. Read it, look at the picture, then open the thinking question.</p>' + D.topics.map(topicHtml).join('') + (D.mistakes && D.mistakes.length ? '<h3 class="oc-sub">Mix-ups to avoid</h3><ul class="oc-mist">' + D.mistakes.map(function (m) { return '<li>' + m + '</li>'; }).join('') + '</ul>' : ''); }
+  function renderLearn() { $('#p-learn').innerHTML = '<h2 class="oc-sec">Explore the ideas</h2><p class="oc-lead">' + (D.maths ? 'One idea at a time. Read it, look at the picture, try the worked example before opening its steps, then open the thinking question.' : 'One idea at a time. Read it, look at the picture, then open the thinking question.') + '</p>' + D.topics.map(topicHtml).join('') + (D.mistakes && D.mistakes.length ? '<h3 class="oc-sub">Mix-ups to avoid</h3><ul class="oc-mist">' + D.mistakes.map(function (m) { return '<li>' + m + '</li>'; }).join('') + '</ul>' : ''); }
   function renderPics() { $('#p-pics').innerHTML = '<h2 class="oc-sec">Infographics</h2><p class="oc-lead">Each picture tells one whole story. Tap a picture to make it bigger.</p><div class="s7-gallery">' + D.pics.map(function (p, i) { return '<figure class="oc-card s7-pic" data-s7pic="' + i + '"><div class="s7-svg">' + p.svg + '</div><figcaption><b>' + p.title + '</b><span>' + (p.cap || '') + '</span></figcaption></figure>'; }).join('') + '</div>'; }
   var labOpen = store.lab || (D.labs[0] && D.labs[0].id);
   function renderLabs() {
     var L = D.labs.filter(function (x) { return x.id === labOpen; })[0] || D.labs[0];
-    $('#p-labs').innerHTML = '<h2 class="oc-sec">Try it on screen</h2><p class="oc-lead">These are safe models to play with. Change something, predict what will happen, then check.</p><div class="oc-chbar">' + D.labs.map(function (x) { return '<button type="button" class="oc-chbtn' + (x.id === L.id ? ' on' : '') + '" data-s7lab="' + x.id + '" aria-pressed="' + (x.id === L.id) + '"><i>' + x.icon + '</i>' + x.title + '</button>'; }).join('') + '</div>' +
+    $('#p-labs').innerHTML = '<h2 class="oc-sec">Try it on screen</h2><p class="oc-lead">' + (D.maths ? 'Play with the numbers and shapes. Predict first, then check.' : 'These are safe models to play with. Change something, predict what will happen, then check.') + '</p><div class="oc-chbar">' + D.labs.map(function (x) { return '<button type="button" class="oc-chbtn' + (x.id === L.id ? ' on' : '') + '" data-s7lab="' + x.id + '" aria-pressed="' + (x.id === L.id) + '"><i>' + x.icon + '</i>' + x.title + '</button>'; }).join('') + '</div>' +
       '<div class="oc-card oc-sim"><div class="oc-simhead"><h3>' + L.icon + ' ' + L.title + '</h3><p>' + L.desc + '</p></div><div id="s7-lab">' + L.html() + '</div></div>';
     try { if (L.init) L.init($('#s7-lab')); } catch (e) { if (window.console) console.error(e); }
   }

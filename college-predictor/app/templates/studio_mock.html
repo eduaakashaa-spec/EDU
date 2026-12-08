@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Mock test · {{ name }} (Class 7) · EduAakashaA{% endblock %}
+{% block meta_description %}<meta name="description" content="Build your own CBSE Class 7 {{ subject }} mock test: choose the chapters, a Beginner, Moderate, Hard or Mixed level and the number of questions, then see marks by chapter with every answer explained. Members only.">{% endblock %}
+{% block premium_notice %}{% endblock %}
+{% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='css/organic_guide.css') }}">{% endblock %}
+{% block content %}
+<div class="oc" data-no-rail>
+  <div class="oc-wrap">
+    <header class="oc-hero">
+      <div class="oc-eyebrow">{{ name }} · Class 7 · Mock test</div>
+      <h1>📝 Build your own <em>mock test</em>.</h1>
+      <p>Pick the chapters you have studied, choose Beginner, Moderate, Hard or a Mixed paper, and set the length. Answer everything first: marks and explanations come at the end, like a real test.</p>
+      <div class="oc-kpis"><div class="oc-kpi"><b>{{ chapters|length }}</b><span>chapters to choose from</span></div><div class="oc-kpi"><b>{{ total }}</b><span>questions in the bank</span></div><div class="oc-kpi"><b>3</b><span>levels, plus Mixed</span></div></div>
+    </header>
+    <main class="oc-main">
+      <div id="mk"></div>
+      <p class="oc-foot">Questions follow the NCERT Class 7 {{ subject }} textbook {{ book }}. Your recent results are kept only in this browser, not in your account. Built with AI assistance: check anything doubtful with your teacher against the textbook.</p>
+    </main>
+  </div>
+</div>
+<script id="mk-cfg" type="application/json">{{ cfg|tojson }}</script>
+<script src="{{ url_for('static', filename='js/studio_mock.js') }}" defer></script>
+{% endblock %}

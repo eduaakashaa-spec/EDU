@@ -91,6 +91,7 @@ R = [
     ('architecture', 'EduPulse-JEE Paper 2 Mock Test Centre', 'NTA Paper 2A and 2B papers with the official key as timed mocks.', '📐', 'jeep2_mock.home'),
     ('architecture', 'B.Arch & B.Planning Mentorship', 'Two tracks of weekly sessions, mocks and parent reports.', '🧑‍🏫', 'main.barch_mentorship'),
     # ---------------- Class 8 to 10
+    ('class8_10', 'Maths Studio: Class 7 maths', 'All fifteen chapters of the NCERT textbook Ganita Prakash with pictures, worked examples, on-screen activities and quizzes.', '🧮', 'main.maths_studio'),
     ('class8_10', 'Science Studio: Class 7 science', 'All twelve chapters of the NCERT textbook Curiosity with pictures, infographics, on-screen activities and quizzes.', '🔬', 'main.science_studio'),
     ('class8_10', 'School Hub: Class 8 to 12', 'Every school tool by class and stream.', '🏫', 'main.school'),
     ('class8_10', 'Grade 7–10 Explorer', 'A discovery test, interest check, exam tasters and a Daily 10 review.', '🧭', 'main.explorer_landing'),

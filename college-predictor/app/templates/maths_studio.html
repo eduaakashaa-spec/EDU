@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}Maths Studio: CBSE Class 7 Mathematics, chapter by chapter · EduAakashaA{% endblock %}
+{% block meta_description %}<meta name="description" content="Maths Studio for CBSE Class 7: all fifteen chapters of the NCERT textbook Ganita Prakash (Parts 1 and 2) with pictures, worked examples, infographics, on-screen activities, quizzes, memory cards and word lists. Members only.">{% endblock %}
+{% block premium_notice %}{% endblock %}
+{% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='css/organic_guide.css') }}">{% endblock %}
+{% block content %}
+<div class="oc" data-no-rail>
+  <div class="oc-wrap">
+    <img class="oc-banner" src="{{ url_for('static', filename='img/studio/maths-studio-banner.webp') }}" width="1800" height="450" alt="EduAakashaA Maths Studio banner for Class 7" decoding="async">
+    <header class="oc-hero">
+      <div class="oc-eyebrow">Members · CBSE Class 7 · Mathematics</div>
+      <h1>Maths you can <em>see, play with and master</em>.</h1>
+      <p>All fifteen chapters of the Class 7 maths textbook Ganita Prakash, Parts 1 and 2. Each chapter has the ideas in simple words with pictures and worked examples, infographics, things to try on screen, a quiz that explains every answer, memory cards and a word list.</p>
+      <div class="oc-kpis"><div class="oc-kpi"><b>15</b><span>chapters</span></div><div class="oc-kpi"><b>7</b><span>ways to learn in each</span></div><div class="oc-kpi"><b>4</b><span>areas of maths</span></div></div>
+      <div class="oc-btns"><a class="oc-btn or" href="{{ url_for('main.maths_mock') }}">📝 Build a mock test</a></div>
+    </header>
+    <main class="oc-main">
+      {% for a in areas %}
+      <h2 class="oc-sec"{% if not loop.first %} style="margin-top:26px"{% endif %}>{{ a }}</h2>
+      <div class="oc-grid oc-g3">
+        {% for c in chapters if c.area == a %}
+          {% if c.live %}
+          <a class="oc-card oc-tool oc-feature" href="{{ url_for('main.maths_chapter', slug=c.slug) }}"><span class="oc-ico or">{{ c.icon }}</span><span class="oc-chip or">Part {{ c.part }} · Chapter {{ c.pn }}</span><h3>{{ c.title }}</h3><p>{{ c.desc }}</p><span class="oc-go">Open →</span></a>
+          {% else %}
+          <div class="oc-card oc-tool" style="opacity:.7"><span class="oc-ico">{{ c.icon }}</span><span class="oc-chip">Chapter {{ c.n }} · coming soon</span><h3>{{ c.title }}</h3><p>{{ c.desc }}</p></div>
+          {% endif %}
+        {% endfor %}
+      </div>
+      {% endfor %}
+      <p class="oc-note">Follows the NCERT Class 7 Mathematics textbook Ganita Prakash (Parts 1 and 2) used by CBSE schools. For parents: a quiz score is saved only on this device. Built with AI assistance: check it with your child's maths teacher against the textbook.</p>
+    </main>
+  </div>
+</div>
+{% endblock %}
