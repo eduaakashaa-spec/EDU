@@ -125,3 +125,14 @@ a token-protected `/cron/events` endpoint (env `REINFORCE_CRON_TOKEN`) can send 
 | Parents see only linked children with report enabled | ✔ tested |
 | Existing mock tests unaffected | ✔ suites re-run |
 | Large question bank | starter bank only (660 original questions: 375 JEE and 285 UCEED, 5 to 15 per JEE chapter); a larger bank needs authored content or CSV import |
+
+## 11. Exam tracks added after the MVP
+
+| Track | Who it is for | Question source |
+|---|---|---|
+| `TN10` | Tamil Nadu Class 10 Mathematics and Science (English medium) | `app/services/tn10.py` |
+| `CBSE7` | CBSE Class 7 Science (NCERT Curiosity, 12 chapters) and Mathematics (NCERT Ganita Prakash, 15 chapters) | `app/services/cbse7.py`, which reads the Science Studio and Maths Studio question banks in `app/static/data/` |
+
+`CBSE7` notes: every question is multiple choice, 1 mark, no negative marking, difficulty 1 to 3 from the studio level (Beginner, Moderate, Hard), at least 10 per level in every chapter.
+The question id is derived from the question text, so reordering or adding studio questions never duplicates a bank question; an edited question enters as a new one and the old one stays until an admin retires it.
+After changing studio questions: run `node tools/studio7/build_bank.js`, deploy, then Admin > Load starter bank. Test: `python tests/test_cbse7_reinforce.py`.

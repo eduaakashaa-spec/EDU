@@ -371,7 +371,10 @@ def seed_pyq():
     return n
 
 
-EXAMS = ('JEE', 'UCEED', 'TN10')                          # TN10 = Tamil Nadu Class 10 (SSLC / Matriculation) Mathematics and Science, in English
+EXAMS = ('JEE', 'UCEED', 'TN10', 'CBSE7')                          # TN10 = Tamil Nadu Class 10 (SSLC / Matriculation) Mathematics and Science, in English
+
+
+EXAM_LABEL = {'JEE': 'JEE', 'UCEED': 'UCEED', 'TN10': 'TN10 (Tamil Nadu Class 10)', 'CBSE7': 'CBSE7 (Class 7 Science and Maths)'}
 
 
 def exam_of(value, default='JEE'):
@@ -439,6 +442,9 @@ def seed_bank(budget=None):
         if not _SEED['partial']:
             from app.services import tn10
             n += tn10.seed_reinforcement()
+        if not _out_of_time():
+            from app.services import cbse7
+            n += cbse7.seed_reinforcement()
     finally:
         _seed_end()
     return n
