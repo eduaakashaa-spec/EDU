@@ -17,7 +17,8 @@
     </header>
     <main class="oc-main">
       <h2 class="oc-sec">Chapters</h2>
-      <p class="oc-lead">Chapter 1 is ready. The next chapters are being built in the same format.</p>
+      {% set ready = chapters|selectattr('live')|list|length %}
+      <p class="oc-lead">{% if ready == chapters|length %}All {{ ready }} chapters are ready.{% else %}{{ ready }} of {{ chapters|length }} chapters are ready. The rest are being built in the same format.{% endif %}</p>
       <div class="oc-grid oc-g3">
         {% for c in chapters %}
           {% if c.live %}

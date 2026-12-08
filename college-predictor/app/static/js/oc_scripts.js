@@ -36,6 +36,15 @@
     var d = 0, i; for (i = 0; i < str.length; i++) { var c = str[i]; if ('([{'.indexOf(c) >= 0) d++; else if (')]}'.indexOf(c) >= 0) d--; else if (d === 0 && c === ch) return i; } return -1;
   }
   function stripPar(x) { x = x.trim(); if (x[0] === '(' && x[x.length - 1] === ')') { var d = 0, i; for (i = 0; i < x.length - 1; i++) { if (x[i] === '(') d++; else if (x[i] === ')') d--; if (d === 0) return x; } return x.slice(1, -1).trim(); } return x; }
+  var SHORT = { a: 1, an: 1, and: 1, at: 1, for: 1, 'in': 1, it: 1, of: 1, per: 1, so: 1, to: 1 };
+  function isWord(x, i, w) { /* a short English word on its own ("0 in a uniform field"), not symbols multiplied (v = u + at) */
+    if (!SHORT[w]) return false;
+    var before = x.slice(0, i), after = x.slice(i + w.length);
+    if ((before && !/[\s(]$/.test(before)) || (after && !/^[\s):;,.]/.test(after))) return false;
+    if (w === 'a') return /^\s+[a-z]{4,}/.test(after) || /\b(at|for|in|of|to)\s+$/.test(before);
+    if (w === 'at' || w === 'it') return /\S\s*$/.test(before) && !/[=+−–×·\/(-]\s*$/.test(before);
+    return true;
+  }
   function math(x) { /* plain-text maths -> TeX, symbol by symbol */
     x = ucsub(x); var out = '', i = 0, m;
     x = x.replace(/√\(([^()]*(?:\([^()]*\)[^()]*)*)\)/g, function (_, a) { return '\\sqrt{' + math(a) + '}'; }).replace(/√([A-Za-z0-9α-ωΑ-Ω]+)/g, '\\sqrt{$1}');
@@ -44,22 +53,33 @@
       if (c === '\\') { m = /^\\[a-zA-Z]+/.exec(x.slice(i)); if (m) { out += m[0] + ' '; i += m[0].length; continue; } }
       if ((c === '_' || c === '^') && x[i + 1] === '{') { var d = 0, j = i + 1; for (; j < x.length; j++) { if (x[j] === '{') d++; else if (x[j] === '}') { d--; if (d === 0) break; } } out += c + x.slice(i + 1, j + 1); i = j + 1; continue; }
       if (c === '_' && (m = /^_([A-Za-z0-9]+)/.exec(x.slice(i)))) { out += '_{' + m[1] + '}'; i += m[0].length; continue; }
-      if (/[A-Za-z]/.test(c)) { m = /^[A-Za-z]+/.exec(x.slice(i))[0]; if (FUNCS[m]) out += '\\' + m + ' '; else if (m.length >= 4 && m === m.toLowerCase()) out += '\\text{ ' + m + ' }'; else out += m; i += m.length; continue; }
+      if (/[A-Za-z]/.test(c)) { m = /^[A-Za-z]+/.exec(x.slice(i))[0]; if (FUNCS[m]) out += '\\' + m + ' '; else if ((m.length >= 4 && /^.[a-z]+$/.test(m)) || isWord(x, i, m)) out += '\\text{ ' + m + ' }'; else out += m; i += m.length; continue; }
       if (GREEK[c]) { out += GREEK[c] + ' '; i++; continue; }
       if (SYM[c] !== undefined && !(c === '{' || c === '}')) { out += SYM[c]; i++; continue; }
       out += c; i++;
     }
-    return out;
+    return out.replace(/ \} +\\text\{ /g, ' '); /* neighbouring words become one run, with single spaces */
   }
   function frac(part) { /* "a / b" with no top-level + or - becomes a fraction */
+    if (part.indexOf(' / ') < 0) return math(part);
+    var bits = clauses(part); /* "…/ (q B), f" : what follows a comma is not part of the denominator */
+    if (bits.length > 1) return bits.map(function (b, i) { return i % 2 ? b : frac(b.trim()); }).join(' ');
     var k = topSlash(part); if (k < 0 || /[+−-]/.test(topStrip(part))) return math(part);
-    return '\\dfrac{' + math(stripPar(part.slice(0, k))) + '}{' + math(stripPar(part.slice(k + 3))) + '}';
+    var den = part.slice(k + 3), tail = '', q = /\s+(?=(between|outside|inside|when|where|eV|MeV)\b)/.exec(den);
+    if (q) { tail = math(den.slice(q.index).trim()); den = den.slice(0, q.index); }
+    if (tail && tail.indexOf('\\text') !== 0) tail = '\\ ' + tail;
+    return '\\dfrac{' + math(stripPar(part.slice(0, k))) + '}{' + math(stripPar(den)) + '}' + tail;
+  }
+  function clauses(s) { /* [clause, separator, clause, …], split at commas and semicolons outside brackets */
+    var d = 0, o = [], last = 0, i;
+    for (i = 0; i < s.length; i++) { var c = s[i]; if ('([{'.indexOf(c) >= 0) d++; else if (')]}'.indexOf(c) >= 0) d--; else if (d === 0 && (c === ',' || c === ';') && s[i + 1] === ' ') { o.push(s.slice(last, i), c); last = i + 1; } }
+    o.push(s.slice(last)); return o;
   }
   function topSlash(s) { var d = 0, i, k = -1, n = 0; for (i = 0; i < s.length; i++) { var c = s[i]; if ('([{'.indexOf(c) >= 0) d++; else if (')]}'.indexOf(c) >= 0) d--; else if (d === 0 && c === '/' && s[i - 1] === ' ' && s[i + 1] === ' ') { k = i - 1; n++; } } return n === 1 ? k : -1; }
   function topStrip(s) { var d = 0, o = '', i; for (i = 0; i < s.length; i++) { var c = s[i]; if ('([{'.indexOf(c) >= 0) d++; else if (')]}'.indexOf(c) >= 0) d--; else if (d === 0) o += c; } return o; }
   function toTex(str) {
     var t = String(str), pre = '', k = t.indexOf(': ');
-    if (k > 0 && !/[=]/.test(t.slice(0, k))) { pre = '\\text{' + t.slice(0, k).replace(/[\\{}$%&#_^~]/g, ' ') + ':}\\;\\; '; t = t.slice(k + 2); }
+    if (k > 0 && !/[=_^]/.test(t.slice(0, k))) { /* "T_C: …" starts with a symbol, so it is not a text label */ pre = '\\text{' + t.slice(0, k).replace(/[\\{}$%&#_^~]/g, ' ') + ':}\\;\\; '; t = t.slice(k + 2); }
     var parts = [], cur = '', d = 0, i;
     for (i = 0; i < t.length; i++) { var c = t[i]; if ('([{'.indexOf(c) >= 0) d++; else if (')]}'.indexOf(c) >= 0) d--; if (d === 0 && c === '=' ) { parts.push(cur); cur = ''; parts.push('='); } else cur += c; }
     parts.push(cur);
