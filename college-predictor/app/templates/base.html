@@ -145,30 +145,47 @@
 
           <li class="nav__item nav__item--dropdown">
             <a href="{{ url_for('main.school') }}" class="nav__link">School (Class 8&ndash;12)</a>
-            <ul class="nav__dropdown">
-              <li class="nav__dropdown-heading">Class 8&ndash;10</li>
-              <li><a href="{{ url_for('main.explorer_landing') }}">Grade 7&ndash;10 Explorer</a></li>
-              <li><a href="{{ url_for('futureready.index') }}">FutureReady (Class 8&ndash;9)</a></li>
-              <li><a href="{{ url_for('pulse_tn10.home') }}">{{ ea_icon_i('lock') }} TN Class 10 Mock Tests</a></li>
-              <li><a href="{{ url_for('main.science_studio') }}">{{ ea_icon_i('lock') }} Science Studio (Class 7)</a></li>
-              <li><a href="{{ url_for('main.maths_studio') }}">{{ ea_icon_i('lock') }} Maths Studio (Class 7)</a></li>
-              <li class="nav__dropdown-heading">Class 11&ndash;12</li>
-              <li><a href="{{ url_for('main.elite_mentorship') }}">Elite Mentorship (Grade 11 &amp; 12)</a></li>
-              <li><a href="{{ url_for('main.cbse12_boards') }}">CBSE Class 12 Boards 2027 Planner</a></li>
-              <li><a href="{{ url_for('main.career_explorer') }}">Engineering Career Explorer</a></li>
-              <li><a href="{{ url_for('pcm12.hub') }}">Class 12 PCM Analytics</a></li>
-              <li><a href="{{ url_for('pcb12.hub') }}">Class 12 PCB Analytics</a></li>
-              <li><a href="{{ url_for('main.tn_board_analytics') }}">TN Board 12 vs JEE &amp; NEET</a></li>
-              <li><a href="{{ url_for('main.organic_studio') }}">{{ ea_icon_i('lock') }} Organic Chemistry Studio</a></li>
-              <li><a href="{{ url_for('main.physics_studio') }}">{{ ea_icon_i('lock') }} Physics Studio</a></li>
-              <li><a href="{{ url_for('main.chemistry_studio') }}">{{ ea_icon_i('lock') }} Chemistry Studio</a></li>
-              <li><a href="{{ url_for('equivalency.hub') }}">Entrance Exam Equivalency</a></li>
-              <li><a href="{{ url_for('pcm12.board_playbook') }}">Board Score Playbook</a></li>
-              <li><a href="{{ url_for('pcm12.thumb_rules') }}">Thumb Rules Handbook</a></li>
-              <li class="nav__dropdown-heading">Olympiads</li>
-              <li><a href="{{ url_for('main.olympiad_exam') }}">Olympiad Exams Guide</a></li>
-              <li><a href="{{ url_for('olympiad_mock.home') }}">{{ ea_icon_i('lock') }} EduPulse-Olympiad</a></li>
-              <li class="nav__dropdown-divider"><a href="{{ url_for('main.school') }}">All school tools &rarr;</a></li>
+            <ul class="nav__dropdown nav__dropdown--mega">
+              <li class="nav__group nav__group--a">
+                <span class="nav__dropdown-heading"><i aria-hidden="true">🎒</i>Class 7&ndash;10</span>
+                <ul>
+                  <li><a href="{{ url_for('main.explorer_landing') }}">Grade 7&ndash;10 Explorer</a></li>
+                  <li><a href="{{ url_for('futureready.index') }}">FutureReady (Class 8&ndash;9)</a></li>
+                  <li><a href="{{ url_for('pulse_tn10.home') }}">{{ ea_icon_i('lock') }} TN Class 10 Mock Tests</a></li>
+                  <li><a href="{{ url_for('main.olympiad_exam') }}">Olympiad Exams Guide</a></li>
+                  <li><a href="{{ url_for('olympiad_mock.home') }}">{{ ea_icon_i('lock') }} EduPulse-Olympiad</a></li>
+                </ul>
+              </li>
+              <li class="nav__group nav__group--b">
+                <span class="nav__dropdown-heading"><i aria-hidden="true">🧪</i>Learning studios</span>
+                <ul>
+                  <li><a href="{{ url_for('main.science_studio') }}">{{ ea_icon_i('lock') }} Science Studio (Class 7)</a></li>
+                  <li><a href="{{ url_for('main.maths_studio') }}">{{ ea_icon_i('lock') }} Maths Studio (Class 7)</a></li>
+                  <li><a href="{{ url_for('main.physics_studio') }}">{{ ea_icon_i('lock') }} Physics Studio (Class 12)</a></li>
+                  <li><a href="{{ url_for('main.chemistry_studio') }}">{{ ea_icon_i('lock') }} Chemistry Studio (Class 12)</a></li>
+                  <li><a href="{{ url_for('main.organic_studio') }}">{{ ea_icon_i('lock') }} Organic Chemistry Studio (Class 12)</a></li>
+                </ul>
+              </li>
+              <li class="nav__group nav__group--c">
+                <span class="nav__dropdown-heading"><i aria-hidden="true">🎓</i>Class 11&ndash;12</span>
+                <ul>
+                  <li><a href="{{ url_for('main.elite_mentorship') }}">Elite Mentorship (Grade 11 &amp; 12)</a></li>
+                  <li><a href="{{ url_for('main.cbse12_boards') }}">CBSE Class 12 Boards 2027 Planner</a></li>
+                  <li><a href="{{ url_for('main.career_explorer') }}">Engineering Career Explorer</a></li>
+                  <li><a href="{{ url_for('pcm12.hub') }}">Class 12 PCM Analytics</a></li>
+                  <li><a href="{{ url_for('pcb12.hub') }}">Class 12 PCB Analytics</a></li>
+                </ul>
+              </li>
+              <li class="nav__group nav__group--d">
+                <span class="nav__dropdown-heading"><i aria-hidden="true">📊</i>Boards and entrance</span>
+                <ul>
+                  <li><a href="{{ url_for('main.tn_board_analytics') }}">TN Board 12 vs JEE &amp; NEET</a></li>
+                  <li><a href="{{ url_for('equivalency.hub') }}">Entrance Exam Equivalency</a></li>
+                  <li><a href="{{ url_for('pcm12.board_playbook') }}">Board Score Playbook</a></li>
+                  <li><a href="{{ url_for('pcm12.thumb_rules') }}">Thumb Rules Handbook</a></li>
+                </ul>
+              </li>
+              <li class="nav__dropdown-divider nav__mega-foot"><a href="{{ url_for('main.school') }}">All school tools &rarr;</a></li>
             </ul>
           </li>
 

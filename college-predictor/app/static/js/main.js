@@ -58,6 +58,18 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
+  // A wide (mega) dropdown must not run past the right edge of the window: shift it left by the overhang.
+  document.querySelectorAll('.nav__dropdown--mega').forEach(menu => {
+    const item = menu.closest('.nav__item--dropdown');
+    if (!item) return;
+    item.addEventListener('mouseenter', () => {
+      menu.style.marginLeft = '';
+      if (window.innerWidth <= 1024) return;
+      const over = menu.getBoundingClientRect().right - (document.documentElement.clientWidth - 12);
+      if (over > 0) menu.style.marginLeft = (-over) + 'px';
+    });
+  });
+
   // Sidebar active link highlight on scroll
   const sidebar = document.getElementById('sidebar');
   if (sidebar) {

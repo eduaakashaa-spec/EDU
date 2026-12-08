@@ -290,6 +290,30 @@ img { max-width: 100%; display: block; }
 .nav__dropdown-heading { padding: 8px 16px 2px; font-size: .66rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--text-dim, #5A6278); pointer-events: none; }
 .nav__dropdown-heading:first-child { padding-top: 4px; }
 
+/* Mega menu: a long dropdown shown as titled groups in columns (desktop) or coloured sections (phone) */
+.nav__dropdown--mega ul { list-style: none; margin: 0; padding: 0; }
+.nav__group { --g: #0E3A8A; --gt: #EAF1FF; }
+.nav__group--b { --g: #C2410C; --gt: #FFF1E6; }
+.nav__group--c { --g: #1F7A4D; --gt: #E8F6EE; }
+.nav__group--d { --g: #6D28D9; --gt: #F1EBFE; }
+.nav__group .nav__dropdown-heading { display: flex; align-items: center; gap: 7px; margin: 0 8px 4px; padding: 7px 10px; border-radius: 8px; background: var(--gt); color: var(--g); font-size: .7rem; letter-spacing: .08em; border-left: 3px solid var(--g); }
+.nav__group .nav__dropdown-heading i { font-style: normal; font-size: .95rem; letter-spacing: 0; }
+.nav__dropdown--mega .nav__group a { padding: 7px 18px; border-radius: 6px; margin: 0 8px; padding-left: 12px; }
+.nav__dropdown--mega .nav__group a:hover { color: var(--g); background: var(--gt); }
+@media (min-width: 1025px) {
+  .nav__item--dropdown:hover .nav__dropdown.nav__dropdown--mega { display: grid; grid-template-columns: repeat(2, minmax(230px, 1fr)); gap: 14px 6px; padding: 14px 8px 8px; width: max-content; max-width: calc(100vw - 32px); }
+  .nav__mega-foot { grid-column: 1 / -1; margin-top: 0; text-align: right; }
+}
+@media (max-width: 1024px) {
+  .nav__dropdown--mega .nav__group { padding-top: 8px; }
+  .nav__group .nav__dropdown-heading { margin: 0 12px 2px 0; }
+  .nav__dropdown--mega .nav__group a { margin: 0 12px 0 0; }
+}
+html[data-theme="dark"] .nav__group { --gt: rgba(255,255,255,.07); --g: #9DB8F5; }
+html[data-theme="dark"] .nav__group--b { --g: #FFB27A; }
+html[data-theme="dark"] .nav__group--c { --g: #7FD6A6; }
+html[data-theme="dark"] .nav__group--d { --g: #C4A8FA; }
+
 /* Floating WhatsApp click-to-chat */
 .wa-float {
   position: fixed;

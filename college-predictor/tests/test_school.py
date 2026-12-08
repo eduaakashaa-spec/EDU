@@ -32,7 +32,7 @@ assert any('#olympiad-jr' in l for l in links) and any('#olympiad-sr' in l for l
 # top menu: School and Study Abroad groups exist, and Colleges & Exams no longer carries the school-stage pages
 home = c.get('/').get_data(as_text=True)
 nav = home[home.index('class="nav__list"'):home.index('class="nav__mobile-auth"') if 'class="nav__mobile-auth"' in home else None]
-assert 'School (Class 8&ndash;12)' in nav and 'Study Abroad' in nav and 'Class 8&ndash;10' in nav and 'All school tools' in nav
+assert 'School (Class 8&ndash;12)' in nav and 'Study Abroad' in nav and 'Class 7&ndash;10' in nav and 'Learning studios' in nav and 'nav__dropdown--mega' in nav and 'All school tools' in nav
 colleges = nav[nav.index('Colleges &amp; Exams'):nav.index('School (Class 8&ndash;12)')]
 for gone in ('Class 12 PCM Analytics', 'Class 12 PCB Analytics', 'Grade 7&ndash;10 Explorer', 'Olympiad Exams Guide', 'SAT Exam Guidelines'):
     assert gone not in colleges, gone
