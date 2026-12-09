@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Commerce Career Explorer for Class 11-12 & NRI Families — EduAakashaa</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>:root{--navy:#0E3A8A;--navy2:#0a2a66;--navy3:#e8eefb;--or:#FF6B0A;--or2:#fff0e6;--cream:#FBF7EE;--ink:#14213d;--mut:#5b6785;--line:#e8e1d0;--card:#fff;--ok:#1a8f5a;--warn:#b7791f;--bad:#c2410c;--vio:#6d3fd1;--vio2:#f1ebff;--r:16px}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:var(--cream);color:var(--ink);line-height:1.5;font-size:15px;-webkit-text-size-adjust:100%}
+h1,h2,h3,h4{font-family:'Fraunces',Georgia,serif;line-height:1.15;letter-spacing:-.01em}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+a{color:var(--navy)}
+.mono{font-family:'JetBrains Mono',monospace}
+/* top nav */
+.top{position:sticky;top:0;z-index:30;background:rgba(251,247,238,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top-in{max-width:1180px;margin:0 auto;padding:8px 14px;display:flex;align-items:center;gap:12px}
+.brand{font-family:'Fraunces',serif;font-weight:600;font-size:19px;white-space:nowrap;color:var(--navy)}
+.brand b{color:var(--or)}
+.tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;flex:1;padding:2px;-webkit-overflow-scrolling:touch}
+.tabs::-webkit-scrollbar{display:none}
+.tabwrap{flex:1;min-width:0;display:flex;align-items:center;gap:4px}
+.tarr{flex:none;display:none;place-items:center;width:30px;height:30px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--navy);font:700 17px/1 system-ui,sans-serif;cursor:pointer;box-shadow:0 2px 6px rgba(14,27,61,.08)}
+.tarr:hover{background:var(--navy);color:#fff}.tarr[disabled]{opacity:.28;cursor:default;background:#fff;color:var(--navy)}
+.tabwrap.ovf .tarr{display:grid}
+.tabwrap.ovf .tabs{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 18px,#000 calc(100% - 18px),transparent);mask-image:linear-gradient(90deg,transparent 0,#000 18px,#000 calc(100% - 18px),transparent)}
+.tabwrap.ovf.at-start .tabs{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 18px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 18px),transparent)}
+.tabwrap.ovf.at-end .tabs{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 18px);mask-image:linear-gradient(90deg,transparent 0,#000 18px)}
+.tab{flex:0 0 auto;padding:7px 12px;border-radius:99px;font-weight:600;font-size:13px;color:var(--mut);border:1px solid transparent;white-space:nowrap}
+.tab:hover{background:var(--navy3);color:var(--navy)}
+.tab.on{background:var(--navy);color:#fff}
+.tab .n{opacity:.55;margin-right:4px;font-family:'JetBrains Mono',monospace;font-size:11px}
+.prog{height:3px;background:var(--line)}
+.prog i{display:block;height:100%;background:linear-gradient(90deg,var(--navy),var(--or));width:0;transition:width .4s}
+main{max-width:1180px;margin:0 auto;padding:20px 14px 90px}
+.view{display:none;animation:fade .35s}
+.view.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+/* hero */
+.hero{background:linear-gradient(135deg,var(--navy) 0%,#1650c0 60%,#2a6be0 100%);color:#fff;border-radius:24px;padding:34px 26px;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;right:-60px;top:-60px;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,rgba(255,107,10,.55),transparent 65%)}
+/* Canva 3D banner on the right of the hero, faded into the blue; faint behind the text on phones */
+.hero:before{content:"";position:absolute;top:0;right:0;bottom:0;aspect-ratio:2/1;background:url(/static/img/commerce_explorer/banner.jpg) right center/cover no-repeat;-webkit-mask-image:linear-gradient(90deg,transparent 0,transparent 14%,#000 58%);mask-image:linear-gradient(90deg,transparent 0,transparent 14%,#000 58%);pointer-events:none}
+.hero h1,.hero p{text-shadow:0 2px 14px rgba(10,30,90,.55)}
+.hero>*{position:relative;z-index:1}
+@media(max-width:900px){.hero:before{left:0;aspect-ratio:auto;opacity:.18;-webkit-mask-image:none;mask-image:none;background-position:center}}
+.eyebrow{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--or);font-weight:600}
+.hero .eyebrow{color:#ffb98a}
+.hero h1{font-size:clamp(28px,5.4vw,46px);margin:8px 0 12px;max-width:760px;position:relative;z-index:1}
+.hero p{max-width:640px;opacity:.92;position:relative;z-index:1}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px;position:relative;z-index:1}
+.btn{padding:11px 18px;border-radius:12px;font-weight:700;font-size:14px;display:inline-flex;align-items:center;gap:6px}
+.btn.p{background:var(--or);color:#fff}.btn.p:hover{background:#e85d00}
+.btn.s{background:#fff;color:var(--navy)}
+.btn.g{background:var(--navy3);color:var(--navy)}
+.btn.o{border:1.5px solid var(--navy);color:var(--navy)}
+.btn.sm{padding:7px 12px;font-size:12.5px;border-radius:10px}
+h2.sec{font-size:clamp(22px,3.6vw,30px);margin:30px 0 6px}
+.lead{color:var(--mut);max-width:760px;margin-bottom:14px}
+h3{font-size:19px;margin:0 0 8px}
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}
+.g4{grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px}
+.card.nav{background:var(--navy);color:#fff;border-color:var(--navy)}
+.card.or{background:var(--or2);border-color:#ffd2b3}
+.card.vio{background:var(--vio2);border-color:#d9c9ff}
+.stat{font-family:'Fraunces',serif;font-size:32px;color:var(--navy);line-height:1}
+.stat small{font-family:'Plus Jakarta Sans';font-size:12px;color:var(--mut);display:block;margin-top:6px;font-weight:500;line-height:1.35}
+.note{font-size:12px;color:var(--mut);margin-top:8px}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin:8px 0 12px}
+.chip{padding:6px 12px;border-radius:99px;border:1.5px solid var(--line);background:#fff;font-weight:600;font-size:12.5px;color:var(--mut)}
+.chip:hover{border-color:var(--navy);color:var(--navy)}
+.chip.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.chip.or.on{background:var(--or);border-color:var(--or)}
+.chip.vio.on{background:var(--vio);border-color:var(--vio)}
+.badge{display:inline-block;padding:2px 8px;border-radius:99px;font-size:11px;font-weight:700;font-family:'JetBrains Mono',monospace;letter-spacing:.02em}
+.b-f{background:var(--vio);color:#fff}.b-n{background:var(--or);color:#fff}.b-s{background:var(--navy3);color:var(--navy)}.b-g{background:#dff5ea;color:var(--ok)}.b-r{background:#fde4d6;color:var(--bad)}
+.dots{display:inline-flex;gap:3px;vertical-align:middle}.dots i{width:9px;height:9px;border-radius:50%;background:var(--line)}.dots i.f{background:var(--navy)}.dots.or i.f{background:var(--or)}.dots.g i.f{background:var(--ok)}
+/* heat table */
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r);background:#fff}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{padding:8px 9px;text-align:center;border-bottom:1px solid #f1ecdf}
+th{font-size:11.5px;color:var(--mut);font-weight:700;background:#faf6ec;position:sticky;top:0}
+td.l,th.l{text-align:left;font-weight:600;white-space:nowrap}
+td.h{cursor:pointer;font-weight:700;font-family:'JetBrains Mono',monospace;font-size:12.5px;transition:transform .12s}
+td.h:hover{outline:2px solid var(--or);outline-offset:-2px}
+td.h.sel{outline:3px solid var(--or);outline-offset:-3px}
+th.cl{cursor:pointer}th.cl:hover{color:var(--or)}
+/* branch cards */
+.bc{cursor:pointer;transition:transform .15s,box-shadow .15s;text-align:left;display:block;width:100%}
+.bc:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(14,58,138,.12);border-color:var(--navy)}
+.bc .ic{font-size:30px}
+.bc h3{margin:6px 0 2px;font-size:17px}
+.bc p{font-size:13px;color:var(--mut)}
+.mini{display:flex;justify-content:space-between;gap:8px;margin-top:10px;font-size:12px;color:var(--mut);align-items:center;flex-wrap:wrap}
+.mini b{color:var(--ink)}
+.bar{height:8px;border-radius:9px;background:#eee7d6;overflow:hidden;display:flex}
+.bar i{display:block;height:100%}
+.stk{height:26px;border-radius:9px;overflow:hidden;display:flex;font-size:11px;font-weight:700;color:#fff}
+.stk i{display:flex;align-items:center;justify-content:center;font-style:normal;min-width:0;overflow:hidden}
+.c-auto{background:#c2410c}.c-ast{background:var(--or)}.c-hum{background:var(--navy)}
+.sub{display:flex;gap:4px;overflow-x:auto;border-bottom:2px solid var(--line);margin:14px 0;scrollbar-width:none}
+.sub::-webkit-scrollbar{display:none}
+.st{padding:9px 14px;font-weight:700;font-size:13.5px;color:var(--mut);border-bottom:3px solid transparent;margin-bottom:-2px;white-space:nowrap}
+.st.on{color:var(--navy);border-color:var(--or)}
+.back{font-weight:700;color:var(--navy);margin-bottom:10px;display:inline-flex;gap:6px}
+.yr{border-left:4px solid var(--or);padding:2px 0 2px 12px;margin-bottom:12px}
+.yr h4{font-size:14px;color:var(--navy)}
+.yr ul{padding-left:18px;font-size:13.5px}
+ul.tight{padding-left:18px}ul.tight li{margin:3px 0}
+.tag{display:inline-block;background:var(--navy3);color:var(--navy);border-radius:8px;padding:3px 9px;font-size:12px;font-weight:600;margin:2px 3px 2px 0}
+.tag.or{background:var(--or2);color:#b34700}.tag.v{background:var(--vio2);color:var(--vio)}
+.role{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px dashed var(--line)}
+.role:last-child{border:0}
+.role .t{font-weight:700;font-size:14px}
+.role .m{font-size:12px;color:var(--mut)}
+.fcard{position:relative}
+.fcard h4{font-size:16px;margin:6px 0}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:3px 12px;font-size:12.5px;margin-top:8px}
+.kv span:nth-child(odd){color:var(--mut)}
+select,input[type=number],input[type=range]{font:inherit}
+select,input[type=number]{padding:8px 10px;border:1.5px solid var(--line);border-radius:10px;background:#fff;width:100%;color:var(--ink)}
+input[type=range]{width:100%;accent-color:var(--or)}
+label.f{display:block;font-size:12px;font-weight:700;color:var(--mut);margin-bottom:10px}
+label.f span.v{float:right;color:var(--navy);font-family:'JetBrains Mono',monospace}
+.scn{border-top:5px solid var(--navy)}
+.scn.s1{border-top-color:var(--or)}.scn.s2{border-top-color:var(--vio)}
+.res{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:10px}
+.res div{background:#faf6ec;border-radius:10px;padding:8px 10px;font-size:11.5px;color:var(--mut)}
+.res b{display:block;font-size:17px;color:var(--ink);font-family:'Fraunces',serif}
+.opt{display:flex;gap:8px;align-items:center;padding:8px 10px;border:1.5px solid var(--line);border-radius:10px;background:#fff;margin:5px 0;font-size:13px;text-align:left;width:100%}
+.opt.on{border-color:var(--navy);background:var(--navy3)}
+.opt .bx{width:18px;height:18px;border-radius:5px;border:2px solid var(--line);flex:0 0 18px;display:grid;place-items:center;font-size:12px;color:#fff}
+.opt.on .bx{background:var(--navy);border-color:var(--navy)}
+.likert{display:flex;gap:6px;margin-top:8px}
+.likert button{flex:1;padding:10px 0;border-radius:10px;border:1.5px solid var(--line);background:#fff;font-weight:700;font-size:12px;color:var(--mut)}
+.likert button.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.likert-l{display:flex;justify-content:space-between;font-size:10.5px;color:var(--mut);margin-top:3px}
+.q{padding:14px;border:1px solid var(--line);border-radius:14px;background:#fff;margin-bottom:10px}
+.q .qn{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--or);font-weight:700}
+.q p{font-weight:600}
+.fit{display:flex;align-items:center;gap:10px;margin:8px 0;cursor:pointer;width:100%;text-align:left}
+.fit .nm{width:150px;font-weight:700;font-size:13px;flex:0 0 150px}
+.fit .bar{flex:1;height:14px}
+.fit .pc{width:38px;font-family:'JetBrains Mono';font-size:12px;font-weight:700;text-align:right}
+.tl{position:relative;padding-left:26px}
+.tl:before{content:"";position:absolute;left:8px;top:6px;bottom:6px;width:3px;background:linear-gradient(var(--navy),var(--or));border-radius:3px}
+.ms{position:relative;margin-bottom:14px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.ms:before{content:"";position:absolute;left:-26px;top:16px;width:15px;height:15px;border-radius:50%;background:#fff;border:4px solid var(--or)}
+.ms .age{font-family:'JetBrains Mono';font-size:11px;color:var(--or);font-weight:700}
+.ms h4{font-size:16px;margin:2px 0}
+.ms .pay{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.chk{display:flex;gap:10px;padding:11px 12px;border:1px solid var(--line);border-radius:12px;background:#fff;margin-bottom:8px;cursor:pointer;width:100%;text-align:left}
+.chk .bx{width:22px;height:22px;border-radius:7px;border:2px solid var(--line);flex:0 0 22px;display:grid;place-items:center;color:#fff;font-size:13px;margin-top:2px}
+.chk.on{background:#eef9f3;border-color:#b9e4cd}.chk.on .bx{background:var(--ok);border-color:var(--ok)}
+.chk b{display:block;font-size:14px}.chk span{font-size:12.5px;color:var(--mut)}
+.ring{--p:0;width:78px;height:78px;border-radius:50%;background:conic-gradient(var(--or) calc(var(--p)*1%),var(--line) 0);display:grid;place-items:center;flex:0 0 78px}
+.ring i{width:60px;height:60px;border-radius:50%;background:#fff;display:grid;place-items:center;font-style:normal;font-weight:800;font-family:'JetBrains Mono';font-size:14px}
+.pager{display:flex;justify-content:space-between;gap:10px;margin-top:30px;padding-top:16px;border-top:1px solid var(--line)}
+.foot{margin-top:30px;font-size:12px;color:var(--mut);border-top:1px solid var(--line);padding-top:14px}
+.foot a{color:var(--navy)}
+.hl{background:linear-gradient(transparent 60%,#ffd9bd 60%)}
+.warn{background:#fff7e0;border:1px solid #f0d98a;border-radius:12px;padding:10px 12px;font-size:12.5px;color:#6b5200;margin:10px 0}
+svg text{font-family:'Plus Jakarta Sans',sans-serif}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--mut);margin:6px 0}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+@media(max-width:640px){.hero{padding:26px 18px;border-radius:18px}.fit .nm{width:104px;flex-basis:104px;font-size:12px}.brand{font-size:16px}.res b{font-size:15px}}
+</style></head>
+<body>
+<header class="top"><div class="top-in"><div class="brand">Edu<b>Aakashaa</b></div><div class="tabwrap" id="tabwrap"><button type="button" class="tarr" id="tabL" aria-label="Previous sections">&#8249;</button><nav class="tabs" id="tabs" aria-label="Sections"></nav><button type="button" class="tarr" id="tabR" aria-label="More sections">&#8250;</button></div></div><div class="prog"><i id="pg"></i></div></header>
+<main>
+<section class="view" id="v-start"></section><section class="view" id="v-branches"></section><section class="view" id="v-careers"></section><section class="view" id="v-roi"></section><section class="view" id="v-ai"></section><section class="view" id="v-insights"></section><section class="view" id="v-skills"></section><section class="view" id="v-world"></section><section class="view" id="v-paths"></section><section class="view" id="v-projects"></section><section class="view" id="v-quiz"></section><section class="view" id="v-ask"></section>
+</main>
+<script>/* ===== DATA (indicative, compiled from official pages and public 2025-26 reports + editorial judgement) ===== */
+const TR=['Numbers & accounting','Analysis & data','Law & compliance','People & persuasion','Markets & investing','Writing & communication','Enterprise & operations'];
+const FX={aed:23,usd:88};
+const TIERS=[
+ {id:0,n:'Tier 1',d:'Top colleges (SRCC or St Xavier\'s type, IIM integrated programmes, top NLUs), or professional exams cleared in early attempts with training at a large firm',p:[.9,.75,.72]},
+ {id:1,n:'Tier 2',d:'Strong colleges and university departments, or fully qualified after one or two repeat attempts',p:[.78,.62,.58]},
+ {id:2,n:'Tier 3',d:'Decent city colleges with some recruiters, or part-qualified (Intermediate or Executive level) with work experience',p:[.58,.45,.4]},
+ {id:3,n:'Tier 4',d:'Average colleges with thin placements; degree only, no add-on qualification',p:[.38,.28,.25]}];
+const TF=[1.12,1,.88,.75];                 // gulf/west salary access factor by tier
+const DEST=[['in','India'],['gulf','Gulf (UAE/KSA/Qatar)'],['west','UK / West / Singapore (after a Master\'s)']];
+const SAVE={in:.3,gulf:.45,west:.3};
+const GROUPS=[['all','All'],['prof','Professional qualifications'],['deg','Degrees'],['fin','Finance & markets'],['biz','Business & management'],['law','Law & governance'],['quant','Maths & data']];
+const SEC={AUD:['Audit, tax & assurance firms','fin'],BANK:['Banking & insurance','fin'],INV:['Investments, markets & wealth','fin'],CORP:['Corporate finance & accounts','corp'],GCC:['Global capability centres & shared services','corp'],CONS:['Consulting, risk & analytics','corp'],MKT:['Marketing, sales & brands','biz'],START:['Fintech, startups & e-commerce','biz'],LAW:['Law, compliance & governance','reg'],INTL:['International accounting & Gulf finance','corp'],GOV:['Government, regulators & teaching','pub']};
+const SECK=Object.keys(SEC);
+const SGRP=[['all','All sectors'],['fin','Finance'],['corp','Corporate'],['biz','Business'],['reg','Law & compliance'],['pub','Public']];
+
+const BR=[
+{id:'bcom',n:'B.Com and B.Com (Hons)',s:'B.Com',ic:'📒',gr:['deg'],tag:'The broad commerce degree: accounts, tax, law and economics. Strongest when paired with a qualification or a skill.',
+ tr:[4,3,3,2,3,3,3],sal:[9,5,3.5,2.6],g:.09,gulf:5,west:50,cost:3,dm:3,cp:5,sens:1.15,ai:[45,35,20],val:{sal:.45,stab:.6,ai:.3,glob:.5,imp:.4},
+ who:'Students who want a wide base and time to add CA, CMA, ACCA, CFA or an MBA on top.',watch:'The most crowded commerce degree. On its own, at an average college, it leads to routine accounts and back-office work, which is where AI bites first.',
+ day:'Post entries and reconcile a ledger, prepare a GST return, build a cost sheet in Excel, present a company analysis in class.',
+ how:'Delhi University admits through CUET: B.Com (Hons) needs Mathematics or Applied Mathematics in your CUET subject mix. State and private universities use Class 12 marks or their own tests (NPAT, SET, Christ).',
+ yh:['Year 1','Year 2','Year 3 (and Year 4 honours)'],y:[['Financial Accounting','Business Law','Micro and Macro Economics','Business Mathematics & Statistics','Business Communication'],['Corporate Accounting','Cost Accounting','Income Tax','Company Law','GST and customs'],['Financial Management','Auditing','Management Accounting','Electives: finance, banking, marketing, analytics','Research project or internship']],
+ hard:['Double-entry accounting','Direct and indirect tax','Costing','Financial statement analysis','Business law basics'],tools:['Excel','Tally Prime','GST portal','Power BI','SQL basics','AI assistants for drafting'],
+ a:['Data entry, bank reconciliation, invoice matching, simple returns, payroll processing','Drafting reports, variance analysis, working papers, reconciliations at scale','Judgement on unusual transactions, client conversations, ethics, explaining numbers to non-finance people'],
+ fut:'Treat B.Com as the base layer. Add one qualification (CA, CMA, ACCA, CFA) or one skill stack (analytics, tax technology, markets) before you graduate.',
+ roles:[['Accounts / Finance Executive','CORP',3,0],['Audit or Tax Associate (non-CA)','AUD',3,0],['Finance operations analyst (P2P, R2R)','GCC',3,0],['Bank officer or relationship associate','BANK',2,0],['Mutual fund / broking operations','INV',2,0],['GST and compliance executive','LAW',2,0],['Business development associate','MKT',1,0],['Finance associate at a startup','START',2,0],['Bank PO, SSC, state services (by exam)','GOV',1,0]]},
+{id:'ca',n:'Chartered Accountancy (ICAI)',s:'CA',ic:'🧮',gr:['prof','fin'],tag:'India\'s statutory audit and tax qualification: three exam levels and two years of articleship.',
+ tr:[5,3,5,2,3,2,3],sal:[13,9.5,6,4],g:.12,gulf:11,west:60,cost:4,dm:5,cp:5,sens:.9,ai:[30,40,30],val:{sal:.8,stab:.85,ai:.6,glob:.7,imp:.5},
+ who:'Disciplined students who can study for years alongside office work and handle exam setbacks.',watch:'Pass rates are low: CA Foundation was 18.93% in September 2026, and about 14% cleared both Final groups in May 2026. Many students need repeat attempts, so pair it with a degree.',
+ day:'Vouch a client\'s sales during articleship, compute a company\'s tax, draft an audit observation, study for the next group in the evening.',
+ how:'Register for Foundation after Class 10; first attempt only after appearing in Class 12. Graduates can enter directly at Intermediate (55% for commerce, 60% for others). Exams are held in January, May and September. Check icai.org for current rules.',
+ yh:['Foundation (4 papers)','Intermediate (6 papers, two groups)','Articleship (2 years) and Final (6 papers, two groups)'],y:[['Accounting','Business Laws','Quantitative Aptitude','Business Economics'],['Advanced Accounting','Corporate and Other Laws','Taxation','Cost and Management Accounting','Auditing and Ethics','Financial Management and Strategic Management'],['Financial Reporting','Advanced Financial Management','Advanced Auditing, Assurance and Professional Ethics','Direct Tax Laws and International Taxation','Indirect Tax Laws','Integrated Business Solutions, plus self-paced modules']],
+ hard:['Accounting standards (Ind AS)','Audit and assurance','Direct tax and GST','Corporate law','Financial reporting'],tools:['Excel','Tally and ERP (SAP, Oracle)','Income-tax and GST portals','Audit software','Power BI','ICAI\'s AI tools'],
+ a:['Vouching, ledger scrutiny, routine return filing, standard working papers','Sampling, analytics on full ledgers, drafting reports and notices, research on case law','Audit opinion and signature, tax positions, client trust, fraud judgement, board conversations'],
+ fut:'The signature stays human. Move early towards judgement work: tax advisory, forensic, valuation, ESG assurance and finance leadership.',
+ roles:[['Audit and Assurance Associate','AUD',2,0],['Direct tax / GST consultant','AUD',2,0],['Financial reporting and controllership','CORP',2,0],['FP&A / corporate finance analyst','CORP',2,0],['Credit and risk analyst','BANK',2,0],['Deals, valuation and due diligence','CONS',1,0],['Forensic and fraud-risk accountant','CONS',1,1],['ESG and BRSR assurance','AUD',1,1],['Finance controller for global teams','GCC',2,0],['Finance manager in the Gulf','INTL',2,0],['Own practice','AUD',1,0]]},
+{id:'cs',n:'Company Secretary (ICSI)',s:'CS',ic:'🏛️',gr:['prof','law'],tag:'The governance and corporate-law qualification: boards, compliance, listings and company law.',
+ tr:[2,2,5,3,2,4,3],sal:[8,6,4.5,3.2],g:.09,gulf:8,west:45,cost:2.5,dm:3,cp:3,sens:.95,ai:[30,35,35],val:{sal:.5,stab:.8,ai:.6,glob:.4,imp:.5},
+ who:'Students who enjoy law, drafting and order, and are happy with less number-crunching.',watch:'A narrower job market than CA. It works best combined with an LLB, or in listed companies, banks and large groups.',
+ day:'Draft a board resolution, file a form with the Registrar of Companies, check a listing-regulation deadline, minute a board meeting.',
+ how:'CSEET (entrance test, held in February, June and October from 2026), then Executive and Professional exams in June and December. Check icsi.edu for current rules.',
+ yh:['CSEET (4 parts)','Executive (7 papers)','Professional (7 papers) and 21 months of training'],y:[['Business Communication','Legal Aptitude and Logical Reasoning','Economic and Business Environment','Current Affairs and Quantitative Aptitude'],['Jurisprudence and General Laws','Company Law','Setting up of Business and Industrial Laws','Corporate Accounting and Financial Management','Capital Markets and Securities Laws','Economic, Commercial and IP Laws','Tax Laws'],['Governance, Risk, Compliance and Ethics','Drafting, Pleadings and Appearances','Compliance Management and Due Diligence','Corporate Restructuring and Insolvency','Strategic Management and Corporate Finance','Two electives']],
+ hard:['Company law','Securities and listing regulations','Drafting','Governance and board process','Due diligence'],tools:['MCA21 portal','SEBI and stock-exchange filings','Legal databases','Document automation','Excel','AI drafting assistants'],
+ a:['Routine forms, registers, standard notices and minutes templates','Drafting, legal research, compliance calendars across many entities','Advising boards, interpreting grey areas, regulator dealings, signing compliance certificates'],
+ fut:'Governance is growing with listing rules, ESG reporting and insolvency work. Add an LLB or finance depth to widen your options.',
+ roles:[['Company Secretary and compliance officer','LAW',1,0],['Secretarial audit and due diligence','AUD',2,0],['Listing and capital-markets compliance','INV',2,0],['Corporate governance and ESG specialist','LAW',1,1],['Insolvency and restructuring associate','CONS',1,1],['Legal and compliance in a bank or NBFC','BANK',2,0],['Compliance lead at a startup','START',1,0],['Practising Company Secretary','LAW',1,0]]},
+{id:'cma',n:'Cost & Management Accountancy (ICMAI)',s:'CMA',ic:'🏭',gr:['prof','fin'],tag:'Costing, budgeting and performance: the finance qualification closest to operations and factories.',
+ tr:[5,4,3,2,2,2,5],sal:[10,7.5,5,3.5],g:.1,gulf:9,west:50,cost:2.5,dm:4,cp:3,sens:.95,ai:[35,40,25],val:{sal:.65,stab:.8,ai:.5,glob:.55,imp:.55},
+ who:'Students who like numbers with a practical purpose: what a product costs, where money leaks, how to price.',watch:'Less known to families than CA, and recruiters vary by region. Strongest in manufacturing, PSUs, energy and large corporates.',
+ day:'Build a product cost sheet, explain a budget variance to a plant head, model a pricing decision, review inventory valuation.',
+ how:'Foundation after Class 12, then Intermediate and Final, with exams in June and December and 15 months of practical training. Check icmai.in for current rules.',
+ yh:['Foundation (4 papers)','Intermediate (8 papers, two groups)','Final (8 papers) and 15 months of training'],y:[['Business Laws and Communication','Financial and Cost Accounting','Business Mathematics and Statistics','Business Economics and Management'],['Financial Accounting','Direct and Indirect Taxation','Cost Accounting','Operations and Strategic Management','Corporate Accounting and Auditing','Financial Management and Business Data Analytics','Management Accounting'],['Corporate and Economic Laws','Strategic Financial Management','Strategic Cost Management','Cost and Management Audit','Corporate Financial Reporting','One elective']],
+ hard:['Cost accounting','Budgeting and variance analysis','Pricing and profitability','Performance management','Cost audit'],tools:['Excel modelling','SAP / Oracle costing modules','Power BI','SQL basics','Tally','AI forecasting tools'],
+ a:['Standard cost reports, routine MIS, data collection for budgets','Variance analysis, forecasting, dashboards, scenario models','Pricing calls, cost strategy with operations, negotiating budgets, cost audit sign-off'],
+ fut:'Pair costing with data skills. Supply chains, energy and manufacturing want finance people who understand operations.',
+ roles:[['Cost accountant and cost auditor','AUD',2,0],['FP&A and budgeting analyst','CORP',2,0],['Plant finance / operations finance','CORP',1,0],['Pricing and profitability analyst','CONS',2,1],['Supply-chain finance analyst','CORP',2,1],['Management trainee, finance (PSUs)','GOV',1,0],['Finance analyst for global teams','GCC',2,0],['Cost controller in the Gulf','INTL',2,0]]},
+{id:'acca',n:'Global accounting: ACCA, US CPA, US CMA',s:'ACCA',ic:'🌐',gr:['prof','fin'],tag:'International accounting qualifications that travel: useful for Gulf, UK and multinational careers.',
+ tr:[5,3,4,2,3,3,3],sal:[8,6,4.5,3.2],g:.1,gulf:10,west:55,cost:5,dm:4,cp:3,sens:1,ai:[35,40,25],val:{sal:.6,stab:.7,ai:.5,glob:.95,imp:.4},
+ who:'NRI and globally minded students who expect to work outside India or for multinational finance teams.',watch:'In India, ACCA does not give statutory audit signing rights, and in the UAE ACCA alone does not either. Check what the role you want legally requires.',
+ day:'Prepare IFRS-based group accounts, review a month-end close for a multinational, study for a Strategic Professional paper.',
+ how:'ACCA can start after Class 12 and needs 36 months of practical experience; exemptions depend on your degree or CA level (use ACCA\'s exemption calculator). US CPA has four sections with test centres in eight Indian cities; US CMA has two parts.',
+ yh:['Applied Knowledge','Applied Skills','Strategic Professional, ethics module and experience'],y:[['Business and Technology','Management Accounting','Financial Accounting'],['Corporate and Business Law','Performance Management','Taxation','Financial Reporting','Audit and Assurance','Financial Management'],['Strategic Business Leader','Strategic Business Reporting','Two options: advanced financial management, performance management, taxation or audit','Ethics and professional skills module']],
+ hard:['IFRS reporting','Group accounts and consolidation','International tax basics','Audit under international standards','Performance management'],tools:['Excel','SAP / Oracle / NetSuite','Power BI','Consolidation tools','E-invoicing systems','AI assistants'],
+ a:['Routine postings, invoice processing, standard reconciliations','Month-end close, consolidation, reporting packs, analytics','Technical judgement under IFRS, stakeholder communication, cross-border tax and compliance calls'],
+ fut:'UAE corporate tax (9% since June 2023) and phased e-invoicing from 2027 are raising Gulf demand for accountants who know reporting, tax and ERP systems together.',
+ roles:[['Accountant / senior accountant in the Gulf','INTL',2,0],['IFRS reporting analyst','GCC',2,0],['Audit associate at an international firm','AUD',2,0],['UAE corporate tax and VAT analyst','INTL',2,1],['E-invoicing and ERP finance specialist','INTL',2,1],['Financial analyst for a multinational','CORP',2,0],['US accounting and tax associate (CPA route)','GCC',2,0],['Finance operations lead','GCC',2,0]]},
+{id:'eco',n:'Economics (Hons)',s:'Economics',ic:'📈',gr:['deg','quant'],tag:'How markets, policy and people behave, with real mathematics and statistics behind it.',
+ tr:[2,5,2,2,4,4,2],sal:[10,6,4,2.8],g:.11,gulf:7,west:60,cost:3,dm:4,cp:4,sens:1.1,ai:[30,45,25],val:{sal:.6,stab:.55,ai:.5,glob:.8,imp:.8},
+ who:'Students who like maths and ideas together, read the news with curiosity and enjoy arguing from evidence.',watch:'Maths-heavy: Delhi University requires Mathematics in CUET for BA (Hons) Economics. The best outcomes usually need a Master\'s or strong data skills.',
+ day:'Run a regression on household data, write a policy note, debate an interest-rate decision, build a chart that tells a story.',
+ how:'Delhi University: CUET with Mathematics. IIM Bangalore runs a four-year BSc (Hons) Economics with its own test and interview. Ashoka, Christ, NMIMS and state universities have their own routes.',
+ yh:['Year 1','Year 2','Year 3 (and Year 4 honours)'],y:[['Microeconomics','Macroeconomics','Mathematical Methods','Statistics'],['Intermediate Micro and Macro','Econometrics','Indian Economy','Development Economics'],['Public Economics','International Trade and Finance','Money and Financial Markets','Electives: behavioural, game theory, data science','Dissertation']],
+ hard:['Econometrics','Statistical inference','Economic modelling','Data visualisation','Policy writing'],tools:['R or Python','Stata','Excel','SQL','Tableau / Power BI','AI research assistants'],
+ a:['Data collection, routine charts, literature summaries, standard reports','Modelling, forecasting, coding analysis, first drafts of research notes','Framing the question, causal reasoning, policy judgement, persuading decision-makers'],
+ fut:'Economics plus coding is one of the most portable combinations: it feeds analytics, consulting, markets and policy.',
+ roles:[['Research analyst (markets, think tanks)','INV',2,0],['Data and business analyst','CONS',2,0],['Economic consulting analyst','CONS',2,0],['Risk and credit analyst','BANK',2,0],['Policy analyst, RBI Grade B or IES (by exam)','GOV',1,0],['Product and growth analyst','START',2,1],['ESG and climate-finance analyst','CONS',1,1],['Journalist or communicator on business','MKT',2,0]]},
+{id:'bba',n:'BBA / BMS (Management)',s:'BBA',ic:'💼',gr:['deg','biz'],tag:'A management degree with marketing, HR, finance and operations, built around projects and presentations.',
+ tr:[2,3,2,5,2,4,4],sal:[8,5,3.5,2.6],g:.1,gulf:6,west:50,cost:10,dm:3,cp:5,sens:1.15,ai:[30,40,30],val:{sal:.45,stab:.5,ai:.5,glob:.6,imp:.5},
+ who:'Outgoing students who like working with people, selling ideas and leading teams.',watch:'Quality varies hugely and fees can be high. Outside the top colleges it often needs an MBA or a clear specialisation to pay back.',
+ day:'Run a market survey, pitch a campaign, analyse a case study, manage a college event with a real budget.',
+ how:'Delhi University (BMS and BBA-FIA) through CUET; NMIMS through NPAT; Symbiosis through SET; Christ through its own test and interview; many others on Class 12 marks.',
+ yh:['Year 1','Year 2','Year 3 (and Year 4 honours)'],y:[['Principles of Management','Business Economics','Financial Accounting','Business Statistics','Business Communication'],['Marketing Management','Human Resource Management','Financial Management','Operations Management','Business Research'],['Specialisation: marketing, finance, HR, analytics or entrepreneurship','Strategy','Digital business','Internship and live project']],
+ hard:['Marketing and consumer research','Sales and negotiation','Basic financial analysis','Project management','Presentation skills'],tools:['Excel','Google Analytics and ad platforms','CRM tools','Canva and presentation tools','Power BI','AI content and research tools'],
+ a:['Routine reports, basic content, lead lists, scheduling, standard research','Campaign drafts, market analysis, dashboards, customer insights','Relationships, negotiation, leadership, creative direction, reading a room'],
+ fut:'Choose one specialisation by Year 2 and prove it with internships. People skills plus data literacy is the durable mix.',
+ roles:[['Sales and business development','MKT',1,0],['Brand and digital marketing associate','MKT',2,0],['HR and talent associate','CORP',2,0],['Management trainee (retail, FMCG, banking)','BANK',2,0],['Business analyst','CONS',2,0],['Founder\'s office / operations at a startup','START',1,1],['Growth and performance marketing analyst','START',2,1],['Customer-success manager','GCC',2,0],['Family business successor','MKT',1,0]]},
+{id:'ipm',n:'Integrated Programme in Management (IIMs)',s:'IPM',ic:'🎓',gr:['deg','biz'],tag:'A five-year route from Class 12 to an IIM MBA, entered through IPMAT or JIPMAT.',
+ tr:[3,4,2,5,3,4,4],sal:[25,17,12,8],g:.11,gulf:14,west:75,cost:40,dm:5,cp:5,sens:.9,ai:[20,40,40],val:{sal:.95,stab:.7,ai:.65,glob:.8,imp:.55},
+ who:'Strong all-rounders with good aptitude who are sure about management early.',watch:'A five-year commitment at a high fee, decided at 17. IIM Indore charges ₹6 lakh a year for the first three years, with the last two at the MBA fee. Here Tier 1 means IIM Indore and Tier 2 the other IIM programmes.',
+ day:'Solve a case with your study group, take a statistics class, lead a club, intern with a company in the summer.',
+ how:'IPMAT Indore (24 April 2027; quantitative and verbal sections), IPMAT Rohtak, and JIPMAT for IIM Jammu and Bodh Gaya. Class 12 maths is not required for Indore or Rohtak, but the tests are quant-heavy. Confirm dates on each IIM\'s site.',
+ yh:['Years 1 to 3: foundation','Year 4: MBA core','Year 5: electives and placement'],y:[['Mathematics and Statistics','Economics','Psychology, Sociology and Political Science','Humanities and languages','Communication and a social internship'],['Marketing','Finance','Operations','Organisational Behaviour','Strategy','Summer internship'],['Electives in finance, marketing, consulting, analytics or product','International exchange options','Final placement']],
+ hard:['Case analysis','Quantitative reasoning','Financial analysis','Marketing strategy','Leadership and communication'],tools:['Excel','R or Python basics','PowerPoint','Tableau / Power BI','Market databases','AI research tools'],
+ a:['Slide formatting, basic research, standard market sizing','Analysis, modelling, first drafts of recommendations','Client relationships, structured judgement, leadership, deciding under uncertainty'],
+ fut:'The IIM brand opens consulting, finance and product roles. Use the first three years to build depth in one area, not only to prepare for placements.',
+ roles:[['Management consultant','CONS',1,0],['Investment banking and markets analyst','INV',2,0],['Product manager','START',1,1],['Brand manager (FMCG)','MKT',1,0],['General management / leadership programmes','CORP',1,0],['Corporate banking and strategy','BANK',1,0],['Founder or founder\'s office','START',1,1],['Strategy lead for global teams','GCC',1,0]]},
+{id:'fin',n:'Finance & Investments (BFIA / BMS Finance + CFA)',s:'Finance',ic:'💹',gr:['deg','fin'],tag:'Markets, valuation and portfolios: a finance-focused degree, usually with CFA levels alongside.',
+ tr:[4,4,2,3,5,3,2],sal:[12,7,4.5,3],g:.12,gulf:10,west:70,cost:8,dm:4,cp:5,sens:1.1,ai:[30,45,25],val:{sal:.85,stab:.45,ai:.5,glob:.85,imp:.4},
+ who:'Students who follow markets for fun, like valuation puzzles and can live with pressure and long hours.',watch:'Front-office seats are few and go mostly to top colleges. Markets are cyclical, so build a second skill (data, accounting depth).',
+ day:'Update a valuation model, read results and write a one-page view, track a portfolio, pitch a stock to your investment club.',
+ how:'Finance-focused degrees such as Delhi University\'s BBA (FIA) through CUET, NMIMS and others by their own tests. CFA has three levels; Level I can be taken in the final year of a degree. Check cfainstitute.org for current fees.',
+ yh:['Year 1','Year 2','Year 3 and CFA levels'],y:[['Financial Accounting','Economics','Quantitative Methods','Financial Markets and Institutions'],['Corporate Finance','Investment Analysis','Financial Modelling','Derivatives basics','Fixed Income'],['Portfolio Management','Valuation and M&A','Risk Management','CFA Level I and II preparation','Internship at a fund, bank or broker']],
+ hard:['Financial modelling','Valuation','Accounting analysis','Portfolio theory','Risk measurement'],tools:['Excel modelling','Bloomberg / market terminals','Python','Power BI','Screeners and filings databases','AI research copilots'],
+ a:['Data gathering, standard comparables, routine report updates','Models, screening, first drafts of research, risk reports','Investment judgement, client trust, deal negotiation, original insight'],
+ fut:'India\'s investor base is growing fast: mutual fund assets were ₹83.39 lakh crore in October 2026 (AMFI). Wealth, research and risk roles grow with it.',
+ roles:[['Equity research associate','INV',2,0],['Investment banking analyst','INV',2,0],['Wealth and portfolio advisory associate','INV',1,0],['Credit and treasury analyst','BANK',2,0],['Risk analyst','BANK',2,0],['Fintech product analyst','START',2,1],['Corporate finance and M&A analyst','CORP',2,0],['GIFT City (IFSC) fund operations','INV',2,1],['Valuation analyst','CONS',2,0]]},
+{id:'law',n:'Integrated Law (BBA LLB / B.Com LLB / BA LLB)',s:'Law',ic:'⚖️',gr:['deg','law'],tag:'Five years from Class 12 to a law degree, with commerce subjects that suit corporate and tax law.',
+ tr:[1,2,5,4,2,5,2],sal:[16,8,4.5,3],g:.11,gulf:10,west:65,cost:15,dm:4,cp:4,sens:1.05,ai:[25,45,30],val:{sal:.75,stab:.6,ai:.6,glob:.5,imp:.75},
+ who:'Readers and writers who enjoy argument, detail and reading long documents closely.',watch:'Outcomes split sharply: top law schools place at law firms, while litigation starts slowly and pays little in early years.',
+ day:'Research a case, draft a contract clause, argue a moot, intern at a law firm or a court.',
+ how:'CLAT for the National Law Universities (CLAT 2027 was held on 6 December 2026), AILET for NLU Delhi, SLAT for Symbiosis and other university tests.',
+ yh:['Years 1 and 2','Years 3 and 4','Year 5'],y:[['Legal Methods','Contracts','Constitutional Law','Torts','Accounting, economics or management subjects'],['Company Law','Tax Law','Property and Family Law','Criminal Law and Procedure','Internships every semester break'],['Specialisation: corporate, tax, IP, arbitration or technology law','Moots and clinics','Dissertation']],
+ hard:['Legal research','Drafting','Contract and company law','Advocacy','Negotiation'],tools:['Legal databases (SCC Online, Manupatra)','Contract-review AI','Document automation','MCA and court e-filing','Excel for deal work','Citation tools'],
+ a:['Document review, standard contracts, case summaries, routine filings','Research, first drafts, due-diligence review at scale','Advocacy, strategy, negotiation, client counsel, appearing before courts and regulators'],
+ fut:'Commerce plus law suits corporate, tax, insolvency and data-protection work, where both numbers and rules matter.',
+ roles:[['Corporate law associate','LAW',2,0],['Tax and GST litigation associate','LAW',1,0],['In-house counsel','CORP',1,0],['Compliance and regulatory officer','BANK',2,0],['Insolvency and restructuring lawyer','LAW',1,1],['Data-protection and technology lawyer','START',1,1],['Judicial services or civil services (by exam)','GOV',1,0],['Litigation and arbitration counsel','LAW',1,0]]},
+{id:'act',n:'Actuarial Science & Statistics',s:'Actuarial',ic:'🎲',gr:['prof','quant'],tag:'The mathematics of risk: pricing insurance, pensions and uncertainty. Few people, many exams.',
+ tr:[3,5,2,1,4,2,2],sal:[10,6.5,4.5,3],g:.13,gulf:12,west:70,cost:5,dm:4,cp:2,sens:.95,ai:[20,45,35],val:{sal:.8,stab:.8,ai:.7,glob:.9,imp:.5},
+ who:'Students who are strong at maths and probability and patient with long exam journeys.',watch:'A long road: 13 subjects to Fellowship with the Institute of Actuaries of India, and pay rises with each paper cleared, not with the degree.',
+ day:'Price an insurance product, test reserves with a model, write code to analyse claims, explain a risk number to a manager.',
+ how:'ACET (the entrance test) is open after Class 12; then the Institute of Actuaries of India exams alongside a degree in statistics, maths, economics or commerce. Check actuariesindia.org for current rules.',
+ yh:['Degree and Core Principles','Core Practices','Specialist subjects (Fellowship)'],y:[['Actuarial Statistics','Actuarial Mathematics','Business Finance and Economics','A degree in statistics, maths or commerce'],['Actuarial Practice','Modelling Practice','Communications Practice'],['Two Specialist Principles: life, health, general insurance, pensions, investment or risk','One Specialist Advanced subject']],
+ hard:['Probability and statistics','Financial mathematics','Risk modelling','Programming for data','Clear technical writing'],tools:['R','Python','Excel and VBA','SQL','Actuarial software','AI coding assistants'],
+ a:['Data preparation, routine valuation runs, standard reports','Model building, coding, scenario testing, documentation','Assumption-setting, regulatory sign-off, judgement about uncertain futures'],
+ fut:'A scarce skill that is expanding beyond insurance into banking risk, health, climate risk and analytics.',
+ roles:[['Actuarial analyst (life, health, general insurance)','BANK',1,0],['Pricing and reserving analyst','BANK',1,0],['Risk-modelling analyst','CONS',1,0],['Pensions and employee-benefits consultant','CONS',1,0],['Climate and catastrophe-risk modeller','CONS',1,1],['Quantitative analyst','INV',1,1],['Actuarial analyst for global insurers','GCC',1,0],['Insurance regulator or public insurer','GOV',1,0]]},
+{id:'da',n:'Business Analytics & Data',s:'Analytics',ic:'📊',gr:['deg','quant','biz'],tag:'Commerce with code: turning business data into decisions.',
+ tr:[2,5,1,3,3,3,4],sal:[11,6.5,4.5,3],g:.12,gulf:9,west:70,cost:8,dm:5,cp:4,sens:1.1,ai:[30,45,25],val:{sal:.8,stab:.5,ai:.5,glob:.9,imp:.5},
+ who:'Curious students who like spreadsheets, patterns and asking why a number moved.',watch:'New programmes vary in depth. Check for real statistics and programming, not only tool tutorials, and keep one business domain.',
+ day:'Clean sales data, build a dashboard, test whether a discount worked, present three findings to a manager.',
+ how:'BBA or B.Sc programmes in business analytics or data science; IIM Bangalore runs a four-year BSc (Hons) Data Science with its own test and interview. Many students reach this field from B.Com or Economics with add-on skills.',
+ yh:['Year 1','Year 2','Year 3 (and Year 4 honours)'],y:[['Statistics','Business Mathematics','Programming in Python','Accounting and economics basics'],['Data Management and SQL','Predictive Analytics','Marketing and Financial Analytics','Data Visualisation'],['Machine Learning for business','Experimentation and A/B testing','Capstone with a company','Electives: supply chain, HR or risk analytics']],
+ hard:['Statistics','SQL and data modelling','Python','Visual storytelling','Business problem framing'],tools:['Python','SQL','Power BI / Tableau','Excel','Cloud notebooks','AI analysis assistants'],
+ a:['Routine dashboards, standard reports, basic data cleaning','Analysis code, model building, experiment design, first drafts of insight','Asking the right question, judging what the data cannot show, persuading people to act'],
+ fut:'Every commerce career is becoming a data career. Analysts who understand a business domain will direct the AI tools.',
+ roles:[['Business and data analyst','CONS',2,0],['Marketing and growth analyst','MKT',2,0],['Financial planning analyst with data skills','CORP',2,0],['Risk and fraud analyst','BANK',2,1],['Product analyst','START',2,1],['Analytics associate for global teams','GCC',2,0],['Revenue and pricing analyst','START',2,1],['Statistical officer (by exam)','GOV',1,0]]}
+];
+const BM=Object.fromEntries(BR.map(b=>[b.id,b]));
+// course x sector intensity 0-3 (order SECK: AUD,BANK,INV,CORP,GCC,CONS,MKT,START,LAW,INTL,GOV)
+const HM={bcom:[2,2,2,3,3,1,2,2,1,2,2],
+ca:[3,2,2,3,3,3,0,2,2,3,1],
+cs:[1,2,2,2,1,1,0,2,3,1,1],
+cma:[2,1,1,3,2,2,0,1,1,2,2],
+acca:[2,1,1,3,3,2,0,1,1,3,0],
+eco:[0,2,3,1,2,3,1,2,0,1,3],
+bba:[0,2,1,2,2,2,3,3,0,1,1],
+ipm:[0,2,3,3,2,3,3,3,0,2,1],
+fin:[1,3,3,3,2,2,0,2,0,2,1],
+law:[1,2,1,2,1,2,0,2,3,1,3],
+act:[0,3,2,1,2,3,0,1,0,2,2],
+da:[0,2,2,2,3,3,3,3,0,1,1]};
+
+/* futuristic roles: h 0=hiring now, 1=2027-30, 2=2030+ ; in=LPA [entry..5yr], gulf=AED k/mo, gl=USD k/yr */
+const FUT=[
+{n:'ESG and Sustainability-reporting (BRSR) Analyst',h:0,b:['ca','cs','cma','eco'],s:'AUD',in:[5,16],gulf:[9,18],gl:[55,95],ar:4,cp:2,sk:['BRSR and global standards','Carbon accounting','Assurance','Reporting']},
+{n:'Forensic Accountant and Fraud-analytics Specialist',h:0,b:['ca','acca','cma','da'],s:'CONS',in:[6,20],gulf:[10,22],gl:[60,110],ar:5,cp:2,sk:['Forensic audit','Data analytics','Interviewing','Law of evidence']},
+{n:'GCC Finance Controller for Global Teams',h:0,b:['ca','acca','cma','bcom'],s:'GCC',in:[6,22],gulf:[10,20],gl:[60,105],ar:4,cp:3,sk:['US GAAP / IFRS','ERP','Month-end close','Stakeholder management']},
+{n:'UAE Corporate Tax and E-invoicing Specialist',h:0,b:['acca','ca','bcom'],s:'INTL',in:[5,15],gulf:[10,22],gl:[55,95],ar:4,cp:2,sk:['UAE corporate tax and VAT','E-invoicing rules','ERP configuration','Arabic basics']},
+{n:'International Tax and Transfer-pricing Analyst',h:0,b:['ca','law','acca'],s:'AUD',in:[7,22],gulf:[11,24],gl:[65,115],ar:4,cp:3,sk:['Tax treaties','Transfer-pricing studies','Economics','Drafting']},
+{n:'Finance-automation and AI-controls Lead',h:1,b:['ca','cma','acca','da'],s:'CORP',in:[7,24],gulf:[11,24],gl:[70,120],ar:5,cp:2,sk:['Process design','RPA and AI tools','Internal controls','Change management']},
+{n:'Financial Data Analyst (FP&A with code)',h:0,b:['da','cma','eco','bcom','fin'],s:'CORP',in:[5,18],gulf:[9,18],gl:[60,105],ar:4,cp:3,sk:['SQL','Python','Forecasting','Storytelling']},
+{n:'Wealth and Investment Adviser',h:0,b:['fin','bcom','bba','eco'],s:'INV',in:[4,18],gulf:[9,22],gl:[55,110],ar:5,cp:3,sk:['Financial planning','Products and taxation','Client trust','Regulation']},
+{n:'Equity Research Analyst using AI tools',h:0,b:['fin','ca','eco','ipm'],s:'INV',in:[6,25],gulf:[11,24],gl:[75,140],ar:3,cp:5,sk:['Valuation','Accounting analysis','Sector depth','Writing']},
+{n:'GIFT City (IFSC) Fund and Banking Specialist',h:1,b:['fin','ca','cs','law'],s:'INV',in:[6,20],gulf:[10,22],gl:[60,110],ar:4,cp:2,sk:['Fund structures','IFSCA rules','Fund accounting','Cross-border tax']},
+{n:'Fintech Product Manager',h:0,b:['ipm','bba','fin','da'],s:'START',in:[8,30],gulf:[13,28],gl:[85,150],ar:4,cp:4,sk:['Payments and lending','User research','Data analysis','Regulation']},
+{n:'Risk and Compliance (RegTech) Analyst',h:0,b:['cs','law','fin','act','da'],s:'BANK',in:[5,18],gulf:[10,22],gl:[60,110],ar:4,cp:2,sk:['Regulation','Risk frameworks','Data tools','Reporting']},
+{n:'Actuarial Data Scientist',h:0,b:['act','da','eco'],s:'BANK',in:[6,24],gulf:[12,26],gl:[75,130],ar:5,cp:2,sk:['Statistics','R / Python','Insurance products','Communication']},
+{n:'Climate-risk and Catastrophe Modeller',h:1,b:['act','eco','da'],s:'CONS',in:[6,22],gulf:[11,24],gl:[70,125],ar:5,cp:1,sk:['Risk modelling','Climate data','Insurance','Scenario analysis']},
+{n:'Growth and Performance-marketing Analyst',h:0,b:['bba','da','ipm'],s:'MKT',in:[4,18],gulf:[8,18],gl:[55,100],ar:3,cp:4,sk:['Ad platforms','Experimentation','SQL','Creative judgement']},
+{n:'Revenue-operations and Pricing Analyst',h:1,b:['da','cma','bba','ipm'],s:'START',in:[5,18],gulf:[9,18],gl:[60,105],ar:4,cp:2,sk:['Pricing','CRM data','Modelling','Negotiation support']},
+{n:'Insolvency and Restructuring Professional',h:1,b:['ca','cs','law','cma'],s:'LAW',in:[6,22],gulf:[10,22],gl:[60,110],ar:5,cp:2,sk:['Insolvency law','Valuation','Negotiation','Turnaround finance']},
+{n:'Data-protection and Technology Lawyer',h:1,b:['law','cs'],s:'LAW',in:[6,24],gulf:[11,24],gl:[70,125],ar:5,cp:2,sk:['Privacy law','Technology contracts','Audits','Policy drafting']},
+{n:'Corporate-governance and Board Adviser',h:1,b:['cs','law','ca'],s:'LAW',in:[5,18],gulf:[9,20],gl:[55,100],ar:5,cp:2,sk:['Listing regulations','Board process','ESG','Stakeholder management']},
+{n:'Supply-chain and Sustainability Finance Analyst',h:1,b:['cma','da','bba','eco'],s:'CORP',in:[5,16],gulf:[9,18],gl:[55,100],ar:4,cp:2,sk:['Costing','Operations','Carbon data','Scenario modelling']},
+{n:'AI Auditor and Algorithm-assurance Specialist',h:2,b:['ca','da','law','act'],s:'AUD',in:[8,26],gulf:[12,26],gl:[80,140],ar:5,cp:2,sk:['Audit method','Statistics','AI governance','Regulation']},
+{n:'Tokenised-assets and Digital-finance Specialist',h:2,b:['fin','law','da'],s:'START',in:[7,24],gulf:[12,26],gl:[75,135],ar:4,cp:2,sk:['Market structure','Regulation','Data','Risk']}];
+
+/* skill stacks */
+const ADD=[
+{id:'xl',n:'Advanced Excel & financial modelling',p:.07,fit:['bcom','ca','cma','acca','fin','bba','eco','ipm'],op:['INV','CORP'],un:['Financial analyst','Valuation associate','FP&A analyst']},
+{id:'bi',n:'Data: SQL, Power BI, Python basics',p:.08,fit:['bcom','ca','cma','acca','eco','bba','fin','act','cs'],op:['CONS','GCC'],un:['Financial data analyst','Audit-analytics associate','Business analyst']},
+{id:'erp',n:'ERP systems (SAP FICO, Oracle, Tally Prime)',p:.06,fit:['bcom','ca','cma','acca','da'],op:['GCC','INTL'],un:['ERP finance consultant','Finance operations lead','Gulf accountant roles']},
+{id:'tax',n:'GST, income-tax and tax technology',p:.06,fit:['bcom','ca','cs','cma','law'],op:['AUD','LAW'],un:['Tax consultant','GST compliance lead','Tax-technology analyst']},
+{id:'ifrs',n:'IFRS and international reporting (DipIFR-type)',p:.06,fit:['ca','bcom','cma','acca'],op:['INTL','GCC'],un:['IFRS reporting analyst','Group reporting for multinationals','Gulf finance roles']},
+{id:'uaetax',n:'UAE corporate tax, VAT & e-invoicing',p:.06,fit:['acca','ca','bcom','cma'],op:['INTL'],un:['UAE tax analyst','E-invoicing specialist','Gulf compliance roles']},
+{id:'cfa',n:'CFA Level I or NISM market certifications',p:.07,fit:['fin','bcom','ca','eco','bba','ipm','act'],op:['INV','BANK'],un:['Equity research associate','Wealth adviser','Treasury analyst']},
+{id:'esg',n:'ESG, BRSR and sustainability reporting',p:.05,fit:['ca','cs','cma','eco','law'],op:['CONS','AUD'],un:['ESG reporting analyst','Sustainability assurance','Governance adviser']},
+{id:'dm',n:'Digital marketing & analytics',p:.06,fit:['bba','da','ipm','bcom'],op:['MKT','START'],un:['Performance marketer','Growth analyst','Brand associate']},
+{id:'sales',n:'Sales, negotiation & client handling',p:.05,fit:['bba','ipm','fin','bcom','law','cs'],op:['MKT','BANK'],un:['Relationship manager','Business development lead','Faster move to client-facing roles']},
+{id:'ai',n:'AI tools for finance (copilots, automation)',p:.06,fit:['bcom','ca','cma','acca','da','fin','eco','cs','law','bba','ipm','act'],op:['GCC','CONS'],un:['Finance-automation analyst','AI-assisted audit roles','Process-improvement lead']},
+{id:'law',n:'Contracts & commercial law basics',p:.04,fit:['bcom','bba','ca','cma','fin','ipm'],op:['LAW'],un:['Contract manager','Compliance associate','Vendor-management roles']},
+{id:'lang',n:'Language: Arabic, French or German',p:.04,fit:['acca','bba','bcom','ca','law','fin'],op:['INTL','MKT'],un:['Gulf client-facing roles (Arabic)','Europe-facing shared-service roles']},
+{id:'comm',n:'Communication, writing & public speaking',p:.04,fit:BR.map(b=>b.id),op:['CONS'],un:['Consulting analyst','Client-facing finance roles','Faster promotion to lead roles']}];
+
+/* regions (heat order = course order above) */
+const REG=[
+{id:'in',n:'India',ic:'🇮🇳',band:'₹2.5–14 L (higher from IIMs, top law schools and newly qualified CAs at large firms)',usd:[3,30],route:'Campus placement, ICAI / ICMAI / ICSI campus drives, articleship firms, off-campus, competitive exams, global capability centres.',tax:'Income tax applies; low cost of living.',hot:'Global capability centres, audit and tax firms, banking and insurance, wealth management, fintech, consulting.',note:'India had 2,117 global capability centres with 2.36 million staff in FY26 (Nasscom-Zinnov). Routine accounts work is the most automatable; qualified and analytical roles are growing.',heat:[4,5,3,4,3,4,4,5,4,4,3,5]},
+{id:'gulf',n:'Gulf — UAE, KSA, Qatar, Oman',ic:'🏙️',band:'AED 4–15k/mo early career; accountants AED 10–15k with experience',usd:[13,49],route:'Experienced hires after 2–4 years, intra-company transfers, graduate programmes of large employers and audit firms.',tax:'No personal income tax in UAE/Qatar; savings potential is high.',hot:'Audit and tax firms, family groups, banking, real estate, logistics and trading, government-linked companies.',note:'UAE corporate tax (9% above AED 375,000 since June 2023) and e-invoicing (mandatory for large firms from 1 January 2027, others from 1 July 2027) are creating work. Employers favour ACCA, CA, CPA or CMA with ERP and tax skills. Check nationalisation rules and degree attestation.',heat:[3,5,2,4,5,2,3,3,4,3,3,3]},
+{id:'sg',n:'Singapore & SE Asia',ic:'🇸🇬',band:'S$3.5–6k/mo (Singapore)',usd:[32,55],route:'Direct hire for strong profiles, a Master\'s in Singapore, regional transfers.',tax:'Low income tax; high cost of living.',hot:'Banking, asset and wealth management, trade finance, fintech, regional headquarters.',note:'Work-pass rules are points-based and tightening; competition is global.',heat:[2,4,2,3,4,4,3,4,5,3,4,5]},
+{id:'eu',n:'Europe — Ireland, Netherlands, Germany',ic:'🇪🇺',band:'€35–55k/yr after a Master\'s',usd:[38,60],route:'A Master\'s in finance, economics or analytics, then a post-study work route.',tax:'High tax, strong benefits.',hot:'Fund administration (Dublin, Luxembourg), shared-service finance, audit firms, analytics.',note:'Outside Ireland, the local language multiplies your options.',heat:[2,3,1,3,4,4,3,3,4,2,4,4]},
+{id:'uk',n:'UK',ic:'🇬🇧',band:'£28–45k/yr',usd:[36,58],route:'A Master\'s in the UK, or a training contract with an audit firm; ACCA and ICAEW routes are common.',tax:'Moderate tax; high cost of living in London.',hot:'Audit and tax firms, banking and insurance, asset management, actuarial consulting.',note:'Graduate intakes at large firms have been tightening and post-study work rules change often. Check the current rules before paying for a Master\'s.',heat:[2,4,2,3,5,4,3,3,5,3,5,4]},
+{id:'na',n:'USA & Canada',ic:'🇺🇸',band:'US$55–100k',usd:[55,100],route:'A Master\'s (MS Finance, MSBA, MBA) then employer-sponsored visas; US CPA for accounting roles.',tax:'Moderate-high tax; high salaries in finance and analytics.',hot:'Accounting firms (CPA shortage), banking, analytics, actuarial, technology companies.',note:'Policy risk is high (visas, PR caps). Keep a Plan B in India or the Gulf and budget for the Master\'s cost.',heat:[2,4,1,3,4,4,3,4,5,2,5,5]},
+{id:'au',n:'Australia & New Zealand',ic:'🇦🇺',band:'A$60–80k/yr',usd:[40,53],route:'A Master\'s, then skilled-occupation visas; ICAI has recognition agreements with CA ANZ and CPA Australia.',tax:'Moderate tax; good quality of life.',hot:'Accounting and audit, banking, superannuation funds, actuarial.',note:'Occupation lists change often. Check the current "skills in demand" list.',heat:[2,4,2,3,4,3,3,3,4,2,4,4]}];
+
+/* career paths: [age, role, India LPA, Gulf AED k/mo or null, note] */
+const PATHS=[
+{id:'ca',n:'CA to CFO',b:'ca',t:'Tier 1–2',d:'Articleship at a mid-size or large firm, then industry finance, growing into controller and CFO.',st:[[23,'Newly qualified CA: audit or finance associate',11,null,'First job from campus or the articleship firm'],[26,'Assistant manager, finance',18,14,'Own a reporting area; the Gulf opens with experience'],[30,'Finance manager / controller',32,24,'Lead closes, audits and a small team'],[36,'Head of finance',60,38,'Strategy, funding and board reporting'],[43,'CFO',120,60,'Enterprise leadership; high variance']],lev:['Clear the exams early','Industry depth in one sector','ERP and data skills','Communication with non-finance leaders']},
+{id:'big4',n:'Audit firm to partner',b:'ca',t:'Tier 1',d:'Stay in professional services: audit, tax or deals.',st:[[23,'Associate',10,null,'Learn method and client handling'],[26,'Senior associate',16,13,'Run engagements'],[29,'Manager',28,22,'Own client relationships'],[34,'Director',55,36,'Win work and build teams'],[40,'Partner',120,65,'Ownership and sign-off responsibility']],lev:['A specialism (tax, deals, forensic, ESG)','Client relationships','Secondment abroad','Writing and presenting']},
+{id:'gcc',n:'B.Com to global finance operations',b:'bcom',t:'Tier 3',d:'Start in a capability centre, add a qualification, grow into process and team leadership.',st:[[21,'Finance operations analyst',3.5,null,'Learn one process end to end'],[24,'Senior analyst + ACCA / CMA in progress',6.5,null,'Qualification and ERP skills lift pay'],[27,'Team lead / assistant manager',12,11,'Lead a process; Gulf roles open'],[32,'Manager, record-to-report',22,18,'Automation and transformation projects'],[38,'Director, finance operations',45,30,'Run a function for a global firm']],lev:['A professional qualification','ERP and automation skills','Process-improvement projects','English writing and stakeholder skills']},
+{id:'gulf',n:'ACCA to Gulf finance',b:'acca',t:'Tier 2',d:'Qualify, gain two to three years in India or directly in the Gulf, grow with tax and ERP skills.',st:[[22,'Junior accountant',4.5,5,'Entry roles pay modestly; experience counts'],[25,'Accountant / senior accountant',8,11,'ACCA membership and ERP skills'],[28,'Financial analyst / finance supervisor',14,17,'Add UAE tax and reporting depth'],[33,'Finance manager',24,26,'Own reporting, tax and audit liaison'],[40,'Financial controller / head of finance',40,42,'Group-level responsibility']],lev:['Finish ACCA or CA','UAE corporate tax and VAT knowledge','ERP (SAP, Oracle, NetSuite)','Arabic basics']},
+{id:'ipm',n:'IPM to consulting',b:'ipm',t:'Tier 1',d:'IIM integrated programme, then consulting or general management.',st:[[23,'Consultant / management trainee',25,null,'Campus offer after year 5'],[26,'Senior consultant',38,24,'Lead workstreams'],[29,'Manager',60,36,'Own client delivery'],[34,'Principal / director',100,55,'Sell and lead engagements'],[40,'Partner / CXO',200,85,'High variance; ownership']],lev:['Strong first-three-year grades','Internships each summer','One industry specialism','Structured communication']},
+{id:'mkt',n:'Markets and investing',b:'fin',t:'Tier 1–2',d:'Finance degree plus CFA, into research or investment roles.',st:[[22,'Research associate',8,null,'Models and notes for a senior analyst'],[25,'Analyst (CFA Level II–III)',16,15,'Cover companies yourself'],[28,'Senior analyst / associate',30,26,'Sector ownership'],[33,'Fund manager / VP',60,45,'Money or deal responsibility'],[40,'CIO / MD / own fund',150,80,'High variance; depends on performance']],lev:['CFA progress','A sector you know deeply','Writing clearly','A track record of ideas']},
+{id:'law',n:'Corporate lawyer',b:'law',t:'Tier 1',d:'National law school to a law firm, then partnership or in-house leadership.',st:[[23,'Associate',16,null,'Top-firm campus offer; much lower elsewhere'],[26,'Senior associate',28,22,'Run transactions day to day'],[30,'Principal associate / counsel',45,35,'Lead deals and clients'],[35,'Partner / general counsel',90,55,'Business generation or in-house leadership'],[42,'Senior partner',180,80,'High variance']],lev:['Internships every break','Moots and publications','A practice area by year 4','Commercial awareness']},
+{id:'act',n:'Actuarial fellowship',b:'act',t:'Tier 1–2',d:'Clear exams steadily while working; pay rises with each stage.',st:[[22,'Actuarial analyst (3–4 papers)',6,null,'Exams plus work experience'],[25,'Senior analyst (7–9 papers)',12,14,'Associate level in sight'],[28,'Associate actuary',22,22,'Own models and reviews'],[32,'Fellow / manager',40,35,'Sign-off responsibility'],[38,'Chief or appointed actuary',90,60,'Regulated leadership role']],lev:['Steady exam progress','R / Python','One practice area','Explaining models simply']},
+{id:'ms',n:'Global route via a Master\'s',b:'eco',t:'Tier 1–2',d:'Economics or commerce degree in India, a Master\'s abroad, then finance or analytics work overseas.',st:[[22,'Master\'s begins (cost ₹30–60 L)',-1,null,'Funding and scholarships matter'],[23,'Analyst abroad',55,null,'Typical UK / EU / US entry'],[27,'Senior analyst',85,null,'Visa and PR timelines shape the path'],[32,'Manager / VP',140,null,'Strong savings if you stay; return option'],[38,'Director',220,null,'Policy risk: keep a Plan B']],lev:['Strong grades and quantitative courses','Internships before applying','Visa policy awareness','Budget for the failure case']},
+{id:'biz',n:'Entrepreneur or family business',b:'bba',t:'Any tier',d:'Use the degree to professionalise a family firm or start your own.',st:[[22,'Join the business / start up',4,null,'Income is uncertain early'],[25,'Run one function fully',8,null,'Sales, finance or operations'],[28,'Open a new line or market',15,null,'Systems, team and funding'],[33,'Lead the business',35,null,'Depends entirely on the business'],[40,'Scale or diversify',80,null,'Very high variance']],lev:['Accounting literacy','Sales skill','A mentor outside the family','Digital and e-commerce skills']}];
+
+/* projects: [title, level, start year, tools, outcome, futuristic] */
+const PRJ={
+bcom:[['GST and income-tax compliance file for a real small shop','Beginner',1,'Tally, GST portal, Excel','Practical compliance, not only theory',0],['Financial analysis of two listed rivals over five years','Intermediate',2,'Annual reports, Excel','Reads real statements with judgement',0],['Automated bank-reconciliation tool','Intermediate',2,'Excel Power Query or Python','Automates the work AI is taking over',1]],
+ca:[['Audit-analytics test on a full ledger (duplicates, Benford, gaps)','Intermediate',2,'Excel, Power BI or Python','Modern audit method',1],['Ind AS impact note on one company\'s annual report','Advanced',3,'Standards, annual report','Technical depth and writing',0],['Tax-planning comparison for a salaried person and a small firm','Beginner',1,'Income-tax rules, Excel','Explains tax to a client',0]],
+cs:[['Compliance calendar and tracker for a private company','Beginner',1,'Companies Act, Excel','Organised, real-world compliance',0],['Governance scorecard of 10 listed companies','Intermediate',2,'Annual reports, listing rules','Board-level thinking',1],['Mock board pack: notice, agenda, minutes, resolutions','Intermediate',2,'Secretarial standards','Drafting skill on show',0]],
+cma:[['Product costing and break-even for a local manufacturer','Beginner',1,'Excel, site visit','Costing on a real shop floor',0],['Budget-versus-actual dashboard with variance notes','Intermediate',2,'Power BI, Excel','Management reporting skill',0],['Carbon and cost model for one product\'s supply chain','Advanced',3,'Excel, emission factors','Sustainability finance',1]],
+acca:[['IFRS versus Ind AS comparison on one company','Intermediate',2,'Standards, annual report','International reporting depth',0],['UAE corporate-tax computation for a sample trading firm','Intermediate',2,'UAE tax guidance, Excel','Gulf-ready skill',1],['Month-end close checklist and automation plan','Intermediate',2,'ERP sandbox, Excel','Process thinking',1]],
+eco:[['Inflation and household budgets: a data story for your city','Beginner',1,'Public data, charts','Evidence and communication',0],['Regression study on a policy question','Advanced',3,'R or Python, public surveys','Econometrics on real data',0],['Dashboard tracking India\'s key indicators','Intermediate',2,'RBI and MoSPI data, Power BI','Markets and policy awareness',1]],
+bba:[['Marketing plan and live campaign for a local business','Beginner',1,'Surveys, social ads, Canva','Results with real money',0],['Customer research and pricing test for a product','Intermediate',2,'Forms, interviews, Excel','Decisions from evidence',0],['Launch a small online store and report the numbers','Intermediate',2,'E-commerce platform, analytics','Entrepreneurship with data',1]],
+ipm:[['Consulting-style case for a local company','Intermediate',2,'Interviews, Excel, slides','Structured problem solving',0],['Market-entry study for a product in the Gulf','Advanced',3,'Trade data, competitor scan','Regional strategy thinking',1],['Run a college club with a budget and a report','Beginner',1,'Planning, accounts','Leadership evidence',0]],
+fin:[['Three-statement model and valuation of a listed company','Advanced',2,'Excel, filings','The core finance interview skill',0],['Paper portfolio with a written investment journal','Beginner',1,'Screeners, spreadsheet','Discipline and reasoning',0],['Mutual-fund comparison tool for first-time investors','Intermediate',2,'AMFI data, Power BI','Wealth advisory with data',1]],
+law:[['Plain-language guide to a new law for small businesses','Beginner',1,'Statute, drafting','Clear legal writing',0],['Contract-review playbook tested with an AI tool','Intermediate',3,'Sample contracts, AI reviewer','Legal technology awareness',1],['Moot or published article on a company or tax law question','Advanced',3,'Legal databases','Research and advocacy',0]],
+act:[['Mortality or claims analysis on public data','Intermediate',2,'R or Python','Core actuarial method',0],['Pricing model for a simple insurance product','Advanced',3,'Excel, R','Product thinking',0],['Climate-risk scenario for crop or flood insurance','Advanced',3,'Weather data, modelling','A growing specialism',1]],
+da:[['Sales dashboard for a real shop or college canteen','Beginner',1,'Excel or Power BI','Business value from data',0],['Customer-churn or credit-risk model','Advanced',3,'Python, public datasets','Predictive analytics',1],['A/B test of two offers with a written conclusion','Intermediate',2,'Forms, statistics','Experiment discipline',1]]};
+
+/* quiz */
+const CTX=[
+{id:'live',q:'Where does your family live now?',o:['UAE','Saudi / Qatar / Kuwait / Oman / Bahrain','India','Another country']},
+{id:'route',q:'Which route are you aiming for?',o:['CUET (Delhi University and central universities)','IPMAT / JIPMAT (IIM integrated programmes)','CA / CS / CMA alongside a degree','Private university tests (NPAT, SET, Christ)','CLAT or another law entrance','NRI or foreign-national quota in India','Study abroad for UG','Not sure yet']},
+{id:'bud',q:'Budget for the whole course (tuition + hostel + living)?',o:['Under ₹3 L','₹3–10 L','₹10–25 L','Above ₹25 L']},
+{id:'work',q:'Where do you imagine working at 25?',o:['India','Gulf','UK / West / Singapore','Not sure']}];
+const QS=[
+['I enjoy accounts: making numbers tally and finding the error.',[1,0,0,0,0,0,0]],
+['I like finding patterns in data and working with spreadsheets or code.',[0,1,0,0,0,0,0]],
+['Rules, laws and how they apply to a situation interest me.',[0,0,1,0,0,0,0]],
+['I enjoy meeting people, convincing them and leading a group.',[0,0,0,1,0,0,0]],
+['I follow the stock market, companies or the economy out of interest.',[0,0,0,0,1,0,0]],
+['I like writing, presenting and explaining ideas clearly.',[0,0,0,0,0,1,0]],
+['I am curious how a business actually runs: costs, stock, operations.',[0,0,0,0,0,0,1]],
+['I am comfortable with maths and statistics for several years.',[.3,.7,0,0,0,0,0]],
+['I can study steadily for long exams over several years, even after a failed attempt.',[.6,0,.4,0,0,0,0]],
+['I would rather read and argue a case than work on a spreadsheet.',[-.4,0,.6,0,0,.4,0]],
+['I would like to start or run a business one day.',[0,0,0,.5,0,0,.5]],
+['I like working with money decisions: where to invest, what something is worth.',[.3,0,0,0,.7,0,0]]];
+const VQS=[
+['Highest starting salary is a top priority for me.','sal'],
+['I want a stable, secure career with a recognised qualification.','stab'],
+['I want work that is hard for AI to automate.','ai'],
+['I want to be globally mobile and able to work in many countries.','glob'],
+['I want my work to help society, policy or people directly.','imp'],
+['I am willing to compete hard in crowded fields for top outcomes.','risk']];
+
+/* critical questions */
+const ASK=[
+['About me',[
+ ['Which commerce subjects do I actually enjoy: accounts, economics, business studies, maths?','Interest sustains a long course; marks alone do not.'],
+ ['Can I study for professional exams for three to five years, including after a failed attempt?','CA, CMA, CS and actuarial exams have low pass rates. Stamina matters more than a single score.'],
+ ['Am I choosing this for myself or because of family or peer pressure?','Misfit is the top reason for dropping out of professional courses.'],
+ ['What is my Plan B if my first choice does not work out?','A pre-decided Plan B prevents panic choices.'],
+ ['Have I kept Mathematics or Applied Mathematics in Class 12?','It decides eligibility for Delhi University B.Com (Hons) and Economics (Hons), and helps in IPMAT, actuarial and analytics.']]],
+['About the course',[
+ ['What do people who took this course do five years later: real roles, not brochure titles?','Ask for real alumni profiles, not averages.'],
+ ['What is the pass rate at each level, and how many attempts do students usually need?','Check the institute\'s own result notices.'],
+ ['What part of the entry-level work can AI already do?','Courses where entry work is routine need stronger skill stacks.'],
+ ['Which add-on skills would double my options (see Skill Stacks)?','Multi-skill profiles open more sectors and pay more.'],
+ ['Can I combine it with a degree, and will the timetable allow both?','A degree alongside protects you if the qualification takes longer.']]],
+['About the college',[
+ ['What are the last three years of placements for this course: % placed, median (not average) and the roles?','Averages hide outliers; the median and the placed % show the truth.'],
+ ['Which companies visit for this course specifically?','A college\'s MBA recruiters may not hire its undergraduates.'],
+ ['Does the timetable leave room for CA / CMA / ACCA classes or internships?','Morning colleges and flexible attendance matter for professional courses.'],
+ ['Are there active finance, investment, marketing or debating societies?','Societies and competitions are where commerce students build a portfolio.'],
+ ['Where do alumni work (India, Gulf, abroad) and can I speak to three of them?','Alumni networks drive referrals.'],
+ ['What are hostel, safety, food and travel like for my family\'s needs?','Wellbeing affects every year of performance.']]],
+['About money & ROI',[
+ ['What is the total cost including hostel, travel, coaching, exam fees and repeat attempts?','Coaching and repeat attempts are the hidden cost of professional courses.'],
+ ['What salary do I need afterwards to make this budget sensible?','Use the ROI calculator with real figures.'],
+ ['If I land in the bottom 40% of outcomes, does the investment still make sense?','Plan for the median, not the topper.'],
+ ['Which scholarships, fee waivers or education loans apply to me?','Reduce cost before reducing quality.'],
+ ['Would a low-cost degree plus a professional qualification beat an expensive degree alone?','Compare scenarios side by side in the ROI tab.']]],
+['About AI & the future',[
+ ['Which part of this career will still be needed in 2035, and which skills make me hard to replace?','Think judgement, sign-off, client trust and domain depth.'],
+ ['Am I learning to use AI tools every month, not just once?','AI fluency is now a baseline skill in finance and marketing.'],
+ ['Can I name three growing roles I could move into from this course?','Use the AI & Future tab to shortlist.'],
+ ['Does my course teach current tools (ERP, analytics, AI) or only theory?','Add them yourself if it does not.']]],
+['For NRI & Gulf families',[
+ ['Which admission category am I in: resident, NRI, OCI or foreign national, and what are the fees for each?','Categories and fees differ by university and change each year.'],
+ ['Does the exam I plan to take have a centre in my country this session?','ICAI\'s overseas centres change by session; confirm before registering.'],
+ ['Is my qualification recognised where I plan to work?','Signing rights and recognition differ by country: check the regulator, not the coaching centre.'],
+ ['What are the total costs in USD/AED versus INR, and how will currency moves affect us?','Foreign-category fees can be set in USD.'],
+ ['Can I do internships or articleship-type training in the Gulf?','Regional experience gives a hiring edge in Gulf markets.'],
+ ['Do we have a plan for residency or visa status and family support while I study away from home?','Practical planning prevents mid-course disruption.']]]];
+
+const STATS=[['2,117','Global capability centres in India, employing 2.36 million people, FY26 (Nasscom-Zinnov, May 2026)'],['+32%','Accounting and finance job postings in India, year on year (Naukri JobSpeak, April 2026)'],['₹83.4 L Cr','Mutual fund assets in India, across 28.8 crore folios (AMFI, 31 October 2026)'],['18.9%','CA Foundation pass rate, September 2026 (ICAI)'],['92 M','Jobs displaced worldwide by 2030; accounting, bookkeeping and payroll clerks are among the largest declines (WEF 2025)']];
+
+/* ===== EXPERT INSIGHTS ===== */
+const ISRC=[['all','All sources'],['li','LinkedIn'],['wef','World Economic Forum'],['imf','IMF'],['ilo','ILO'],['wb','World Bank'],['pwc','PwC'],['mck','McKinsey']];
+const INS=[
+{k:'li',s:'LinkedIn · Work Change Report',d:'Jan 2025',big:'70%',t:'of the skills used in most jobs are expected to change by 2030, with AI the main catalyst.',me:'Your degree is the entry ticket; your skill stack is what compounds. Plan to re-learn every 2–3 years.',u:'https://news.linkedin.com/2025/work-change-report-2025'},
+{k:'li',s:'LinkedIn · Work Change Report',d:'Jan 2025',big:'2×',t:'People starting work today are on pace to hold twice as many jobs over a career as 15 years ago.',me:'Choose flexible foundations (maths, accounting logic, data, clear writing) over narrow job titles.',u:'https://news.linkedin.com/2025/work-change-report-2025'},
+{k:'li',s:'LinkedIn · Skills on the Rise 2026',d:'2026',big:'5 stacks',t:'LinkedIn urges building "skill stacks": AI & automation, data & analytics, IT & cybersecurity, business & growth, people & leadership.',me:'Pair one technical stack with one human stack — see the Skill Stacks tab.',u:'https://news.linkedin.com/2026/Skills-on-the-rise-2026'},
+{k:'li',s:'LinkedIn · India (Business Today)',d:'Aug 2026',big:'+51%',t:'AI-engineering roles in India grew 51% in a year; about 311,000 of the ~2 million AI jobs added worldwide since 2023 were in India. LinkedIn expects 75% of India job skills to change by 2030.',me:'India is a top AI-jobs market — but demand is for builders with depth, not tool users.',u:'https://www.businesstoday.in/india-at-100/story/ai-jobs-rise-51-in-india-but-75-of-job-skills-could-change-by-2030-linkedin-india-head-550758-2026-08-22'},
+{k:'li',s:'LinkedIn · Skills on the Rise 2026 (India)',d:'2026',big:'74%',t:'of India recruiters say finding qualified talent is harder than ever, while 38% of Indian job-seekers feel unprepared for how fast skills are changing; 46% of recruiters globally now use skills data to fill roles.',me:'A visible portfolio and verified skills beat marks alone.',u:'https://www.peoplematters.in/amp/news/ai-and-emerging-tech/as-technology-changes-jobs-linkedin-identifies-the-skills-that-will-keep-professionals-employable-48542'},
+{k:'li',s:'LinkedIn · Jobs on the Rise 2026',d:'Jan 2026',big:'#1 AI Engineer',t:'AI Engineer is the fastest-growing role in both Bengaluru and Hyderabad in LinkedIn\'s 2026 list.',me:'Titles will keep changing; the common thread is applied AI plus domain knowledge.',u:'https://newsable.asianetnews.com/career/bengaluru-job-market-boom-top-10-fastest-growing-roles-revealed-articleshow-f8nh2lk'},
+{k:'li',s:'LinkedIn · Grads\' Guide 2026',d:'Apr 2026',big:'Utilities ↑',t:'AI specialists and generative-AI engineers are among the fastest-growing roles for young adults in India; Utilities is the fastest-growing industry for people just starting out.',me:'Energy and utilities (EEE, energy, civil) are real entry doors — not only IT.',u:'https://www.businesstoday.in/technology/story/from-ai-specialists-to-creators-top-3-fastest-growing-roles-you-should-know-525812-2026-04-15'},
+{k:'wef',s:'World Economic Forum · Future of Jobs 2025',d:'Jan 2025',big:'39%',t:'of workers\' core skills are expected to change by 2030 — down from 44% in the 2023 edition, as continuous learning spreads.',me:'Change is constant but manageable — if you keep learning on schedule.',u:'https://www.weforum.org/publications/the-future-of-jobs-report-2025/3-skills-outlook'},
+{k:'wef',s:'World Economic Forum · Future of Jobs 2025',d:'Jan 2025',big:'+78 M',t:'net new jobs by 2030: 170 million created and 92 million displaced. Fastest-growing: big-data specialists, fintech engineers, AI/ML specialists; green-transition roles such as renewable-energy and environmental engineers and EV specialists sit among the top 15.',me:'Finance, data and sustainability-reporting roles all have growth fronts.',u:'https://www.weforum.org/publications/the-future-of-jobs-report-2025/'},
+{k:'wef',s:'World Economic Forum · Future of Jobs 2025',d:'Jan 2025',big:'Analytical thinking',t:'remains employers\' top core skill (about 7 in 10 companies), followed by resilience, flexibility & agility, then leadership & social influence. AI & big data, networks & cybersecurity and technology literacy are the fastest-growing skills.',me:'Maths and problem-solving are not optional — they are the base layer.',u:'https://www.weforum.org/publications/the-future-of-jobs-report-2025/3-skills-outlook'},
+{k:'imf',s:'IMF · Kristalina Georgieva',d:'Jan–Feb 2026',big:'40% · 60%',t:'The IMF estimates AI will affect about 40% of jobs worldwide and about 60% in advanced economies — enhanced, reshaped or replaced; roughly half of exposed jobs in rich economies may benefit.',me:'Exposure is not the same as loss. People who learn to work with AI tend to gain.',u:'https://www.businesstoday.in/amp/jobs/story/ai-is-like-a-tsunami-hitting-the-labour-market-says-imf-chief-kristalina-georgieva-517239-2026-02-20'},
+{k:'imf',s:'IMF · Davos 2026 and Annual Meetings',d:'Jan & Oct 2026',big:'Entry level',t:'Georgieva described AI\'s effect on young workers as a tsunami: the routine tasks that traditionally start careers are the first to shrink, which makes a good first placement harder to land.',me:'First-job competition is real. Build internships and a project portfolio from Year 1.',u:'https://fortune.com/2026/01/23/imf-chief-warns-ai-tsunami-entry-level-jobs-gen-z-middle-class/'},
+{k:'ilo',s:'ILO · Generative AI and Jobs (2025 update)',d:'2025',big:'1 in 4',t:'workers worldwide are in an occupation with some exposure to generative AI; clerical work is most exposed, and most jobs will be transformed rather than eliminated.',me:'Work that mixes judgement, client trust and regulation (audit sign-off, tax advice, law) is less exposed than clerical work.',u:'https://www.ilo.org/publications/generative-ai-and-jobs-2025-update'},
+{k:'wb',s:'World Bank · World Development Report 2026',d:'2026',big:'4.5% vs 14.2%',t:'share of jobs being automated by generative AI in low- and middle-income countries (including India) versus high-income economies — though entry-level white-collar postings are already falling.',me:'Adoption is slower in India, but global teams and capability centres hire to global standards.',u:'https://www.deccanchronicle.com/amp/southern-states/telangana/ai-reshapes-entry-level-it-hiring-in-hyderabad-1990855'},
+{k:'pwc',s:'PwC · 2026 Global AI Jobs Barometer',d:'Jun 2026',big:'62%',t:'average wage premium for AI skills (up from 57%), with AI-skill jobs growing almost eight times faster than the overall job market (69% vs 9%).',me:'AI skills plus a domain pay more — in every region studied.',u:'https://www.pwc.com/gx/en/news-room/press-releases/2026/pwc-2026-ai-jobs-barometer.html'},
+{k:'pwc',s:'PwC · AI Jobs Barometer — UAE',d:'2026',big:'3.2%',t:'of UAE job postings now require AI skills, up from 1.0% in 2021; the AI-skills wage premium reaches 92% in UAE financial services.',me:'Gulf-based families: AI combined with a sector skill (finance, energy, infrastructure) is rewarded.',u:'https://www.khaleejtimes.com/business/uae-jobs-some-employees-with-ai-skills-earn-92-more'},
+{k:'pwc',s:'PwC · 2026 Global AI Jobs Barometer',d:'2026',big:'Two futures',t:'Where AI raises the expertise a role needs, jobs thrive; where AI takes over the complex work, roles fall behind. Human skills — judgement, creativity, leadership — are rewarded more, and many junior roles are being "seniorised".',me:'Aim for work where AI raises your value: judgement, systems, safety and domain depth.',u:'https://www.pwc.com/gx/en/issues/artificial-intelligence/job-barometer/2026/2026-global-ai-jobs-barometer-global-findings.pdf'},
+{k:'mck',s:'McKinsey Global Institute · Agents, Robots and Us',d:'Nov 2025',big:'> 50%',t:'of current US work hours could technically be automated by today\'s agents and robots — a measure of tasks, not job loss. About 72% of skills are used in both automatable and non-automatable work.',me:'Most skills endure but are applied differently. Learn to partner with AI, not compete with it.',u:'https://www.mckinsey.com/capabilities/people-and-organization/our-insights/agents-robots-and-us-skill-partnerships-in-the-age-of-ai'}];
+const AGREE=[['Jobs transform more than they vanish','ILO, McKinsey and WEF all find tasks shifting inside jobs rather than whole occupations disappearing.'],['Entry level is the pressure point','IMF, foundit and NASSCOM point to routine first-rung work shrinking — so first-job competition rises.'],['Skills beat titles','LinkedIn and PwC: skill stacks and verifiable skills drive hiring and pay.'],['AI skills carry a wage premium','PwC: 62% on average, up to 92% in UAE financial services.'],['Human skills rise in value','WEF, PwC and LinkedIn rank analytical thinking, judgement, resilience and leadership at the top.'],['Data, fintech and green roles keep growing','WEF lists big-data specialists, fintech roles and green-transition jobs among the fastest-growing.']];
+const DEBATE=[['How bad is the entry-level squeeze?','IMF and Nasscom stress risk and shrinking junior roles; Cognizant India\'s chairman and LinkedIn data argue fresher roles are mutating, not disappearing. Both can be true: fewer routine roles, more AI-native roles.'],['Is AI-literate the same as job-ready?','NASSCOM says no: most early-career technology graduates use AI tools, but few have the depth to build with them. The same gap applies in finance: using a copilot is not the same as understanding the numbers it produces.'],['How big is the exposure number?','IMF says ~40% of jobs, ILO says 1 in 4 workers, McKinsey says over half of work hours could technically be automated. Different yardsticks (jobs, workers, hours) — all agree on "transform, not just replace".']];
+const LISTK=[['AI & automation','Prompt engineering, LLM applications, AI workflows'],['Data & analytics','Data analysis, modelling, visualisation'],['IT & cybersecurity','Cloud, security, networks'],['Business & growth','Relationship management, negotiation, strategy'],['People & leadership','Communication, coaching, change management']];
+const WEFSK=['Analytical thinking','Resilience, flexibility & agility','Leadership & social influence','Creative thinking','Motivation & self-awareness'];
+
+(()=>{
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),sum=a=>a.reduce((x,y)=>x+y,0);
+const L=v=>v<0?'—':v>=100?'₹'+(+(v/100).toFixed(2))+' Cr':'₹'+(v>=10?Math.round(v):+v.toFixed(1))+' L';
+const TRS=['Accounts','Data','Law','People','Markets','Writing','Operations'];
+const FB=2.5;
+const VIEWS=[['start','Start','🧭'],['branches','Courses','🧩'],['careers','Careers','🏢'],['roi','Money & ROI','💰'],['ai','AI & Future','🚀'],['insights','Expert Insights','🏛️'],['skills','Skill Stacks','🧰'],['world','World','🌍'],['paths','Career Paths','🪜'],['projects','Projects','🛠️'],['quiz','Fit Quiz','🎯'],['ask','Ask','❓']];
+const KEY='eaCommerceExplorerV1';
+const S={view:'start',br:null,bt:'learn',grp:'all',sg:'all',cc:null,cs:null,hc:null,
+ scn:[{b:'ca',t:1,d:'in',c:4,cu:0,ms:40,a:[]},{b:'bcom',t:1,d:'in',c:3,cu:0,ms:40,a:[]},{b:'acca',t:1,d:'gulf',c:5,cu:0,ms:40,a:[]}],nS:2,w:{fit:3,roi:3,pl:2,ai:2,gl:1},
+ aib:'bcom',ins:'all',ib:'bcom',fh:'all',fb:'all',sb:'bcom',sa:[],rg:'gulf',wb:null,pp:'ca',pb:'all',pl:'all',pf:false,ans:Array(18).fill(0),ctx:{},done:false,chk:{}};
+try{const o=JSON.parse(localStorage.getItem(KEY)||'{}');['ans','ctx','done','chk'].forEach(k=>{if(o[k]!==undefined)S[k]=o[k]})}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({ans:S.ans,ctx:S.ctx,done:S.done,chk:S.chk}))}catch(e){}};
+const heat=(v,mx,rgb='14,58,138')=>{const r=clamp(v/mx,0,1);return `background:rgba(${rgb},${(.07+.85*r).toFixed(2)});color:${r>.5?'#fff':'#14213d'}`};
+const dots=(n,cls='',mx=5)=>`<span class="dots ${cls}">${Array.from({length:mx},(_,i)=>`<i class="${i<n?'f':''}"></i>`).join('')}</span>`;
+const pidx=d=>d==='in'?0:d==='gulf'?1:2;
+const prob=(t,d,b)=>clamp(1-(1-TIERS[t].p[pidx(d)])*b.sens,.1,.97);
+const premium=(bid,ids)=>Math.min(.35,1-ids.reduce((p,id)=>{const a=ADD.find(x=>x.id===id);return p*(1-a.p*(a.fit.includes(bid)?1:.55))},1));
+
+/* ---------- charts ---------- */
+function radar(ser,size=300){const n=7,c=size/2,R=size/2-62;
+ const P=(i,v)=>{const a=-Math.PI/2+2*Math.PI*i/n,r=R*v/5;return[c+r*Math.cos(a),c+r*Math.sin(a)]};
+ let g='';for(let k=1;k<=5;k++)g+=`<polygon points="${TRS.map((_,i)=>P(i,k).join(',')).join(' ')}" fill="none" stroke="#e8e1d0"/>`;
+ TRS.forEach((t,i)=>{const[x,y]=P(i,5),[lx,ly]=P(i,6.2);g+=`<line x1="${c}" y1="${c}" x2="${x}" y2="${y}" stroke="#e8e1d0"/><text x="${lx}" y="${ly}" font-size="11" text-anchor="${lx<c-6?'end':lx>c+6?'start':'middle'}" dominant-baseline="middle" fill="#5b6785">${t}</text>`});
+ ser.forEach(s=>{g+=`<polygon points="${s.v.map((v,i)=>P(i,v).join(',')).join(' ')}" fill="${s.c}" fill-opacity="${s.f||.2}" stroke="${s.c}" stroke-width="2.2" ${s.d?'stroke-dasharray="5 4"':''}/>`});
+ return `<svg viewBox="0 0 ${size} ${size}" width="100%" style="max-width:${size+40}px;display:block;margin:auto" role="img" aria-label="Skill radar">${g}</svg>`}
+function lineChart(lines,w=640,h=270){const all=lines.flatMap(l=>l.pts),mn=Math.min(0,...all),mx=Math.max(...all,1),pl=52,pr=14,pt=14,pb=28,n=lines[0].pts.length;
+ const X=i=>pl+(w-pl-pr)*i/(n-1),Y=v=>pt+(h-pt-pb)*(1-(v-mn)/(mx-mn));let g='';
+ for(let k=0;k<=4;k++){const v=mn+(mx-mn)*k/4,y=Y(v);g+=`<line x1="${pl}" x2="${w-pr}" y1="${y}" y2="${y}" stroke="#eee7d6"/><text x="${pl-6}" y="${y}" font-size="10.5" text-anchor="end" dominant-baseline="middle" fill="#5b6785">${L(v)}</text>`}
+ g+=`<line x1="${pl}" x2="${w-pr}" y1="${Y(0)}" y2="${Y(0)}" stroke="#14213d" stroke-dasharray="4 3"/>`;
+ for(let i=0;i<n;i+=2)g+=`<text x="${X(i)}" y="${h-8}" font-size="10.5" text-anchor="middle" fill="#5b6785">Yr ${i}</text>`;
+ lines.forEach(l=>{g+=`<polyline points="${l.pts.map((v,i)=>X(i)+','+Y(v)).join(' ')}" fill="none" stroke="${l.c}" stroke-width="3" stroke-linejoin="round"/>`;g+=`<circle cx="${X(n-1)}" cy="${Y(l.pts[n-1])}" r="4.5" fill="${l.c}"/>`});
+ return `<svg viewBox="0 0 ${w} ${h}" width="100%" role="img" aria-label="Break-even chart">${g}</svg>`}
+const pager=v=>{const i=VIEWS.findIndex(x=>x[0]===v),p=VIEWS[i-1],n=VIEWS[i+1];return `<div class="pager">${p?`<button class="btn g" data-a="go" data-v="${p[0]}">← ${p[1]}</button>`:'<span></span>'}${n?`<button class="btn p" data-a="go" data-v="${n[0]}">${n[1]} →</button>`:'<span></span>'}</div>`};
+const SRC=[['ICAI: CA course and results','https://www.icai.org/'],['ICAI campus placements','https://ccg.icai.org/placement'],['ICSI','https://www.icsi.edu/'],['ICMAI','https://icmai.in/'],['ACCA','https://www.accaglobal.com/gb/en/qualifications/glance/acca/overview.html'],['Institute of Actuaries of India','https://actuariesindia.org/'],['IIM Indore IPM fee structure 2026–31','https://iimidr.ac.in/wp-content/uploads/2026/03/IPM-Fee-Structure-2026-31.pdf'],['Delhi University UG admissions','https://admission.uod.ac.in/'],['Consortium of NLUs (CLAT)','https://consortiumofnlus.ac.in/'],['AMFI monthly note, October 2026','https://www.amfiindia.com/uploads/AMFI_Monthly_Note_October2026_cd03bc1103.pdf'],['Naukri JobSpeak, April 2026','https://www.infoedge.in/pdfs/News_Events_pdfs/Naukri-Jobspeak-April-2026.pdf'],['Nasscom-Zinnov GCC count via YourStory','https://yourstory.com/enterprise-story/2026/05/gccs-number-touch-2117-in-india-revenue-just-short-of-100-billion'],['UAE Ministry of Finance: corporate tax','https://mof.gov.ae/en/news/uae-corporate-tax-to-bolster-future-economic-sustainability/'],['KPMG: UAE e-invoicing phases','https://kpmg.com/us/en/taxnewsflash/news/2026/07/tnf-uae-phased-implementation-of-e-invoicing-beginning-january-1-2027.html'],['Hays GCC salary guide','https://www.hays.ae/salary-guide'],['WEF Future of Jobs 2025','https://www.weforum.org/publications/the-future-of-jobs-report-2025/'],['ILO GenAI & jobs','https://www.ilo.org/publications/generative-ai-and-jobs-2025-update'],['PwC AI Jobs Barometer','https://www.pwc.com/gx/en/news-room/press-releases/2026/pwc-2026-ai-jobs-barometer.html']];
+const FOOT=`<div class="foot"><b>How to read the numbers.</b> Salaries, placement odds, costs and growth rates are <b>indicative estimates</b> compiled from institute pages, public 2025–26 placement and salary reports and editorial judgement. They are not guarantees and not financial advice. Outcomes vary a lot by college, year, attempts taken and the individual. Many salary bands come from salary guides and job sites, not audited data. AI-exposure splits and demand ratings are editorial estimates. Exam rules, dates and fees change: confirm each on the official site before you act. FX used: AED 1 ≈ ₹${FX.aed}, US$1 ≈ ₹${FX.usd}.<br><br><b>Sources & further reading:</b> ${SRC.map(s=>`<a href="${s[1]}" target="_blank" rel="noopener">${s[0]}</a>`).join(' · ')}.<br><br><b>Prepared by EduAakashaa</b> — WhatsApp +91 80157 22706 · info@eduaakashaa.com · www.EduAakashaA.com</div>`;
+
+/* ---------- ROI model ---------- */
+function calc(s){const b=BM[s.b],d=s.d;
+ const base=d==='in'?b.sal[s.t]:d==='gulf'?b.gulf*1000*12*FX.aed/1e5*TF[s.t]:b.west*1000*FX.usd/1e5*TF[s.t];
+ const pm=premium(b.id,s.a),start=base*(1+pm),g=b.g-(d==='gulf'?.03:d==='west'?.02:0),delay=d==='west'?2:0;
+ const inc=[],fb=[];for(let y=1;y<=10;y++){inc.push(y<=delay?0:start*Math.pow(1+g,y-delay-1));fb.push(y<=delay?0:FB*Math.pow(1.06,y-delay-1))}
+ const cum=sum(inc),cost=s.c+(d==='west'?s.ms:0);
+ const p=clamp(prob(s.t,d,b)+Math.min(.08,.02*s.a.length),.1,.97),exp=p*cum+(1-p)*sum(fb);
+ const sr=SAVE[d];let c=0,pay=null;const net=[-cost];
+ inc.forEach((v,i)=>{const before=c;c+=v*sr;net.push(c-cost);if(pay===null&&c>=cost&&v>0)pay=i+(cost-before)/(v*sr)});
+ return{base,start,pm,inc,cum,cost,p,exp,roi:exp/cost,pay,net,y5:inc[4],y10:inc[9]}}
+
+/* ---------- quiz model ---------- */
+function fits(){const a=S.ans,num=Array(7).fill(0),den=Array(7).fill(0);
+ QS.forEach((q,i)=>{q[1].forEach((w,k)=>{if(!w)return;num[k]+=Math.abs(w)*(w>0?a[i]:6-a[i]);den[k]+=Math.abs(w)})});
+ const u=num.map((n,k)=>den[k]?n/den[k]:3),m={};VQS.forEach((q,j)=>m[q[1]]=(a[12+j]-1)/4);
+ const r=BR.map(b=>{let dist=0,ws=0;b.tr.forEach((bv,k)=>{const w=Math.max(u[k],bv);dist+=w*Math.abs(u[k]-bv);ws+=w});
+  const it=1-dist/(4*ws);let vs=0,vm=0;['sal','stab','ai','glob','imp'].forEach(k=>{vs+=m[k]*b.val[k];vm+=m[k]});
+  const va=vm>.01?vs/vm:.6,pen=(1-m.risk)*b.cp/5*.08,raw=.72*it+.28*va-pen;
+  return{b,it,va,u,sc:Math.round(clamp((raw-.45)/.47,0,1)*100)}});
+ return r.sort((x,y)=>y.sc-x.sc)}
+const fitOf=id=>{if(!S.done)return null;const f=fits().find(x=>x.b.id===id);return f?f.sc:null};
+
+/* ---------- views ---------- */
+const V={};
+V.start=()=>{
+ const t2=BR.map(b=>b.sal[1]),spB=(Math.max(...t2)/Math.min(...t2)).toFixed(1),spT=(BM.bcom.sal[0]/BM.bcom.sal[3]).toFixed(1);
+ const gr=BR.map(b=>b.gulf*1000*12*FX.aed/1e5/b.sal[1]),g1=Math.min(...gr).toFixed(1),g2=Math.max(...gr).toFixed(1);
+ const mx=22;let hc=S.hc,eq='';
+ if(hc){const v=BR[hc[0]].sal[hc[1]],out=[];BR.forEach((b,i)=>b.sal.forEach((x,t)=>{if((i!==hc[0]||t!==hc[1])&&Math.abs(x-v)/v<=.13)out.push(`<span class="tag">${b.s} @ Tier ${t+1} · ${L(x)}</span>`)}));
+  eq=`<div class="card or" style="margin-top:12px"><b>${BR[hc[0]].s} at Tier ${hc[1]+1} ≈ ${L(v)}.</b> Combinations with a similar first-job value (±13%):<div style="margin-top:6px">${out.join('')||'<span class="note">None close: this cell is unique.</span>'}</div><p class="note">Use this to weigh "famous degree at an average college" against "plain degree plus a qualification". Then check ROI and placement odds in the Money tab.</p></div>`}
+ return `<section class="hero"><div class="eyebrow">Class 11–12 commerce · decide with data</div><h1>Commerce opens more doors than most families know. Choose your course with open eyes.</h1><p>An interactive explorer for students and families, especially NRI and Gulf-based: 12 courses from B.Com and CA to economics, IIM integrated programmes, law, actuarial science and analytics. See what you study, where it leads in India, the Gulf and the world, what AI changes, what it pays and what to ask before you commit.</p><div class="cta"><button class="btn p" data-a="go" data-v="quiz">🎯 Take the Fit Quiz (6 min)</button><button class="btn s" data-a="go" data-v="branches">Explore courses →</button><button class="btn s" data-a="go" data-v="roi">Compare options & ROI</button></div></section>
+ <h2 class="sec">Why this decision matters so much</h2><p class="lead">Four levers decide your outcome. Every number below is computed from the indicative data inside this guide.</p>
+ <div class="grid g4"><div class="card"><div class="stat">${spB}×<small>spread in first-job pay across courses at the <b>same</b> Tier 2 level</small></div></div><div class="card"><div class="stat">${spT}×<small>spread for the <b>same</b> degree (B.Com) between Tier 1 and Tier 4 colleges</small></div></div><div class="card"><div class="stat">+35%<small>maximum pay premium from stacking relevant skills, plus better placement odds</small></div></div><div class="card"><div class="stat">${g1}–${g2}×<small>Gulf gross pay against India at Tier 2 (usually after 2–3 years' experience; no personal income tax in UAE/Qatar)</small></div></div></div>
+ <h2 class="sec">The Decision Matrix</h2><p class="lead">Indicative first-job pay (₹ lakh a year) for students who <b>get placed or qualify</b>. Tap any cell to see what else delivers a similar outcome.</p>
+ <div class="tw"><table><tr><th class="l">Course</th>${TIERS.map(t=>`<th>${t.n}</th>`).join('')}</tr>${BR.map((b,i)=>`<tr><td class="l">${b.ic} ${b.n}</td>${b.sal.map((v,t)=>`<td class="h ${hc&&hc[0]===i&&hc[1]===t?'sel':''}" data-a="hc" data-i="${i}" data-t="${t}" style="${heat(v,mx)}">${v}</td>`).join('')}</tr>`).join('')}</table></div>
+ <div class="legend">${TIERS.map(t=>`<span><b>${t.n}:</b> ${t.d}</span>`).join('')}</div>${eq}
+ <div class="warn">⚠️ Tiers describe <b>outcomes</b>, not prestige. For degrees, the tier is the college's placement record. For CA, CS, CMA, ACCA and actuarial exams, it is how early you qualify and where you train. The figures assume you finish: with professional exams, many students do not, or take years longer.</div>
+ <h2 class="sec">Your journey in ${VIEWS.length-1} steps</h2><div class="grid g3">${VIEWS.slice(1).map(v=>`<button class="card bc" data-a="go" data-v="${v[0]}"><div class="ic">${v[2]}</div><h3>${v[1]}</h3><p>${{branches:'12 courses: what you study, how you get in, skills, careers, money, AI outlook, projects.',careers:'Heat-map of sectors: finance, corporate, business, law and public.',roi:'Compare up to 3 options: break-even, expected 10-year earnings, placement risk.',ai:'AI exposure by course, growing roles flagged, salary and competition.',insights:'What LinkedIn, WEF, IMF, ILO, the World Bank, PwC and McKinsey say about AI and jobs.',skills:'Stack skills to widen your job pool and lift pay.',world:'India, Gulf, Singapore, Europe, UK, North America, Australia.',paths:'Sample ladders from first job to leadership, with India and Gulf pay.',projects:'Portfolio projects by course that recruiters can see.',quiz:'Find the courses that fit your mind and values.',ask:'Critical questions for yourself, colleges and parents.'}[v[0]]}</p></button>`).join('')}</div>
+ <h2 class="sec">For Class 11 students: keep maths if you can</h2><div class="card or"><ul class="tight"><li><b>Delhi University:</b> B.Com (Hons) needs Mathematics or Applied Mathematics in your CUET subjects, and BA (Hons) Economics needs Mathematics.</li><li><b>IPMAT:</b> IIM Indore and IIM Rohtak do not require Class 12 maths, but the tests are heavy on quantitative ability.</li><li><b>Actuarial science, analytics and finance</b> all lean on statistics. Dropping maths closes these quietly.</li><li><b>CA Foundation</b> can be registered after Class 10 and attempted after appearing in Class 12, so preparation can begin in Class 11–12.</li></ul><p class="note">Rules as published for 2026 admissions; check the current bulletin of each university.</p></div>
+ <h2 class="sec">For NRI & Gulf-based families</h2><div class="card or"><ul class="tight"><li><b>Routes differ:</b> CUET and university admissions, IIM integrated programmes, professional bodies (ICAI, ICSI, ICMAI, ACCA) and study abroad each have their own eligibility, categories and fees.</li><li><b>Exam centres abroad change:</b> ICAI's overseas centres differ from one session to the next. Confirm the centre list before you register.</li><li><b>Plan for where you will work:</b> the right to sign audits is granted by each country's regulator. Indian CA is the statutory qualification in India; ACCA, CPA and ICAEW travel more easily, and ICAI has recognition agreements with some overseas bodies.</li><li><b>Money in two currencies:</b> some fees are set for international students in a higher slab, while salaries may be in INR, AED or USD. Include hostel, travel and exchange-rate buffers.</li><li><b>Use your advantage:</b> Gulf internships, family business exposure and Arabic can open doors your peers in India cannot reach easily.</li></ul></div>${pager('start')}`};
+
+const grpBtn=(arr,key,cur,cls='')=>`<div class="chips">${arr.map(g=>`<button class="chip ${cls} ${cur===g[0]?'on':''}" data-a="${key}" data-id="${g[0]}">${g[1]}</button>`).join('')}</div>`;
+const roleRow=r=>`<div class="role"><div style="flex:1"><div class="t">${r[0]} ${r[3]?'<span class="badge b-f">🚀 GROWING</span>':''}</div><div class="m">${SEC[r[1]][0]}</div></div><span class="badge ${r[2]===1?'b-g':r[2]===2?'b-s':'b-r'}">AI risk: ${['','Low','Medium','High'][r[2]]}</span></div>`;
+V.branches=()=>{
+ if(!S.br){const list=BR.filter(b=>S.grp==='all'||b.gr.includes(S.grp));
+  return `<h2 class="sec" style="margin-top:6px">Explore 12 commerce courses</h2><p class="lead">Pick a course to see what you will study, how you get in, the skills built, careers, money by tier, AI outlook and projects. Filter by what interests you.</p>${grpBtn(GROUPS,'grp',S.grp)}
+  <div class="grid g3">${list.map(b=>`<button class="card bc" data-a="br" data-id="${b.id}"><div class="ic">${b.ic}</div><h3>${b.n}</h3><p>${b.tag}</p><div class="mini"><span>Tier 2 first job <b>${L(b.sal[1])}</b></span><span>Competition ${dots(b.cp,'or')}</span></div><div class="mini" style="margin-top:6px"><span>AI-automatable entry tasks <b>${b.ai[0]}%</b></span>${fitOf(b.id)!==null?`<span class="badge b-n">Fit ${fitOf(b.id)}</span>`:''}</div></button>`).join('')}</div>${pager('branches')}`}
+ const b=BM[S.br],tabs=[['learn','What you study'],['skills','Skills'],['careers','Careers'],['money','Money'],['ai','AI outlook'],['projects','Projects']];let body='';
+ const yr=i=>`<div class="yr"><h4>${b.yh[i]}</h4><ul>${b.y[i].map(x=>`<li>${x}</li>`).join('')}</ul></div>`;
+ if(S.bt==='learn')body=`<div class="grid g2"><div>${yr(0)}${yr(1)}${yr(2)}</div><div><div class="card or"><h3>How you get in</h3><p>${b.how}</p></div><div class="card" style="margin-top:12px"><h3>A day in the life</h3><p>${b.day}</p><h3 style="margin-top:12px">Who thrives</h3><p>${b.who}</p><p class="note"><b>Watch-out:</b> ${b.watch}</p></div></div></div><p class="note">Subject lists are a summary of the usual syllabus; papers and names differ by university and are revised from time to time.</p>`;
+ if(S.bt==='skills')body=`<div class="grid g2"><div class="card">${radar([{v:b.tr,c:'#0E3A8A',f:.22}])}<p class="note" style="text-align:center">Relative weight of each skill family in this course (1–5).</p></div><div><div class="card"><h3>Hard skills you will build</h3>${b.hard.map(x=>`<span class="tag">${x}</span>`).join('')}<h3 style="margin-top:12px">Tools you will touch</h3>${b.tools.map(x=>`<span class="tag or">${x}</span>`).join('')}</div><div class="card" style="margin-top:12px"><h3>Skills every commerce career needs</h3>${['Spreadsheet fluency','Clear writing','Speaking to clients','Learning with AI tools','Ethics and integrity','Ownership of deadlines'].map(x=>`<span class="tag v">${x}</span>`).join('')}</div></div></div>`;
+ if(S.bt==='careers'){const by={};b.roles.forEach(r=>(by[r[1]]=by[r[1]]||[]).push(r));
+  body=`<p class="lead">Typical entry roles by sector. <span class="badge b-f">🚀 GROWING</span> marks fast-growing roles; AI risk = how exposed the entry-level work is to automation.</p><div class="grid g2">${Object.keys(by).sort((x,y)=>HM[b.id][SECK.indexOf(y)]-HM[b.id][SECK.indexOf(x)]).map(s=>`<div class="card"><h3>${SEC[s][0]} ${dots(HM[b.id][SECK.indexOf(s)],'',3)}</h3>${by[s].map(roleRow).join('')}</div>`).join('')}</div>`}
+ if(S.bt==='money'){const gl=b.gulf*1000*12*FX.aed/1e5,w=b.west*1000*FX.usd/1e5;
+  body=`<div class="tw"><table><tr><th class="l">Tier</th><th>First-job pay (placed)</th><th>Chance of landing it</th><th>Expected first-job value</th><th>Year-10 pay (placed)</th></tr>${TIERS.map((t,i)=>{const p=prob(i,'in',b);return `<tr><td class="l">${t.n}</td><td>${L(b.sal[i])}</td><td>${Math.round(p*100)}%</td><td><b>${L(b.sal[i]*p+FB*(1-p))}</b></td><td>${L(b.sal[i]*Math.pow(1+b.g,9))}</td></tr>`}).join('')}</table></div><p class="note">Expected value = pay × chance + ₹${FB} L fallback × (1 − chance). Growth assumed ${Math.round(b.g*100)}% a year. All figures are indicative.</p>
+  <div class="grid g3" style="margin-top:12px"><div class="card"><div class="stat">AED ${b.gulf}k<small>per month: indicative early-career Gulf pay (≈ ${L(gl)} a year). Usually needs 2–3 years' experience or a recognised qualification.</small></div></div><div class="card"><div class="stat">US$ ${b.west}k<small>per year: indicative entry pay after a Master's in the UK, US, Europe or Singapore (≈ ${L(w)}). A Master's costs about ₹30–60 L.</small></div></div><div class="card"><div class="stat">${L(b.cost)}<small>indicative total course cost used in the ROI tool, before hostel and living. Demand ${dots(b.dm,'g')} · competition ${dots(b.cp,'or')}</small></div></div></div><div class="cta" style="margin-top:14px"><button class="btn p" data-a="toroi" data-id="${b.id}">Compare this course in the ROI tool →</button></div>`}
+ if(S.bt==='ai'){const[a,s,h]=b.ai,fr=FUT.filter(f=>f.b.includes(b.id));
+  body=`<div class="card"><h3>What AI does to entry-level work in ${b.s}</h3><div class="stk"><i class="c-auto" style="width:${a}%">${a}%</i><i class="c-ast" style="width:${s}%">${s}%</i><i class="c-hum" style="width:${h}%">${h}%</i></div><div class="legend"><span><i class="c-auto"></i>AI can largely do it</span><span><i class="c-ast"></i>AI speeds you up</span><span><i class="c-hum"></i>Needs human judgement and trust</span></div><p class="note">Illustrative editorial estimate of the entry-level task mix, not a measured statistic.</p></div>
+  <div class="grid g3" style="margin-top:12px"><div class="card"><h3 style="color:#c2410c">Automating</h3><p>${b.a[0]}</p></div><div class="card"><h3 style="color:#b34700">Augmenting</h3><p>${b.a[1]}</p></div><div class="card"><h3 style="color:var(--navy)">Staying human</h3><p>${b.a[2]}</p></div></div><div class="card vio" style="margin-top:12px"><b>How to stay ahead:</b> ${b.fut}</div>
+  <h3 style="margin-top:16px">Growing roles linked to ${b.s}</h3><div class="grid g3">${fr.map(futCard).join('')||'<p class="note">See the AI & Future tab for all roles.</p>'}</div>`}
+ if(S.bt==='projects')body=`<p class="lead">Portfolio projects for ${b.s}. Start a beginner one in Year 1 and finish an advanced one before you graduate.</p><div class="grid g2">${PRJ[b.id].map(prjCard).join('')}</div>`;
+ return `<button class="back" data-a="brback">← All courses</button><div class="card nav" style="display:flex;gap:14px;align-items:center;flex-wrap:wrap"><div style="font-size:44px">${b.ic}</div><div style="flex:1;min-width:220px"><h2 style="font-size:26px">${b.n}</h2><p style="opacity:.9">${b.tag}</p></div><div style="display:flex;gap:8px;flex-wrap:wrap"><span class="badge b-n">Tier 2 start ${L(b.sal[1])}</span><span class="badge b-s">Demand ${b.dm}/5</span>${fitOf(b.id)!==null?`<span class="badge b-g">Your fit ${fitOf(b.id)}</span>`:''}</div></div>
+ <div class="sub">${tabs.map(t=>`<button class="st ${S.bt===t[0]?'on':''}" data-a="bt" data-id="${t[0]}">${t[1]}</button>`).join('')}</div>${body}<div class="pager"><button class="btn g" data-a="brback">← All courses</button><button class="btn p" data-a="go" data-v="careers">Careers & sectors →</button></div>`};
+const prjCard=p=>`<div class="card"><div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start"><h4 style="font-size:16px">${p[0]}</h4>${p[5]?'<span class="badge b-f">🚀 FUTURE-READY</span>':''}</div><div class="kv"><span>Level</span><span><b>${p[1]}</b> · start by Year ${p[2]}</span><span>Tools</span><span>${p[3]}</span><span>Recruiter sees</span><span>${p[4]}</span></div></div>`;
+const futCard=f=>{const hb=['<span class="badge b-n">🔥 Hiring now</span>','<span class="badge b-f">🚀 Growing · 2027–30</span>','<span class="badge b-f">🔮 Frontier · 2030+</span>'][f.h];
+ return `<div class="card fcard">${hb}<h4>${f.n}</h4><div>${f.b.map(x=>`<span class="tag">${BM[x].s}</span>`).join('')}</div><div class="kv"><span>India</span><span><b>₹${f.in[0]}–${f.in[1]} L</b> (entry → yr 5)</span><span>Gulf</span><span><b>AED ${f.gulf[0]}–${f.gulf[1]}k</b>/month</span><span>Global hubs</span><span><b>US$ ${f.gl[0]}–${f.gl[1]}k</b>/year</span><span>AI-resilience</span><span>${dots(f.ar,'g')}</span><span>Competition</span><span>${dots(f.cp,'or')}</span></div><div style="margin-top:8px">${f.sk.map(x=>`<span class="tag or">${x}</span>`).join('')}</div></div>`};
+
+V.careers=()=>{
+ const cols=SECK.filter(s=>S.sg==='all'||SEC[s][1]===S.sg);let panel='';
+ if(S.cc){const[bi,s]=S.cc,b=BM[bi],rs=b.roles.filter(r=>r[1]===s);panel=`<div class="card or" style="margin-top:12px"><h3>${b.ic} ${b.n} → ${SEC[s][0]}</h3>${rs.length?rs.map(roleRow).join(''):'<p>No major entry route: usually reached through add-on skills (see Skill Stacks).</p>'}<p class="note">Intensity ${HM[bi][SECK.indexOf(s)]}/3. Salaries depend on tier: see the Money tab.</p></div>`}
+ else if(S.cs){const s=S.cs;panel=`<div class="card or" style="margin-top:12px"><h3>${SEC[s][0]}: who gets in</h3>${BR.filter(b=>HM[b.id][SECK.indexOf(s)]>=1).sort((x,y)=>HM[y.id][SECK.indexOf(s)]-HM[x.id][SECK.indexOf(s)]).map(b=>`<div class="role"><div style="flex:1"><div class="t">${b.ic} ${b.n} ${dots(HM[b.id][SECK.indexOf(s)],'',3)}</div><div class="m">${b.roles.filter(r=>r[1]===s).map(r=>r[0]).join(' · ')||'via add-on skills'}</div></div></div>`).join('')}</div>`}
+ return `<h2 class="sec" style="margin-top:6px">Where each course leads</h2><p class="lead">Darker = more entry routes. Tap a cell for roles; tap a sector name to see who gets in. Commerce is not only accounts: markets, consulting, law, business and public service all hire from it.</p>${grpBtn(SGRP,'sg',S.sg,'or')}
+ <div class="tw"><table><tr><th class="l">Course</th>${cols.map(s=>`<th class="cl" data-a="cs" data-id="${s}" style="min-width:92px;font-size:10.5px">${SEC[s][0]}</th>`).join('')}</tr>${BR.map(b=>`<tr><td class="l">${b.ic} ${b.s}</td>${cols.map(s=>{const v=HM[b.id][SECK.indexOf(s)];return `<td class="h ${S.cc&&S.cc[0]===b.id&&S.cc[1]===s?'sel':''}" data-a="cc" data-i="${b.id}" data-id="${s}" style="${heat(v,3,'255,107,10')}">${['','●','●●','●●●'][v]}</td>`}).join('')}</tr>`).join('')}</table></div>${panel}
+ <div class="grid g3" style="margin-top:16px"><div class="card"><h3>🧾 Finance & accounts</h3><p>The largest employer by volume: audit and tax firms, banks, corporate finance teams and capability centres. Routine work is the most exposed to AI; qualified and analytical people are in demand.</p></div><div class="card"><h3>💼 Business & markets</h3><p>Consulting, marketing, sales, investments and startups. Pays for communication plus analysis; entry is easier from top colleges and with a visible portfolio.</p></div><div class="card"><h3>⚖️ Law, governance & public</h3><p>Corporate law, compliance, regulators, PSU banks and the civil services. Slower start, steadier growth, and judgement that is hard to automate.</p></div></div>${pager('careers')}`};
+
+const sel=(opts,cur,attr)=>`<select ${attr}>${opts.map(o=>`<option value="${o[0]}" ${String(o[0])===String(cur)?'selected':''}>${o[1]}</option>`).join('')}</select>`;
+V.roi=()=>{
+ const R=S.scn.slice(0,S.nS).map(calc),cols=['#FF6B0A','#0E3A8A','#6d3fd1'],mxr=Math.max(...R.map(r=>r.roi));
+ const cards=S.scn.slice(0,S.nS).map((s,i)=>{const r=R[i];return `<div class="card scn s${i}" style="border-top-color:${cols[i]}"><h3>Option ${'ABC'[i]}</h3>
+ <label class="f">Course ${sel(BR.map(x=>[x.id,x.n]),s.b,`data-c="scn" data-i="${i}" data-f="b"`)}</label>
+ <label class="f">Tier ${sel(TIERS.map(t=>[t.id,t.n+': '+t.d]),s.t,`data-c="scn" data-i="${i}" data-f="t"`)}</label>
+ <label class="f">Where you start working ${sel(DEST,s.d,`data-c="scn" data-i="${i}" data-f="d"`)}</label>
+ <label class="f">Total course cost (₹ lakh): use your real figure, with coaching and hostel<input type="number" min="0.5" max="150" step="0.5" value="${s.c}" data-c="scn" data-i="${i}" data-f="c"></label>
+ ${s.d==='west'?`<label class="f">Extra Master's cost (₹ lakh)<input type="number" min="0" max="120" step="1" value="${s.ms}" data-c="scn" data-i="${i}" data-f="ms"></label>`:''}
+ <div class="f" style="margin-bottom:4px">Skill add-ons (tap)</div>${ADD.filter(a=>a.fit.includes(s.b)).map(a=>`<button class="chip ${s.a.includes(a.id)?'on':''}" style="font-size:11.5px;padding:4px 9px" data-a="radd" data-i="${i}" data-id="${a.id}">${a.n.split(' (')[0]}</button>`).join('')}
+ <div class="res"><div>First-year pay if placed<b>${L(r.start)}</b></div><div>Pay in year 5 / 10<b>${L(r.y5)} / ${L(r.y10)}</b></div><div>Chance of landing it<b>${Math.round(r.p*100)}%</b></div><div>Break-even (payback)<b>${r.pay?r.pay.toFixed(1)+' yrs':'> 10 yrs'}</b></div><div>10-yr income if placed<b>${L(r.cum)}</b></div><div>Expected 10-yr income<b>${L(r.exp)}</b></div><div style="grid-column:span 2;background:var(--navy3)">Expected income ÷ total cost<b style="color:var(--navy)">${r.roi.toFixed(1)}× ${r.roi===mxr&&S.nS>1?'🏆':''}</b></div></div>${r.pm?`<p class="note">Skill premium applied: +${Math.round(r.pm*100)}%</p>`:''}</div>`}).join('');
+ const fw=S.w,ms=R.map((r,i)=>{const s=S.scn[i],f=fitOf(s.b),b=BM[s.b];return{fit:f===null?.5:f/100,roi:r.roi/mxr,pl:r.p,ai:Math.min(1,b.val.ai+.03*s.a.length),gl:b.val.glob}});
+ const tw=sum(Object.values(fw)),score=ms.map(m=>Math.round((fw.fit*m.fit+fw.roi*m.roi+fw.pl*m.pl+fw.ai*m.ai+fw.gl*m.gl)/tw*100)),best=score.indexOf(Math.max(...score));
+ return `<h2 class="sec" style="margin-top:6px">Money & ROI: compare real options</h2><p class="lead">Build up to three combinations of course × tier × destination. The model uses indicative salaries, odds by tier and your actual cost. It compares <b>expected</b> outcomes, not the topper's package.</p>
+ <div class="grid g3">${cards}</div><div class="cta">${S.nS<3?`<button class="btn o" data-a="addscn">+ Add option C</button>`:`<button class="btn o" data-a="rmscn">− Remove option C</button>`}</div>
+ <h3 style="margin-top:18px">Break-even curve (cumulative savings minus cost)</h3><div class="card">${lineChart(R.map((r,i)=>({pts:r.net,c:cols[i]})))}<div class="legend">${R.map((r,i)=>`<span><i style="background:${cols[i]}"></i>Option ${'ABC'[i]}: ${BM[S.scn[i].b].s} · ${TIERS[S.scn[i].t].n} · ${DEST.find(d=>d[0]===S.scn[i].d)[1].split(' (')[0]}</span>`).join('')}</div><p class="note">Savings assumption: India 30%, Gulf 45% (no personal income tax in UAE/Qatar), West 30% of gross income. The line crosses zero at break-even. "West" includes a 2-year Master's with no income. Years count from your first job, so a five-year course starts later than a three-year one.</p></div>
+ <h3 style="margin-top:18px">Decision scorecard</h3><p class="lead">Set what matters to you. Scores combine your quiz fit${S.done?'':' (take the Fit Quiz for personalised scores; neutral 50% used now)'}, expected ROI, placement odds, AI-resilience and global mobility.</p>
+ <div class="grid g2"><div class="card">${[['fit','Interest fit'],['roi','Expected ROI'],['pl','Placement odds'],['ai','AI-resilience'],['gl','Global mobility']].map(w=>`<label class="f">${w[1]}<span class="v">${fw[w[0]]}/5</span><input type="range" min="0" max="5" step="1" value="${fw[w[0]]}" data-c="w" data-f="${w[0]}"></label>`).join('')}</div><div class="card">${score.map((v,i)=>`<div class="fit" style="cursor:default"><span class="nm">Option ${'ABC'[i]} · ${BM[S.scn[i].b].s}</span><div class="bar"><i style="width:${v}%;background:${cols[i]}"></i></div><span class="pc">${v}</span></div>`).join('')}<p style="margin-top:10px"><b>Leading on your weights: Option ${'ABC'[best]}</b>. This is a decision aid: talk it through with a counsellor and verify each college's placement data.</p></div></div><div class="warn">💡 Professional courses look cheap on paper: institute fees for CA, CMA and CS are a few tens of thousands of rupees. The real cost is coaching, repeat attempts and the years spent. Enter your own figures; the model does not guess them.</div>${pager('roi')}`};
+
+V.ai=()=>{
+ const sorted=[...BR].sort((x,y)=>y.ai[0]-x.ai[0]),b=BM[S.aib];
+ const fl=FUT.filter(f=>(S.fh==='all'||f.h===+S.fh)&&(S.fb==='all'||f.b.includes(S.fb)));
+ return `<h2 class="sec" style="margin-top:6px">AI & the future of commerce jobs</h2><p class="lead">AI is not ending commerce careers. It is changing the entry-level rung first: bookkeeping, data entry and routine returns shrink, while judgement, advice, sign-off and client trust grow.</p>
+ <div class="grid g4">${STATS.map(s=>`<div class="card"><div class="stat" style="font-size:25px">${s[0]}<small>${s[1]}</small></div></div>`).join('')}</div>
+ <div class="card vio" style="margin-top:12px"><b>Backed by experts:</b> LinkedIn, WEF, IMF, ILO, World Bank, PwC and McKinsey findings are summarised in the next tab. <button class="btn p sm" data-a="go" data-v="insights" style="margin-left:6px">Expert Insights →</button></div><h3 style="margin-top:20px">AI exposure of entry-level work, by course</h3><div class="card">${sorted.map(x=>`<button class="fit" data-a="aib" data-id="${x.id}" style="${S.aib===x.id?'background:var(--navy3);border-radius:10px;padding:4px 6px':''}"><span class="nm">${x.ic} ${x.s}</span><div class="stk" style="flex:1"><i class="c-auto" style="width:${x.ai[0]}%">${x.ai[0]}</i><i class="c-ast" style="width:${x.ai[1]}%">${x.ai[1]}</i><i class="c-hum" style="width:${x.ai[2]}%">${x.ai[2]}</i></div></button>`).join('')}<div class="legend"><span><i class="c-auto"></i>AI can largely do it</span><span><i class="c-ast"></i>AI speeds you up</span><span><i class="c-hum"></i>Human judgement and trust</span></div><p class="note">Editorial estimates for illustration. Tap a course in the chart.</p></div>
+ <div class="grid g3" style="margin-top:12px"><div class="card"><h3 style="color:#c2410c">${b.s}: automating</h3><p>${b.a[0]}</p></div><div class="card"><h3 style="color:#b34700">${b.s}: augmenting</h3><p>${b.a[1]}</p></div><div class="card"><h3 style="color:var(--navy)">${b.s}: staying human</h3><p>${b.a[2]}</p></div></div><div class="card vio" style="margin-top:12px"><b>${b.n}: stay ahead.</b> ${b.fut}</div>
+ <h2 class="sec">Growing jobs explorer</h2><p class="lead">${FUT.length} roles flagged by time horizon. <span class="badge b-n">🔥 Hiring now</span> <span class="badge b-f">🚀 Growing</span> <span class="badge b-f">🔮 Frontier</span> Salaries are indicative editorial bands: India entry → year 5, Gulf and global hubs for early-career professionals.</p>
+ <div class="chips">${[['all','All horizons'],['0','🔥 Hiring now'],['1','🚀 2027–30'],['2','🔮 2030+']].map(g=>`<button class="chip vio ${S.fh===g[0]?'on':''}" data-a="fh" data-id="${g[0]}">${g[1]}</button>`).join('')}</div><div class="chips"><button class="chip ${S.fb==='all'?'on':''}" data-a="fb" data-id="all">All courses</button>${BR.map(x=>`<button class="chip ${S.fb===x.id?'on':''}" data-a="fb" data-id="${x.id}">${x.s}</button>`).join('')}</div>
+ <div class="grid g3">${fl.map(futCard).join('')||'<p>No roles match. Try another filter.</p>'}</div>
+ <h2 class="sec">7 rules for the AI era</h2><div class="grid g3">${[['Learn the fundamentals deeply','Software changes yearly; accounting logic, statistics, law and economics last.'],['Use AI daily','Treat AI as a junior assistant: check its numbers and citations every time.'],['Earn something that carries a signature','Qualifications with sign-off rights (audit, tax, compliance, actuarial) are the hardest to automate.'],['Add data skills','Excel, SQL and a dashboard tool turn any commerce graduate into an analyst.'],['Develop judgement & communication','Explaining numbers to people who are not finance experts is the last thing to automate.'],['Build a visible portfolio','Internships, articleship, competitions and projects beat marks when entry hiring is tight.'],['Keep optionality','Choose paths with two or three sectors and two or three countries within reach.']].map((r,i)=>`<div class="card"><div class="mono" style="color:var(--or);font-weight:700">0${i+1}</div><h3>${r[0]}</h3><p>${r[1]}</p></div>`).join('')}</div>${pager('ai')}`};
+
+V.skills=()=>{
+ const b=BM[S.sb],sa=S.sa,pm=premium(b.id,sa),base=SECK.filter(s=>HM[b.id][SECK.indexOf(s)]>=2),opened=[...new Set(sa.flatMap(id=>ADD.find(a=>a.id===id).op))].filter(s=>!base.includes(s)),un=sa.flatMap(id=>ADD.find(a=>a.id===id).un);
+ return `<h2 class="sec" style="margin-top:6px">Skill Stacks: multi-skill graduates win</h2><p class="lead">A T-shaped profile, deep in your course and broad across one or two adjacent skills, opens more sectors, pays more and survives AI shifts. Pick your course, then toggle add-ons.</p>
+ <div class="chips">${BR.map(x=>`<button class="chip ${S.sb===x.id?'on':''}" data-a="sb" data-id="${x.id}">${x.ic} ${x.s}</button>`).join('')}</div>
+ <div class="grid g2"><div class="card"><h3>Add-on skills for ${b.s}</h3><p class="note" style="margin:0 0 6px">★ = strongest fit for this course</p>${ADD.map(a=>`<button class="opt ${sa.includes(a.id)?'on':''}" data-a="sa" data-id="${a.id}"><span class="bx">${sa.includes(a.id)?'✓':''}</span><span style="flex:1">${a.fit.includes(b.id)&&a.fit.length<12?'★ ':''}${a.n}</span><span class="badge b-s">+${Math.round(a.p*(a.fit.includes(b.id)?1:.55)*100)}%</span></button>`).join('')}</div>
+ <div><div class="card nav"><div class="stat" style="color:#fff">+${Math.round(pm*100)}%<small style="color:#cfe0ff">estimated pay premium (editorial estimate; diminishing returns, capped at 35%)</small></div><div class="res" style="margin-top:12px"><div style="background:rgba(255,255,255,.12);color:#cfe0ff">Placement odds<b style="color:#fff">+${Math.min(8,2*sa.length)} pts</b></div><div style="background:rgba(255,255,255,.12);color:#cfe0ff">AI-resilience<b style="color:#fff">+${Math.min(15,3*sa.length)}%</b></div></div></div>
+ <div class="card" style="margin-top:12px"><h3>Sectors open to you</h3>${base.map(s=>`<span class="tag">${SEC[s][0]}</span>`).join('')}${opened.map(s=>`<span class="tag v">＋ ${SEC[s][0]}</span>`).join('')}<p class="note">Navy = already strong for ${b.s}. Violet = unlocked by your add-ons.</p></div>
+ <div class="card" style="margin-top:12px"><h3>New roles within reach</h3>${un.length?[...new Set(un)].map(x=>`<span class="tag or">${x}</span>`).join(''):'<p class="note">Select add-ons to see what they unlock.</p>'}</div>
+ <div class="cta"><button class="btn p" data-a="stackroi">Use this stack in the ROI tool →</button></div></div></div>
+ <div class="card or" style="margin-top:16px"><b>Smart combinations:</b> B.Com + CA or CMA · B.Com + ACCA + ERP for the Gulf · CA + data analytics (audit analytics, forensic) · CS + LLB · Economics + Python · BBA + digital marketing + sales · Finance degree + CFA Level I · Any course + clear writing + Excel.</div>${pager('skills')}`};
+
+V.world=()=>{
+ const r=REG.find(x=>x.id===S.rg),bi=S.wb;let panel='';
+ if(bi){const b=BM[bi],bidx=BR.findIndex(x=>x.id===bi);panel=`<div class="card or" style="margin-top:12px"><h3>Best regions for ${b.ic} ${b.n}</h3>${[...REG].sort((x,y)=>y.heat[bidx]-x.heat[bidx]).map(x=>`<div class="role"><div style="flex:1"><div class="t">${x.ic} ${x.n}</div><div class="m">${x.hot}</div></div>${dots(x.heat[bidx],'g')}</div>`).join('')}</div>`}
+ return `<h2 class="sec" style="margin-top:6px">Jobs in India, the Middle East and the world</h2><p class="lead">Where each course is in demand, what entry salaries look like, how to get there and what to watch. Tap a course column to rank regions for it.</p>
+ <div class="chips">${REG.map(x=>`<button class="chip ${S.rg===x.id?'on':''}" data-a="rg" data-id="${x.id}">${x.ic} ${x.n.split(' —')[0]}</button>`).join('')}</div>
+ <div class="card"><h3>${r.ic} ${r.n}</h3><div class="grid g2"><div><div class="kv"><span>Entry band</span><span><b>${r.band}</b></span><span>Route in</span><span>${r.route}</span><span>Tax & savings</span><span>${r.tax}</span></div></div><div><div class="kv"><span>Hot sectors</span><span>${r.hot}</span><span>Watch</span><span>${r.note}</span></div></div></div></div>
+ <h3 style="margin-top:16px">Early-career salary comparison (US$ k per year, gross)</h3><div class="card">${REG.map(x=>`<div class="fit" style="cursor:default"><span class="nm">${x.ic} ${x.n.split(' —')[0].split(' &')[0]}</span><div class="bar" style="height:14px;position:relative"><i style="position:absolute;left:${x.usd[0]/1.1}%;width:${(x.usd[1]-x.usd[0])/1.1}%;background:${x.id===S.rg?'var(--or)':'var(--navy)'};border-radius:9px"></i></div><span class="pc" style="width:70px">${x.usd[0]}–${x.usd[1]}</span></div>`).join('')}<p class="note">Indicative range of early-career pay in finance, accounting and business roles (top-college India offers sit at the upper end). Cost of living, taxes and savings differ a lot: see the ROI tab.</p></div>
+ <h3 style="margin-top:16px">Demand heat-map (1–5)</h3><div class="tw"><table><tr><th class="l">Region</th>${BR.map(b=>`<th class="cl" data-a="wb" data-id="${b.id}">${b.s}</th>`).join('')}</tr>${REG.map(x=>`<tr><td class="l">${x.ic} ${x.n.split(' —')[0].split(' &')[0]}</td>${x.heat.map(v=>`<td style="${heat(v,5,'255,107,10')};font-weight:700">${v}</td>`).join('')}</tr>`).join('')}</table></div><p class="note">Editorial estimate of relative demand for early-career people; it changes with policy and cycles.</p>${panel}
+ <h2 class="sec">NRI & Gulf-based pathways</h2><div class="grid g2">${[['A degree in India + a professional qualification','The most common route: B.Com, BBA or Economics with CA, CMA, CS or ACCA alongside. Low fees at public universities; outcomes depend on the college and on clearing the exams.'],['IIM integrated programmes (IPMAT / JIPMAT)','Five years to an IIM MBA. IIM Indore lists a higher fee slab for international students (₹9 lakh a year in years 1–3 for the 2026–31 batch). Check each IIM\'s current eligibility for NRI and overseas applicants.'],['Professional qualifications from the Gulf','ACCA and the US CPA and CMA can be studied and examined from the Gulf. ICAI also holds exams at overseas centres, but the list changes each session.'],['UG abroad, or an India degree + a Master\'s abroad','Higher cost and policy risk; strong for top profiles in finance, economics and analytics. Keep a Plan B in India or the Gulf.']].map(x=>`<div class="card"><h3>${x[0]}</h3><p>${x[1]}</p></div>`).join('')}</div>
+ <div class="warn">✅ Working in the Gulf: check nationalisation targets (Emiratisation / Saudisation), degree attestation, and what the regulator requires for the role. In the UAE, auditors register with the Ministry of Economy; a qualification alone does not give signing rights.</div>${pager('world')}`};
+
+V.paths=()=>{
+ const p=PATHS.find(x=>x.id===S.pp),b=BM[p.b];
+ return `<h2 class="sec" style="margin-top:6px">Sample career paths</h2><p class="lead">Illustrative ladders, not predictions. Pay is gross, in ₹ lakh a year (India) and AED thousand a month where the Gulf is an option. Figures are editorial estimates.</p>
+ <div class="chips">${PATHS.map(x=>`<button class="chip ${S.pp===x.id?'on':''}" data-a="pp" data-id="${x.id}">${BM[x.b].ic} ${x.n}</button>`).join('')}</div>
+ <div class="card nav"><h3>${p.n}</h3><p>${p.d}</p><span class="badge b-n">Typical start: ${b.s} · ${p.t}</span></div>
+ <div class="grid g2" style="margin-top:14px"><div class="tl">${p.st.map(s=>`<div class="ms"><div class="age">AGE ${s[0]}</div><h4>${s[1]}</h4><p style="font-size:13px;color:var(--mut)">${s[4]}</p><div class="pay">${s[2]<0?'<span class="badge b-r">Cost ₹30–60 L</span>':`<span class="badge b-s">India ${L(s[2])}</span>`}${s[3]?`<span class="badge b-g">Gulf AED ${s[3]}k/mo</span>`:''}</div></div>`).join('')}</div>
+ <div><div class="card"><h3>Pay growth (₹ lakh, India or equivalent)</h3>${p.st.filter(s=>s[2]>0).map(s=>`<div class="fit" style="cursor:default"><span class="nm" style="width:70px;flex-basis:70px">Age ${s[0]}</span><div class="bar" style="height:14px"><i style="width:${Math.min(100,s[2]/Math.max(...p.st.map(z=>z[2]))*100)}%;background:var(--navy)"></i></div><span class="pc" style="width:62px">${L(s[2])}</span></div>`).join('')}</div><div class="card" style="margin-top:12px"><h3>What accelerates this path</h3><ul class="tight">${p.lev.map(l=>`<li>${l}</li>`).join('')}</ul></div><div class="card or" style="margin-top:12px"><b>Reality check:</b> Paths bend. People switch sectors and countries, or start their own firms. A strong foundation and two adjacent skills keep every door open.</div></div></div>${pager('paths')}`};
+
+V.projects=()=>{
+ let ps=[];BR.forEach(b=>{if(S.pb==='all'||S.pb===b.id)PRJ[b.id].forEach(p=>ps.push({b,p}))});
+ ps=ps.filter(x=>(S.pl==='all'||x.p[1]===S.pl)&&(!S.pf||x.p[5]));
+ return `<h2 class="sec" style="margin-top:6px">Projects for coursework & portfolio</h2><p class="lead">Recruiters hire proof of skill. Commerce students rarely show any, so one finished project sets you apart.</p>
+ <div class="chips"><button class="chip ${S.pb==='all'?'on':''}" data-a="pb" data-id="all">All courses</button>${BR.map(x=>`<button class="chip ${S.pb===x.id?'on':''}" data-a="pb" data-id="${x.id}">${x.s}</button>`).join('')}</div>
+ <div class="chips">${['all','Beginner','Intermediate','Advanced'].map(l=>`<button class="chip or ${S.pl===l?'on':''}" data-a="pl" data-id="${l}">${l==='all'?'Any level':l}</button>`).join('')}<button class="chip vio ${S.pf?'on':''}" data-a="pf">🚀 Future-ready only</button></div>
+ <div class="grid g2">${ps.map(x=>`<div class="card"><div class="eyebrow">${x.b.ic} ${x.b.n}</div>${prjCard(x.p).replace('<div class="card">','<div>')}</div>`).join('')||'<p>No projects match. Relax a filter.</p>'}</div>
+ <h2 class="sec">Portfolio plan, year by year</h2><div class="grid g4">${[['Class 11–12: Explore','Keep maths if you can, follow one company\'s results, learn Excel properly, try a commerce olympiad or a business quiz.'],['Year 1: Build','Join a finance, marketing or debating society, finish one beginner project, start your professional exam or one add-on skill.'],['Year 2: Prove','One internship or articleship placement, one competition (case study, stock pitch, moot), one intermediate project.'],['Year 3 onwards: Launch','A flagship project, a second internship, mock interviews, and targeted applications in India, the Gulf or for a Master\'s.']].map(y=>`<div class="card"><h3>${y[0]}</h3><p>${y[1]}</p></div>`).join('')}</div>${pager('projects')}`};
+
+function summary(f){const t=f.slice(0,3);return `EduAakashaa Commerce Fit Quiz: top matches: ${t.map(x=>x.b.n+' ('+x.sc+')').join('; ')}. Context: ${Object.keys(S.ctx).map(k=>k+': '+CTX.find(c=>c.id===k).o[S.ctx[k]]).join('; ')}.`}
+V.quiz=()=>{
+ const n=S.ans.filter(Boolean).length,tot=QS.length+VQS.length;let res='';
+ const lk=i=>`<div class="likert">${[1,2,3,4,5].map(k=>`<button class="${S.ans[i]===k?'on':''}" data-a="ans" data-i="${i}" data-id="${k}">${k}</button>`).join('')}</div><div class="likert-l"><span>Not me</span><span>Totally me</span></div>`;
+ if(S.done&&n===tot){const f=fits(),top=f.slice(0,3),c=S.ctx;
+  const adv=[];
+  if(c.route===0)adv.push('For CUET, choose your subject mix early: Delhi University B.Com (Hons) needs Mathematics or Applied Mathematics, and Economics (Hons) needs Mathematics. Check each university\'s current bulletin.');
+  if(c.route===1)adv.push('IPMAT is quant-heavy even though Class 12 maths is not required at Indore or Rohtak. Keep a strong B.Com, BBA or Economics option in parallel: seats are few.');
+  if(c.route===2)adv.push('Pair CA, CS or CMA with a degree and a flexible college timetable. Pass rates are low, so decide in advance how many attempts you will give before changing plan.');
+  if(c.route===3||c.bud===3)adv.push('With high private-university fees, check the placement record for your course before paying: at an average college the chance of landing the pay shown can be 30–40%. A low-cost degree plus a qualification often gives better ROI.');
+  if(c.route===4)adv.push('For law, the college matters a great deal: compare the National Law Universities with private options on placements, not brochures.');
+  if(c.route===5)adv.push('NRI and foreign-national seats and fees differ by university and change each year. Get the fee structure in writing and compare it with the general-category route if you are eligible for both.');
+  if(c.route===6)adv.push('For UG abroad, compare the total cost with an India degree plus a Master\'s abroad later, and check post-study work rules for the year you would graduate.');
+  if(c.bud===0)adv.push('At this budget, public universities plus CA, CMA or CS give the strongest return: institute fees are low, and the main cost is coaching and time.');
+  if(c.work===1)adv.push('For Gulf careers, favour ACCA, CA, CMA or CPA with ERP skills and UAE corporate tax and VAT knowledge, and look for a Gulf internship during your degree.');
+  if(c.work===2)adv.push('For the UK, the West or Singapore, plan a Master\'s (about ₹30–60 L) or a qualification that travels (ACCA, CFA, actuarial). Keep an India or Gulf Plan B because visa policy shifts quickly.');
+  if(c.work===3)adv.push('Not sure where you will work? Prefer portable combinations: ACCA or CFA, economics with data skills, actuarial science, analytics.');
+  if(c.live===0||c.live===1)adv.push('Living in the Gulf gives you a networking edge: seek internships with audit firms, banks, family groups and trading companies in the region.');
+  adv.push('If your top match is a long professional course, compare it in the ROI tab with a shorter degree plus one add-on skill, using your own cost figures.');
+  res=`<div class="card nav"><div class="eyebrow" style="color:#ffb98a">Your results</div><h2 style="font-size:26px">Top fit: ${top[0].b.ic} ${top[0].b.n}</h2><p style="opacity:.9">The fit index is a relative score of your interests, strengths and values against each course. It is not a prediction or a rank.</p><div class="cta"><button class="btn s sm" data-a="retake">↺ Retake</button><button class="btn p sm" data-a="go" data-v="ask">Questions to ask →</button></div></div>
+  <div class="grid g3" style="margin-top:14px">${top.map((x,i)=>{const sh=x.u.map((v,k)=>[k,v]).filter(z=>z[1]>=4&&x.b.tr[z[0]]>=4).map(z=>TR[z[0]]);return `<div class="card"><div class="eyebrow">#${i+1}</div><h3>${x.b.ic} ${x.b.n}</h3><div class="stat">${x.sc}<small>fit index</small></div>${radar([{v:x.b.tr,c:'#0E3A8A',f:.15},{v:x.u,c:'#FF6B0A',f:.2,d:1}],260)}<div class="legend" style="justify-content:center"><span><i style="background:#0E3A8A"></i>Course</span><span><i style="background:#FF6B0A"></i>You</span></div><p style="font-size:13px">${sh.length?'<b>Matches your strengths:</b> '+sh.join(', ')+'.':'A balanced match across your interests.'}</p><p class="note"><b>Watch-out:</b> ${x.b.watch}</p><button class="btn g sm" data-a="br" data-id="${x.b.id}">Explore course →</button></div>`}).join('')}</div>
+  <h3 style="margin-top:18px">All 12 courses</h3><div class="card">${f.map(x=>`<button class="fit" data-a="br" data-id="${x.b.id}"><span class="nm">${x.b.ic} ${x.b.s}</span><div class="bar"><i style="width:${x.sc}%;background:${x.sc>=70?'var(--or)':'var(--navy)'}"></i></div><span class="pc">${x.sc}</span></button>`).join('')}</div>
+  <h3 style="margin-top:18px">Where your shortlist wins: risk-adjusted first-job value (₹ lakh)</h3><div class="tw"><table><tr><th class="l">Course</th>${TIERS.map(t=>`<th>${t.n}</th>`).join('')}</tr>${top.map(x=>`<tr><td class="l">${x.b.ic} ${x.b.s}</td>${x.b.sal.map((v,t)=>{const p=prob(t,'in',x.b),e=v*p+FB*(1-p);return `<td style="${heat(e,20)};font-weight:700">${+e.toFixed(1)}</td>`}).join('')}</tr>`).join('')}</table></div><p class="note">Pay × chance + ₹${FB} L fallback. Notice where a lower tier in one course beats a higher tier in a crowded one.</p>
+  <div class="card or" style="margin-top:14px"><h3>Guidance tailored to you</h3><ul class="tight">${adv.map(a=>`<li>${a}</li>`).join('')}</ul></div>
+  <details class="card" style="margin-top:12px"><summary><b>Copy-ready summary</b></summary><textarea readonly rows="4" style="width:100%;margin-top:8px;padding:8px;border-radius:10px;border:1px solid var(--line);font:inherit">${summary(f)}</textarea><button class="btn g sm" data-a="copy" style="margin-top:8px">Copy</button></details>`}
+ else res=`<div class="progress" style="margin:10px 0"><div class="bar" style="height:10px"><i style="width:${n/tot*100}%;background:var(--or)"></i></div><p class="note">${n} of ${tot} answered</p></div>
+  <div class="card" style="margin-bottom:14px"><h3>About you (optional but improves guidance)</h3>${CTX.map(c=>`<label class="f">${c.q}${sel([['','— choose —'],...c.o.map((o,i)=>[i,o])],S.ctx[c.id]===undefined?'':S.ctx[c.id],`data-c="ctx" data-f="${c.id}"`)}</label>`).join('')}</div>
+  <h3>Interests & strengths</h3>${QS.map((q,i)=>`<div class="q"><span class="qn">Q${i+1}</span><p>${q[0]}</p>${lk(i)}</div>`).join('')}<h3 style="margin-top:14px">Values & preferences</h3>${VQS.map((q,j)=>`<div class="q"><span class="qn">Q${13+j}</span><p>${q[0]}</p>${lk(12+j)}</div>`).join('')}
+  <div class="cta"><button class="btn p" data-a="finish" ${n<tot?'disabled style="opacity:.5"':''}>See my fit →</button></div>`;
+ return `<h2 class="sec" style="margin-top:6px">Fit Quiz: which commerce courses suit you?</h2><p class="lead">${QS.length+VQS.length} quick statements; rate each 1 (not me) to 5 (totally me). Your answers stay in this browser. Treat results as a starting point for conversation, not a verdict.</p>${res}${pager('quiz')}`};
+
+V.ask=()=>{
+ const all=[];ASK.forEach((g,gi)=>g[1].forEach((q,qi)=>all.push(gi+'-'+qi)));let extra='';
+ if(S.done){const t=fits()[0].b;extra=`<h3 style="margin-top:16px">Specific to your top course: ${t.ic} ${t.n}</h3>${[[`How are ${t.hard[0]} and ${t.hard[1]} taught here: with real cases and practice, or only from the textbook?`,'Depth beats brochure keywords.'],[`How many ${t.s} students moved into roles like "${t.roles[0][0]}" last year?`,'Ask for roles, not just packages.'],[`Which of these tools will I actually use during the course: ${t.tools.slice(0,3).join(', ')}?`,'Tool exposure drives day-one productivity.']].map((q,i)=>chk('x-'+i,q)).join('')}`}
+ const done=all.filter(k=>S.chk[k]).length,pc=Math.round(done/all.length*100);
+ return `<h2 class="sec" style="margin-top:6px">Critical questions before you decide</h2><p class="lead">Tick each question as you get a real answer. Take this list to college visits, counselling sessions and family discussions.</p>
+ <div class="card" style="display:flex;gap:14px;align-items:center"><div class="ring" style="--p:${pc}"><i>${pc}%</i></div><div><b>${done} of ${all.length} questions answered</b><p class="note">Unanswered questions are risk. Do not finalise your choice until most are green.</p></div></div>
+ ${ASK.map((g,gi)=>`<h3 style="margin-top:16px">${g[0]}</h3>${g[1].map((q,qi)=>chk(gi+'-'+qi,q)).join('')}`).join('')}${extra}
+ <h3 style="margin-top:18px">🚩 Red flags</h3><div class="card or"><ul class="tight"><li>"100% placement" claims without course-wise median pay and % placed</li><li>Only the "highest package" is shown: ask for the median and the distribution</li><li>Coaching centres that promise a pass or quote pass rates far above the institute's own results</li><li>A "global" qualification sold as giving signing or practice rights it does not carry in your country</li><li>Agents asking for large upfront payments or "management quota" guarantees</li><li>Pressure to decide in hours; no written fee structure</li></ul></div>
+ <div class="card nav" style="margin-top:16px"><h3>Want a human to walk through your shortlist?</h3><p>EduAakashaa counsellors help students and NRI families compare courses, colleges and routes.</p><p class="mono" style="margin-top:8px">WhatsApp +91 80157 22706<br>info@eduaakashaa.com · www.EduAakashaA.com</p></div>${pager('ask')}`};
+const chk=(k,q)=>`<button class="chk ${S.chk[k]?'on':''}" data-a="chk" data-id="${k}"><span class="bx">${S.chk[k]?'✓':''}</span><div><b>${q[0]}</b><span>${q[1]}</span></div></button>`;
+
+V.insights=()=>{
+ const list=INS.filter(i=>S.ins==='all'||i.k===S.ins),b=BM[S.ib];
+ const hi=b.ai[0]>=35,lo=b.ai[0]<=20,fr=FUT.filter(f=>f.b.includes(b.id)).slice(0,2).map(f=>f.n);
+ const pb=[hi?'WEF lists accounting, bookkeeping and payroll clerks among the largest expected declines. Routine entry work in this course is exposed: move quickly towards analysis, advice and a qualification that carries sign-off.':lo?'Work built on judgement, relationships and regulated sign-off is the most resilient (ILO: most jobs are transformed, not replaced). Add data skills so that you direct the AI tools.':'This course sits in the middle: part of the entry work is automatable, part needs judgement, law or client trust. Add one data skill and one domain skill.',
+  'PwC finds AI skills carry the biggest wage premiums where combined with a sector: pick a domain you can go deep in ('+b.roles.slice(0,3).map(r=>SEC[r[1]][0]).filter((x,i,a)=>a.indexOf(x)===i).join(', ')+').',
+  'Build WEF\'s top core skills deliberately: analytical thinking, resilience and flexibility, leadership and communication, through projects, societies and internships.',
+  fr.length?'Growth roles linked to this course: '+fr.join(' · ')+' (see AI & Future).':'Track LinkedIn Skills on the Rise each January and refresh your skill stack yearly.'];
+ return `<h2 class="sec" style="margin-top:6px">What leading institutions say about AI & jobs</h2><p class="lead">Findings from LinkedIn, the World Economic Forum, IMF, ILO, World Bank, PwC and McKinsey (2025–26), paraphrased and translated into what they mean for a commerce student. Each card links to its source.</p>
+ <div class="card nav"><div class="eyebrow" style="color:#ffb98a">The consensus in one line</div><h3 style="font-size:22px">AI will transform most office jobs; it will hit routine entry-level work first, and reward people with depth, judgement and a skill stack.</h3></div>
+ <h3 style="margin-top:18px">Where the experts agree</h3><div class="grid g3">${AGREE.map((a,i)=>`<div class="card"><div class="mono" style="color:var(--or);font-weight:700">0${i+1}</div><h3 style="font-size:16px">${a[0]}</h3><p style="font-size:13px;color:var(--mut)">${a[1]}</p></div>`).join('')}</div>
+ <h3 style="margin-top:20px">Findings by source</h3><div class="chips">${ISRC.map(g=>`<button class="chip ${S.ins===g[0]?'on':''}" data-a="ins" data-id="${g[0]}">${g[1]}</button>`).join('')}</div>
+ <div class="grid g2">${list.map(i=>`<div class="card"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><span class="badge b-s">${i.s}</span><span class="badge b-s" style="opacity:.7">${i.d}</span></div><div class="stat" style="font-size:28px;margin:10px 0 6px">${i.big}</div><p style="font-size:13.5px">${i.t}</p><div class="card or" style="margin-top:10px;padding:10px 12px;font-size:13px"><b>For you:</b> ${i.me}</div><p class="note"><a href="${i.u}" target="_blank" rel="noopener">Read the source ↗</a></p></div>`).join('')}</div>
+ <h2 class="sec">Skills the world is asking for</h2><div class="grid g2"><div class="card"><h3>LinkedIn: five skill stacks (2026)</h3>${LISTK.map(k=>`<div class="role"><div style="flex:1"><div class="t">${k[0]}</div><div class="m">${k[1]} <i>(illustrative examples)</i></div></div></div>`).join('')}</div><div class="card"><h3>WEF: top core skills for 2030</h3>${WEFSK.map((s,i)=>`<div class="fit" style="cursor:default"><span class="nm" style="width:210px;flex-basis:210px">${i+1}. ${s}</span><div class="bar"><i style="width:${100-i*12}%;background:var(--navy)"></i></div></div>`).join('')}<p class="note">Rank order from the WEF skills outlook; bar length shows rank only, not survey percentage.</p></div></div>
+ <h3 style="margin-top:20px">Where the experts differ</h3><div class="grid g3">${DEBATE.map(d=>`<div class="card"><h3 style="font-size:16px">${d[0]}</h3><p style="font-size:13px">${d[1]}</p></div>`).join('')}</div>
+ <h2 class="sec">Your expert-informed playbook</h2><p class="lead">Choose a course to get a short playbook built from these findings.</p><div class="chips">${BR.map(x=>`<button class="chip ${S.ib===x.id?'on':''}" data-a="ib" data-id="${x.id}">${x.ic} ${x.s}</button>`).join('')}</div>
+ <div class="card"><h3>${b.ic} ${b.n}</h3><div class="stk"><i class="c-auto" style="width:${b.ai[0]}%">${b.ai[0]}</i><i class="c-ast" style="width:${b.ai[1]}%">${b.ai[1]}</i><i class="c-hum" style="width:${b.ai[2]}%">${b.ai[2]}</i></div><ul class="tight" style="margin-top:10px">${pb.map(x=>`<li>${x}</li>`).join('')}</ul></div>
+ <div class="warn">ℹ️ These are third-party estimates with different methods (jobs, workers, work hours, job ads). Treat them as directional signals, not forecasts for your career. Verify the latest editions at the source links.</div>${pager('insights')}`};
+
+/* ---------- shell ---------- */
+function render(){
+ $('#tabs').innerHTML=VIEWS.map((v,i)=>`<button class="tab ${S.view===v[0]?'on':''}" data-a="go" data-v="${v[0]}"><span class="n">${String(i+1).padStart(2,'0')}</span>${v[1]}</button>`).join('');
+ VIEWS.forEach(v=>$('#v-'+v[0]).classList.toggle('on',v[0]===S.view));
+ const el=$('#v-'+S.view);el.innerHTML=V[S.view]()+FOOT;
+ $('#pg').style.width=((VIEWS.findIndex(v=>v[0]===S.view)+1)/VIEWS.length*100)+'%';
+ const on=$('.tab.on');if(on){const t=$('#tabs'),a=on.getBoundingClientRect(),b=t.getBoundingClientRect();t.scrollTo({left:t.scrollLeft+a.left-b.left-(t.clientWidth-on.offsetWidth)/2,behavior:'smooth'})}tabArrows()}
+function tabArrows(){const t=$('#tabs'),w=$('#tabwrap');if(!t||!w)return;const ovf=t.scrollWidth>t.clientWidth+2;w.classList.toggle('ovf',ovf);const st=t.scrollLeft<=2,en=t.scrollLeft+t.clientWidth>=t.scrollWidth-2;w.classList.toggle('at-start',st);w.classList.toggle('at-end',en);$('#tabL').disabled=st;$('#tabR').disabled=en}
+(function(){const t=$('#tabs');const step=d=>t.scrollBy({left:d*Math.max(160,t.clientWidth*.7),behavior:'smooth'});$('#tabL').addEventListener('click',()=>step(-1));$('#tabR').addEventListener('click',()=>step(1));t.addEventListener('wheel',e=>{if(t.scrollWidth<=t.clientWidth||Math.abs(e.deltaX)>Math.abs(e.deltaY))return;t.scrollLeft+=e.deltaY;e.preventDefault()},{passive:false});t.addEventListener('scroll',tabArrows,{passive:true});addEventListener('resize',tabArrows)})();
+function setHash(){try{const h=S.view+(S.view==='branches'&&S.br?'-'+S.br:'');if(location.hash.slice(1)!==h)history.replaceState(null,'','#'+h)}catch(e){}}
+function go(v,id,keep){S.view=v;if(v==='branches'){S.br=id||null;S.bt='learn'}render();setHash();if(!keep)window.scrollTo({top:0})}
+const keepScroll=fn=>{const y=window.scrollY;fn();render();window.scrollTo({top:y})};
+const setB=(s,id,a)=>({...s,b:id,a,c:s.cu?s.c:BM[id].cost});
+const A={go:e=>go(e.dataset.v),br:e=>go('branches',e.dataset.id),brback:()=>go('branches',null),bt:e=>keepScroll(()=>S.bt=e.dataset.id),grp:e=>keepScroll(()=>S.grp=e.dataset.id),sg:e=>keepScroll(()=>{S.sg=e.dataset.id;S.cc=null;S.cs=null}),
+ hc:e=>keepScroll(()=>S.hc=[+e.dataset.i,+e.dataset.t]),cc:e=>keepScroll(()=>{S.cc=[e.dataset.i,e.dataset.id];S.cs=null}),cs:e=>keepScroll(()=>{S.cs=e.dataset.id;S.cc=null}),
+ radd:e=>keepScroll(()=>{const a=S.scn[+e.dataset.i].a,id=e.dataset.id,k=a.indexOf(id);k>=0?a.splice(k,1):a.push(id)}),addscn:()=>keepScroll(()=>S.nS=3),rmscn:()=>keepScroll(()=>S.nS=2),
+ toroi:e=>{S.scn[0]=setB(S.scn[0],e.dataset.id,[]);go('roi')},aib:e=>keepScroll(()=>S.aib=e.dataset.id),ins:e=>keepScroll(()=>S.ins=e.dataset.id),ib:e=>keepScroll(()=>S.ib=e.dataset.id),fh:e=>keepScroll(()=>S.fh=e.dataset.id),fb:e=>keepScroll(()=>S.fb=e.dataset.id),
+ sb:e=>keepScroll(()=>{S.sb=e.dataset.id;S.sa=[]}),sa:e=>keepScroll(()=>{const k=S.sa.indexOf(e.dataset.id);k>=0?S.sa.splice(k,1):S.sa.push(e.dataset.id)}),stackroi:()=>{S.scn[0]=setB(S.scn[0],S.sb,[...S.sa]);go('roi')},
+ rg:e=>keepScroll(()=>S.rg=e.dataset.id),wb:e=>keepScroll(()=>S.wb=e.dataset.id),pp:e=>keepScroll(()=>S.pp=e.dataset.id),pb:e=>keepScroll(()=>S.pb=e.dataset.id),pl:e=>keepScroll(()=>S.pl=e.dataset.id),pf:()=>keepScroll(()=>S.pf=!S.pf),
+ ans:e=>{const i=+e.dataset.i;S.ans[i]=+e.dataset.id;save();const q=e.closest('.q');$$('.likert button',q).forEach(b=>b.classList.toggle('on',+b.dataset.id===S.ans[i]));const n=S.ans.filter(Boolean).length,tot=QS.length+VQS.length;$('.progress .bar i').style.width=n/tot*100+'%';$('.progress .note').textContent=n+' of '+tot+' answered';const f=$('[data-a=finish]');if(n>=tot){f.disabled=false;f.removeAttribute('style')}},
+ finish:()=>{S.done=true;save();render();window.scrollTo({top:0})},retake:()=>{S.done=false;S.ans=Array(18).fill(0);save();render();window.scrollTo({top:0})},
+ chk:e=>{const k=e.dataset.id;S.chk[k]=!S.chk[k];save();keepScroll(()=>{})},
+ copy:()=>{const t=$('details textarea').value;try{navigator.clipboard.writeText(t).then(()=>toast('Copied'),()=>toast('Copy blocked: select the text'))}catch(e){toast('Copy blocked: select the text')}}};
+function toast(m){let t=$('#toast');if(!t){t=document.createElement('div');t.id='toast';t.style.cssText='position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#14213d;color:#fff;padding:9px 16px;border-radius:99px;font-size:13px;z-index:99';document.body.appendChild(t)}t.textContent=m;t.style.display='block';setTimeout(()=>t.style.display='none',1800)}
+document.addEventListener('click',ev=>{const e=ev.target.closest('[data-a]');if(e&&A[e.dataset.a]){A[e.dataset.a](e)}});
+document.addEventListener('change',ev=>{const e=ev.target.closest('[data-c]');if(!e)return;const c=e.dataset.c,f=e.dataset.f;
+ if(c==='scn'){const s=S.scn[+e.dataset.i];if(f==='b'){s.b=e.value;s.a=s.a.filter(id=>ADD.find(a=>a.id===id).fit.includes(s.b));if(!s.cu)s.c=BM[s.b].cost}else if(f==='t')s.t=+e.value;else if(f==='d')s.d=e.value;else if(f==='c'){s.c=Math.max(.5,+e.value||.5);s.cu=1}else if(f==='ms')s.ms=Math.max(0,+e.value||0)}
+ else if(c==='w')S.w[f]=+e.value;else if(c==='ctx'){if(e.value==='')delete S.ctx[f];else S.ctx[f]=+e.value;save();return}
+ keepScroll(()=>{})});
+window.addEventListener('hashchange',()=>{const[v,id]=location.hash.slice(1).split('-');if(V[v]&&(v!==S.view||(v==='branches'&&(id||null)!==S.br))){S.view=v;S.br=v==='branches'&&BM[id]?id:null;render()}});
+const[v0,id0]=location.hash.slice(1).split('-');if(V[v0]){S.view=v0;if(v0==='branches'&&BM[id0])S.br=id0}
+render();
+})();
+</script>
+</body></html>

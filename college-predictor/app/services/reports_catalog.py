@@ -75,6 +75,7 @@ R = [
     ('law', 'Law Entrance 2027 Roadmap', 'CLAT, AILET and SLAT: the plan, a planner and the law-school guide.', '⚖️', 'main.law_2027_roadmap'),
     ('law', 'NIRF Law Ranking', 'The 40 ranked law institutes and the National Law Universities.', '🏛️', 'main.nirf_law'),
     # ---------------- Business
+    ('business', 'Commerce Career Explorer', 'B.Com, CA, CS, CMA, ACCA, economics, BBA, IPM, finance and law: careers, pay, AI impact and a fit quiz.', '💹', 'main.commerce_explorer'),
     ('business', 'IPM 2027 Roadmap', 'IIM five-year IPM after Class 12: IPMAT, JIPMAT, a planner and admission steps.', '🏫', 'main.ipm_2027_roadmap'),
     ('business', 'NIRF Management Ranking', 'The top 100 management institutes and the IIMs, parameter by parameter.', '💼', 'main.nirf_management'),
     ('business', 'CAT', 'CAT pattern, dates, IIM selection and preparation.', '📊', 'main.cat'),

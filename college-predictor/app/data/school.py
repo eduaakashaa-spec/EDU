@@ -56,6 +56,7 @@ ALSO = [
     ('Members', 'EduPulse-SAT practice centre', 'A full practice SAT with fresh Math numbers every attempt.', 'sat_mock.home', ''),
     ('Free', 'Free sample mock tests', 'Ten free questions each for nine exams, scored with explanations.', 'free_mock.home', ''),
     ('Free', 'Student assessment', 'A stream and career that actually fits you.', 'main.student_assessment', ''),
+    ('Free', 'Commerce Career Explorer', 'Commerce stream? B.Com, CA, CS, CMA, ACCA, economics, BBA, IPM, finance and law: careers, AI impact, a fit quiz and an ROI view.', 'main.commerce_explorer', ''),
 ]
 
 
