@@ -11,7 +11,7 @@
     <span class="dg-alert__icon" aria-hidden="true">&#x1F514;</span>
     <div class="dg-alert__body">
       <strong>Rules move: this guide was prepared on {{ d.UPDATED }}.</strong>
-      It follows NTA&rsquo;s JEE (Main) 2027 Information Bulletin and the Session 1 public notice. Confirm every date, fee and rule on <b>{{ d.NTA }}</b>. Members also get the latest 2026&ndash;27 admission data and analytics, and a place in the EduAakashaA Members Group.
+      It follows NTA&rsquo;s JEE (Main) 2027 Information Bulletin and NTA&rsquo;s public notices of 24, 26, 28 and 30 October and 27 November 2026. Confirm every date, fee and rule on <b>{{ d.NTA }}</b>. Members also get the latest 2026&ndash;27 admission data and analytics, and a place in the EduAakashaA Members Group.
       {% if current_user.is_authenticated and current_user.is_premium %}
       <br><span class="dg-alert__ok">Your Premium access is active{% if current_user.tier in ('premium', 'elite') and current_user.tier_expires_at %} until {{ current_user.tier_expires_at.strftime('%d %b %Y') }}{% endif %}.</span>
       {% else %}
@@ -42,7 +42,8 @@
   </nav>
 
   <section id="dates"><span class="eb">Official</span><h2>Key dates, session by session</h2>
-    <p>All times are Indian Standard Time (IST). Session 1 registration opened on 24 October.</p>
+    <p>All times are Indian Standard Time (IST). Dates are from NTA&rsquo;s public notices of 24 October and 27 November 2026 and its revised calendar of 26 October; Session 2 dates are the bulletin&rsquo;s tentative schedule.</p>
+    <div class="jr2-note"><b>Status.</b> {{ d.STATUS }}</div>
     <div class="jr2-grid">
       {% for s in d.SESSIONS %}<div class="jr2-card"><h3>{{ s.name }}</h3><table><tbody>{% for a, b in s.rows %}<tr><td class="k">{{ a }}</td><td>{{ b }}</td></tr>{% endfor %}</tbody></table></div>{% endfor %}
     </div>
@@ -95,7 +96,7 @@
   </section>
 
   <section id="faq"><span class="eb">Family questions</span><h2>36 questions, with the answers families gave and what the bulletin says</h2>
-    <p>Each answer is tagged: <span class="tg official">Official source</span> <span class="tg peer">Reported by families</span> <span class="tg disputed">Disputed</span> <span class="tg open">Unanswered</span>. Reports from families are useful, but they are not rules. The questions were asked in the EduAakashaA Members Group and are rewritten so no family can be identified.</p>
+    <p>Each answer is tagged: <span class="tg official">Official source</span> <span class="tg news">Reported in the news</span> <span class="tg peer">Reported by families</span> <span class="tg disputed">Disputed</span> <span class="tg open">Unanswered</span>. Reports from families are useful, but they are not rules. The questions were asked in the EduAakashaA Members Group and are rewritten so no family can be identified.</p>
     <div class="jr2-faqbar"><input type="search" id="faqQ" placeholder="Search the questions (for example OTP, passport, photo)" aria-label="Search the questions">
       <button type="button" class="on" data-g="">All</button>{% set short = {'identity': 'Identity', 'portal': 'Portal and OTP', 'cities': 'Cities abroad', 'photo': 'Photo and fields', 'category': 'Category', 'forms': 'Forms and DASA'} %}{% for g in d.FAQ %}<button type="button" data-g="{{ g.key }}">{{ short[g.key] }}</button>{% endfor %}</div>
     <div id="faqList">
@@ -127,7 +128,7 @@
 
   <section id="glossary"><span class="eb">Reference</span><h2>Initials you will meet</h2>
     <div class="jr2-card"><table><tbody>{% for a, b in d.GLOSSARY %}<tr><td class="k">{{ a }}</td><td>{{ b }}</td></tr>{% endfor %}</tbody></table></div>
-    <p style="font-size:.84rem;color:var(--text-dim,#5A6278);margin-top:12px">How this was made: official rules come from NTA&rsquo;s Information Bulletin for JEE (Main) 2027 and the Session 1 public notice. Family reports come from questions asked in the EduAakashaA Members Group between 31 July and 31 October 2026, rewritten so that no name, phone number, email, school, application number, rank, city of residence or other identifying detail of any family or child appears. What this guide cannot tell you: whether NTA changed the portal after {{ d.UPDATED }}, how your Aadhaar record looks, or whether a particular document will be accepted. It is not legal advice. It was prepared with AI assistance and may contain errors: confirm every date, fee and rule on {{ d.NTA }} before acting. EduAakashaA is not affiliated with NTA.</p>
+    <p style="font-size:.84rem;color:var(--text-dim,#5A6278);margin-top:12px">How this was made: official rules come from NTA&rsquo;s Information Bulletin for JEE (Main) 2027 and NTA&rsquo;s public notices of 24, 26, 28 and 30 October and 27 November 2026, re-read on {{ d.UPDATED }}. Items tagged &ldquo;Reported in the news&rdquo; were not found in an NTA notice we could read. Family reports come from questions asked in the EduAakashaA Members Group between 31 July and 31 October 2026, rewritten so that no name, phone number, email, school, application number, rank, city of residence or other identifying detail of any family or child appears. What this guide cannot tell you: whether NTA changed the portal after {{ d.UPDATED }}, how your Aadhaar record looks, or whether a particular document will be accepted. It is not legal advice. It was prepared with AI assistance and may contain errors: confirm every date, fee and rule on {{ d.NTA }} before acting. EduAakashaA is not affiliated with NTA.</p>
   </section>
 
   <div class="jr2-cta">

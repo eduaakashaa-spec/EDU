@@ -1,24 +1,33 @@
-"""Content of the JEE Main 2027 registration page (/jee-main-2027-registration), from the EduAakashaA JEE Main 2027 NRI Registration Guide of 31 October 2026.
+"""Content of the JEE Main 2027 registration page (/jee-main-2027-registration), from the EduAakashaA JEE Main 2027 NRI Registration Guide of 31 October 2026,
+re-checked on 9 December 2026 against NTA's public notices of 24 Oct (Session 1 schedule), 26 Oct (revised exam calendar), 28 Oct (registration advisory),
+30 Oct (fresh application form) and 27 Nov 2026 (correction window and fields), read from nta.ac.in.
 
-Official rules come from NTA's JEE (Main) 2027 Information Bulletin and the Session 1 public notice. Items tagged 'peer' are what other families reported in the EduAakashaA Members Group:
-useful, but not NTA rules. 'disputed' means families disagreed; 'open' means unanswered. The page never names a family or a child. Re-check every rule on jeemain.nta.nic.in.
+Official rules come from NTA's JEE (Main) 2027 Information Bulletin and those notices. Items tagged 'peer' are what other families reported in the EduAakashaA Members Group:
+useful, but not NTA rules. 'news' is reported by news sites but not found in an NTA notice we could read. 'disputed' means families disagreed; 'open' means unanswered.
+The page never names a family or a child. Re-check every rule on jeemain.nta.nic.in.
 """
-UPDATED = '31 October 2026'
+UPDATED = '9 December 2026'
 NTA = 'jeemain.nta.nic.in'
 HELPLINE = '011-40759000 or 011-69227700'
 HELP_EMAIL = 'jeemain@nta.ac.in'
 
-TAGS = {'official': 'Official source', 'peer': 'Reported by families', 'disputed': 'Disputed', 'open': 'Unanswered'}
+TAGS = {'official': 'Official source', 'news': 'Reported in the news', 'peer': 'Reported by families', 'disputed': 'Disputed', 'open': 'Unanswered'}
+
+STATUS = ('Where things stand on 9 December 2026: Session 1 applications (late window to 26 Nov) and the one-time correction window (27 to 29 Nov) are closed. '
+          'Next: the exam city slip on 30 Dec, the admit card on 13 Jan and the exam on 20 to 24 and 28 Jan 2027. Session 2 needs its own application and fee; '
+          'the bulletin\'s tentative window is 5 Jan to 3 Feb, and NTA will confirm it in a separate notice.')
 
 SESSIONS = [
     {'name': 'Session 1 · January 2027', 'rows': [
-        ('24 Oct to 22 Nov', 'Apply and pay, until 11:50 pm IST'), ('23 to 26 Nov', 'Late window, extra ₹500 for all'), ('27 to 29 Nov', 'Correction window'),
-        ('30 Dec', 'Exam city slip'), ('13 Jan', 'Admit card download'), ('20 to 24 and 28 Jan', 'Exam days')]},
-    {'name': 'Session 2 · April 2027', 'rows': [
+        ('24 Oct to 22 Nov', 'Apply and pay, until 11:50 pm IST · closed'), ('23 to 26 Nov', 'Late window, extra ₹500 for all · closed'),
+        ('27 to 29 Nov', 'One-time correction window · closed'), ('30 Dec', 'Exam city slip'), ('13 Jan', 'Admit card download'),
+        ('20 to 24 and 28 Jan', 'Exam days, computer-based, in India and 9 cities outside India')]},
+    {'name': 'Session 2 · April 2027 (tentative)', 'rows': [
         ('5 Jan to 3 Feb', 'Apply and pay, with the same application number'), ('4 to 7 Feb', 'Late window'), ('8 to 10 Feb', 'Correction window'),
-        ('12 Mar', 'Exam city slip'), ('25 Mar', 'Admit card download'), ('2 to 7 Apr', 'Exam days')]},
+        ('12 Mar', 'Exam city slip'), ('25 Mar', 'Admit card download'), ('2 to 7 Apr', 'Exam days (NTA calendar of 26 Oct)')]},
 ]
-TIMING = ('Papers run 3 hours in two shifts: 9:00 am to 12:00 pm and 3:00 pm to 6:00 pm IST. Applying for B.Arch and B.Planning together takes 3 hours 30 minutes. '
+TIMING = ('Papers run 3 hours in two shifts: 9:00 am to 12:00 noon and 3:00 pm to 6:00 pm IST. Paper 2A (B.Arch) and 2B (B.Planning) are in the first shift; '
+          'B.Arch and B.Planning together take 3 hours 30 minutes (9:00 am to 12:30 pm, or 3:00 pm to 6:30 pm). '
           'Candidates who may use a scribe get 4 hours (4 h 40 min for the combined paper). Every NTA time is in IST: work out your own offset before you plan travel or an early shift.')
 
 ELIGIBILITY = [
@@ -26,7 +35,8 @@ ELIGIBILITY = [
     ('Boards accepted', 'CBSE, CISCE, state boards, NIOS (five subjects), Cambridge A-levels, IB Diploma and others on NTA\'s list.'),
     ('Board outside India', 'An Association of Indian Universities (AIU) equivalence certificate is required if the board is not on NTA\'s list.'),
     ('State of eligibility', 'The state of the Class 12 institution, not the home address. NIOS: the study centre\'s state.'),
-    ('One form only', 'Under no circumstances may a candidate fill more than one form. Strict action can follow, even later.'),
+    ('One form only', 'One application per candidate. For Session 1, NTA\'s notice of 30 Oct allowed a fresh form until 26 Nov: only the last paid form with a confirmation page counts, '
+                      'the earlier fee is not refunded, and appearing under more than one application number is unfair means. Holding two numbers without appearing under both is not.'),
     ('Both sessions', 'The best NTA score across the sessions counts. Session 2 is applied for separately, using the same application number.'),
 ]
 
@@ -40,7 +50,8 @@ DOCS = [
 IDENTITY = [
     ('Identity verification', 'Sign in through MeriPehchaan using your own DigiLocker, JanParichay or e-Pramaan credentials. eKYC works through Aadhaar, PAN, driving licence or APAAR. Complete DigiLocker Re-KYC before you start.'),
     ('Phone and email', 'One mobile number and one email per application, and they must be the candidate\'s or a parent or guardian\'s. Every OTP and recovery message goes there.'),
-    ('Password and medium', 'Password of 8 to 13 characters with upper case, lower case, a digit and one special character (! @ # $ % ^ & * -). The medium is locked once the correction window closes; at centres outside India, English is the only medium.'),
+    ('Password and medium', 'Password of 8 to 13 characters with upper case, lower case, a digit and one special character (! @ # $ % ^ & * -). The exam runs in 13 languages: English, Hindi, Assamese, '
+                            'Bengali, Gujarati, Kannada, Malayalam, Marathi, Odia, Punjabi, Tamil, Telugu and Urdu. The medium is locked once the correction window closes; at centres outside India, English is the only medium.'),
     ('Category certificate', 'EWS and OBC-NCL: issued on or after 1 April 2026. OBC must be on the Central list.'),
 ]
 
@@ -58,7 +69,8 @@ PAYMENT = [
     ('How', 'Net banking, credit card, debit card or UPI. Bank or gateway processing charges and GST are extra.'),
     ('Confirmation', 'The confirmation page appears only after a successful payment. A bank deduction alone proves nothing.'),
     ('If it fails', 'Contact the bank or payment gateway named in the bulletin. Refunds are only for failed or duplicate transactions.'),
-    ('Corrections', 'Only certain fields can change in the correction window. Requests by post, messaging apps or email are not accepted.'),
+    ('Corrections', 'One time only, on the website (Session 1: 27 to 29 Nov). Mobile, email, both addresses, emergency contact and photo cannot change. One of candidate, father\'s or mother\'s name can. '
+                    'Class 10 and 12 details, state of eligibility, exam cities, date of birth, gender, category, PwD, signature, medium and paper can, with any extra fee. Requests by post or email are not accepted.'),
 ]
 PATTERN = ('Paper 1 has 75 questions (25 each in Physics, Chemistry and Mathematics): 20 multiple-choice and 5 numerical per subject. Correct answer +4, wrong answer −1, unattempted 0. '
            'Numerical answers are rounded to the nearest integer.')
@@ -73,14 +85,14 @@ FEES_NOTE = ('One paper, per session, before bank charges and GST. Two papers (B
 BUDGET = 'A General male candidate at a centre abroad pays ₹5,000 per session, so ₹10,000 for both sessions, plus bank charges and GST each time. Keep the payment method ready before you start.'
 
 CITIES = [
-    ('The rule', 'tag-official', 'Choose up to four cities in order of priority. If your present or permanent address is outside India, at least one city in India is compulsory. NTA may allot a different city for administrative reasons, and its decision is final.'),
-    ('Cities abroad in the bulletin', 'tag-official', 'Manama, Kuwait City, Muscat, Doha, Riyadh and Kathmandu, plus further cities in the region. Check the live list on the portal. Where a country has one centre, families asked for more; additions this year looked doubtful.'),
+    ('The rule', 'tag-official', 'Choose up to four cities in order of priority. If your present or permanent address is outside India, at least one city in India is compulsory. NTA may allot a different city for administrative reasons, and its decision is final. City choices could be changed in the correction window; NTA repeated that it is not bound by them.'),
+    ('Cities abroad', 'tag-official', 'NTA\'s notice of 27 Nov says Session 1 runs in 9 cities outside India. The bulletin lists cities including Manama, Kuwait City, Muscat, Doha, Riyadh and Kathmandu. Your allotted city appears on the city slip on 30 Dec.'),
     ('What families did', 'tag-peer', 'Present address in the country of residence, permanent address in India, home-country city first and Indian cities for the other choices. The country of the present address decides which foreign cities appear, and it cannot be changed after OTP verification.'),
 ]
 
 NATIONALITY = [
     ('Nationality field', 'Indian national (this includes NRI), foreign national or OCI. One family chose wrongly and found no fix, so read the options before submitting.', 'official'),
-    ('Passport as sign-in', 'Indian citizens sign in through DigiLocker-based identity. Families report that passport sign-in, used last year, was not offered this year; on 29 October it was still open.', 'peer'),
+    ('Passport as sign-in', 'NTA\'s advisory of 28 Oct asks candidates to sign in with their own DigiLocker, JanParichay or e-Pramaan credentials. News sites later reported an NTA post that NRI candidates with a valid Indian passport and no Aadhaar can apply through an "NRI (Having No Aadhaar)" option. We could not find it in an NTA notice: confirm with the helpline before Session 2.', 'news'),
     ('Foreign nationals and OCI', 'Upload a non-Indian passport (PDF, 50 to 300 KB).', 'official'),
     ('OCI who passed Class 12 abroad', 'Eligible for All India quota seats in NITs, IIITs and other centrally funded institutes, but not Home State quota seats.', 'official'),
     ('OCI who passed Class 12 in India', 'Treated like Indian nationals for state of eligibility.', 'official'),
@@ -123,7 +135,7 @@ FAQ = [
         'The eKYC options are Aadhaar, PAN, driving licence and APAAR. A non-Indian passport upload applies only to foreign nationals and OCI candidates.',
         'NTA asks for your own DigiLocker, JanParichay or e-Pramaan credentials and DigiLocker Re-KYC in advance.',
         'A PAN route is untested by families, and minors get no photo on PAN. Plan an India visit if you can.'], 'qs': [
-        (1, 'peer', 'Can my child still register with a passport, as in earlier years?', 'Families who tried this week saw only DigiLocker-based sign-in with Aadhaar, PAN, driving licence or APAAR. Passport sign-in, available last year, was not offered. Families wrote to the agency, which reportedly said it was working on it.'),
+        (1, 'news', 'Can my child still register with a passport, as in earlier years?', 'Early in the window families saw only DigiLocker-based sign-in with Aadhaar, PAN, driving licence or APAAR, and wrote to the agency. News sites later reported an NTA post that NRI candidates with a valid Indian passport and no Aadhaar can apply through an "NRI (Having No Aadhaar)" option. We could not find it in an NTA notice, so confirm with the helpline before Session 2.'),
         (2, 'disputed', 'Is a DigiLocker account really compulsory?', 'First replies said no. Families who then tried found sign-in runs through DigiLocker (or JanParichay or e-Pramaan), so an account is needed.'),
         (3, 'peer', 'Whose phone gets the Aadhaar OTP, the child\'s or a parent\'s?', 'The Indian number linked to the child\'s Aadhaar. It must be active, with international roaming if the family is abroad. One parent opened DigiLocker from the Gulf this way.'),
         (4, 'peer', 'Can we change the Aadhaar mobile number or photo from abroad?', 'No, families said. Mobile, photo and biometric updates need the person present at an Aadhaar centre in India. Only the address can be changed online.'),
@@ -138,7 +150,7 @@ FAQ = [
         (9, 'peer', 'The OTP never arrives by SMS on our overseas number.', 'The same OTP also goes to the registered email. Check the inbox and spam folder. Families said the email OTP verified both the mobile number and the emergency contact.'),
         (10, 'peer', 'My daughter has no phone in her own name. Whose number do I give?', 'A parent or guardian\'s number can be used. An Indian number is advised, because OTPs are needed again at admission.'),
         (11, 'disputed', 'The portal or captcha will not load from abroad. What worked?', 'Zoom the browser out, use the audio captcha, a mobile hotspot, another browser, or fill early in the morning. A VPN helped a few families in one city; others needed none.'),
-        (12, 'peer', 'Does one registration cover both January and April?', 'Credentials made now can be reused for the second session. Only Session 1 is open for payment today; Session 2 will be notified later.')]},
+        (12, 'official', 'Does one registration cover both January and April?', 'No. Session 2 is applied for separately, with the same application number and its own fee, when NTA opens it (the bulletin\'s tentative window is 5 Jan to 3 Feb). A candidate who skipped Session 1 can still register for Session 2 only.')]},
     {'key': 'cities', 'title': 'Exam cities abroad', 'check': [
         'If the present or permanent address is outside India, one Indian city is compulsory.',
         'NTA may allot a different city for administrative reasons, and its decision is final.'], 'qs': [
@@ -170,18 +182,18 @@ FAQ = [
         (29, 'peer', 'Which quota applies to Gulf-schooled students?', 'Not Home State. They are treated as All India or Other State.'),
         (30, 'peer', 'Is the 75% rule overall or only in PCM?', 'Overall across the subjects, not PCM alone. A parent said a student with 65% would not qualify.')]},
     {'key': 'forms', 'title': 'Forms, sessions and DASA', 'check': [
-        'The bulletin says no candidate may fill more than one form. NTA\'s public notice says a duplicate filled in good faith keeps the paid form. Use the 27 to 29 Nov window for small slips and call the helpline first.',
+        'NTA\'s notice of 30 Oct allowed a fresh Session 1 form until 26 Nov: only the last paid form with a confirmation page counts and the earlier fee is lost. The one-time correction window (27 to 29 Nov) was the route for small slips. Both are now closed.',
         'The best NTA score across the sessions counts.'], 'qs': [
-        (31, 'disputed', 'We made a mistake. Can we submit a new form?', 'A forwarded notice said a fresh form is allowed, with only the last paid form counting and the earlier fee not refunded. Other families advised registering once only.'),
-        (32, 'peer', 'Should we start now or wait until we have everything?', 'Collect documents, read the bulletin, then register once. A volunteer suggested finishing by mid November instead of the last day.'),
-        (33, 'peer', 'Should my child appear in both sessions?', 'Several families strongly advised both: the better score counts and the first attempt is practice. Only Session 1 can be paid now.'),
+        (31, 'official', 'We made a mistake. Can we submit a new form?', 'For Session 1, yes until 26 Nov (NTA notice of 30 Oct): a new application number, everything uploaded again, only the last paid form with a confirmation page counts, and the earlier fee is not refunded or adjusted. Appearing under two numbers is unfair means. That window and the correction window are now closed.'),
+        (32, 'peer', 'Should we start now or wait until we have everything?', 'Collect documents, read the bulletin, then register once. A volunteer suggested finishing well before the last day; for Session 2, aim for the first half of the window.'),
+        (33, 'peer', 'Should my child appear in both sessions?', 'Several families strongly advised both: the better score counts and the first attempt is practice. Session 2 is applied for and paid separately.'),
         (34, 'disputed', 'Is non-CIWG decided by Class 12 marks?', 'A claim circulated that it is. It was corrected: both CIWG and non-CIWG are allotted on JEE Main rank. Class 12 marks are an eligibility condition.'),
         (35, 'peer', 'Can a CIWG-eligible student also apply for non-CIWG as a backup?', 'Yes, by paying the additional amount. Non-CIWG tuition is higher and payment does not guarantee a seat. If a CIWG seat is allotted, the extra is refundable; a refund was still awaited by some in early October.'),
         (36, 'peer', 'How does a family start the CIWG route for 2027?', 'Write JEE Main in January and April, meet the Class 12 criterion, follow the bulletin, and join counselling after the results, around July.')]},
 ]
 
 MYTHS = [
-    ('Passport still works for registration', 'Families report DigiLocker-based sign-in only for Indian citizens this year. A non-Indian passport upload is for foreign nationals and OCI.'),
+    ('Any passport holder can skip DigiLocker', 'NTA asks for DigiLocker-based sign-in. A passport option is reported only for NRIs without Aadhaar ("NRI (Having No Aadhaar)"), and a non-Indian passport upload is for foreign nationals and OCI.'),
     ('DigiLocker is optional', 'It is the route. Create it, complete Re-KYC and fetch documents as issued documents.'),
     ('Aadhaar must match every document', 'The application name follows the Class 10 marksheet, and the form lets you edit it.'),
     ('An old Aadhaar photo blocks registration', 'It does not block. A live-photo mismatch is flagged, and families report a declaration email.'),
@@ -190,9 +202,9 @@ MYTHS = [
     ('Non-CIWG is decided by Class 12 marks', 'Both are decided by JEE Main rank. Marks are eligibility.'),
     ('The empty city list is a browser fault', 'It was a site-side fault, fixed after NTA was told.'),
     ('The Class 12 registration number is mandatory', 'Only for droppers. Others enter a hyphen.'),
-    ('Both sessions can be paid today', 'Only Session 1 is open. Session 2 comes later.'),
+    ('The Session 1 fee covers Session 2', 'Session 2 is applied for and paid separately, with the same application number.'),
     ('A scanned marksheet in the DigiLocker drive is enough', 'It must be fetched as an issued document.'),
-    ('A fresh form is a safe fix for a mistake', 'The bulletin allows one application. Call the helpline first.'),
+    ('A fresh form is a free fix for a mistake', 'NTA allowed one until 26 Nov, but the earlier fee was lost. Small slips belonged in the one-time correction window.'),
 ]
 CORRECTIONS = [
     ('Renew the passport any time', 'An embassy statement shared later: renewal is accepted within about one year of expiry unless lost, damaged or particulars change.'),
@@ -200,13 +212,13 @@ CORRECTIONS = [
     ('OBC-NCL is not for Gulf-resident families', 'Later: salary income is not counted, only other income. Still not unanimous.'),
     ('An email OTP can replace the Aadhaar OTP', 'It works only after DigiLocker login, not for the first Aadhaar fetch.'),
     ('Align addresses with Aadhaar or passport', 'No proof is needed. Give the real present and permanent addresses.'),
-    ('The passport problem is a glitch awaiting a reply', 'Families later noted passport worked last year; the rule is new this cycle.'),
+    ('The passport problem is a glitch awaiting a reply', 'DigiLocker sign-in is the rule this cycle. News sites later reported a separate passport option for NRIs without Aadhaar.'),
     ('NRI certificate valid one year', 'Quoted later as six months. No official figure was shown.'),
 ]
 OPEN_QS = [
-    'Will NTA restore passport sign-in for Indian citizens?', 'What happens to a candidate whose live photo does not match an old Aadhaar photo?', 'How can a wrong nationality choice be corrected?',
-    'Is there a route if the Aadhaar-linked mobile is permanently inactive and the family is abroad?', 'Will more centres be added in countries that have only one?',
-    'Can an NRI family claim OBC-NCL?', 'Is a fresh form safe after a mistake?', 'What number format should the alternative contact use?',
+    'Will the reported "NRI (Having No Aadhaar)" passport option be open for Session 2?', 'What happens to a candidate whose live photo does not match an old Aadhaar photo?', 'How can a wrong nationality choice be corrected?',
+    'Is there a route if the Aadhaar-linked mobile is permanently inactive and the family is abroad?', 'Which 9 cities outside India will run Session 1? (city slip, 30 Dec)',
+    'Can an NRI family claim OBC-NCL?', 'On which dates will NTA open Session 2 (bulletin: tentatively 5 Jan to 3 Feb)?', 'What number format should the alternative contact use?',
 ]
 
 CHECKLIST = [
@@ -219,7 +231,7 @@ CHECKLIST = [
     ('Files prepared', 'Photo, signature and certificates in the right format and size. Laptop webcam for the live photo.'),
     ('Payment method tested', 'Card or UPI that works for an international payer. Know the fee for an outside-India centre.'),
     ('One form only', 'Plan to register once. Save the confirmation page and keep the application number.'),
-    ('Both sessions', 'Calendar: Session 1 closes 22 Nov, Session 2 opens 5 Jan.'),
+    ('Both sessions', 'Calendar: Session 1 city slip 30 Dec and admit card 13 Jan; Session 2 applications tentatively from 5 Jan.'),
 ]
 
 GLOSSARY = [

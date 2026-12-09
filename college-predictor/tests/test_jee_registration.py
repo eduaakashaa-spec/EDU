@@ -49,6 +49,7 @@ for who, c in (('public', anon), ('free', free), ('premium', prem)):
     assert r.status_code == 200, who
     h = r.get_data(as_text=True)
     pages[who] = h
+    assert 'Where things stand on 9 December 2026' in h and '9 cities outside India' in h and 'NRI (Having No Aadhaar)' in h and 'tg news' in h, who
     assert 'JEE Main 2027' in h and '24 Oct to 22 Nov' in h and '₹5,000' in h and 'Q36' in h and 'Q01' in h and h.count('class="q"') == 36, who
     assert 'EduAakashaA Members Group' in h and 'eduaakashaa-cube.webp' in h, who
     low = re.sub(r'<[^>]+>', ' ', h).lower()
