@@ -67,6 +67,7 @@ COVERED_BLUEPRINTS = {
 }
 
 CHANGELOG = [
+    ('2026-12-09', 'New banners in the same style as the studio banners (navy, orange glow, 3D objects) on eleven more pages: TNEA Analytics, KEAM, MHT CET, JAC Delhi, Members Registration, Member Home, Smart Study Planner, Europe Admissions Atlas, Asia Admissions Atlas, Hybrid Engineering Courses and Exam Schedule. The wording on each banner is unchanged; the Members Registration banner now names the eight paths without prices.'),
     ('2026-12-09', 'Front page banner: three new slides (15 in all): Elite Membership for Grade 11 and 12 (opens the Elite Mentorship page), NRI Admission Support (opens the NRI admission guide) and Premium Portal Access (opens Members Registration). The six studio pages (Physics, Chemistry, Organic Chemistry, Maths Class 12, Science Class 7, Maths Class 7) have new banners in the same style.'),
     ('2026-12-09', 'Front page banner: the 12 slides are redrawn in a wide 21:9 shape for computers and tablets, so the banner fills the page width and the whole slide, with its button, shows without scrolling. Phones keep the 16:9 slides. Links are unchanged.'),
     ('2026-12-09', 'Video Library: new video in JEE exams, Physics Studio: CBSE Class 12 Physics You Can See, Then Solve (a presenter video on the 14 Class 12 chapters, simulations and past papers), with a link to Physics Studio.'),
