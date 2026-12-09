@@ -67,6 +67,7 @@ COVERED_BLUEPRINTS = {
 }
 
 CHANGELOG = [
+    ('2026-12-09', 'Front page banner: three new slides (15 in all): Elite Membership for Grade 11 and 12 (opens the Elite Mentorship page), NRI Admission Support (opens the NRI admission guide) and Premium Portal Access (opens Members Registration). The six studio pages (Physics, Chemistry, Organic Chemistry, Maths Class 12, Science Class 7, Maths Class 7) have new banners in the same style.'),
     ('2026-12-09', 'Front page banner: the 12 slides are redrawn in a wide 21:9 shape for computers and tablets, so the banner fills the page width and the whole slide, with its button, shows without scrolling. Phones keep the 16:9 slides. Links are unchanged.'),
     ('2026-12-09', 'Video Library: new video in JEE exams, Physics Studio: CBSE Class 12 Physics You Can See, Then Solve (a presenter video on the 14 Class 12 chapters, simulations and past papers), with a link to Physics Studio.'),
     ('2026-12-09', 'JEE / JOSAA, DASA / NRI and Premium Membership menus: each long list is now colour-coded groups in two columns, like the School and Colleges & Exams menus. Every link is unchanged.'),

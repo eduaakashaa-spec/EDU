@@ -1,4 +1,4 @@
-"""Homepage banner carousel: thirteen linked slides at the top, assets present, links resolve. Run: python tests/test_home_carousel.py"""
+"""Homepage banner carousel: fifteen linked slides at the top, assets present, links resolve. Run: python tests/test_home_carousel.py"""
 import os
 import re
 import sys
@@ -14,11 +14,11 @@ app = create_app()
 app.config['TESTING'] = True
 c = app.test_client()
 page = c.get('/').get_data(as_text=True)
-assert 'class="hc"' in page and page.count('class="hc-slide"') == 13 and 'aria-roledescription="carousel"' in page
+assert 'class="hc"' in page and page.count('class="hc-slide"') == 15 and 'aria-roledescription="carousel"' in page
 assert page.index('class="hc"') < page.index('class="aw-hero"') if 'class="aw-hero"' in page else True       # carousel is above the hero
 assert 'css/home_carousel.css' in page and 'js/home_carousel.js' in page
 slides = re.findall(r'<a class="hc-slide" href="([^"]+)".*?<img src="([^"]+)".*?alt="([^"]+)"', page, re.S)
-assert len(slides) == 13 and all(len(alt) > 30 for _, _, alt in slides)                                             # real descriptions, not empty alt
+assert len(slides) == 15 and all(len(alt) > 30 for _, _, alt in slides)                                             # real descriptions, not empty alt
 for href, src, _alt in slides:
     assert c.get(href).status_code in (200, 302), href                                                          # every slide leads somewhere that works
     r = c.get(src)
@@ -30,5 +30,5 @@ try:
     os.unlink(_db)
 except OSError:
     pass
-assert 'edupulse-app.webp' in slides[0][1] and slides[0][0] == '/app/'                                    # EduPulse App leads the carousel
+assert 'slide-1.webp' in slides[0][1] and all(x in page for x in ('elite-1-wide.webp', 'nri-1-wide.webp', 'premium-1-wide.webp'))   # wide shape too
 print('home carousel checks passed')
