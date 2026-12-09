@@ -69,6 +69,16 @@ ATLAS = {        # 4:1 banners with a title and two lines (drawn at 1800 x 450, 
     'europe': ('europe.jpg', 'europe/banner.jpg', 'Europe Admissions Atlas', '18 universities &middot; 11 countries &middot; 2027 intake'),
     'asia': ('asia.jpg', 'asia/banner.jpg', 'Asia Admissions Atlas', '14 universities &middot; 7 countries and regions &middot; 2027 intake'),
 }
+TITLES = {       # 4:1 title banners for pages that had none (1800 x 450, app/static/img/banners/<name>.webp): art, title, line, small line
+    'josaa': ('josaa.jpg', 'JoSAA Predictor', 'IITs &middot; NITs &middot; IIITs &middot; GFTIs', 'Shortlist colleges from your JEE rank'),
+    'dasa-predictor': ('dasa-predictor.jpg', 'DASA &amp; CIWG Predictor', 'NITs &middot; IIITs &middot; SPAs &middot; GFTIs', 'Shortlist colleges from your JEE Main rank'),
+    'nri-guide': ('nri.jpg', 'NRI Admission Guide', 'DASA and CIWG, explained for NRI families', ''),
+    'dasa-2027': ('dasa-2027.jpg', 'DASA 2027', 'The complete DASA and CIWG roadmap', ''),
+    'jee-registration': ('jee-registration.jpg', 'JEE Main 2027', 'Registration guide', ''),
+    'videos': ('videos.jpg', 'EA&rsquo;s Video Library', 'Admission guidance, explained on video', ''),
+    'engg-colleges': ('engg-colleges.jpg', 'Engineering Colleges of India', 'Where they are, state by state', ''),
+    'nirf': ('nirf.jpg', 'NIRF Rankings 2026', 'India&rsquo;s top engineering colleges, ranked and explained', ''),
+}
 PLAIN = {        # picture only, the page writes its own heading over it: name: (art, file, width, height, picture width, picture height)
     'member': ('member.jpg', 'member-banner.webp', 2400, 600, 1280, 720),
     'planner': ('planner.jpg', 'planner-banner.webp', 2000, 600, 1280, 720),
@@ -195,6 +205,15 @@ def atlas(pg, name):
     os.remove(path + '.webp')
 
 
+def title(pg, name):
+    art, head, line, more = TITLES[name]
+    css = CSS % dict(w=1800, h=450, bg=canvas(art, 1800, 450, 1200, 675), left=90, bt=44, bs=30, hs=80 if len(head) < 20 else 64)
+    body = ('<div class="brand">Edu<b>Aakashaa</b></div><div class="txt st at" style="padding-top:50px"><h1>%s</h1><div class="sub">%s</div>%s'
+            '<div class="rule"></div></div></body></html>') % (head, line, '<div class="more">%s</div>' % more if more else '')
+    os.makedirs(os.path.join(IMG, 'banners'), exist_ok=True)
+    shot(pg, HEAD % css + body, 1800, 450, os.path.join(IMG, 'banners', name + '.webp'))
+
+
 def plain(name):
     art, out, w, h, aw, ah = PLAIN[name]
     im = Image.open(io.BytesIO(base64.b64decode(canvas(art, w, h, aw, ah)))).convert('RGB')
@@ -204,7 +223,7 @@ def plain(name):
 
 
 if __name__ == '__main__':
-    names = sys.argv[1:] or list(SLIDES) + list(STUDIOS) + list(PAGES) + list(ATLAS) + list(PLAIN)
+    names = sys.argv[1:] or list(SLIDES) + list(STUDIOS) + list(PAGES) + list(ATLAS) + list(PLAIN) + list(TITLES)
     with sync_playwright() as p:
         br = p.chromium.launch(channel='msedge')
         pg = br.new_page()
@@ -212,5 +231,5 @@ if __name__ == '__main__':
             if n in PLAIN:
                 plain(n)
             else:
-                (slide if n in SLIDES else studio if n in STUDIOS else page if n in PAGES else atlas)(pg, n)
+                (slide if n in SLIDES else studio if n in STUDIOS else page if n in PAGES else atlas if n in ATLAS else title)(pg, n)
         br.close()
