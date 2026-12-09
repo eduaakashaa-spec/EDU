@@ -13,7 +13,7 @@ added / updated (ISO dates; "New" shows for 30 days after `added`).
 """
 from datetime import date
 
-UPDATED = '2026-12-08'
+UPDATED = '2026-12-09'
 NEW_DAYS = 30
 
 ROLE_LABEL = {'student': 'Students & members', 'parent': 'Parents', 'mentor': 'Mentors', 'admin': 'Admins'}
@@ -67,6 +67,7 @@ COVERED_BLUEPRINTS = {
 }
 
 CHANGELOG = [
+    ('2026-12-09', 'Maths Studio (Class 12): new Content map page (button on the Maths Studio first page and on every chapter). One page shows the six CBSE units and thirteen chapters as a map with arrows from each chapter to the chapters that use it, then every topic and lab of each chapter as direct links, the board marks each chapter carried in the CBSE sample papers, its JEE Main 2026 questions, what it needs from Class 11 and a study order.'),
     ('2026-12-08', 'New members page Maths Studio (Class 12) (Member Home, School; School menu, Learning studios): CBSE Class 12 Mathematics, all 13 chapters from Relations and Functions to Probability, each with topics and typeset formulas, worked examples step by step, a printable formula sheet, five interactive labs, past papers (CBSE sample papers 2021-22 to 2025-26 and JEE Main 2026), memory cards and exam strategy.'),
     ('2026-12-08', 'The School group is renamed from School (Class 8-12) to School (Class 7-12) in the top menu, on Member Home and on the School page, because it now holds the Class 7 Science and Maths studios. Nothing has moved.'),
     ('2026-12-08', 'Top menu School: the long list is now four colour-coded groups (Class 7 to 10, Learning studios, Class 11 to 12, Boards and entrance), shown in two columns on a computer and as coloured sections on a phone. Every link is the same as before; the Olympiad links are under Class 7 to 10 and all five studios are together under Learning studios.'),
@@ -491,14 +492,15 @@ GUIDE = [
          tips=['The simulations are teaching models using k = 9 × 10⁹. Content was built with AI assistance; a physics teacher should review it.'],
          tiles=['Physics Studio'], added='2026-12-06', updated='2026-12-06'),
     dict(id='s-maths12', role='student', group='Exams', title='Maths Studio (Class 12)', summary='For Class 12 students preparing CBSE boards and JEE Main: mathematics chapter by chapter. All 13 chapters of the NCERT Class 12 textbook are ready, from Relations and Functions to Probability. Premium members.',
-         where=[('Maths Studio (Class 12)', 'main.maths12_studio')],
+         where=[('Maths Studio (Class 12)', 'main.maths12_studio'), ('Content map', 'main.maths12_map')],
          steps=['Open Maths Studio (Class 12) from Member Home (School) or the School (Class 7–12) menu, under Learning studios. Premium members only. The first page lists the 13 chapters grouped by CBSE unit with the marks each unit carries (Relations and Functions 8, Algebra 10, Calculus 35, Vectors and Three-Dimensional Geometry 14, Linear Programming 5, Probability 8).',
                 'In a chapter, Start here gives the study order. Topics gives each idea with its formulas typeset as in the textbook, worked examples that open step by step with the answer at the end, rules, memory hooks, common mistakes and board versus JEE focus. Topics outside the CBSE 2025-26 syllabus are labelled JEE / enrichment.',
                 'Formula sheet puts every formula of the chapter on one printable page. Labs has five interactive activities per chapter (for example a relation checker, a matrix multiplier, a tangent and derivative plotter, area under a curve by strips, a slope field, a feasible-region builder and a Bayes’ theorem grid): move the sliders, drag the points and read the working.',
                 'Past papers lists every question of the chapter in the CBSE Mathematics sample papers 2021-22 (Term 2) to 2025-26 with marks and format, the unit weightage, and the JEE Main 2026 figures for the matching chapters, with links to the EduPulse-JEE mock tests and EduPulse Reinforcement. Memory cards flip on tap; Exam strategy says how to write the answers for marks.',
-                'To change a chapter: edit static/js/maths12_<id>.js (the page engine is static/js/maths12_core.js); the chapter list is app/services/maths12_studio.py and the past-paper tags are app/data/maths_papers_rows.json.'],
+                'Content map (button on the first page and in every chapter) shows the whole syllabus on one page. Tap a chapter on the map to see which chapters it needs first and which use it later. Below the map, each chapter card lists its topics and labs as direct links, the marks it carried in each CBSE sample paper, its JEE Main 2026 questions and what it needs from Class 11. Use the buttons All topics, CBSE board only and JEE extras only to filter, and the study order at the end to plan.',
+                'To change a chapter: edit static/js/maths12_<id>.js (the page engine is static/js/maths12_core.js); the chapter list is app/services/maths12_studio.py and the past-paper tags are app/data/maths_papers_rows.json. After changing a chapter’s topics or labs run node tools/maths12/build_map.js so the Content map follows; the links between chapters and the Class 11 lists are in app/services/maths12_studio.py.'],
          tips=['Linear Programming is not in JEE Main, so that chapter shows no JEE questions. Content was built with AI assistance; a mathematics teacher should review it.'],
-         tiles=['Maths Studio (Class 12)'], added='2026-12-08', updated='2026-12-08'),
+         tiles=['Maths Studio (Class 12)'], added='2026-12-08', updated='2026-12-09'),
     dict(id='s-maths7', role='student', group='Exams', title='Maths Studio (Class 7)', summary='For CBSE Class 7 students: all fifteen chapters of the NCERT mathematics textbook Ganita Prakash (Parts 1 and 2), each as a page with pictures, worked examples, on-screen activities and a quiz. Premium members.',
          where=[('Maths Studio', 'main.maths_studio'), ('Maths mock test', 'main.maths_mock')],
          steps=['Open Maths Studio (Class 7) from Member Home (School) or the School menu. Premium members only. The hub groups the fifteen chapters into four areas: numbers, algebra, geometry and data. Each card shows the textbook part and chapter number.',

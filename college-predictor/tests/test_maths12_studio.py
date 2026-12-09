@@ -75,6 +75,34 @@ for c in ms.CHAPTERS:
     else:
         assert an['jee'][an['main']]['n'] > 0, c['id']
 
+# content map: built from the chapter scripts, every topic and lab link points at a real chapter, and the links between chapters are sound
+import subprocess  # noqa: E402
+assert subprocess.run(['node', os.path.join(ROOT, 'tools', 'maths12', 'build_map.js'), '--check'], capture_output=True).returncode == 0, 'run node tools/maths12/build_map.js'
+with app.app_context():
+    assert anon.get('/maths-studio-12/content-map').status_code in (302, 401, 403)
+with app.app_context():
+    assert free.get('/maths-studio-12/content-map').status_code in (302, 403)
+with app.app_context():
+    cm = mem.get('/maths-studio-12/content-map')
+    assert cm.status_code == 200
+    cm = cm.get_data(as_text=True)
+    hub = mem.get('/maths-studio-12').get_data(as_text=True)
+assert '/maths-studio-12/content-map' in hub and '/maths-studio-12/content-map#m12map-' in pg
+IDS = [c['id'] for c in ms.CHAPTERS]
+assert all(a in IDS and b in IDS and IDS.index(a) < IDS.index(b) and why for a, b, why in ms.LINKS) and set(ms.CLASS11) == set(IDS)
+jee = json.load(open(os.path.join(ROOT, 'app', 'data', 'jee_syllabus_2026.json'), encoding='utf-8'))
+M = ms.content_map(jee)
+assert sum(u['marks'] for u in M['units']) == 80 and len(M['chapters']) == 13 and len(M['edges']) == len(ms.LINKS)
+assert M['totals']['topics'] == M['totals']['core'] + M['totals']['extra'] and M['totals']['labs'] == 65
+for c in M['chapters']:
+    assert ('id="m12map-%s"' % c['id']) in cm and c['title'] in cm and 5 <= len(c['topics']) <= 10 and len(c['labs']) == 5, c['id']
+    js = open(os.path.join(JS, 'maths12_%s.js' % c['id']), encoding='utf-8').read()
+    for t in c['topics']:
+        assert ("id: '%s'" % t['id']) in js and ('/maths-studio-12/%s#topics-%s"' % (c['slug'], t['id'])) in cm, (c['id'], t['id'])
+    for lab in c['labs']:
+        assert ('/maths-studio-12/%s#sims-%s"' % (c['slug'], lab['id'])) in cm, (c['id'], lab['id'])
+assert cm.count('class="m12map-edge"') == len(ms.LINKS) and cm.count('class="m12map-node') == 13
+
 with app.app_context():
     assert 'Maths Studio (Class 12)' in mem.get('/member-home').get_data(as_text=True)
 with app.app_context():

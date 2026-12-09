@@ -1200,6 +1200,14 @@ def maths12_studio():
     return render_template('maths12_studio.html', chapters=ms.CHAPTERS, units=ms.UNITS)
 
 
+@main_bp.route('/maths-studio-12/content-map')
+@premium_required
+def maths12_map():
+    # members page: content map of Class 12 mathematics: units, chapters, topics, labs, Class 11 roots and how the chapters connect (services/maths12_studio.content_map)
+    from app.services import maths12_studio as ms
+    return render_template('maths12_map.html', m=ms.content_map(_jee_syllabus_data()))
+
+
 @main_bp.route('/maths-studio-12/<slug>')
 @premium_required
 def maths12_chapter(slug):
@@ -1210,7 +1218,7 @@ def maths12_chapter(slug):
     ch = ms.BY_SLUG.get(slug) or abort(404)
     ana = maths_papers.build(_jee_syllabus_data(), ch['id'])
     ana['links'] = {'mock': url_for('pulse_jee.home'), 'reinforce': url_for('reinforce.home'), 'map': url_for('main.jee_syllabus_map'),
-                    'boards': url_for('main.cbse12_boards'), 'pcm': url_for('pcm12.hub'), 'hub': url_for('main.maths12_studio')}
+                    'boards': url_for('main.cbse12_boards'), 'pcm': url_for('pcm12.hub'), 'hub': url_for('main.maths12_studio'), 'cmap': url_for('main.maths12_map')}
     return render_template('maths12_chapter.html', ch=ch, ana=ana, chapters=ms.CHAPTERS)
 
 

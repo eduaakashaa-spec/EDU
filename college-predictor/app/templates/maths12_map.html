@@ -1,0 +1,137 @@
+{% extends "base.html" %}
+{% block title %}Content map: CBSE Class 12 Mathematics · Maths Studio · EduAakashaA{% endblock %}
+{% block meta_description %}<meta name="description" content="Content map of CBSE Class 12 Mathematics: six units, thirteen chapters and every topic on one page, with board marks, JEE Main 2026 questions, Class 11 roots and how the chapters connect. Members only.">{% endblock %}
+{% block premium_notice %}{% endblock %}
+{% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='css/organic_guide.css') }}">{% endblock %}
+{% block content %}
+<div class="oc m12map" data-no-rail>
+  <div class="oc-wrap">
+    <img class="oc-banner" src="{{ url_for('static', filename='img/studio/maths12-studio-banner.webp') }}" width="1800" height="450" alt="EduAakashaA Maths Studio Class 12 banner: a curve with the area under it shaded, a matrix, vectors in space and an integral sign" decoding="async">
+    <header class="oc-hero">
+      <div class="oc-eyebrow">Maths Studio (Class 12) · Content map · Board + JEE</div>
+      <h1>The whole syllabus on <em>one page</em>.</h1>
+      <p>Six units, thirteen chapters and every topic of CBSE Class 12 Mathematics: what each chapter carries in the board paper and in JEE Main 2026, what it needs from Class 11, and which chapters it leans on. Tap a chapter on the map to see its connections, then open any topic or lab directly.</p>
+      <div class="oc-kpis">
+        <div class="oc-kpi"><b>{{ m.chapters|length }}</b><span>chapters in {{ m.units|length }} units</span></div>
+        <div class="oc-kpi"><b>{{ m.totals.topics }}</b><span>topics ({{ m.totals.core }} CBSE, {{ m.totals.extra }} JEE extra)</span></div>
+        <div class="oc-kpi"><b>{{ m.totals.formulas }}</b><span>formulas</span></div>
+        <div class="oc-kpi"><b>{{ m.totals.examples }}</b><span>worked examples</span></div>
+        <div class="oc-kpi"><b>{{ m.totals.labs }}</b><span>interactive labs</span></div>
+      </div>
+      <div class="oc-btns">
+        <a class="oc-btn or" href="#m12map-chapters">📚 Chapters and topics</a>
+        <a class="oc-btn" href="#m12map-order">🧭 Study order</a>
+        <a class="oc-btn" href="{{ url_for('main.maths12_studio') }}">← Maths Studio</a>
+      </div>
+    </header>
+    <main class="oc-main">
+      <h2 class="oc-sec">How the chapters connect</h2>
+      <p class="oc-lead">Each row is a CBSE unit with its marks out of 80. An arrow runs from a chapter to the chapter that uses it. Tap a chapter to light up what it needs and what it feeds.</p>
+      <div class="m12map-scroll">
+        <svg class="m12map-svg" viewBox="0 0 {{ m.w }} {{ m.h }}" width="{{ m.w }}" height="{{ m.h }}" role="img" aria-label="Map of the thirteen chapters in six units, with arrows from each chapter to the chapters that use it">
+          <defs><marker id="m12map-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="context-stroke"/></marker></defs>
+          {% for u in m.units %}
+            <rect class="m12map-band m12map-t{{ u.tone }}" x="2" y="{{ u.y - 22 }}" width="{{ m.w - 4 }}" height="{{ m.nh + 44 }}" rx="14"/>
+            <text class="m12map-unit" x="16" y="{{ u.y + 16 }}">{{ u.name.split(' ', 2)[0] }} {{ u.name.split(' ', 2)[1] }}</text>
+            <text class="m12map-unitname" x="16" y="{{ u.y + 33 }}">{{ 'Vectors and 3D' if 'Vectors' in u.name else u.name.split(' ', 2)[2] }}</text>
+            <text class="m12map-marks" x="16" y="{{ u.y + 50 }}">{{ u.marks }} marks</text>
+          {% endfor %}
+          {% for e in m.edges %}<path class="m12map-edge" data-a="{{ e.a }}" data-b="{{ e.b }}" d="{{ e.d }}" marker-end="url(#m12map-arr)"><title>{{ e.why }}</title></path>{% endfor %}
+          {% for c in m.chapters %}
+            <a href="#m12map-{{ c.id }}" class="m12map-node m12map-t{{ c.tone }}" data-ch="{{ c.id }}">
+              <rect x="{{ c.x }}" y="{{ c.y }}" width="{{ m.nw }}" height="{{ m.nh }}" rx="11"/>
+              <text class="m12map-n" x="{{ c.x + 10 }}" y="{{ c.y + 18 }}">Chapter {{ c.n }}</text>
+              <text class="m12map-m" x="{{ c.x + m.nw - 10 }}" y="{{ c.y + 18 }}" text-anchor="end">{% if c.lo == c.hi %}{{ c.lo }}{% else %}{{ c.lo }}–{{ c.hi }}{% endif %} marks</text>
+              <text class="m12map-t" x="{{ c.x + 10 }}" y="{{ c.y + 36 }}">{{ c.short }}</text>
+            </a>
+          {% endfor %}
+        </svg>
+      </div>
+      <div class="m12map-info" id="m12map-info" aria-live="polite"><b>Tap a chapter on the map.</b> The marks on each chapter are the lowest and highest it carried in the {{ m.totals.papers }} full CBSE sample papers ({{ m.paper_labels[0] }} to {{ m.paper_labels[-1] }}), not counting internal-choice alternatives. Linear Programming and Probability stand on their own: nothing in Class 12 feeds them.</div>
+
+      <h2 class="oc-sec" id="m12map-chapters">Chapters and topics</h2>
+      <p class="oc-lead">Every topic opens in its chapter. Topics marked JEE are outside the CBSE 2025-26 syllabus.</p>
+      <div class="m12map-filter" role="group" aria-label="Show topics">
+        <button type="button" class="oc-pill on" data-show="all" aria-pressed="true">All topics</button>
+        <button type="button" class="oc-pill" data-show="core" aria-pressed="false">CBSE board only</button>
+        <button type="button" class="oc-pill" data-show="jee" aria-pressed="false">JEE extras only</button>
+      </div>
+      {% for u in m.units %}
+      <h3 class="oc-sub m12map-uh"><span class="m12map-dot m12map-t{{ u.tone }}"></span>{{ u.name }} <span class="m12map-um">{{ u.marks }} marks</span></h3>
+      <div class="m12map-cards">
+        {% for c in u.chapters %}
+        <article class="m12map-card m12map-t{{ c.tone }}" id="m12map-{{ c.id }}">
+          <header>
+            <span class="m12map-ico" aria-hidden="true">{{ c.icon }}</span>
+            <div><span class="m12map-chn">Chapter {{ c.n }} · {{ c.part }}</span><h3><a href="{{ url_for('main.maths12_chapter', slug=c.slug) }}">{{ c.title }}</a></h3></div>
+          </header>
+          <div class="m12map-stats">
+            <div><b>{% if c.lo == c.hi %}{{ c.lo }}{% else %}{{ c.lo }}–{{ c.hi }}{% endif %}</b><span>board marks</span></div>
+            <div><b>{{ c.jee }}</b><span>JEE Main 2026 questions</span></div>
+            <div><b>{{ c.formulas }}</b><span>formulas</span></div>
+            <div><b>{{ c.examples }}</b><span>worked examples</span></div>
+          </div>
+          <div class="m12map-bars" aria-label="Marks from this chapter in each CBSE sample paper">
+            {% for p in c.papers %}<div class="m12map-bar"><span>{{ p.label }}</span><i><em style="width:{{ (p.marks / 13 * 100)|round|int }}%"></em></i><b>{{ p.marks }}</b></div>{% endfor %}
+          </div>
+          <h4>Topics</h4>
+          <ol class="m12map-topics">
+            {% for t in c.topics %}<li class="{{ 'is-jee' if t.jee else 'is-core' }}"><a href="{{ url_for('main.maths12_chapter', slug=c.slug) }}#topics-{{ t.id }}">{{ t.name }}</a>{% if t.jee %} <span class="m12map-tag">JEE</span>{% endif %}</li>{% endfor %}
+          </ol>
+          <h4>Labs</h4>
+          <div class="m12map-labs">
+            {% for l in c.labs %}<a class="m12map-lab {{ 'is-jee' if l.jee else 'is-core' }}" href="{{ url_for('main.maths12_chapter', slug=c.slug) }}#sims-{{ l.id }}">{{ l.icon }} {{ l.name }}</a>{% endfor %}
+          </div>
+          <h4>From Class 11</h4>
+          <ul class="m12map-roots">{% for r in c.class11 %}<li>{{ r }}</li>{% endfor %}</ul>
+          {% if c.needs %}<h4>Needs first</h4><ul class="m12map-links">{% for x in c.needs %}<li><a href="#m12map-{{ x.id }}">Chapter {{ x.n }}: {{ x.title }}</a><span>{{ x.why }}</span></li>{% endfor %}</ul>{% endif %}
+          {% if c.feeds %}<h4>Used later in</h4><ul class="m12map-links">{% for x in c.feeds %}<li><a href="#m12map-{{ x.id }}">Chapter {{ x.n }}: {{ x.title }}</a><span>{{ x.why }}</span></li>{% endfor %}</ul>{% endif %}
+          <a class="oc-btn m12map-open" href="{{ url_for('main.maths12_chapter', slug=c.slug) }}">Open Chapter {{ c.n }} →</a>
+        </article>
+        {% endfor %}
+      </div>
+      {% endfor %}
+
+      <h2 class="oc-sec" id="m12map-order">A study order that follows the arrows</h2>
+      <div class="oc-grid oc-g3">
+        <div class="oc-card"><span class="oc-chip or">Calculus first · 35 marks</span><h3>Chapters 5 → 6 → 7 → 8 → 9</h3><p>Differentiate before you apply, integrate before you find areas or solve differential equations. Revise Chapter 2 just before Chapter 5: inverse trigonometric derivatives and integrals depend on it.</p></div>
+        <div class="oc-card"><span class="oc-chip or">Then the pairs · 24 marks</span><h3>Chapters 3 → 4 and 10 → 11</h3><p>Matrices before Determinants, Vector Algebra before Three Dimensional Geometry. Do Determinants before the cross product, which is a 3 by 3 determinant.</p></div>
+        <div class="oc-card"><span class="oc-chip or">Any time · 21 marks</span><h3>Chapters 1, 2, 12 and 13</h3><p>Relations and Functions, Linear Programming and Probability need little else from Class 12. They are steady marks: fit them between the heavy chapters.</p></div>
+      </div>
+      <p class="oc-note">Units and marks follow the CBSE 2025-26 course structure for Mathematics (041). Board marks per chapter are read from the official CBSE sample papers tagged in the Past papers tab of each chapter; JEE Main figures are from the 2026 papers analysed on this portal. Linear Programming is not in JEE Main. Built with AI assistance: check it with your mathematics teacher against the current NCERT textbook and CBSE curriculum.</p>
+    </main>
+  </div>
+</div>
+<script>
+(function () {
+  var root = document.querySelector('.m12map'), info = document.getElementById('m12map-info');
+  if (!root) return;
+  var nodes = [].slice.call(root.querySelectorAll('.m12map-node')), edges = [].slice.call(root.querySelectorAll('.m12map-edge')), first = info.innerHTML, cur = null;
+  function title(id) { var c = document.querySelector('#m12map-' + id + ' h3 a'); return c ? c.textContent : id; }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function pick(id) {
+    cur = cur === id ? null : id;
+    var on = {}; if (cur) on[cur] = 1;
+    var needs = [], feeds = [];
+    edges.forEach(function (e) {
+      var hit = cur && (e.dataset.a === cur || e.dataset.b === cur);
+      e.classList.toggle('on', !!hit); e.classList.toggle('dim', !!cur && !hit);
+      if (hit) { on[e.dataset.a] = on[e.dataset.b] = 1; var why = e.querySelector('title').textContent; (e.dataset.b === cur ? needs : feeds).push([e.dataset.b === cur ? e.dataset.a : e.dataset.b, why]); }
+    });
+    nodes.forEach(function (n) { n.classList.toggle('on', n.dataset.ch === cur); n.classList.toggle('dim', !!cur && !on[n.dataset.ch]); });
+    if (!cur) { info.innerHTML = first; return; }
+    var li = function (a) { return a.map(function (x) { return '<li><a href="#m12map-' + x[0] + '">Chapter ' + x[0].slice(2) + ': ' + esc(title(x[0])) + '</a> ' + esc(x[1]) + '</li>'; }).join(''); };
+    info.innerHTML = '<b>Chapter ' + cur.slice(2) + ': ' + esc(title(cur)) + '</b> <a class="m12map-jump" href="#m12map-' + cur + '">See its topics ↓</a>' +
+      (needs.length ? '<p>Needs first:</p><ul>' + li(needs) + '</ul>' : '<p>Needs nothing else from Class 12: start it any time.</p>') +
+      (feeds.length ? '<p>Used later in:</p><ul>' + li(feeds) + '</ul>' : '<p>No later chapter depends on it.</p>');
+  }
+  nodes.forEach(function (n) { n.addEventListener('click', function (ev) { ev.preventDefault(); pick(n.dataset.ch); }); });
+  [].slice.call(root.querySelectorAll('.m12map-filter .oc-pill')).forEach(function (b) {
+    b.addEventListener('click', function () {
+      [].slice.call(b.parentNode.children).forEach(function (x) { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+      root.setAttribute('data-show', b.dataset.show);
+    });
+  });
+})();
+</script>
+{% endblock %}
