@@ -67,6 +67,7 @@ COVERED_BLUEPRINTS = {
 }
 
 CHANGELOG = [
+    ('2026-12-09', 'Colleges & Exams menu: the long list is now four colour-coded groups in two columns (Rankings; Entrance exams; State analytics and predictors; Design, architecture and management), like the School menu. Every link is unchanged.'),
     ('2026-12-09', 'Maths Studio (Class 12): new Content map page (button on the Maths Studio first page and on every chapter). One page shows the six CBSE units and thirteen chapters as a map with arrows from each chapter to the chapters that use it, then every topic and lab of each chapter as direct links, the board marks each chapter carried in the CBSE sample papers, its JEE Main 2026 questions, what it needs from Class 11 and a study order.'),
     ('2026-12-08', 'New members page Maths Studio (Class 12) (Member Home, School; School menu, Learning studios): CBSE Class 12 Mathematics, all 13 chapters from Relations and Functions to Probability, each with topics and typeset formulas, worked examples step by step, a printable formula sheet, five interactive labs, past papers (CBSE sample papers 2021-22 to 2025-26 and JEE Main 2026), memory cards and exam strategy.'),
     ('2026-12-08', 'The School group is renamed from School (Class 8-12) to School (Class 7-12) in the top menu, on Member Home and on the School page, because it now holds the Class 7 Science and Maths studios. Nothing has moved.'),
