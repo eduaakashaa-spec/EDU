@@ -380,10 +380,61 @@ ELITE_MENTORSHIP = {
 }
 
 
+# Facebook campaign lead welcome (DASA and NRI engineering admissions). Header banner and
+# WhatsApp-group QR are drawn by tools/email/make_fb_lead_header.py.
+WA_GROUP_NRI = 'https://chat.whatsapp.com/EespSmk2s1b0KVJaqCPS2y'
+_FB_LINKS = [('\U0001F4D8', 'Free guides, including the admission map', SITE + '/free-guides'),
+             ('\U0001F5D3️', 'Exam schedule and key dates', SITE + '/exam-schedule'),
+             ('\U0001F3AC', 'Video library', SITE + '/videos-library'),
+             ('\U0001F4AC', 'EduAakashaA WhatsApp group for NRI admission updates', WA_GROUP_NRI)]
+_FB_HEADER = ('<p style="margin:-6px 0 20px"><a href="' + SITE + '"><img src="' + SITE + '/static/img/email/fb-lead-header.jpg" width="504" '
+              'alt="EduAakashaA: DASA and NRI Engineering Admissions 2027, college admission support" style="display:block;width:100%;max-width:504px;height:auto;border:0;border-radius:12px"></a></p>')
+_FB_HTML = (
+    _FB_HEADER
+    + '<p>Hello {name},</p>'
+      '<p>Thank you for your enquiry through the EduAakashaA Facebook campaign on DASA and NRI engineering admissions. '
+      'We are happy to share the <strong>Engineering College Admission Map (free edition)</strong> with you and your family.</p>'
+      '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:separate;border-spacing:0 8px;margin:6px 0 10px">'
+    + ''.join('<tr><td style="width:40px;vertical-align:top;font-size:20px;padding:10px 0 0 12px;background:#FBF7EE;border-radius:10px 0 0 10px">' + i + '</td>'
+              '<td style="padding:10px 12px;background:#FBF7EE;border-radius:0 10px 10px 0;font-size:14px;line-height:1.5">'
+              '<strong style="color:#0E1B3D">' + t + '</strong><br><a href="' + u + '" style="color:#0E3A8A;word-break:break-all">' + u.replace('https://', '') + '</a></td></tr>'
+              for i, t, u in _FB_LINKS)
+    + '</table>'
+      '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#E7F8EE;border:1px solid #BFE8CF;border-radius:12px;margin:4px 0 16px"><tr>'
+      '<td style="width:132px;padding:12px"><a href="' + WA_GROUP_NRI + '"><img src="' + SITE + '/static/img/email/wa-group-qr.png" width="120" height="120" '
+      'alt="QR code to join the DASA/CIWG NRI Admission 2027 WhatsApp group" style="display:block;border:0;border-radius:8px"></a></td>'
+      '<td style="padding:12px 14px 12px 0;font-size:14px;line-height:1.55"><strong style="color:#0E1B3D">DASA/CIWG NRI Admission 2027</strong><br>'
+      'Scan with your phone camera, or tap below, to join the group for NRI admission updates.'
+      '<p style="margin:10px 0 0"><a href="' + WA_GROUP_NRI + '" style="background:#1F8B5C;color:#ffffff;text-decoration:none;padding:9px 18px;'
+      'border-radius:999px;font-weight:700;font-size:13px;display:inline-block">Join the WhatsApp group</a></p></td></tr></table>'
+      '<p>Reply here with your child’s <strong>class, board and the courses you are considering</strong>, and our mentor will guide you on the next steps.</p>'
+      '<p style="margin:22px 0 0">Warm regards,<br><strong style="color:#0E3A8A">Team EduAakashaA</strong><br>'
+      '<a href="' + SITE + '" style="color:#0E3A8A">www.eduaakashaa.com</a> | +91 80157 22706</p>')
+_FB_TEXT = ('Hello {name},\n\nThank you for your enquiry through the EduAakashaA Facebook campaign on DASA and NRI engineering admissions. '
+            'We are happy to share the Engineering College Admission Map (free edition) with you and your family.\n\n'
+            + ''.join(t + ': ' + u + '\n' for _i, t, u in _FB_LINKS)
+            + '\nReply here with your child\'s class, board and the courses you are considering, and our mentor will guide you on the next steps.\n\n'
+              'Warm regards,\nTeam EduAakashaA\nwww.eduaakashaa.com | +91 80157 22706')
+FB_LEAD_WELCOME = {
+    'key': 'fb-lead-welcome', 'icon': '\U0001F4E3', 'label': 'Facebook lead welcome: DASA and NRI', 'category': 'Leads & enquiries',
+    'desc': 'Welcome a family who enquired through the Facebook campaign on DASA and NRI engineering admissions: header banner with college admission artwork, '
+            'the free admission map, exam schedule, video library and the NRI WhatsApp group (link and QR code). Fill in the name only.',
+    'versions': [{'key': 'default', 'label': 'Welcome with free guides', 'nosig': True, 'fields': [_f('name', 'Recipient name', 'there')],
+                  'subject': 'Your free Engineering College Admission Map from EduAakashaA',
+                  'html': _FB_HTML, 'text': _FB_TEXT,
+                  'wa': ('Hello {name}, thank you for your enquiry on DASA and NRI engineering admissions. Your free Engineering College Admission Map and guides: '
+                         + SITE + '/free-guides  Exam dates: ' + SITE + '/exam-schedule  Videos: ' + SITE + '/videos-library  '
+                         'NRI admission updates group: ' + WA_GROUP_NRI + '  Reply with your child\'s class, board and courses, and our mentor will guide you. Team EduAakashaA')}],
+}
+
+
 # --------------------------------------------------------------------------- #
 # The registry. Grouped by `category` for the admin UI.
 # --------------------------------------------------------------------------- #
 EMAIL_TEMPLATES = [
+
+    # ===================== Leads & enquiries =============================== #
+    FB_LEAD_WELCOME,
 
     # ===================== School outreach ================================= #
     SCHOOL_OUTREACH,
