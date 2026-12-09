@@ -88,30 +88,34 @@ ANNOUNCEMENT_TEMPLATES = [
 # --------------------------------------------------------------------------- #
 def branded_shell(body_html, signature=True):
     """Wrap an email body in the standard chrome (logo header, accent bar,
-    signature, footer). Inline styles only — email clients strip <style>."""
+    signature, footer). Inline styles only — email clients strip <style>.
+    Colours sit on tables as bgcolor attributes as well as styles: Yahoo and
+    Outlook drop div backgrounds, which left the white "Edu" invisible."""
     return (
-        '<div style="background:#F1EADB;padding:26px 12px;font-family:Arial,Helvetica,sans-serif">'
-        '<div style="max-width:560px;margin:0 auto;background:#ffffff;border:1px solid #E8DFC8;'
-        'border-radius:16px;overflow:hidden">'
-        '<div style="background:#0E3A8A;padding:20px 28px">'
-        '<table role="presentation" cellpadding="0" cellspacing="0" style="border-collapse:collapse"><tr>'
-        f'<td style="vertical-align:middle;padding-right:12px"><img src="{LOGO_URL}" width="40" '
-        'height="40" alt="EduAakashaa" style="display:block;background:#ffffff;border-radius:10px;padding:3px"></td>'
-        '<td style="vertical-align:middle">'
+        '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#F1EADB" '
+        'style="background-color:#F1EADB;border-collapse:collapse"><tr><td align="center" style="padding:26px 12px;font-family:Arial,Helvetica,sans-serif">'
+        '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#ffffff" '
+        'style="max-width:560px;background-color:#ffffff;border:1px solid #E8DFC8;border-radius:16px;border-collapse:separate;overflow:hidden">'
+        '<tr><td bgcolor="#0E3A8A" style="background-color:#0E3A8A;padding:20px 28px;border-radius:16px 16px 0 0">'
+        '<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse"><tr>'
+        f'<td bgcolor="#ffffff" style="vertical-align:middle;background-color:#ffffff;border-radius:10px;padding:3px"><img src="{LOGO_URL}" width="40" '
+        'height="40" alt="EduAakashaa" style="display:block;border:0"></td>'
+        '<td style="vertical-align:middle;padding-left:12px">'
         '<div style="font-size:19px;font-weight:700;line-height:1.2">'
         '<span style="color:#ffffff">Edu</span><span style="color:#FF9350">Aakashaa</span></div>'
         '<div style="color:#B9C6E8;font-size:11px;letter-spacing:.04em">Choose right. '
-        'Engineering admissions, guided honestly.</div></td></tr></table></div>'
-        '<div style="height:4px;background:linear-gradient(90deg,#FF6B0A,#FFB25A)"></div>'
-        f'<div style="padding:28px;color:#0E1B3D;font-size:15px;line-height:1.65">{body_html}'
+        'Engineering admissions, guided honestly.</div></td></tr></table></td></tr>'
+        '<tr><td bgcolor="#FF6B0A" height="4" style="height:4px;line-height:4px;font-size:0;background-color:#FF6B0A;'
+        'background-image:linear-gradient(90deg,#FF6B0A,#FFB25A)">&nbsp;</td></tr>'
+        f'<tr><td style="padding:28px;color:#0E1B3D;font-size:15px;line-height:1.65;font-family:Arial,Helvetica,sans-serif">{body_html}'
         + ('<p style="margin:26px 0 0">Warm regards,<br><strong>Team EduAakashaa</strong><br>'
-           '<span style="color:#5A6278;font-size:13px">Coimbatore, India</span></p>' if signature else '') + '</div>'
-        '<div style="padding:18px 28px;background:#FBF7EE;border-top:1px solid #E8DFC8;'
-        'color:#5A6278;font-size:12px;line-height:1.7">'
+           '<span style="color:#5A6278;font-size:13px">Coimbatore, India</span></p>' if signature else '') + '</td></tr>'
+        '<tr><td bgcolor="#FBF7EE" style="padding:18px 28px;background-color:#FBF7EE;border-top:1px solid #E8DFC8;'
+        'color:#5A6278;font-size:12px;line-height:1.7;font-family:Arial,Helvetica,sans-serif;border-radius:0 0 16px 16px">'
         '<strong style="color:#0E1B3D">EduAakashaa</strong> &middot; Evidence-based college guidance<br>'
         f'WhatsApp: {WHATSAPP_NUMBER}<br>'
         f'<a href="mailto:{FOOTER_EMAIL}" style="color:#0E3A8A">{FOOTER_EMAIL}</a>'
-        '</div></div></div>')
+        '</td></tr></table></td></tr></table>')
 
 
 def _fill(text, values, escape=False):
@@ -407,9 +411,7 @@ _FB_HTML = (
       'Scan with your phone camera, or tap below, to join the group for NRI admission updates.'
       '<p style="margin:10px 0 0"><a href="' + WA_GROUP_NRI + '" style="background:#1F8B5C;color:#ffffff;text-decoration:none;padding:9px 18px;'
       'border-radius:999px;font-weight:700;font-size:13px;display:inline-block">Join the WhatsApp group</a></p></td></tr></table>'
-      '<p>Reply here with your child’s <strong>class, board and the courses you are considering</strong>, and our mentor will guide you on the next steps.</p>'
-      '<p style="margin:22px 0 0">Warm regards,<br><strong style="color:#0E3A8A">Team EduAakashaA</strong><br>'
-      '<a href="' + SITE + '" style="color:#0E3A8A">www.eduaakashaa.com</a> | +91 80157 22706</p>')
+      '<p>Reply here with your child’s <strong>class, board and the courses you are considering</strong>, and our mentor will guide you on the next steps.</p>')   # no sign-off: the branded footer already carries the contact details
 _FB_TEXT = ('Hello {name},\n\nThank you for your enquiry through the EduAakashaA Facebook campaign on DASA and NRI engineering admissions. '
             'We are happy to share the Engineering College Admission Map (free edition) with you and your family.\n\n'
             + ''.join(t + ': ' + u + '\n' for _i, t, u in _FB_LINKS)

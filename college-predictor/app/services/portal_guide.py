@@ -67,6 +67,7 @@ COVERED_BLUEPRINTS = {
 }
 
 CHANGELOG = [
+    ('2026-12-09', 'E-mails: the branded frame (navy logo bar, accent line, footer) is now built from tables with fixed background colours, so Yahoo and Outlook no longer drop the navy bar and hide the white "Edu". Facebook lead welcome: the repeated sign-off is removed; the footer gives the contact details. Send it with Send now in Email templates, which sends from info@eduaakashaa.com.'),
     ('2026-12-09', 'Video Library: new video in JEE exams, Maths Studio: CBSE Class 12 Maths You Can See, Then Solve (a presenter video on the 13 Class 12 chapters, interactive labs and past papers), with a link to Maths Studio (Class 12).'),
     ('2026-12-09', 'Admin Email templates: new "Facebook lead welcome: DASA and NRI" template (category Leads & enquiries) for families who enquired through the Facebook campaign: header banner with college admission artwork, links to Free Guides with the Engineering College Admission Map, Exam Schedule, Video Library and the NRI WhatsApp group with its QR code, plus a WhatsApp version.'),
     ('2026-12-09', 'Title banners in the studio style (navy, orange glow, 3D objects) added at the top of eight pages that had none: JoSAA Predictor, DASA Predictor, NRI Admission Guide, DASA 2027, JEE Main 2027 Registration, Videos Library, Engineering Colleges (India) and NIRF Rankings. The banners are drawn by tools/carousel/make_banner.py and stored in app/static/img/banners.'),

@@ -24,10 +24,12 @@ for s in (text, html):
     assert 'Priya' in s and '{name}' not in s
     for path in ('/free-guides', '/exam-schedule', '/videos-library'):
         assert 'https://www.eduaakashaa.com' + path in s, path
-    assert WA_GROUP_NRI in s and '+91 80157 22706' in s and 'Team EduAakashaA' in s
+    assert WA_GROUP_NRI in s
+assert 'Team EduAakashaA' in text and '+91 80157 22706' in text      # the plain-text version keeps its sign-off (it has no footer)
 assert 'Priya &amp; family' in html                              # the name is escaped in HTML
 assert '/static/img/email/fb-lead-header.jpg' in html and '/static/img/email/wa-group-qr.png' in html
-assert html.count('Warm regards') == 1                           # own signature, no second one from the shell
+assert 'Warm regards' not in html and 'Team EduAakashaA' not in html   # no sign-off: the footer already gives the contact details
+assert html.count('80157 22706') == 1 and 'info@eduaakashaa.com' in html
 for img in ('fb-lead-header.jpg', 'wa-group-qr.png'):
     assert os.path.getsize(os.path.join(ROOT, 'app', 'static', 'img', 'email', img)) > 5000, img
 
