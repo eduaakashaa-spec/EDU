@@ -67,6 +67,7 @@ COVERED_BLUEPRINTS = {
 }
 
 CHANGELOG = [
+    ('2026-12-09', 'Commerce Career Explorer: title banner in the studio style at the top of the page (drawn by tools/carousel/make_banner.py, name commerce-explorer).'),
     ('2026-12-09', 'E-mails: the branded frame (navy logo bar, accent line, footer) is now built from tables with fixed background colours, so Yahoo and Outlook no longer drop the navy bar and hide the white "Edu". Facebook lead welcome: the repeated sign-off is removed; the footer gives the contact details. Send it with Send now in Email templates, which sends from info@eduaakashaa.com.'),
     ('2026-12-09', 'New public page Commerce Career Explorer (School menu under Class 11-12, the School page, and the Reports Library under Business): for commerce students and NRI families. Twelve views: start, courses, careers, money and ROI, AI and future, expert insights, skill stacks, world, career paths, projects, fit quiz and questions to ask. Twelve courses: B.Com, CA, CS, CMA, ACCA and global accounting, Economics, BBA, IIM integrated programme, Finance, Law, Actuarial science and Business analytics.'),
     ('2026-12-09', 'Video Library: new video in JEE exams, Maths Studio: CBSE Class 12 Maths You Can See, Then Solve (a presenter video on the 13 Class 12 chapters, interactive labs and past papers), with a link to Maths Studio (Class 12).'),
