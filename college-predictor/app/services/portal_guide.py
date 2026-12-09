@@ -67,6 +67,7 @@ COVERED_BLUEPRINTS = {
 }
 
 CHANGELOG = [
+    ('2026-12-09', 'Front page banner: the 12 slides are redrawn in a wide 21:9 shape for computers and tablets, so the banner fills the page width and the whole slide, with its button, shows without scrolling. Phones keep the 16:9 slides. Links are unchanged.'),
     ('2026-12-09', 'Video Library: new video in JEE exams, Physics Studio: CBSE Class 12 Physics You Can See, Then Solve (a presenter video on the 14 Class 12 chapters, simulations and past papers), with a link to Physics Studio.'),
     ('2026-12-09', 'JEE / JOSAA, DASA / NRI and Premium Membership menus: each long list is now colour-coded groups in two columns, like the School and Colleges & Exams menus. Every link is unchanged.'),
     ('2026-12-09', 'Content maps for the other studios: Physics Studio, Chemistry Studio (with the five organic chapters, also linked from the Organic Chemistry Studio), Science Studio (Class 7) and Maths Studio (Class 7) each have a Content map button on the first page and in every chapter. One page shows the chapters as a map with arrows from each chapter to the chapters that use it, then every topic and activity as direct links, what each chapter needs from earlier classes and a study order. Class 12 maps also show board marks from the CBSE sample papers and JEE Main 2026 questions. Topic and activity links now open Class 7 chapters at the right place.'),
