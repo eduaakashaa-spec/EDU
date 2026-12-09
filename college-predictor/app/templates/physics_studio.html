@@ -13,6 +13,7 @@
       <p>One chapter at a time: the ideas in plain words, every formula with when to use it, thumb rules with their exceptions, simulations you can drag and change, and the questions CBSE and JEE actually asked.</p>
       <div class="oc-btns">
         {% for c in chapters if c.live %}<a class="oc-btn or" href="{{ url_for('main.physics_chapter', slug=c.slug) }}">{{ c.icon }} Start Chapter {{ c.n }}: {{ c.title }}</a>{% endfor %}
+        <a class="oc-btn" href="{{ url_for('main.physics_map') }}">🗺️ Content map</a>
       </div>
     </header>
     <main class="oc-main">

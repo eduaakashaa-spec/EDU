@@ -1178,6 +1178,14 @@ def physics_studio():
     return render_template('physics_studio.html', chapters=ps.CHAPTERS)
 
 
+@main_bp.route('/physics-studio/content-map')
+@premium_required
+def physics_map():
+    # members page: content map of this studio: rows, chapters, topics, activities, earlier-class roots and how the chapters connect (services/studio_map.py)
+    from app.services import studio_map
+    return render_template('studio_map.html', m=studio_map.BUILDERS['physics'](_jee_syllabus_data(), url_for))
+
+
 @main_bp.route('/physics-studio/<slug>')
 @premium_required
 def physics_chapter(slug):
@@ -1260,6 +1268,14 @@ def maths_studio():
     return render_template('maths_studio.html', chapters=ms.CHAPTERS, areas=ms.AREAS)
 
 
+@main_bp.route('/maths-studio/content-map')
+@premium_required
+def maths_map():
+    # members page: content map of this studio: rows, chapters, topics, activities, earlier-class roots and how the chapters connect (services/studio_map.py)
+    from app.services import studio_map
+    return render_template('studio_map.html', m=studio_map.BUILDERS['maths7'](_jee_syllabus_data(), url_for))
+
+
 @main_bp.route('/maths-studio/<slug>')
 @premium_required
 def maths_chapter(slug):
@@ -1280,6 +1296,14 @@ def science_studio():
     return render_template('science_studio.html', chapters=ss.CHAPTERS, areas=ss.AREAS)
 
 
+@main_bp.route('/science-studio/content-map')
+@premium_required
+def science_map():
+    # members page: content map of this studio: rows, chapters, topics, activities, earlier-class roots and how the chapters connect (services/studio_map.py)
+    from app.services import studio_map
+    return render_template('studio_map.html', m=studio_map.BUILDERS['science7'](_jee_syllabus_data(), url_for))
+
+
 @main_bp.route('/science-studio/<slug>')
 @premium_required
 def science_chapter(slug):
@@ -1298,6 +1322,14 @@ def chemistry_studio():
     # members hub: CBSE Class 12 Chemistry: five physical and inorganic chapters here, five organic chapters in the Organic Chemistry Studio (services/chemistry_studio.py)
     from app.services import chemistry_studio as cs
     return render_template('chemistry_studio.html', chapters=cs.CHAPTERS, organic=cs.ORGANIC)
+
+
+@main_bp.route('/chemistry-studio/content-map')
+@premium_required
+def chemistry_map():
+    # members page: content map of this studio: rows, chapters, topics, activities, earlier-class roots and how the chapters connect (services/studio_map.py)
+    from app.services import studio_map
+    return render_template('studio_map.html', m=studio_map.BUILDERS['chemistry'](_jee_syllabus_data(), url_for))
 
 
 @main_bp.route('/chemistry-studio/<slug>')

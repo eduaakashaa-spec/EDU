@@ -82,5 +82,9 @@
     if ((e.key === 'Enter' || e.key === ' ') && e.target.classList && e.target.classList.contains('oc-flip')) { e.preventDefault(); e.target.classList.toggle('on'); }
   });
   document.addEventListener('input', function (e) { if (e.target.id !== 's7-find') return; var v = e.target.value.toLowerCase(); $$('.s7-word').forEach(function (w) { w.hidden = v && w.textContent.toLowerCase().indexOf(v) < 0; }); });
-  show('start', true);
+  // deep links from the content map: #learn-<topic id> opens Explore at that topic, #labs-<activity id> opens that activity
+  var h = (location.hash || '').slice(1).split('-'), hid = h.slice(1).join('-');
+  if (h[0] === 'labs' && D.labs.some(function (x) { return x.id === hid; })) labOpen = hid;
+  show(R[h[0]] ? h[0] : 'start', true);
+  if (h[0] === 'learn' && hid) { var ht = document.getElementById('t-' + hid); if (ht) ht.scrollIntoView({ block: 'start' }); }
 })();

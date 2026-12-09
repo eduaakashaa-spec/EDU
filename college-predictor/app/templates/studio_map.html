@@ -1,0 +1,136 @@
+{% extends "base.html" %}
+{# Content map shared by the Physics, Chemistry, Science (Class 7) and Maths (Class 7) studios: data from services/studio_map.py #}
+{% block title %}{{ m.page_title }} · EduAakashaA{% endblock %}
+{% block meta_description %}<meta name="description" content="{{ m.meta }}">{% endblock %}
+{% block premium_notice %}{% endblock %}
+{% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='css/organic_guide.css') }}">{% endblock %}
+{% block content %}
+<div class="oc m12map" data-no-rail>
+  <div class="oc-wrap">
+    <img class="oc-banner" src="{{ url_for('static', filename=m.banner) }}" width="1800" height="450" alt="{{ m.banner_alt }}" decoding="async">
+    <header class="oc-hero">
+      <div class="oc-eyebrow">{{ m.eyebrow }}</div>
+      <h1>The whole syllabus on <em>one page</em>.</h1>
+      <p>{{ m.intro }}</p>
+      <div class="oc-kpis">
+        {% for b, s in m.kpis %}<div class="oc-kpi"><b>{{ b }}</b><span>{{ s }}</span></div>{% endfor %}
+      </div>
+      <div class="oc-btns">
+        <a class="oc-btn or" href="#m12map-chapters">📚 Chapters and topics</a>
+        <a class="oc-btn" href="#m12map-order">🧭 Study order</a>
+        {% if m.extra_btn %}<a class="oc-btn" href="{{ m.extra_btn[0] }}">{{ m.extra_btn[1] }}</a>{% endif %}
+        <a class="oc-btn" href="{{ m.hub }}">← {{ m.hub_label }}</a>
+      </div>
+    </header>
+    <main class="oc-main">
+      <h2 class="oc-sec">How the chapters connect</h2>
+      <p class="oc-lead">{{ m.map_lead }}</p>
+      <div class="m12map-scroll">
+        <svg class="m12map-svg" viewBox="0 0 {{ m.w }} {{ m.h }}" width="{{ m.w }}" height="{{ m.h }}" role="img" aria-label="Map of the {{ m.chapters|length }} chapters, with arrows from each chapter to the chapters that use it">
+          <defs><marker id="m12map-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="context-stroke"/></marker></defs>
+          {% for u in m.units %}
+            <rect class="m12map-band m12map-t{{ u.tone }}" x="2" y="{{ u.y - 22 }}" width="{{ m.w - 4 }}" height="{{ m.nh + 44 }}" rx="14"/>
+            <text class="m12map-unit" x="16" y="{{ u.y + 16 }}">{{ u.tag }}</text>
+            <text class="m12map-unitname" x="16" y="{{ u.y + 33 }}">{{ u.label }}</text>
+            {% if u.marks %}<text class="m12map-marks" x="16" y="{{ u.y + 50 }}">{{ u.marks }} marks</text>{% endif %}
+          {% endfor %}
+          {% for e in m.edges %}<path class="m12map-edge" data-a="{{ e.a }}" data-b="{{ e.b }}" d="{{ e.d }}" marker-end="url(#m12map-arr)"><title>{{ e.why }}</title></path>{% endfor %}
+          {% for c in m.chapters %}
+            <a href="#m12map-{{ c.id }}" class="m12map-node m12map-t{{ c.tone }}" data-ch="{{ c.id }}" data-label="{{ c.label }}: {{ c.title }}">
+              <rect x="{{ c.x }}" y="{{ c.y }}" width="{{ m.nw }}" height="{{ m.nh }}" rx="11"/>
+              <text class="m12map-n" x="{{ c.x + 10 }}" y="{{ c.y + 18 }}">{{ c.label }}</text>
+              <text class="m12map-m" x="{{ c.x + m.nw - 10 }}" y="{{ c.y + 18 }}" text-anchor="end">{{ c.badge }}</text>
+              <text class="m12map-t" x="{{ c.x + 10 }}" y="{{ c.y + 36 }}">{{ c.short }}</text>
+            </a>
+          {% endfor %}
+        </svg>
+      </div>
+      <div class="m12map-info" id="m12map-info" aria-live="polite"><b>Tap a chapter on the map.</b> {{ m.info }}</div>
+
+      <h2 class="oc-sec" id="m12map-chapters">Chapters and topics</h2>
+      <p class="oc-lead">{{ m.list_lead }}</p>
+      {% if m.totals.extra %}
+      <div class="m12map-filter" role="group" aria-label="Show topics">
+        <button type="button" class="oc-pill on" data-show="all" aria-pressed="true">All topics</button>
+        <button type="button" class="oc-pill" data-show="core" aria-pressed="false">{{ m.core_pill }}</button>
+        <button type="button" class="oc-pill" data-show="jee" aria-pressed="false">{{ m.extra_pill }}</button>
+      </div>
+      {% endif %}
+      {% for u in m.units %}
+      <h3 class="oc-sub m12map-uh"><span class="m12map-dot m12map-t{{ u.tone }}"></span>{{ u.name }}{% if u.marks %} <span class="m12map-um">{{ u.marks }} marks</span>{% endif %}</h3>
+      <div class="m12map-cards">
+        {% for c in u.chapters %}
+        <article class="m12map-card m12map-t{{ c.tone }}" id="m12map-{{ c.id }}">
+          <header>
+            <span class="m12map-ico" aria-hidden="true">{{ c.icon }}</span>
+            <div><span class="m12map-chn">{{ c.kicker }}</span><h3><a href="{{ c.url }}">{{ c.title }}</a></h3></div>
+          </header>
+          <div class="m12map-stats">
+            {% for b, s in c.stats %}<div><b>{{ b }}</b><span>{{ s }}</span></div>{% endfor %}
+          </div>
+          {% if c.papers %}
+          <div class="m12map-bars" aria-label="{{ m.bars_label }}">
+            {% for p in c.papers %}<div class="m12map-bar"><span>{{ p.label }}</span><i><em style="width:{{ (p.marks / m.bar_max * 100)|round|int }}%"></em></i><b>{{ p.marks }}</b></div>{% endfor %}
+          </div>
+          {% endif %}
+          <h4>{{ c.topics_label }}</h4>
+          <ol class="m12map-topics">
+            {% for t in c.topics %}<li class="{{ 'is-jee' if t.extra else 'is-core' }}">{% if t.url %}<a href="{{ t.url }}">{{ t.name }}</a>{% else %}{{ t.name }}{% endif %}{% if t.extra %} <span class="m12map-tag">{{ m.extra_tag }}</span>{% endif %}</li>{% endfor %}
+          </ol>
+          {% if c.labs %}
+          <h4>{{ c.labs_label }}</h4>
+          <div class="m12map-labs">
+            {% for l in c.labs %}<a class="m12map-lab {{ 'is-jee' if l.extra else 'is-core' }}" href="{{ l.url }}">{{ l.icon }} {{ l.name }}</a>{% endfor %}
+          </div>
+          {% endif %}
+          <h4>{{ m.roots_label }}</h4>
+          <ul class="m12map-roots">{% for r in c.roots %}<li>{{ r }}</li>{% endfor %}</ul>
+          {% if c.needs %}<h4>Needs first</h4><ul class="m12map-links">{% for x in c.needs %}<li><a href="#m12map-{{ x.id }}">{{ x.label }}: {{ x.title }}</a><span>{{ x.why }}</span></li>{% endfor %}</ul>{% endif %}
+          {% if c.feeds %}<h4>Used later in</h4><ul class="m12map-links">{% for x in c.feeds %}<li><a href="#m12map-{{ x.id }}">{{ x.label }}: {{ x.title }}</a><span>{{ x.why }}</span></li>{% endfor %}</ul>{% endif %}
+          <a class="oc-btn m12map-open" href="{{ c.url }}">{{ c.open }}</a>
+        </article>
+        {% endfor %}
+      </div>
+      {% endfor %}
+
+      <h2 class="oc-sec" id="m12map-order">A study order that follows the arrows</h2>
+      <div class="oc-grid oc-g3">
+        {% for chip, head, text in m.order %}<div class="oc-card"><span class="oc-chip or">{{ chip }}</span><h3>{{ head }}</h3><p>{{ text }}</p></div>{% endfor %}
+      </div>
+      <p class="oc-note">{{ m.note }}</p>
+    </main>
+  </div>
+</div>
+<script>
+(function () {
+  var root = document.querySelector('.m12map'), info = document.getElementById('m12map-info');
+  if (!root) return;
+  var nodes = [].slice.call(root.querySelectorAll('.m12map-node')), edges = [].slice.call(root.querySelectorAll('.m12map-edge')), first = info.innerHTML, cur = null, label = {};
+  nodes.forEach(function (n) { label[n.dataset.ch] = n.dataset.label; });
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function pick(id) {
+    cur = cur === id ? null : id;
+    var on = {}; if (cur) on[cur] = 1;
+    var needs = [], feeds = [];
+    edges.forEach(function (e) {
+      var hit = cur && (e.dataset.a === cur || e.dataset.b === cur);
+      e.classList.toggle('on', !!hit); e.classList.toggle('dim', !!cur && !hit);
+      if (hit) { on[e.dataset.a] = on[e.dataset.b] = 1; var why = e.querySelector('title').textContent; (e.dataset.b === cur ? needs : feeds).push([e.dataset.b === cur ? e.dataset.a : e.dataset.b, why]); }
+    });
+    nodes.forEach(function (n) { n.classList.toggle('on', n.dataset.ch === cur); n.classList.toggle('dim', !!cur && !on[n.dataset.ch]); });
+    if (!cur) { info.innerHTML = first; return; }
+    var li = function (a) { return a.map(function (x) { return '<li><a href="#m12map-' + x[0] + '">' + esc(label[x[0]]) + '</a> ' + esc(x[1]) + '</li>'; }).join(''); };
+    info.innerHTML = '<b>' + esc(label[cur]) + '</b> <a class="m12map-jump" href="#m12map-' + cur + '">See its topics ↓</a>' +
+      (needs.length ? '<p>Needs first:</p><ul>' + li(needs) + '</ul>' : '<p>Needs no other chapter of this book: start it any time.</p>') +
+      (feeds.length ? '<p>Used later in:</p><ul>' + li(feeds) + '</ul>' : '<p>No other chapter depends on it.</p>');
+  }
+  nodes.forEach(function (n) { n.addEventListener('click', function (ev) { ev.preventDefault(); pick(n.dataset.ch); }); });
+  [].slice.call(root.querySelectorAll('.m12map-filter .oc-pill')).forEach(function (b) {
+    b.addEventListener('click', function () {
+      [].slice.call(b.parentNode.children).forEach(function (x) { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+      root.setAttribute('data-show', b.dataset.show);
+    });
+  });
+})();
+</script>
+{% endblock %}
