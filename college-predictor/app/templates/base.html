@@ -82,36 +82,71 @@
 
           <li class="nav__item nav__item--dropdown">
             <a href="#" class="nav__link">JEE / JOSAA</a>
-            <ul class="nav__dropdown">
-              <li><a href="{{ url_for('main.jee_registration') }}">JEE Main 2027 Registration</a></li>
-              <li><a href="{{ url_for('main.jee_paper2') }}">JEE Paper 2 (B.Arch / B.Planning)</a></li>
-              <li><a href="{{ url_for('main.bplanning_planner') }}">B.Planning Planner (Paper 2B)</a></li>
-              <li><a href="{{ url_for('pulse_jee.analysis') }}">JEE Main 2026 Chapter Analysis</a></li>
-              <li><a href="{{ url_for('main.architecture_planning') }}">Architecture Colleges (India)</a></li>
-              <li><a href="{{ url_for('main.architecture_analytics') }}">Architecture Analytics</a></li>
-              <li><a href="{{ url_for('main.arch_atlas') }}">{{ ea_icon_i('lock') }} Architecture and Planning Atlas</a></li>
-              <li><a href="{{ url_for('main.josaa') }}">JOSAA Predictor</a></li>
-              <li><a href="{{ url_for('main.josaa_assessment') }}">JOSAA Assessment</a></li>
-              <li><a href="{{ url_for('main.enggcolleges_india') }}">Engineering Colleges (India)</a></li>
-              <li><a href="{{ url_for('main.engineering_cities') }}">Top Colleges by City</a></li>
+            <ul class="nav__dropdown nav__dropdown--mega">
+              <li class="nav__group nav__group--a">
+                <span class="nav__dropdown-heading"><i aria-hidden="true">📝</i>JEE Main</span>
+                <ul>
+                  <li><a href="{{ url_for('main.jee_registration') }}">JEE Main 2027 Registration</a></li>
+                  <li><a href="{{ url_for('pulse_jee.analysis') }}">JEE Main 2026 Chapter Analysis</a></li>
+                </ul>
+              </li>
+              <li class="nav__group nav__group--b">
+                <span class="nav__dropdown-heading"><i aria-hidden="true">🎯</i>JoSAA and colleges</span>
+                <ul>
+                  <li><a href="{{ url_for('main.josaa') }}">JOSAA Predictor</a></li>
+                  <li><a href="{{ url_for('main.josaa_assessment') }}">JOSAA Assessment</a></li>
+                  <li><a href="{{ url_for('main.enggcolleges_india') }}">Engineering Colleges (India)</a></li>
+                  <li><a href="{{ url_for('main.engineering_cities') }}">Top Colleges by City</a></li>
+                </ul>
+              </li>
+              <li class="nav__group nav__group--c">
+                <span class="nav__dropdown-heading"><i aria-hidden="true">🏛️</i>Architecture and planning</span>
+                <ul>
+                  <li><a href="{{ url_for('main.jee_paper2') }}">JEE Paper 2 (B.Arch / B.Planning)</a></li>
+                  <li><a href="{{ url_for('main.bplanning_planner') }}">B.Planning Planner (Paper 2B)</a></li>
+                  <li><a href="{{ url_for('main.architecture_planning') }}">Architecture Colleges (India)</a></li>
+                  <li><a href="{{ url_for('main.architecture_analytics') }}">Architecture Analytics</a></li>
+                  <li><a href="{{ url_for('main.arch_atlas') }}">{{ ea_icon_i('lock') }} Architecture and Planning Atlas</a></li>
+                </ul>
+              </li>
             </ul>
           </li>
 
           <li class="nav__item nav__item--dropdown">
             <a href="#" class="nav__link">DASA / NRI</a>
-            <ul class="nav__dropdown">
-              <li><a href="{{ url_for('main.nri_admission') }}">NRI Admission Guide</a></li>
-              <li><a href="{{ url_for('main.dasa_2026') }}">DASA 2027</a></li>
-              <li><a href="{{ url_for('main.dasa_predictor_alias') }}">DASA Predictor</a></li>
-              <li><a href="{{ url_for('main.dasa_seat_matrix') }}">Seat Matrix</a></li>
-              <li><a href="{{ url_for('main.dasa_guide') }}">DASA / CIWG Guide</a></li>
-              <li><a href="{{ url_for('main.dasa_strategic_approach') }}">Choice-Filling Strategy</a></li>
-              <li><a href="{{ url_for('main.dasa2025_ranks') }}">2025 Closing Ranks</a></li>
-              <li><a href="{{ url_for('main.dasa_2025_vs_2026') }}">2025 vs 2026 Changes</a></li>
-              <li><a href="{{ url_for('main.dasa2026_schedule') }}">2026 Schedule</a></li>
-              <li><a href="{{ url_for('main.iiits') }}">IIITs</a></li>
-              <li><a href="{{ url_for('main.branch_fitness_assessment') }}">Branch-Fit Assessment</a></li>
-              <li><a href="{{ url_for('main.career_explorer') }}">Engineering Career Explorer</a></li>
+            <ul class="nav__dropdown nav__dropdown--mega">
+              <li class="nav__group nav__group--a">
+                <span class="nav__dropdown-heading"><i aria-hidden="true">🧭</i>Start here</span>
+                <ul>
+                  <li><a href="{{ url_for('main.nri_admission') }}">NRI Admission Guide</a></li>
+                  <li><a href="{{ url_for('main.dasa_2026') }}">DASA 2027</a></li>
+                  <li><a href="{{ url_for('main.dasa_guide') }}">DASA / CIWG Guide</a></li>
+                  <li><a href="{{ url_for('main.iiits') }}">IIITs</a></li>
+                </ul>
+              </li>
+              <li class="nav__group nav__group--b">
+                <span class="nav__dropdown-heading"><i aria-hidden="true">🎯</i>Predict and choose</span>
+                <ul>
+                  <li><a href="{{ url_for('main.dasa_predictor_alias') }}">DASA Predictor</a></li>
+                  <li><a href="{{ url_for('main.dasa_seat_matrix') }}">Seat Matrix</a></li>
+                  <li><a href="{{ url_for('main.dasa_strategic_approach') }}">Choice-Filling Strategy</a></li>
+                </ul>
+              </li>
+              <li class="nav__group nav__group--c">
+                <span class="nav__dropdown-heading"><i aria-hidden="true">📅</i>Ranks and dates</span>
+                <ul>
+                  <li><a href="{{ url_for('main.dasa2025_ranks') }}">2025 Closing Ranks</a></li>
+                  <li><a href="{{ url_for('main.dasa_2025_vs_2026') }}">2025 vs 2026 Changes</a></li>
+                  <li><a href="{{ url_for('main.dasa2026_schedule') }}">2026 Schedule</a></li>
+                </ul>
+              </li>
+              <li class="nav__group nav__group--d">
+                <span class="nav__dropdown-heading"><i aria-hidden="true">🎓</i>Branch and career</span>
+                <ul>
+                  <li><a href="{{ url_for('main.branch_fitness_assessment') }}">Branch-Fit Assessment</a></li>
+                  <li><a href="{{ url_for('main.career_explorer') }}">Engineering Career Explorer</a></li>
+                </ul>
+              </li>
             </ul>
           </li>
 
@@ -249,27 +284,47 @@
 
           <li class="nav__item nav__item--dropdown">
             <a href="#" class="nav__link">Premium Membership</a>
-            <ul class="nav__dropdown">
-              <li><a href="{{ url_for('main.reports_library') }}">📚 Reports Library: free &amp; Premium</a></li>
-              <li><a href="{{ url_for('main.members_registration') }}">Members Registration</a></li>
-              <li><a href="{{ url_for('onboarding.landing') }}">{{ ea_icon_i('compass') }} Onboarding Assessment</a></li>
-              <li class="nav__dropdown-divider"><a href="{{ url_for('main.dasa_prediction_report') }}">{{ ea_icon_i('lock') }} DASA Prediction Report</a></li>
-              <li><a href="{{ url_for('main.choice_builder_pro') }}">{{ ea_icon_i('lock') }} Choice Builder Simulator</a></li>
-              <li><a href="{{ url_for('main.dasa2026_schedule') }}">DASA 2026 Schedule</a></li>
-              <li><a href="{{ url_for('main.josaa_2026_analytics') }}">{{ ea_icon_i('lock') }} JoSAA 2026 Analytics</a></li>
-              <li><a href="{{ url_for('main.dasa_2026_analytics') }}">{{ ea_icon_i('lock') }} DASA 2026 Analytics</a></li>
-              <li><a href="{{ url_for('main.jee_2027_roadmap') }}">{{ ea_icon_i('lock') }} JEE 2027 Roadmap</a></li>
-              <li><a href="{{ url_for('main.hostel_culture_analytics') }}">{{ ea_icon_i('lock') }} Hostel &amp; Culture Analytics</a></li>
-              <li><a href="{{ url_for('main.engineering_insights') }}">{{ ea_icon_i('lock') }} Engineering Insights</a></li>
-              <li><a href="{{ url_for('main.best_location') }}">{{ ea_icon_i('lock') }} Best Location</a></li>
-              <li><a href="{{ url_for('main.why_cse') }}">{{ ea_icon_i('lock') }} Why CSE</a></li>
-              <li><a href="{{ url_for('main.computer_science_stream') }}">{{ ea_icon_i('lock') }} Computer Stream Explained</a></li>
-              <li><a href="{{ url_for('main.josaa_ea_members') }}">{{ ea_icon_i('lock') }} JOSAA EA Members</a></li>
-              <li><a href="{{ url_for('main.tnea_expert') }}">{{ ea_icon_i('lock') }} TNEA Expert</a></li>
-              <li><a href="{{ url_for('main.stream_selection') }}">{{ ea_icon_i('lock') }} Stream Selection</a></li>
-              <li><a href="{{ url_for('main.members_report') }}">{{ ea_icon_i('lock') }} Members Report</a></li>
-              <li><a href="{{ url_for('main.engineering_branch_selection_guide') }}">{{ ea_icon_i('lock') }} Engineering Branch Selection Guide</a></li>
-              <li><a href="{{ url_for('main.hybrid_courses') }}">{{ ea_icon_i('lock') }} Hybrid Engineering Courses</a></li>
+            <ul class="nav__dropdown nav__dropdown--mega">
+              <li class="nav__group nav__group--a">
+                <span class="nav__dropdown-heading"><i aria-hidden="true">⭐</i>Join and start</span>
+                <ul>
+                  <li><a href="{{ url_for('main.reports_library') }}">📚 Reports Library: free &amp; Premium</a></li>
+                  <li><a href="{{ url_for('main.members_registration') }}">Members Registration</a></li>
+                  <li><a href="{{ url_for('onboarding.landing') }}">{{ ea_icon_i('compass') }} Onboarding Assessment</a></li>
+                  <li><a href="{{ url_for('main.members_report') }}">{{ ea_icon_i('lock') }} Members Report</a></li>
+                </ul>
+              </li>
+              <li class="nav__group nav__group--b">
+                <span class="nav__dropdown-heading"><i aria-hidden="true">🎯</i>DASA, JoSAA and TNEA</span>
+                <ul>
+                  <li><a href="{{ url_for('main.dasa_prediction_report') }}">{{ ea_icon_i('lock') }} DASA Prediction Report</a></li>
+                  <li><a href="{{ url_for('main.choice_builder_pro') }}">{{ ea_icon_i('lock') }} Choice Builder Simulator</a></li>
+                  <li><a href="{{ url_for('main.dasa2026_schedule') }}">DASA 2026 Schedule</a></li>
+                  <li><a href="{{ url_for('main.dasa_2026_analytics') }}">{{ ea_icon_i('lock') }} DASA 2026 Analytics</a></li>
+                  <li><a href="{{ url_for('main.josaa_2026_analytics') }}">{{ ea_icon_i('lock') }} JoSAA 2026 Analytics</a></li>
+                  <li><a href="{{ url_for('main.josaa_ea_members') }}">{{ ea_icon_i('lock') }} JOSAA EA Members</a></li>
+                  <li><a href="{{ url_for('main.tnea_expert') }}">{{ ea_icon_i('lock') }} TNEA Expert</a></li>
+                </ul>
+              </li>
+              <li class="nav__group nav__group--c">
+                <span class="nav__dropdown-heading"><i aria-hidden="true">🧩</i>Branch and stream</span>
+                <ul>
+                  <li><a href="{{ url_for('main.stream_selection') }}">{{ ea_icon_i('lock') }} Stream Selection</a></li>
+                  <li><a href="{{ url_for('main.engineering_branch_selection_guide') }}">{{ ea_icon_i('lock') }} Engineering Branch Selection Guide</a></li>
+                  <li><a href="{{ url_for('main.engineering_insights') }}">{{ ea_icon_i('lock') }} Engineering Insights</a></li>
+                  <li><a href="{{ url_for('main.why_cse') }}">{{ ea_icon_i('lock') }} Why CSE</a></li>
+                  <li><a href="{{ url_for('main.computer_science_stream') }}">{{ ea_icon_i('lock') }} Computer Stream Explained</a></li>
+                  <li><a href="{{ url_for('main.hybrid_courses') }}">{{ ea_icon_i('lock') }} Hybrid Engineering Courses</a></li>
+                </ul>
+              </li>
+              <li class="nav__group nav__group--d">
+                <span class="nav__dropdown-heading"><i aria-hidden="true">🏫</i>Plan and campus life</span>
+                <ul>
+                  <li><a href="{{ url_for('main.jee_2027_roadmap') }}">{{ ea_icon_i('lock') }} JEE 2027 Roadmap</a></li>
+                  <li><a href="{{ url_for('main.hostel_culture_analytics') }}">{{ ea_icon_i('lock') }} Hostel &amp; Culture Analytics</a></li>
+                  <li><a href="{{ url_for('main.best_location') }}">{{ ea_icon_i('lock') }} Best Location</a></li>
+                </ul>
+              </li>
             </ul>
           </li>
 
