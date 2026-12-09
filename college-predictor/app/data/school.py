@@ -1,4 +1,4 @@
-"""Content for the public page /school: tools for Class 8 to 12 students and parents, grouped by class and stream.
+"""Content for the public page /school: tools for Class 7 to 12 students and parents, grouped by class and stream.
 
 Each card is (badge, title, description, endpoint, anchor). Badge is 'Free' (open to everyone), 'Guide' (open guide page) or 'Members' (Premium or a members' page that sends a visitor to log in or join).
 Endpoints are resolved with url_for when the page is built, so a removed page drops out of the list instead of breaking it.

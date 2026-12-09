@@ -1192,6 +1192,28 @@ def physics_chapter(slug):
     return render_template('physics_chapter.html', ch=ch, ana=ana, chapters=ps.CHAPTERS)
 
 
+@main_bp.route('/maths-studio-12')
+@premium_required
+def maths12_studio():
+    # members hub: CBSE Class 12 Mathematics, chapter by chapter, in the Physics Studio style (services/maths12_studio.py)
+    from app.services import maths12_studio as ms
+    return render_template('maths12_studio.html', chapters=ms.CHAPTERS, units=ms.UNITS)
+
+
+@main_bp.route('/maths-studio-12/<slug>')
+@premium_required
+def maths12_chapter(slug):
+    # members page: one Class 12 maths chapter with topics, worked examples, formula sheet, interactive labs, past papers (data/maths_papers.py) and practice links
+    from flask import abort
+    from app.data import maths_papers
+    from app.services import maths12_studio as ms
+    ch = ms.BY_SLUG.get(slug) or abort(404)
+    ana = maths_papers.build(_jee_syllabus_data(), ch['id'])
+    ana['links'] = {'mock': url_for('pulse_jee.home'), 'reinforce': url_for('reinforce.home'), 'map': url_for('main.jee_syllabus_map'),
+                    'boards': url_for('main.cbse12_boards'), 'pcm': url_for('pcm12.hub'), 'hub': url_for('main.maths12_studio')}
+    return render_template('maths12_chapter.html', ch=ch, ana=ana, chapters=ms.CHAPTERS)
+
+
 def _studio_mock(mod, key, name, subject, book, hub, chapter):
     # shared by the Maths Studio and Science Studio mock test pages: chapter list for the picker and the question bank (static/data/<key>_bank.json, built by tools/studio7/build_bank.js)
     import json

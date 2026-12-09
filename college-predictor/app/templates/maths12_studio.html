@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}Maths Studio (Class 12): CBSE Class 12 Mathematics, chapter by chapter · EduAakashaA{% endblock %}
+{% block meta_description %}<meta name="description" content="Maths Studio for CBSE Class 12 and JEE Main: each of the thirteen NCERT chapters with formulas, worked examples, thumb rules, interactive labs, past-paper analytics and practice links. Members only.">{% endblock %}
+{% block premium_notice %}{% endblock %}
+{% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='css/organic_guide.css') }}">{% endblock %}
+{% block content %}
+<div class="oc" data-no-rail>
+  <div class="oc-wrap">
+    <img class="oc-banner" src="{{ url_for('static', filename='img/studio/maths12-studio-banner.webp') }}" width="1800" height="450" alt="EduAakashaA Maths Studio Class 12 banner: a curve with the area under it shaded, a matrix, vectors in space and an integral sign" decoding="async">
+    <header class="oc-hero">
+      <div class="oc-eyebrow">Members · CBSE Class 12 · JEE Main · Mathematics</div>
+      <h1>Maths you can <em>see</em>, then solve.</h1>
+      <p>All thirteen chapters of NCERT Mathematics Part I and Part II. For each one: the ideas in plain words, every formula with when to use it, worked examples in board-answer steps, thumb rules with their exceptions, labs you can drag and change, and the questions CBSE and JEE actually asked.</p>
+      <div class="oc-kpis">
+        <div class="oc-kpi"><b>{{ chapters|length }}</b><span>chapters</span></div>
+        <div class="oc-kpi"><b>{{ units|length }}</b><span>CBSE units</span></div>
+        <div class="oc-kpi"><b>80</b><span>marks in the theory paper</span></div>
+        <div class="oc-kpi"><b>35</b><span>of them from Calculus</span></div>
+      </div>
+      <div class="oc-btns">
+        <a class="oc-btn or" href="{{ url_for('main.maths12_chapter', slug=chapters[0].slug) }}">{{ chapters[0].icon }} Start Chapter 1: {{ chapters[0].title }}</a>
+        <a class="oc-btn" href="#m12-calculus">∫ Jump to Calculus</a>
+        <a class="oc-btn" href="{{ url_for('main.cbse12_boards') }}">📅 Boards planner</a>
+      </div>
+    </header>
+    <main class="oc-main">
+      <h2 class="oc-sec">Chapters by CBSE unit</h2>
+      <p class="oc-lead">The units and their marks follow the CBSE 2025-26 course structure for Mathematics (041): Relations and Functions 8, Algebra 10, Calculus 35, Vectors and Three-Dimensional Geometry 14, Linear Programming 5 and Probability 8.</p>
+      {% for u in units %}
+      <h3 class="oc-sub"{% if 'Calculus' in u %} id="m12-calculus"{% endif %}>{{ u }}</h3>
+      <div class="oc-grid oc-g3">
+        {% for c in chapters if c.unit == u %}
+          <a class="oc-card oc-tool oc-feature" href="{{ url_for('main.maths12_chapter', slug=c.slug) }}"><span class="oc-ico or">{{ c.icon }}</span><span class="oc-chip or">Chapter {{ c.n }} · {{ c.part }}</span><h3>{{ c.title }}</h3><p>{{ c.desc }}</p><span class="oc-go">Open →</span></a>
+        {% endfor %}
+      </div>
+      {% endfor %}
+      <p class="oc-note">Aligned to the CBSE Class 12 Mathematics syllabus and the rationalised NCERT textbook, with JEE Main extensions marked JEE. Built with AI assistance: check it with your mathematics teacher against the current NCERT textbook and CBSE curriculum.</p>
+    </main>
+  </div>
+</div>
+{% endblock %}

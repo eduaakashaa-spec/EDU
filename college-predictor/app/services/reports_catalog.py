@@ -93,7 +93,7 @@ R = [
     # ---------------- Class 8 to 10
     ('class8_10', 'Maths Studio: Class 7 maths', 'All fifteen chapters of the NCERT textbook Ganita Prakash with pictures, worked examples, on-screen activities and quizzes.', '🧮', 'main.maths_studio'),
     ('class8_10', 'Science Studio: Class 7 science', 'All twelve chapters of the NCERT textbook Curiosity with pictures, infographics, on-screen activities and quizzes.', '🔬', 'main.science_studio'),
-    ('class8_10', 'School Hub: Class 8 to 12', 'Every school tool by class and stream.', '🏫', 'main.school'),
+    ('class8_10', 'School Hub: Class 7 to 12', 'Every school tool by class and stream.', '🏫', 'main.school'),
     ('class8_10', 'Grade 7–10 Explorer', 'A discovery test, interest check, exam tasters and a Daily 10 review.', '🧭', 'main.explorer_landing'),
     ('class8_10', 'FutureReady (Class 8–9)', 'Assessments, engineering exploration, an action plan and reports.', '🚀', 'futureready.index'),
     ('class8_10', 'EduPulse-TN Class 10 Mock Tests', 'Maths and Science mocks and unit tests for Tamil Nadu Class 10.', '📘', 'pulse_tn10.home'),
@@ -106,6 +106,7 @@ R = [
     ('class11_12', 'Class 12 PCB Analytics', 'NEET and state medical routes, Biology thumb rules and a study plan.', '🧬', 'pcb12.hub'),
     ('class11_12', 'TN Board 12 vs JEE & NEET', 'TN Class 11 and 12 chapters mapped to JEE Main and NEET, with the gaps.', '📘', 'main.tn_board_analytics'),
     ('class11_12', 'Physics Studio: all 14 chapters', 'Formulas, thumb rules, simulations, CBSE and JEE past papers for every Class 12 physics chapter.', '⚡', 'main.physics_studio'),
+    ('class11_12', 'Maths Studio (Class 12): all 13 chapters', 'Formulas, worked examples, interactive labs, CBSE and JEE past papers for every Class 12 mathematics chapter.', '∫', 'main.maths12_studio'),
     ('class11_12', 'Chemistry Studio: Class 12 chemistry', 'Solutions, Electrochemistry, Kinetics, d- and f-Block and Coordination Compounds, plus the organic chapters.', '🧪', 'main.chemistry_studio'),
     ('class11_12', 'Organic Chemistry Studio', 'Board and JEE organic chemistry: thumb rules, memory hooks, seven simulations, mechanism labs and reaction maps.', '⚗️', 'main.organic_studio'),
     ('class11_12', 'Entrance Exam Equivalency', 'How boards and entrance exams line up, chapter by chapter.', '🔗', 'equivalency.hub'),
@@ -178,7 +179,7 @@ _PREMIUM = {
     'main.stream_selection', 'planner.home', 'planner.self_assessment', 'main.dasa_2026_analytics',
     'main.dasa_prediction_report', 'main.gulf_caet_guide', 'main.europe_atlas', 'main.asia_atlas', 'main.anz_atlas',
     'main.tnea_expert', 'main.uceed_2027_roadmap', 'pulse.mock_home', 'nid_mock.home', 'nift_mock.home', 'iat.home',
-    'sat_mock.home', 'main.barch_mentorship', 'main.organic_studio', 'main.physics_studio',
+    'sat_mock.home', 'main.barch_mentorship', 'main.organic_studio', 'main.physics_studio', 'main.maths12_studio',
 }
 _ACCOUNT = set()
 
