@@ -60,6 +60,7 @@ CATEGORIES = [
          {'title': 'DASA prediction report', 'desc': 'Personalised DASA / CIWG outlook.', 'icon': '🔮', 'endpoint': 'main.dasa_prediction_report', 'access': 'premium'},
          {'title': 'JoSAA EA members', 'desc': 'Members-only JoSAA insights.', 'icon': '🇮🇳', 'endpoint': 'main.josaa_ea_members', 'access': 'premium'},
          {'title': 'UCEED 2027 Roadmap', 'desc': 'Design-entrance plan, planner and B.Des admission guide.', 'icon': '✏️', 'endpoint': 'main.uceed_2027_roadmap', 'access': 'premium'},
+         {'title': 'Architecture and design career explorer', 'desc': 'Twelve architecture and design courses compared: careers, pay, AI outlook, an ROI view and a fit quiz, for Class 11-12 and NRI families.', 'icon': '🎨', 'endpoint': 'main.design_explorer', 'access': 'free'},
          {'title': 'Law Entrance 2027 Roadmap', 'desc': 'CLAT, AILET and SLAT plan, planner and law-school guide.', 'icon': '⚖️', 'endpoint': 'main.law_2027_roadmap', 'access': 'premium'},
          {'title': 'Law career explorer', 'desc': 'Twelve law courses and routes compared: careers, pay, AI outlook, an ROI view and a fit quiz, for Class 11-12 and NRI families.', 'icon': '🧑‍⚖️', 'endpoint': 'main.law_explorer', 'access': 'free'},
          {'title': 'IPM 2027 Roadmap', 'desc': 'IIM five-year IPM: IPMAT, JIPMAT, planner and admission steps.', 'icon': '🏫', 'endpoint': 'main.ipm_2027_roadmap', 'access': 'premium'},

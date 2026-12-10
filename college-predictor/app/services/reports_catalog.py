@@ -86,6 +86,7 @@ R = [
     ('business', 'MBA / MCA Programmes', 'MBA and MCA routes, entrances and colleges.', '🎓', 'main.mbamca'),
     ('business', 'TANCET', 'Tamil Nadu MBA, MCA and M.E. entrance: pattern and colleges.', '📝', 'main.tancet'),
     # ---------------- Architecture
+    ('architecture', 'Architecture & Design Career Explorer', 'B.Arch, B.Planning, interiors, product, UX, fashion, animation and fine arts: careers, pay, AI impact and a fit quiz.', '🎨', 'main.design_explorer'),
     ('architecture', 'Architecture & Planning Atlas 2027', 'Colleges, placements, ROI, NRI fit, exam schedule and the future of the profession.', '🗺️', 'main.arch_atlas'),
     ('architecture', 'Architecture & Planning Analytics', 'Seats, fees and rankings for B.Arch and B.Planning.', '📊', 'main.architecture_analytics'),
     ('architecture', 'Architecture Colleges (India)', 'B.Arch and B.Planning colleges across India.', '🏛️', 'main.architecture_planning'),

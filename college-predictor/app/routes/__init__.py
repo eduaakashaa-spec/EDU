@@ -896,6 +896,25 @@ def law_explorer_tool():
     return resp
 
 
+@main_bp.route('/design-career-explorer')
+def design_explorer():
+    # public page (School menu, Architecture menu, School page): architecture and design courses (B.Arch, B.Planning, interiors, product, communication, UX, fashion, animation, fine arts), careers, pay, AI outlook, an ROI view and a fit quiz
+    return render_template('design_explorer.html')
+
+
+@main_bp.route('/design-career-explorer/tool')
+def design_explorer_tool():
+    """The self-contained explorer (app/data/design_explorer/index.html). Sandboxed like the other explorers: it runs in its own
+    opaque origin, so its scripts cannot read this site's cookies or pages."""
+    import os
+    from flask import current_app, send_file
+    resp = send_file(os.path.join(current_app.root_path, 'data', 'design_explorer', 'index.html'), mimetype='text/html', max_age=0)
+    resp.headers['Content-Security-Policy'] = 'sandbox allow-scripts allow-popups allow-popups-to-escape-sandbox allow-downloads allow-forms'
+    resp.headers['X-Content-Type-Options'] = 'nosniff'
+    resp.headers['Cache-Control'] = 'public, no-cache'
+    return resp
+
+
 @main_bp.route('/olympiad-exam-guide')
 def olympiad_exam():
     # public page: Indian Olympiads (IOQM, RMO, INMO, NSE, INO) stages, 2026-27 dates, eligibility, format, selection, practice, free sample questions, read from official pages; data in app/data/olympiad_exam.py
