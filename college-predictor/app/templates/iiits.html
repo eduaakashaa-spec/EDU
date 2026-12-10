@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% block title %}IIITs NRI Admissions 2026 | EduAakashaA{% endblock %}
+{% block title %}IIITs NRI Admissions 2027 | EduAakashaA{% endblock %}
 {% block head %}
 <link rel="stylesheet" href="{{ url_for('static', filename='css/pages.css') }}">
 {% endblock %}
@@ -10,7 +10,7 @@
     <span class="dg-alert__icon" aria-hidden="true">&#x1F514;</span>
     <div class="dg-alert__body">
       <strong>This guide is a general overview.</strong>
-      For the latest 2026&ndash;27 admission data and analytics, join Premium Membership.
+      For the latest admission data and analytics, join Premium Membership.
       {% if current_user.is_authenticated and current_user.is_premium %}
       <br><a class="dg-alert__cta" href="{{ url_for('main.dasa_2026_analytics') }}">Open DASA 2026 analytics &rarr;</a>
       {% else %}
@@ -25,9 +25,10 @@
   <div class="container">
     <div class="hero-grid">
       <div class="hero-copy">
-        <span class="eyebrow">NRI Admissions 2026</span>
+        <span class="eyebrow">NRI Admissions 2027</span>
         <h1 style="margin-top:22px;">NRI Admissions to <span class="accent">IIITs</span></h1>
-        <p class="hero-sub">Three distinct admission routes to India's top IIITs — SAT-based, JEE-based, and DASA portal.</p>
+        <p class="hero-sub">Four distinct routes into India's top IIITs: SAT-based, JEE rank with the institute's own application, the DASA scheme, and IIIT Delhi's own international admissions.</p>
+        <p class="hero-sub" style="font-size:.9rem;opacity:.85;">Updated 9 December 2026 against the official 2026&ndash;27 documents. The 2027 schedules are not out yet.</p>
         <div class="hero-ctas">
           <a href="{{ url_for('main.members_registration') }}" class="btn-primary">Talk to a Mentor <span class="arrow">&rarr;</span></a>
           <a href="{{ WHATSAPP_URL }}" target="_blank" rel="noopener" class="btn-ghost">Chat on WhatsApp</a>
@@ -35,7 +36,7 @@
       </div>
       <aside class="hero-card">
         <div class="hero-card-eyebrow">IIIT Admission Routes</div>
-        <div class="hero-card-title">Three ways into the top IIITs</div>
+        <div class="hero-card-title">Four ways into the top IIITs</div>
         <div class="hero-card-rows">
           <div class="hero-card-row">
             <span class="hcr-label">Route A</span>
@@ -43,11 +44,15 @@
           </div>
           <div class="hero-card-row">
             <span class="hcr-label">Route B</span>
-            <span class="hcr-value">IIIT Bangalore (JEE/Own)</span>
+            <span class="hcr-value">IIIT Bangalore (JEE rank, own form)</span>
           </div>
           <div class="hero-card-row">
             <span class="hcr-label">Route C</span>
-            <span class="hcr-value">All Others (JEE via DASA)</span>
+            <span class="hcr-value">18 IIITs (JEE Main via DASA)</span>
+          </div>
+          <div class="hero-card-row">
+            <span class="hcr-label">Route D</span>
+            <span class="hcr-value">IIIT Delhi (own international admissions)</span>
           </div>
         </div>
       </aside>
@@ -56,12 +61,12 @@
 </section>
 
 <div class="main-content">
-  <!-- Three Routes Overview -->
+  <!-- Routes Overview -->
   <section class="section">
     <div class="section__header">
       <span class="eyebrow">ADMISSION ROUTES</span>
-      <h2 class="section__title">Three Ways In</h2>
-      <p class="section__desc">Each top IIIT has a different NRI admission process. Here's how they work.</p>
+      <h2 class="section__title">Four Ways In</h2>
+      <p class="section__desc">Each of these IIITs has its own process for NRI, OCI, PIO and foreign-national students. Here is how each worked in the 2026&ndash;27 cycle.</p>
     </div>
 
     <div class="service-cards">
@@ -69,21 +74,28 @@
         <div class="service-card__icon">A</div>
         <div class="service-card__title">Route A — IIIT Hyderabad</div>
         <div class="service-card__text">
-          SAT-based admission. Does NOT use JEE Main. Apply directly through IIIT-H portal with SAT scores. Separate process from DASA.
+          IIIT Hyderabad's own DASA mode, ranked on SAT scores (JEE Main is not needed for this mode). Apply on ugadmissions.iiit.ac.in. It is not part of the central DASA scheme.
         </div>
       </div>
       <div class="service-card">
         <div class="service-card__icon">B</div>
         <div class="service-card__title">Route B — IIIT Bangalore</div>
         <div class="service-card__text">
-          Uses JEE Main OR own entrance portal. IIIT-B manages its own admission for NRI/international students. Check iiitb.ac.in for updates.
+          Admission on the best 2026 All India Rank in JEE Main or JEE Advanced, through IIIT-B's own application at admissions.iiitb.net (not JoSAA). The official page shows no separate NRI or foreign-national quota.
         </div>
       </div>
       <div class="service-card">
         <div class="service-card__icon">C</div>
-        <div class="service-card__title">Route C — All Other IIITs</div>
+        <div class="service-card__title">Route C — 18 IIITs in DASA</div>
         <div class="service-card__text">
-          JEE Main based, through dasanit.org (DASA portal). Includes IIIT Allahabad, IIIT Delhi, IIIT Pune, and all other IIITs in the DASA scheme.
+          JEE Main Paper 1 rank, through the DASA scheme. For 2026 DASA UG ran together with the CSAB Special Rounds on csab.nic.in (dasanit.org now hosts DASA PG). Includes IIIT Allahabad, ABV-IIITM Gwalior and IIIT Pune.
+        </div>
+      </div>
+      <div class="service-card">
+        <div class="service-card__icon">D</div>
+        <div class="service-card__title">Route D — IIIT Delhi</div>
+        <div class="service-card__text">
+          IIIT Delhi admits foreign-national and abroad-schooled students on its own international admissions portal, ia.iiitd.ac.in. It states it is not participating in DASA for 2026&ndash;27. Indian-resident students apply through JAC Delhi.
         </div>
       </div>
     </div>
@@ -99,49 +111,49 @@
       </div>
     </div>
 
-    <p class="content-text">IIIT Hyderabad is India's #1 ranked IIIT (NIRF #47 overall, #3 among IIITs). It conducts its own NRI admission using SAT scores — completely independent of JEE Main and DASA.</p>
+    <p class="content-text">IIIT Hyderabad is the highest-ranked IIIT in NIRF 2025 (#38 in Engineering, #89 Overall). Its DASA mode is run by the institute itself on SAT scores, independent of JEE Main and the central DASA scheme. The facts below are from its DASA 2026 page (updated July 2026).</p>
 
     <div class="steps">
       <div class="step">
         <span class="step__num">01</span>
         <div>
-          <div class="step__title">Register on IIIT-H Admissions Portal</div>
-          <div class="step__text">Visit admissions.iiit.ac.in and create an account. Select NRI/NRI-sponsored category.</div>
+          <div class="step__title">Check eligibility</div>
+          <div class="step__text">Either Classes XI and XII (or equivalent) with Maths, Physics and Chemistry completed outside India, or a foreign passport with XI and XII completed anywhere. For 2026 the deadline to finish Class XII was June 2026.</div>
         </div>
       </div>
       <div class="step">
         <span class="step__num">02</span>
         <div>
-          <div class="step__title">Submit SAT Scores</div>
-          <div class="step__text">Upload official SAT score report. IIIT-H uses SAT Math + Evidence-Based Reading scores for ranking.</div>
+          <div class="step__title">Take the SAT and send scores</div>
+          <div class="step__text">Minimum aggregate 1070 out of 1600; the essay is not needed and super scores are accepted. For 2026 the SAT had to be taken no earlier than May 2024, and scores had to reach IIITH from the College Board (institute code 6997) by 31 May 2026.</div>
         </div>
       </div>
       <div class="step">
         <span class="step__num">03</span>
         <div>
-          <div class="step__title">Upload Documents</div>
-          <div class="step__text">NRI proof (passport, visa, employment letter), 10+2 marksheet, SAT scorecard, photographs.</div>
+          <div class="step__title">Apply on the IIITH portal</div>
+          <div class="step__text">Apply on ugadmissions.iiit.ac.in. Application fee INR 8,000 (non-refundable). In 2026 the portal was open from 23 March to 22 May.</div>
         </div>
       </div>
       <div class="step">
         <span class="step__num">04</span>
         <div>
-          <div class="step__title">Merit List & Counselling</div>
-          <div class="step__text">IIIT-H publishes merit list based on SAT scores. Online counselling with branch preference filling.</div>
+          <div class="step__title">Merit list and rounds</div>
+          <div class="step__text">Ranked on total SAT score; ties go to the Reading and Writing score, then Maths. In 2026: Round 1 on 10 June, Round 2 on 29 June, Round 3 on 4 July.</div>
         </div>
       </div>
       <div class="step">
         <span class="step__num">05</span>
         <div>
-          <div class="step__title">Seat Acceptance & Fee Payment</div>
-          <div class="step__text">Accept allocated seat and pay first-year fees (approx. ₹10–12 lakh for NRI category).</div>
+          <div class="step__title">Seats and fees</div>
+          <div class="step__text">2026 seats: B.Tech CSE 25, B.Tech ECE 15, and 8 in total across the five-year dual degrees. Tuition USD 15,000 for 2026&ndash;27, payable in INR (at ₹96.50 per USD, about ₹14.5 lakh), plus hostel about ₹6,000 and mess about ₹5,000 a month.</div>
         </div>
       </div>
       <div class="step">
         <span class="step__num">06</span>
         <div>
-          <div class="step__title">Report to Campus</div>
-          <div class="step__text">Document verification and campus registration at IIIT-H, Gachibowli, Hyderabad.</div>
+          <div class="step__title">Report to campus</div>
+          <div class="step__text">Physical reporting at Gachibowli, Hyderabad (1 August in 2026).</div>
         </div>
       </div>
     </div>
@@ -152,6 +164,7 @@
     <div class="section__header">
       <span class="eyebrow">COMPARISON</span>
       <h2 class="section__title">Top IIITs at a Glance</h2>
+      <p class="section__desc">NIRF 2025 is the latest list on nirfindia.org (no 2026 ranking has been published). Fees are for 2026&ndash;27.</p>
     </div>
 
     <div class="table-wrap">
@@ -159,50 +172,81 @@
         <thead>
           <tr>
             <th>IIIT</th>
-            <th>NIRF Rank</th>
-            <th>NRI Route</th>
-            <th>Avg Package</th>
-            <th>Highest Package</th>
+            <th>NIRF 2025 Engineering</th>
+            <th>NRI / foreign route</th>
+            <th>Fee on that route (2026&ndash;27)</th>
           </tr>
         </thead>
         <tbody>
           <tr>
             <td><strong>IIIT Hyderabad</strong></td>
-            <td>#47 Overall</td>
-            <td>SAT (own portal)</td>
-            <td>₹18–22 LPA</td>
-            <td>₹1.5+ Cr</td>
-          </tr>
-          <tr>
-            <td><strong>IIIT Allahabad</strong></td>
-            <td>#68 Engg</td>
-            <td>JEE via DASA</td>
-            <td>₹12–15 LPA</td>
-            <td>₹70+ LPA</td>
-          </tr>
-          <tr>
-            <td><strong>IIIT Bangalore</strong></td>
-            <td>#56 Engg</td>
-            <td>JEE / Own portal</td>
-            <td>₹15–20 LPA</td>
-            <td>₹80+ LPA</td>
+            <td>#38 (Overall #89)</td>
+            <td>SAT, own DASA mode</td>
+            <td>Tuition USD 15,000 a year, paid in INR</td>
           </tr>
           <tr>
             <td><strong>IIIT Delhi</strong></td>
-            <td>#61 Engg</td>
-            <td>JEE via DASA</td>
-            <td>₹16–20 LPA</td>
-            <td>₹1.4 Cr</td>
+            <td>#63</td>
+            <td>Own international admissions (not in DASA 2026&ndash;27)</td>
+            <td>Tuition USD 7,500 a semester; one-time fees USD 2,100</td>
           </tr>
           <tr>
-            <td><strong>IIIT Pune (IIITP)</strong></td>
-            <td>101–150</td>
-            <td>JEE via DASA</td>
-            <td>₹8–12 LPA</td>
-            <td>₹40+ LPA</td>
+            <td><strong>IIIT Bangalore</strong></td>
+            <td>#69</td>
+            <td>JEE Main / Advanced rank, own application</td>
+            <td>Not confirmed here; see iiitb.ac.in</td>
+          </tr>
+          <tr>
+            <td><strong>ABV-IIITM Gwalior</strong></td>
+            <td>#96</td>
+            <td>JEE Main via DASA</td>
+            <td rowspan="3">First-semester DASA fee: USD 4,300 (Non-SAARC, incl. USD 300 registration) or USD 300 + ₹62,500 (CIWG). Later semesters: as set by the institute</td>
+          </tr>
+          <tr>
+            <td><strong>IIIT Allahabad</strong></td>
+            <td>Band 101&ndash;150</td>
+            <td>JEE Main via DASA</td>
+          </tr>
+          <tr>
+            <td><strong>IIIT Pune</strong></td>
+            <td>Not in the ranked list (top 300)</td>
+            <td>JEE Main via DASA</td>
           </tr>
         </tbody>
       </table>
+    </div>
+    <p class="content-text content-text--note">Placement figures (average and highest packages) are not shown: they change every year and we could not confirm them from official placement reports. Ask a mentor for each institute's latest report.</p>
+  </section>
+
+  <!-- DASA details -->
+  <section class="section" id="dasa">
+    <div class="section__header">
+      <span class="eyebrow">ROUTE C</span>
+      <h2 class="section__title">The DASA scheme for IIITs</h2>
+      <p class="section__desc">From the official DASA 2026 UG Information Brochure (version 1.2, 2 June 2026, coordinated by IIEST Shibpur).</p>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <span class="step__num">{{ ea_icon('institution') }}</span>
+        <div>
+          <div class="step__title">The 18 IIITs in DASA 2026</div>
+          <div class="step__text">ABV-IIITM Gwalior, IIIT Kota, IIIT Guwahati, IIIT Sonepat, IIIT Una, IIIT Sri City, IIIT Vadodara, IIIT Allahabad, IIITDM Kancheepuram, PDPM IIITDM Jabalpur, IIIT Tiruchirappalli, IIIT Dharwad, IIIT Kottayam, IIIT Pune, IIIT Bhagalpur, IIIT Bhopal, IIIT Raichur, and IIIT Vadodara International Campus Diu. The final list each year is published on csab.nic.in.</div>
+        </div>
+      </div>
+      <div class="step">
+        <span class="step__num">{{ ea_icon('institution') }}</span>
+        <div>
+          <div class="step__title">Who is eligible</div>
+          <div class="step__text">Foreign nationals, OCI, PIO and NRI candidates with a valid JEE Main Paper 1 rank (2026 for the 2026 cycle) and 75% (or CGPA 7.5) in Class XII with Maths, Physics and one of Chemistry, Biotechnology, Computer Science or Biology. Indian nationals need at least two years of schooling abroad, including Classes XI and XII, within the last 8 years, passed abroad.</div>
+        </div>
+      </div>
+      <div class="step">
+        <span class="step__num">{{ ea_icon('institution') }}</span>
+        <div>
+          <div class="step__title">CIWG seats for Gulf families</div>
+          <div class="step__text">One-third of DASA seats are kept for Children of Indian Workers in the Gulf (UAE, Bahrain, Iraq, Iran, Kuwait, Oman, Qatar, Saudi Arabia): either parent must be working, or have worked, there during the admission year. Unfilled CIWG seats go to the general DASA pool after Round II.</div>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -210,43 +254,44 @@
   <section class="section">
     <div class="section__header">
       <span class="eyebrow">TIMELINE</span>
-      <h2 class="section__title">Key Deadlines 2026</h2>
+      <h2 class="section__title">Key Dates for 2027</h2>
+      <p class="section__desc">Only the JEE Main 2027 dates are announced so far. The other dates are last cycle's (2026) as a guide; each institute publishes its 2027 dates in spring.</p>
     </div>
 
     <div class="steps">
       <div class="step">
         <span class="step__num">{{ ea_icon('calendar') }}</span>
         <div>
-          <div class="step__title">January – February 2026</div>
-          <div class="step__text">JEE Main Session 1 & 2 — required for Route B & Route C</div>
+          <div class="step__title">20&ndash;24 and 28 January 2027</div>
+          <div class="step__text">JEE Main 2027 Session 1 (NTA). Session 2 is in April 2027 and needs its own application (tentatively 5 January to 3 February). Needed for Routes B and C. <a href="{{ url_for('main.jee_registration') }}">JEE Main 2027 registration guide &rarr;</a></div>
         </div>
       </div>
       <div class="step">
         <span class="step__num">{{ ea_icon('calendar') }}</span>
         <div>
-          <div class="step__title">March – April 2026</div>
-          <div class="step__text">IIIT-H NRI admission portal opens — SAT score submission begins</div>
+          <div class="step__title">March &ndash; May (2026: 23 March to 22 May)</div>
+          <div class="step__text">IIIT Hyderabad SAT-mode application portal open; SAT scores due by 31 May.</div>
         </div>
       </div>
       <div class="step">
         <span class="step__num">{{ ea_icon('calendar') }}</span>
         <div>
-          <div class="step__title">April – May 2026</div>
-          <div class="step__text">DASA registration opens at dasanit.org for IIITs under Route C</div>
+          <div class="step__title">April &ndash; June (2026: 20 April to 10 June)</div>
+          <div class="step__text">IIIT Bangalore application window; lists from mid-June, online rounds in July.</div>
         </div>
       </div>
       <div class="step">
         <span class="step__num">{{ ea_icon('calendar') }}</span>
         <div>
-          <div class="step__title">June – July 2026</div>
-          <div class="step__text">DASA counselling rounds & IIIT-H merit list announced</div>
+          <div class="step__title">June &ndash; July</div>
+          <div class="step__text">IIIT Hyderabad rounds (2026: 10 June, 29 June, 4 July).</div>
         </div>
       </div>
       <div class="step">
         <span class="step__num">{{ ea_icon('calendar') }}</span>
         <div>
-          <div class="step__title">July – August 2026</div>
-          <div class="step__text">Seat acceptance, fee payment & campus reporting</div>
+          <div class="step__title">Late July &ndash; August (2026: 28 July to 3 August)</div>
+          <div class="step__text">DASA registration, fee and documents on csab.nic.in, after the JoSAA rounds. 2026: Round I on 6 August, Round II on 12 August. Then reporting at the allotted IIIT.</div>
         </div>
       </div>
     </div>
@@ -264,23 +309,7 @@
         <div class="callout__icon">{{ ea_icon('institution') }}</div>
         <div>
           <span class="callout__label">IIIT HYDERABAD</span>
-          <span class="callout__text">NIRF #47 · Gachibowli, Hyderabad · SAT-based NRI admission · Research-intensive with 15+ centres · ₹1.5 Cr highest package · Google, Microsoft, Amazon top recruiters · Founded 1998</span>
-        </div>
-      </div>
-
-      <div class="callout callout--ok">
-        <div class="callout__icon">{{ ea_icon('institution') }}</div>
-        <div>
-          <span class="callout__label">IIIT ALLAHABAD</span>
-          <span class="callout__text">NIRF #68 Engg · Jhalwa, Prayagraj · JEE via DASA · One of the oldest IIITs (1999) · Strong alumni in tech giants · ₹70+ LPA highest package · IT, ECE, and Applied Sciences</span>
-        </div>
-      </div>
-
-      <div class="callout callout--info">
-        <div class="callout__icon">{{ ea_icon('institution') }}</div>
-        <div>
-          <span class="callout__label">IIIT BANGALORE</span>
-          <span class="callout__text">NIRF #56 Engg · Electronic City, Bangalore · JEE/Own portal · Integrated M.Tech (5-year) · Strong startup ecosystem · ₹80+ LPA highest · Located in India's Silicon Valley</span>
+          <span class="callout__text">NIRF 2025: #38 Engineering, #89 Overall · Gachibowli, Hyderabad · SAT-based DASA mode · 2026 DASA seats: B.Tech CSE 25, ECE 15, dual degrees 8 · Tuition USD 15,000 a year</span>
         </div>
       </div>
 
@@ -288,7 +317,23 @@
         <div class="callout__icon">{{ ea_icon('institution') }}</div>
         <div>
           <span class="callout__label">IIIT DELHI</span>
-          <span class="callout__text">NIRF #61 Engg · Okhla, New Delhi · JEE via DASA · State-funded by Delhi govt · AI/ML and data science focus · ₹1.4 Cr highest · Research publications among top 5 IIITs</span>
+          <span class="callout__text">NIRF 2025: #63 Engineering · Okhla Phase III, New Delhi · State university under the IIIT Delhi Act, 2007 · International admissions on ia.iiitd.ac.in (supernumerary seats for foreign nationals, PIOs and NRIs) · Not in DASA 2026&ndash;27 · Indian students via JAC Delhi</span>
+        </div>
+      </div>
+
+      <div class="callout callout--info">
+        <div class="callout__icon">{{ ea_icon('institution') }}</div>
+        <div>
+          <span class="callout__label">IIIT BANGALORE</span>
+          <span class="callout__text">NIRF 2025: #69 Engineering · Electronic City, Bengaluru · Best JEE Main or JEE Advanced rank, own application · 2026 seats: B.Tech CSE 120, AI &amp; DS 90, ECE 30; Integrated M.Tech CSE 60, ECE 60 · 2025 closing ranks: B.Tech CSE 6,942, AI &amp; DS 8,432, ECE 8,844</span>
+        </div>
+      </div>
+
+      <div class="callout callout--ok">
+        <div class="callout__icon">{{ ea_icon('institution') }}</div>
+        <div>
+          <span class="callout__label">IIIT ALLAHABAD</span>
+          <span class="callout__text">NIRF 2025: band 101&ndash;150 Engineering · Jhalwa, Prayagraj · JEE Main via DASA · One of the oldest IIITs (1999)</span>
         </div>
       </div>
 
@@ -296,16 +341,33 @@
         <div class="callout__icon">{{ ea_icon('institution') }}</div>
         <div>
           <span class="callout__label">IIIT PUNE (IIITP)</span>
-          <span class="callout__text">NIRF 101–150 · Pune · JEE via DASA · Mentored by IIT Bombay · CSE and ECE programmes · Growing placement record · ₹40+ LPA highest · Established 2016</span>
+          <span class="callout__text">Not in the NIRF 2025 Engineering ranked list · Pune · JEE Main via DASA · Established 2016</span>
         </div>
       </div>
     </div>
   </section>
 
+  <!-- Sources -->
+  <section class="section">
+    <div class="section__header">
+      <span class="eyebrow">SOURCES</span>
+      <h2 class="section__title">Where these facts come from</h2>
+    </div>
+    <p class="content-text content-text--note">
+      IIIT Hyderabad DASA 2026 page (ugadmissions.iiit.ac.in/dasa) ·
+      IIIT Bangalore B.Tech and Integrated M.Tech page (iiitb.ac.in) ·
+      DASA 2026 UG Information Brochure, version 1.2 (csab.nic.in) ·
+      IIIT Delhi International Admissions (ia.iiitd.ac.in) and B.Tech 2026 FAQ (iiitd.ac.in) ·
+      NIRF India Rankings 2025, Engineering and Overall (nirfindia.org) ·
+      NTA notices for JEE Main 2027 (nta.ac.in).
+      Checked 9 December 2026. Rules change every year: always confirm on the official site before you apply.
+    </p>
+  </section>
+
   <!-- Final CTA -->
   <div class="final-cta">
-    <h2>Three IIIT routes, one right choice. Talk to a mentor.</h2>
-    <p>SAT, JEE, or DASA — the same scores open very different doors. A mentor turns these options into the right decision for your child.</p>
+    <h2>Four IIIT routes, one right choice. Talk to a mentor.</h2>
+    <p>SAT, JEE rank or DASA: the same scores open very different doors. A mentor turns these options into the right decision for your child.</p>
     <div class="final-cta__btns">
       <a href="{{ url_for('main.members_registration') }}" class="btn-main">Talk to a Mentor →</a>
       <a href="{{ WHATSAPP_URL }}" target="_blank" rel="noopener" class="btn-out">Chat on WhatsApp</a>
