@@ -21,7 +21,8 @@ def load():
                   'rank': num(r), 'band': r if isinstance(r, str) else '', 'score': s['score'] if num(r) else None,
                   'med': round(a['median_ug_inr'] / 1e5, 2) if a.get('median_ug_inr') else None, 'pl': a.get('placed_pct'), 'fee': a.get('tuition_sem_inr'),
                   'r23': num(t.get('2023')), 'r24': num(t.get('2024')), 'b23': t.get('2023') if isinstance(t.get('2023'), str) else '', 'b24': t.get('2024') if isinstance(t.get('2024'), str) else '',
-                  'S': s['S'], 'W': s['W'], 'O': s['O'], 'T': s['T']})
+                  'S': s['S'], 'W': s['W'], 'O': s['O'], 'T': s['T'],
+                  'img': 1 if os.path.exists(os.path.join(ROOT, 'app', 'static', 'img', 'nit_matrix', a['key'] + '.webp')) else 0})   # campus photo (make_images.py)
         assert (N[-1]['rank'] is None) == (s['score'] is None), a['key']
     N.sort(key=lambda n: (n['rank'] is None, n['rank'] or int(n['band'].split('-')[0]), n['n']))
     trend = sum(1 for n in N if n['r23'] is not None)

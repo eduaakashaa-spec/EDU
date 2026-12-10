@@ -34,6 +34,9 @@ assert top['nitt']['rank'] == 9 and top['nitt']['r23'] == 9 and top['nitr']['ran
 for v in ('start', 'board', 'swot', 'coe', 'jobs', 'matrix', 'sheet', 'tips'):
     assert 'id="v-%s"' % v in page and 'V.%s=' % v in page, v
 assert '+91 80157 22706' in page and '+971' not in page and '.hero:before{display:none}' in page   # India-only contact; no explorer hero image
+IMG = os.path.join(ROOT, 'app', 'static', 'img', 'nit_matrix')                           # campus photo tiles
+with_img = [n['k'] for n in N if n['img']]
+assert len(with_img) >= 18 and all(os.path.getsize(os.path.join(IMG, k + '.webp')) < 120000 for k in with_img) and 'class="tile ' in page
 pdf = open(os.path.join(D, 'NIT-Decision-Matrix.pdf'), 'rb').read()
 assert pdf[:5] == b'%PDF-' and 200000 < len(pdf) < 4000000
 
