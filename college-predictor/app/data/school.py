@@ -58,6 +58,7 @@ ALSO = [
     ('Free', 'Free sample mock tests', 'Ten free questions each for nine exams, scored with explanations.', 'free_mock.home', ''),
     ('Free', 'Student assessment', 'A stream and career that actually fits you.', 'main.student_assessment', ''),
     ('Free', 'Commerce Career Explorer', 'Commerce stream? B.Com, CA, CS, CMA, ACCA, economics, BBA, IPM, finance and law: careers, AI impact, a fit quiz and an ROI view.', 'main.commerce_explorer', ''),
+    ('Free', 'Law Career Explorer', 'Any stream: five-year and three-year LLB, judiciary, litigation, law firms, in-house and study abroad: careers, pay, AI impact, a fit quiz and an ROI view.', 'main.law_explorer', ''),
 ]
 
 

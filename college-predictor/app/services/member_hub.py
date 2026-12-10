@@ -61,6 +61,7 @@ CATEGORIES = [
          {'title': 'JoSAA EA members', 'desc': 'Members-only JoSAA insights.', 'icon': '🇮🇳', 'endpoint': 'main.josaa_ea_members', 'access': 'premium'},
          {'title': 'UCEED 2027 Roadmap', 'desc': 'Design-entrance plan, planner and B.Des admission guide.', 'icon': '✏️', 'endpoint': 'main.uceed_2027_roadmap', 'access': 'premium'},
          {'title': 'Law Entrance 2027 Roadmap', 'desc': 'CLAT, AILET and SLAT plan, planner and law-school guide.', 'icon': '⚖️', 'endpoint': 'main.law_2027_roadmap', 'access': 'premium'},
+         {'title': 'Law career explorer', 'desc': 'Twelve law courses and routes compared: careers, pay, AI outlook, an ROI view and a fit quiz, for Class 11-12 and NRI families.', 'icon': '🧑‍⚖️', 'endpoint': 'main.law_explorer', 'access': 'free'},
          {'title': 'IPM 2027 Roadmap', 'desc': 'IIM five-year IPM: IPMAT, JIPMAT, planner and admission steps.', 'icon': '🏫', 'endpoint': 'main.ipm_2027_roadmap', 'access': 'premium'},
          {'title': 'JEE Main syllabus map & formulas', 'desc': 'Every chapter ranked by its 2026 questions, with the key formulas in one compact sheet.', 'icon': '∑', 'endpoint': 'main.jee_syllabus_map', 'access': 'premium'},
          {'title': 'JEE 2027 Roadmap', 'desc': 'The exam process, mapped step by step.', 'icon': '🗺️', 'endpoint': 'main.jee_2027_roadmap', 'access': 'premium'},

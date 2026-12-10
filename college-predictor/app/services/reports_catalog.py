@@ -75,6 +75,7 @@ R = [
     ('medicine', 'NIRF Pharmacy Ranking', 'The top 100 pharmacy institutes by parameter.', '💊', 'main.nirf_pharmacy'),
     ('medicine', 'EduPulse-NEET Mock Test Centre', 'Full 180-question mocks and a daily review that brings mistakes back.', '🧬', 'neet_mock.home'),
     # ---------------- Law
+    ('law', 'Law Career Explorer', 'Five-year and three-year LLB, judiciary, litigation, law firms, in-house and study abroad: careers, pay, AI impact and a fit quiz.', '🧑‍⚖️', 'main.law_explorer'),
     ('law', 'Law Entrance 2027 Roadmap', 'CLAT, AILET and SLAT: the plan, a planner and the law-school guide.', '⚖️', 'main.law_2027_roadmap'),
     ('law', 'NIRF Law Ranking', 'The 40 ranked law institutes and the National Law Universities.', '🏛️', 'main.nirf_law'),
     # ---------------- Business

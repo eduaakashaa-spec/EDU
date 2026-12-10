@@ -71,6 +71,7 @@ ATLAS = {        # 4:1 banners with a title and two lines (drawn at 1800 x 450, 
 }
 TITLES = {       # 4:1 title banners for pages that had none (1800 x 450, app/static/img/banners/<name>.webp): art, title, line, small line
     'nit-matrix': ('nit-matrix.jpg', 'NIT Decision Matrix', 'SWOT &middot; Centres of Excellence &middot; Future jobs &middot; all 31 NITs', 'A members&rsquo; tool with a family worksheet and a PDF report', (800, 450)),
+    'law-explorer': ('law.jpg', 'Law Career Explorer', 'LLB &middot; Judiciary &middot; Litigation &middot; Law firms &middot; In-house &middot; Abroad', 'Courses, careers, pay and a fit quiz for Class 11&ndash;12', (800, 450)),
     'commerce-explorer': ('commerce.jpg', 'Commerce Career Explorer', 'B.Com &middot; CA &middot; CS &middot; CMA &middot; ACCA &middot; Economics &middot; BBA &middot; IPM &middot; Law', 'Courses, careers, pay and a fit quiz for Class 11&ndash;12'),
     'medicine-explorer': ('medicine.jpg', 'Medicine Career Explorer', 'MBBS &middot; BDS &middot; AYUSH &middot; Nursing &middot; Pharmacy &middot; Allied health', 'Courses, careers, pay and a fit quiz for Class 11&ndash;12'),
     'josaa': ('josaa.jpg', 'JoSAA Predictor', 'IITs &middot; NITs &middot; IIITs &middot; GFTIs', 'Shortlist colleges from your JEE rank'),
