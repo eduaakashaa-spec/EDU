@@ -79,4 +79,4 @@ with app.app_context():
                                                                                          'tests': [{'subj': 'P', 'date': str(d - timedelta(days=10)), 'got': 33, 'max': 70}, {'subj': 'C', 'date': str(d - timedelta(days=8)), 'got': 50, 'max': 70}]})))
     db.session.commit()
     print('student s1@demo.test / parent p1@demo.test / mentor m@demo.test / admin a@demo.test, password demo1234', flush=True)
-app.run(port=5079, use_reloader=False)
+app.run(port=int(os.environ.get("PORT", 5079)), use_reloader=False)

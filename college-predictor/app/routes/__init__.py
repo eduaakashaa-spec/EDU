@@ -1086,6 +1086,26 @@ def gulf_caet_guide_file():
     return resp
 
 
+@main_bp.route('/nits')
+@premium_required
+def nit_atlas():
+    return render_template('nit_atlas.html')
+
+
+@main_bp.route('/nits/report')
+@premium_required
+def nit_atlas_report():
+    # self-contained report built by tools/nit_atlas/build.py; sandboxed like the other atlases
+    import os
+    from flask import current_app, send_file
+    path = os.path.join(current_app.root_path, 'data', 'nits', 'atlas.html')
+    resp = send_file(path, mimetype='text/html', max_age=0)
+    resp.headers['Content-Security-Policy'] = 'sandbox allow-scripts allow-popups allow-popups-to-escape-sandbox allow-downloads allow-forms'
+    resp.headers['X-Content-Type-Options'] = 'nosniff'
+    resp.headers['Cache-Control'] = 'private, no-cache'
+    return resp
+
+
 @main_bp.route('/europe-admissions-atlas')
 @premium_required
 def europe_atlas():
