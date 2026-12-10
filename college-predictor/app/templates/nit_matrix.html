@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}NIT Decision Matrix: SWOT, Centres of Excellence and future jobs for all 31 NITs · EduAakashaA{% endblock %}
+{% block meta_description %}<meta name="description" content="Members' NIT Decision Matrix: NIRF scoreboard and three-year trend, SWOT for all 31 NITs, Centres of Excellence, future jobs, a decision matrix on your own weights, a student-and-parent worksheet and a PDF report.">{% endblock %}
+{% block premium_notice %}{% endblock %}
+{% block head %}
+<style>
+  .ce { max-width: 1480px; width: 94%; margin: 0 auto; padding: 16px 0 36px; }
+  .ce-top { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+  .ce-top h1 { font-family: 'Fraunces', serif; font-size: clamp(1.25rem, 2.4vw, 1.8rem); margin: 0; color: #0E3A8A; }
+  .ce-top p { margin: 2px 0 0; color: #5A6278; font-size: .92rem; max-width: 70ch; }
+  .ce-links { display: flex; gap: 8px; flex-wrap: wrap; }
+  .ce-links a { text-decoration: none; padding: 8px 14px; border-radius: 999px; font-weight: 600; font-size: .88rem; border: 1.5px solid #0E3A8A; color: #0E3A8A; background: #fff; }
+  .ce-links a.p { background: #FF6B0A; border-color: #FF6B0A; color: #fff; }
+  .ce-frame { width: 100%; height: calc(100vh - 70px); min-height: 680px; border: 1px solid #E8DFC8; border-radius: 16px; background: #FBF7EE; box-shadow: 0 10px 30px rgba(7,26,68,.10); }
+  .ce-note { font-size: .82rem; color: #5A6278; margin-top: 10px; }
+  [data-theme="dark"] .ce-top h1 { color: #A9C2F7; }
+  [data-theme="dark"] .ce-top p, [data-theme="dark"] .ce-note { color: #B6C0DA; }
+  @media (max-width: 760px) { .ce { width: 100%; padding: 12px 10px 28px; } .ce-frame { height: calc(100vh - 40px); border-radius: 12px; } }
+</style>
+{% endblock %}
+{% block content %}
+<div class="pg-banner"><img src="{{ url_for('static', filename='img/banners/nit-matrix.webp') }}" width="1800" height="450" alt="EduAakashaA NIT Decision Matrix banner: SWOT, Centres of Excellence and future jobs for all 31 NITs" decoding="async"></div>
+<div class="ce" data-no-rail>
+  <div class="ce-top">
+    <div><h1>NIT Decision Matrix</h1><p>Members&rsquo; tool for all 31 NITs: scoreboard, SWOT, Centres of Excellence, future jobs, a decision matrix on your own weights and a student-and-parent worksheet.</p></div>
+    <div class="ce-links">
+      <a class="p" href="{{ url_for('main.nit_matrix_tool') }}" target="_blank" rel="noopener">Open full screen ↗</a>
+      <a href="{{ url_for('main.nit_matrix_pdf') }}" target="_blank" rel="noopener">PDF report ⤓</a>
+      <a href="{{ url_for('main.nit_atlas') }}">NIT Admissions Atlas</a>
+      <a href="{{ url_for('memberhub.home') }}#cat-engineering">← Member Home</a>
+    </div>
+  </div>
+  <!-- sandboxing comes from the Content-Security-Policy header on the tool response (opaque origin: no access to this site's cookies or pages) -->
+  <iframe class="ce-frame" src="{{ url_for('main.nit_matrix_tool') }}" title="NIT Decision Matrix" loading="eager"></iframe>
+  <p class="ce-note">Prepared by EduAakashaA for members from NIRF Engineering rankings, each NIT&rsquo;s NIRF data submission and the members&rsquo; NIT guide (2025&ndash;26 cycle). Scores in the Decision Matrix are a planning aid, not a prediction of admission or placement. Your worksheet entries stay in your browser.</p>
+</div>
+{% endblock %}

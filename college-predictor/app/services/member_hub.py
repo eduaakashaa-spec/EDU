@@ -55,6 +55,7 @@ CATEGORIES = [
      'tiles': [
          {'title': 'JoSAA 2026 Seat Allotment and Analytics', 'desc': 'NIT+ seats and Round 1 to 5 opening and closing ranks for 138 institutes: seat supply, cut-off drift, explorer and rank finder.', 'icon': '🏛️', 'endpoint': 'main.josaa_2026_analytics', 'access': 'premium'},
          {'title': 'NIT Admissions Atlas', 'desc': 'All 31 NITs on a map of India: JoSAA 2026 closing ranks, a rank finder by category and home state, fees, hostel, NIRF, placements and DASA.', 'icon': '🧭', 'endpoint': 'main.nit_atlas', 'access': 'premium'},
+         {'title': 'NIT Decision Matrix', 'desc': 'SWOT, Centres of Excellence and future jobs for all 31 NITs, a decision matrix on your own weights, a student-and-parent worksheet and a PDF report.', 'icon': '🎯', 'endpoint': 'main.nit_matrix', 'access': 'premium'},
          {'title': 'DASA 2026 Analytics', 'desc': 'Round-wise closing-rank analytics.', 'icon': '📈', 'endpoint': 'main.dasa_2026_analytics', 'access': 'premium'},
          {'title': 'DASA prediction report', 'desc': 'Personalised DASA / CIWG outlook.', 'icon': '🔮', 'endpoint': 'main.dasa_prediction_report', 'access': 'premium'},
          {'title': 'JoSAA EA members', 'desc': 'Members-only JoSAA insights.', 'icon': '🇮🇳', 'endpoint': 'main.josaa_ea_members', 'access': 'premium'},

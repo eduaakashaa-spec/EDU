@@ -1125,6 +1125,38 @@ def nit_atlas_report():
     return resp
 
 
+@main_bp.route('/nit-decision-matrix')
+@premium_required
+def nit_matrix():
+    # members page: SWOT, Centres of Excellence, future jobs, a weighted decision matrix and a family worksheet for all 31 NITs (built by tools/nit_matrix/build.py)
+    return render_template('nit_matrix.html')
+
+
+@main_bp.route('/nit-decision-matrix/tool')
+@premium_required
+def nit_matrix_tool():
+    # self-contained tool, sandboxed like the explorers: it runs in its own opaque origin, so its scripts cannot read this site's cookies or pages
+    import os
+    from flask import current_app, send_file
+    resp = send_file(os.path.join(current_app.root_path, 'data', 'nit_matrix', 'index.html'), mimetype='text/html', max_age=0)
+    resp.headers['Content-Security-Policy'] = 'sandbox allow-scripts allow-popups allow-popups-to-escape-sandbox allow-downloads allow-forms'
+    resp.headers['X-Content-Type-Options'] = 'nosniff'
+    resp.headers['Cache-Control'] = 'private, no-cache'
+    return resp
+
+
+@main_bp.route('/nit-decision-matrix/report.pdf')
+@premium_required
+def nit_matrix_pdf():
+    # the same content as a print-ready PDF for members (built by tools/nit_matrix/build_pdf.py)
+    import os
+    from flask import current_app, send_file
+    resp = send_file(os.path.join(current_app.root_path, 'data', 'nit_matrix', 'NIT-Decision-Matrix.pdf'), mimetype='application/pdf', max_age=0,
+                     download_name='EduAakashaA-NIT-Decision-Matrix.pdf')
+    resp.headers['Cache-Control'] = 'private, no-cache'
+    return resp
+
+
 @main_bp.route('/europe-admissions-atlas')
 @premium_required
 def europe_atlas():
