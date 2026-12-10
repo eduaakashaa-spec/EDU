@@ -858,6 +858,25 @@ def commerce_explorer_tool():
     return resp
 
 
+@main_bp.route('/medicine-career-explorer')
+def medicine_explorer():
+    # public page (Medicine menu, School page): medicine and health courses (MBBS, BDS, AYUSH, nursing, pharmacy, physiotherapy, allied health, veterinary, biotech, public health, psychology, biomedical engineering), careers, AI impact, a fit quiz and ROI for Class 11-12 and NRI families
+    return render_template('medicine_explorer.html')
+
+
+@main_bp.route('/medicine-career-explorer/tool')
+def medicine_explorer_tool():
+    """The self-contained explorer (app/data/medicine_explorer/index.html). Sandboxed like the engineering and commerce ones: it runs in its own
+    opaque origin, so its scripts cannot read this site's cookies or pages."""
+    import os
+    from flask import current_app, send_file
+    resp = send_file(os.path.join(current_app.root_path, 'data', 'medicine_explorer', 'index.html'), mimetype='text/html', max_age=0)
+    resp.headers['Content-Security-Policy'] = 'sandbox allow-scripts allow-popups allow-popups-to-escape-sandbox allow-downloads allow-forms'
+    resp.headers['X-Content-Type-Options'] = 'nosniff'
+    resp.headers['Cache-Control'] = 'public, no-cache'
+    return resp
+
+
 @main_bp.route('/olympiad-exam-guide')
 def olympiad_exam():
     # public page: Indian Olympiads (IOQM, RMO, INMO, NSE, INO) stages, 2026-27 dates, eligibility, format, selection, practice, free sample questions, read from official pages; data in app/data/olympiad_exam.py

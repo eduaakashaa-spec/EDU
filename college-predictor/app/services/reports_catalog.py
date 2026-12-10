@@ -65,6 +65,7 @@ R = [
     ('engineering', 'Members Report', 'Detailed reports prepared for Premium members.', '📑', 'main.members_report'),
     # ---------------- Medicine
     ('medicine', 'Medicine Exams Hub', 'Every medical entrance and guide on EduAakashaA in one place.', '🩺', 'main.medicine'),
+    ('medicine', 'Medicine Career Explorer', 'MBBS, BDS, AYUSH, nursing, pharmacy, allied health and more: careers, pay, AI impact and a fit quiz.', '🧬', 'main.medicine_explorer'),
     ('medicine', 'NEET UG 2027 Guide', 'MBBS, BDS, AYUSH and nursing: dates, eligibility, pattern and counselling.', '📋', 'main.neet_2027'),
     ('medicine', 'NEET Papers Analysed', 'Nine papers, 2018 to 2026: questions by year, subject and topic.', '🔬', 'main.neet_exam'),
     ('medicine', 'NEET Trends 2023–2025', 'Three years of scores, cut-offs, MBBS seats and MCC closing ranks.', '📉', 'main.neet_trends'),

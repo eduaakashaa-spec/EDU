@@ -44,6 +44,7 @@ STAGES = [
          ('Free', 'CBSE Class 12 Boards 2027 planner', 'The 2027 date sheet, a road map, a syllabus gap finder and a self-study planner, with PDF reports.', 'main.cbse12_boards', ''),
          ('Free', 'NEET 2027 guide', 'What the National Testing Agency has announced, pattern, eligibility and counselling.', 'main.neet_2027', ''),
          ('Free', 'Medicine exams', 'NEET and the other medicine entrance exams in one place.', 'main.medicine', ''),
+         ('Free', 'Medicine Career Explorer', 'MBBS, BDS, AYUSH, nursing, pharmacy, physiotherapy, allied health and more: careers, pay, AI impact, a fit quiz and an ROI view.', 'main.medicine_explorer', ''),
          ('Guide', 'NEET papers analysed', 'Nine papers, 2018 to 2026: questions by year, subject and topic, with free questions.', 'main.neet_exam', ''),
          ('Members', 'EduPulse-NEET mock test centre', 'Full 180-question mocks, earlier-paper questions and a daily review.', 'neet_mock.home', ''),
          ('Members', 'NEET MBBS seat analytics', 'Every MBBS college in the NMC seat matrix, by state and management.', 'main.neet_seats_2025', ''),
