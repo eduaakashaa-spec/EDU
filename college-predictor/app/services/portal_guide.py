@@ -13,7 +13,7 @@ added / updated (ISO dates; "New" shows for 30 days after `added`).
 """
 from datetime import date
 
-UPDATED = '2026-12-10'
+UPDATED = '2026-12-11'
 NEW_DAYS = 30
 
 ROLE_LABEL = {'student': 'Students & members', 'parent': 'Parents', 'mentor': 'Mentors', 'admin': 'Admins'}
@@ -67,8 +67,9 @@ COVERED_BLUEPRINTS = {
 }
 
 CHANGELOG = [
+    ('2026-12-11', 'New members page Physics Studio (Class 11) (Member Home, School; School menu, Class 11 to 12; Reports Library): all 14 chapters of CBSE Class 11 Physics, each with topics, a formula sheet, six simulations, exam weight for the Class 11 paper and JEE Main, memory cards and exam strategy.'),
     ('2026-12-10', 'Member Home: the NIT Admissions Atlas also has a tile in the Gulf and NRI Routes section, named NITs for DASA and NRI families (it stays under Engineering too). Premium.'),
-    ('2026-12-10', 'NIT Decision Matrix: campus photos on the college tiles. SWOT now picks an NIT from a strip of photo tiles, the SWOT card shows a small campus photo beside the name, and each Scoreboard row has a thumbnail. Twenty-four NITs have a photo (six taken from the official NIT websites); the rest show a plain tile (photos come from tools/nit_matrix/make_images.py).'),
+    ('2026-12-10', 'NIT Decision Matrix: campus photos on the college tiles. SWOT now picks an NIT from a strip of photo tiles, the SWOT card shows a small campus photo beside the name, and each Scoreboard row has a thumbnail. Twenty-seven NITs have a photo (nine taken from the official NIT websites); the rest show a plain tile (photos come from tools/nit_matrix/make_images.py).'),
     ('2026-12-10', 'New public page Architecture and Design Career Explorer (School menu under Class 11-12, the Architecture and planning menu, the School page, a Member Home tile next to the UCEED 2027 Roadmap, and the Reports Library under Architecture and Planning): twelve architecture and design courses with careers, pay by tier, ROI, AI outlook and a fit quiz, with its own title banner.'),
     ('2026-12-10', 'New public page Law Career Explorer (School menu under Class 11-12, the School page, a Member Home tile next to the Law Entrance 2027 Roadmap, and the Reports Library under Law): twelve law courses and routes with careers, pay by tier, ROI, AI outlook and a fit quiz, with its own title banner.'),
     ('2026-12-10', 'New Premium page NIT Decision Matrix (/nit-decision-matrix; JEE / JOSAA menu, Member Home under Engineering, Reports Library): SWOT, Centres of Excellence and future jobs for all 31 NITs, a decision matrix on your own weights, a student-and-parent worksheet and a PDF report for members.'),
@@ -515,6 +516,15 @@ GUIDE = [
                 'Content map (button on the first page and in every chapter) shows all fourteen chapters on one page. Tap a chapter on the map to see which chapters it needs first and which use it later. Below the map, each chapter card lists its topics and simulations as direct links, the marks it carried in each CBSE sample paper, its JEE Main 2026 questions and what it needs from earlier classes.'],
          tips=['The simulations are teaching models using k = 9 × 10⁹. Content was built with AI assistance; a physics teacher should review it.'],
          tiles=['Physics Studio'], added='2026-12-06', updated='2026-12-09'),
+    dict(id='s-physics11', role='student', group='Exams', title='Physics Studio (Class 11)', summary='For Class 11 students preparing the school annual exam and JEE Main: physics chapter by chapter. All 14 chapters of the Class 11 syllabus, from Units and Measurements to Waves. Premium members.',
+         where=[('Physics Studio (Class 11)', 'main.physics11_studio')],
+         steps=['Open Physics Studio (Class 11) from Member Home (School) or the School menu (Class 11 to 12). Premium members only. The hub lists the 14 chapters; pick one to open it.',
+                'Each chapter has seven tabs: Start here, Topics (the idea in plain words, formulas with when to use them, thumb rules with exceptions, memory hooks and common mistakes), Formula sheet, Simulations (six per chapter, with sliders and live read-outs), Exam weight, Memory cards and Exam strategy.',
+                'Exam weight replaces the past-papers tab of the Class 12 studio, because Class 11 has no board paper. It shows the marks CBSE gives the group of units the chapter sits in (each school sets its own Class 11 paper) and how many JEE Main 2026 questions came from the matching JEE chapter, shift by shift, with links to mock tests and Reinforce.',
+                'Simulations are teaching models with standard constants, not measurements. Nothing a student does on the page is stored.',
+                'For staff. A chapter goes live as soon as its script exists: static/js/physics11_<id>.js. The chapter list is app/services/physics11_studio.py and the exam weights are app/data/physics11_weights.py.'],
+         tips=['Built with AI assistance: check each chapter with a physics teacher against the current NCERT textbook and CBSE curriculum.'],
+         tiles=['Physics Studio (Class 11)'], added='2026-12-11', updated='2026-12-11'),
     dict(id='s-maths12', role='student', group='Exams', title='Maths Studio (Class 12)', summary='For Class 12 students preparing CBSE boards and JEE Main: mathematics chapter by chapter. All 13 chapters of the NCERT Class 12 textbook are ready, from Relations and Functions to Probability. Premium members.',
          where=[('Maths Studio (Class 12)', 'main.maths12_studio'), ('Content map', 'main.maths12_map')],
          steps=['Open Maths Studio (Class 12) from Member Home (School) or the School (Class 7–12) menu, under Learning studios. Premium members only. The first page lists the 13 chapters grouped by CBSE unit with the marks each unit carries (Relations and Functions 8, Algebra 10, Calculus 35, Vectors and Three-Dimensional Geometry 14, Linear Programming 5, Probability 8).',

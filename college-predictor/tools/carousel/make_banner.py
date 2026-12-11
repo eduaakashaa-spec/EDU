@@ -40,6 +40,7 @@ SLIDES = {
 }
 STUDIOS = {      # name: (art, title, line under it)
     'physics': ('physics.jpg', 'Physics Studio', 'CBSE Class 12 &middot; JEE Main'),
+    'physics11': ('physics.jpg', 'Physics Studio', 'CBSE Class 11 &middot; JEE Main'),
     'chemistry': ('chemistry.jpg', 'Chemistry Studio', 'CBSE Class 12 &middot; JEE Main'),
     'organic': ('organic.jpg', 'Organic Chemistry Studio', 'CBSE Class 12 &middot; JEE Main'),
     'maths12': ('maths12.jpg', 'Maths Studio', 'CBSE Class 12 &middot; JEE Main'),

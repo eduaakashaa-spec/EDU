@@ -18,6 +18,9 @@ WEB = {
     'nitn': 'https://www.nitnagaland.ac.in/templates/g5_helium/custom/images/Gallery/GalMainBuilding.JPG',
     'nitsk': 'https://nitsikkim.ac.in/assets/images/convocationBanner2024.jpg',
     'nituk': 'https://nituk.ac.in/nituk/images/slider/slide10.webp',
+    'nith': 'https://nith.ac.in/uploads/topics/hostelphoto16442124065939.jpg',
+    'nitmn': 'https://nitmanipur.ac.in/images/Arial1.jpg',
+    'nitmz': 'https://nitmz.ac.in/wp-content/uploads/2024/07/acad1.jpg',
 }
 if __name__ == '__main__':
     src = sys.argv[1]; dst = os.path.join(ROOT, 'app', 'static', 'img', 'nit_matrix'); os.makedirs(dst, exist_ok=True)
