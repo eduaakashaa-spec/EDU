@@ -31,6 +31,29 @@
   function few(v) { return Math.floor(v / 1e7) + digitSum(v % 1e7); }
   function digitSum(n) { var s = 0; String(n).split('').forEach(function (d) { s += +d; }); return s; }
 
+  /* ---------- Indian and International conversion table (values built from powers of ten) ---------- */
+  function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
+  var CONV = (function () {
+    var th = 'style="padding:9px 12px;background:' + NV + ';color:#fff;font-size:12px;letter-spacing:.06em;text-transform:uppercase;text-align:left;white-space:nowrap"';
+    var td = 'padding:9px 12px;border-bottom:1px solid #ead9c4;white-space:nowrap';
+    var rows = [3, 4, 5, 6, 7, 8, 9].map(function (k, i) {
+      var v = Math.pow(10, k), ind = cap(words(v, true)) + (k === 9 ? ' (100 crore)' : ''), intl = cap(words(v, false)), bg = i % 2 ? '#fff' : '#fff8ef', nw = k >= 5;
+      return '<tr style="background:' + bg + '"><td style="' + td + ';font-weight:700;color:' + (nw ? GR : NV) + '">' + ind + '</td>' +
+        '<td style="' + td + ';font-family:JetBrains Mono,monospace">' + fI(v) + '</td>' +
+        '<td style="' + td + ';text-align:center;font-weight:700;color:' + OR + '">' + k + '</td>' +
+        '<td style="' + td + ';font-family:JetBrains Mono,monospace">' + fW(v) + '</td>' +
+        '<td style="' + td + ';font-weight:700;color:' + (nw ? RD : NV) + '">' + intl + '</td></tr>';
+    }).join('');
+    return '<b style="color:' + NV + ';font-size:15px">📋 Conversion table: Indian and International systems</b>' +
+      '<div style="overflow-x:auto;margin-top:8px;border:1px solid #ead9c4;border-radius:12px"><table style="border-collapse:collapse;width:100%;font-size:14.5px;min-width:560px">' +
+      '<caption style="position:absolute;left:-9999px">Each row shows the same value written and named in the Indian system and in the International system</caption>' +
+      '<thead><tr><th scope="col" ' + th + '>Indian name</th><th scope="col" ' + th + '>Indian commas</th><th scope="col" ' + th + ';text-align:center">Zeros</th><th scope="col" ' + th + '>International commas</th><th scope="col" ' + th + '>International name</th></tr></thead><tbody>' + rows + '</tbody></table></div>' +
+      '<p class="oc-small" style="margin:8px 0 0">Up to ten thousand both systems match. From one lakh onwards the commas and the names change, but the value in each row is the same.</p>' +
+      '<div class="oc-good" style="margin-top:10px"><b>🔁 Quick changes:</b> 1 lakh = 100 thousand. 10 lakh = 1 million. 1 crore = 10 million. 100 crore = 1 billion.<br>' +
+      'Million to lakh: multiply by 10, so 3 million = 30 lakh. Crore to million: multiply by 10, so 4 crore = 40 million. Billion to crore: multiply by 100, so 2 billion = 200 crore.</div>' +
+      '<p class="oc-small" style="margin:8px 0 0;color:' + RD + '">Mix-up to avoid: a million is not a crore. 1 crore is 10 million, ten times bigger.</p>';
+  })();
+
   /* ---------- topic pictures (360 x 260) ---------- */
   var T1 = S(360, 260, 'Steps climbing from 99,997 to 1,00,000 by adding 1 each time: one lakh is the smallest 6-digit number', BG2,
     tx(180, 26, 'Climbing to one lakh', 15, NV, 'middle', 1) +
@@ -454,7 +477,7 @@
           ['Put commas in 507308210 in both systems and read it.', 'Indian (3, 2, 2, 2 from the right): 50,73,08,210.<br>Read: fifty crore seventy three lakh eight thousand two hundred ten.<br>International (3, 3, 3 from the right): 507,308,210.<br>Read: five hundred seven million three hundred eight thousand two hundred ten.<br><b>Answer: 50,73,08,210 and 507,308,210.</b>'],
           ['Which is more: 70 lakh or 6 million?', 'Write both in digits.<br>70 lakh = 70,00,000.<br>6 million = 6,000,000, which is 60,00,000 with Indian commas.<br>70,00,000 is more than 60,00,000.<br><b>Answer: 70 lakh &gt; 6 million (70 lakh is 7 million).</b>']
         ],
-        svg: T4, tryit: 'How many lakhs make one crore, and how many millions make one crore? (100 lakhs; 10 millions)',
+        svg: T4, table: CONV, tryit: 'How many lakhs make one crore, and how many millions make one crore? (100 lakhs; 10 millions)',
         ask: ['How many zeros does "a thousand lakh" have?', 'A thousand has 3 zeros and a lakh has 5 zeros. A thousand lakh is 1,000 × 1,00,000, so it has 3 + 5 = 8 zeros: 10,00,00,000, which is ten crore.'] },
       { id: 'round', icon: '📍', name: 'Exact, approximate and nearest neighbours',
         idea: 'Often we do not need the exact number. "About 75,000 people" is enough to tell how big a town is. We round up when we must not fall short, and round down when that is safer. With large numbers it helps to know the nearest thousand, lakh or crore.',
