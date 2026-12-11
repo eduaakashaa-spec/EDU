@@ -10,6 +10,15 @@ PICK = {'manit': r'MA NIT BHOPAL\MA NIT Bhopal_1.jpg', 'mnnit': r'MN NIT ALLAHBA
         'nitpy': r'NIT PUDECHERRY\NIT Puducherry_1.jpg', 'nitr': r'NIT ROURKELA\NIT, Rourkela_1.jpg', 'nitk': r'NIT SURATKAL\nitk-suratkal-campus.jpg',
         'nitsri': r'NIT Srinagar\national-institute-of-technology-srinagar.jpg', 'nitt': r'NIT TRICHY\NIT Trichy01.jpg', 'nitw': r'NIT WARANGAL\NIT-warangal-1.jpg',
         'svnit': r'SV NIT SURAT\SV NIT, Surat_1.jpg', 'vnit': r'VNIT Nagpur\VNIT Nagpur.jpg'}
+# Photos taken from each institute's own official website (saved by hand as <key>.webp, same size); the address each came from:
+WEB = {
+    'nits': 'https://www.nits.ac.in/storage/files/about.jpg',
+    'nitp': 'https://www.nitp.ac.in/home-page-carosel/Hostel.jpeg',
+    'nitrr': 'https://www.nitrr.ac.in/images/gate_nitrr_2026.jpg',
+    'nitn': 'https://www.nitnagaland.ac.in/templates/g5_helium/custom/images/Gallery/GalMainBuilding.JPG',
+    'nitsk': 'https://nitsikkim.ac.in/assets/images/convocationBanner2024.jpg',
+    'nituk': 'https://nituk.ac.in/nituk/images/slider/slide10.webp',
+}
 if __name__ == '__main__':
     src = sys.argv[1]; dst = os.path.join(ROOT, 'app', 'static', 'img', 'nit_matrix'); os.makedirs(dst, exist_ok=True)
     for k, f in PICK.items():

@@ -67,7 +67,7 @@ COVERED_BLUEPRINTS = {
 }
 
 CHANGELOG = [
-    ('2026-12-10', 'NIT Decision Matrix: campus photos on the college tiles. SWOT now picks an NIT from a strip of photo tiles, the SWOT card opens with the campus photo, and each Scoreboard row has a thumbnail. Eighteen NITs have a photo; the rest show a plain tile (photos come from tools/nit_matrix/make_images.py).'),
+    ('2026-12-10', 'NIT Decision Matrix: campus photos on the college tiles. SWOT now picks an NIT from a strip of photo tiles, the SWOT card shows a small campus photo beside the name, and each Scoreboard row has a thumbnail. Twenty-four NITs have a photo (six taken from the official NIT websites); the rest show a plain tile (photos come from tools/nit_matrix/make_images.py).'),
     ('2026-12-10', 'New public page Architecture and Design Career Explorer (School menu under Class 11-12, the Architecture and planning menu, the School page, a Member Home tile next to the UCEED 2027 Roadmap, and the Reports Library under Architecture and Planning): twelve architecture and design courses with careers, pay by tier, ROI, AI outlook and a fit quiz, with its own title banner.'),
     ('2026-12-10', 'New public page Law Career Explorer (School menu under Class 11-12, the School page, a Member Home tile next to the Law Entrance 2027 Roadmap, and the Reports Library under Law): twelve law courses and routes with careers, pay by tier, ROI, AI outlook and a fit quiz, with its own title banner.'),
     ('2026-12-10', 'New Premium page NIT Decision Matrix (/nit-decision-matrix; JEE / JOSAA menu, Member Home under Engineering, Reports Library): SWOT, Centres of Excellence and future jobs for all 31 NITs, a decision matrix on your own weights, a student-and-parent worksheet and a PDF report for members.'),
