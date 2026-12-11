@@ -51,7 +51,8 @@
       '<p class="oc-small" style="margin:8px 0 0">Up to ten thousand both systems match. From one lakh onwards the commas and the names change, but the value in each row is the same.</p>' +
       '<div class="oc-good" style="margin-top:10px"><b>🔁 Quick changes:</b> 1 lakh = 100 thousand. 10 lakh = 1 million. 1 crore = 10 million. 100 crore = 1 billion.<br>' +
       'Million to lakh: multiply by 10, so 3 million = 30 lakh. Crore to million: multiply by 10, so 4 crore = 40 million. Billion to crore: multiply by 100, so 2 billion = 200 crore.</div>' +
-      '<p class="oc-small" style="margin:8px 0 0;color:' + RD + '">Mix-up to avoid: a million is not a crore. 1 crore is 10 million, ten times bigger.</p>';
+      '<p class="oc-small" style="margin:8px 0 0;color:' + RD + '">Mix-up to avoid: a million is not a crore. 1 crore is 10 million, ten times bigger.</p>' +
+      '<div class="oc-btns" style="margin-top:10px"><button type="button" class="oc-btn ghost" data-tab="pics">🖼️ See the conversion chart in Infographics</button></div>';
   })();
 
   /* ---------- topic pictures (360 x 260) ---------- */
@@ -159,16 +160,35 @@
     ar(274, 417, 288, 417) + ar(514, 417, 528, 417) +
     tx(400, 482, 'Each new name is 100 times the one before it.', 17, OR, 'middle', 1));
 
-  var P2 = S(800, 520, 'Table comparing Indian and International names and commas from one thousand to one arab or one billion', BG2,
-    tx(400, 40, 'One number, two naming systems', 22, NV, 'middle', 1) +
-    rc(40, 58, 356, 36, NV, '', 8) + tx(218, 82, 'Indian system', 17, '#fff', 'middle', 1) + rc(404, 58, 356, 36, OR, '', 8) + tx(582, 82, 'International (American) system', 17, '#fff', 'middle', 1) +
-    [['1,000', 'One thousand', '1,000', 'One thousand'], ['10,000', 'Ten thousand', '10,000', 'Ten thousand'], ['1,00,000', 'One lakh', '100,000', 'Hundred thousand'], ['10,00,000', 'Ten lakh', '1,000,000', 'One million'],
-      ['1,00,00,000', 'One crore', '10,000,000', 'Ten million'], ['10,00,00,000', 'Ten crore', '100,000,000', 'Hundred million'], ['1,00,00,00,000', 'One arab (100 crore)', '1,000,000,000', 'One billion']].map(function (r, i) {
-      var y = 100 + 50 * i, f = i < 2 ? '#fff' : (i % 2 ? '#fff' : '#fdf0e0');
-      return rc(40, y, 356, 44, f, '#ead9c4', 6) + rc(404, y, 356, 44, f, '#ead9c4', 6) + tx(196, y + 28, r[0], 16, NV, 'end', 1) + tx(212, y + 28, r[1], 16, i < 2 ? NV : GR, 'start', i >= 2) + tx(560, y + 28, r[2], 16, NV, 'end', 1) + tx(576, y + 28, r[3], 16, i < 2 ? NV : RD, 'start', i >= 2);
-    }).join('') +
-    tx(218, 478, 'Commas: 3, 2, 2, 2 from the right', 16, NV, 'middle', 1) + tx(582, 478, 'Commas: 3, 3, 3 from the right', 16, NV, 'middle', 1) +
-    tx(400, 504, 'From one lakh onwards the commas and the names are different, but the value is the same.', 15, NV, 'middle'));
+  /* Conversion chart: the ladder from one thousand to one arab / one billion, zeros in the middle,
+     key conversions, comma rules and a worked example. Every number comes from fI, fW and shortName. */
+  function mt(x, y, s, z, f, a) { return '<text x="' + x + '" y="' + y + '" font-size="' + z + '" fill="' + (f || NV) + '" font-family="JetBrains Mono, Consolas, monospace" font-weight="700"' + (a ? ' text-anchor="' + a + '"' : '') + '>' + s + '</text>'; }
+  function cm(s, c) { return s.replace(/,/g, '<tspan fill="' + c + '">,</tspan>'); }
+  var P2 = (function () {
+    var IB = ['#d9ecfb', '#d9ecfb', '#ffe2cc', '#ffe2cc', '#dbe3f5', '#dbe3f5', '#fdf0c2'];
+    var WB = ['#d9ecfb', '#d9ecfb', '#d9ecfb', '#d5efe2', '#d5efe2', '#d5efe2', '#fdf0c2'];
+    var out = tx(400, 38, 'One number, two ways to read it', 24, NV, 'middle', 1) +
+      tx(400, 62, 'The digits never change. Only the commas and the names do.', 14.5, GR, 'middle', 1) +
+      rc(40, 76, 310, 30, NV, '', 8) + tx(195, 96, 'Indian system', 15, '#fff', 'middle', 1) +
+      tx(400, 96, 'Zeros', 13, NV, 'middle', 1) +
+      rc(450, 76, 310, 30, OR, '', 8) + tx(605, 96, 'International system', 15, '#fff', 'middle', 1);
+    [3, 4, 5, 6, 7, 8, 9].forEach(function (k, i) {
+      var v = Math.pow(10, k), y = 112 + 44 * i, ind = cap(words(v, true)) + (k === 9 ? '<tspan font-size="10.5" font-weight="400"> (100 crore)</tspan>' : ''), intl = cap(words(v, false));
+      out += rc(40, y, 310, 38, IB[i], '', 8) + tx(54, y + 25, ind, 14.5, k >= 5 ? GR : NV, 'start', 1) + mt(338, y + 25, cm(fI(v), OR), 14.5, NV, 'end') +
+        rc(360, y, 80, 38, NV, '', 8) + tx(386, y + 26, k, 19, '#fff', 'middle', 1) + tx(418, y + 24, '10' + '⁰¹²³⁴⁵⁶⁷⁸⁹'.charAt(k), 11, '#cfdaf3', 'middle') +
+        rc(450, y, 310, 38, WB[i], '', 8) + mt(464, y + 25, cm(fW(v), GR), 14.5, NV, 'start') + tx(746, y + 25, intl, 14.5, k >= 5 ? RD : NV, 'end', 1);
+    });
+    [['1 lakh', '= 100 thousand'], ['10 lakh', '= 1 million'], ['1 crore', '= 10 million'], ['100 crore', '= 1 billion']].forEach(function (b, i) {
+      var x = 40 + 182 * i;
+      out += rc(x, 428, 172, 54, '#fff', OR) + tx(x + 86, 450, b[0], 15, NV, 'middle', 1) + tx(x + 86, 471, b[1], 14, OR, 'middle', 1);
+    });
+    var ex = 75230416;
+    out += rc(40, 494, 354, 74, '#fff', '#ead9c4') + tx(217, 516, 'Indian commas: 3, then 2, 2, 2', 14, NV, 'middle', 1) + mt(217, 548, cm(fI(ex), OR), 22, NV, 'middle') + tx(217, 562, shortName(ex, true), 11.5, GR, 'middle') +
+      rc(406, 494, 354, 74, '#fff', '#ead9c4') + tx(583, 516, 'International commas: 3, 3, 3', 14, NV, 'middle', 1) + mt(583, 548, cm(fW(ex), GR), 22, NV, 'middle') + tx(583, 562, shortName(ex, false), 11.5, GR, 'middle') +
+      tx(400, 594, 'Million to lakh: ×10.   Crore to million: ×10.   Billion to crore: ×100.', 14, NV, 'middle', 1) +
+      tx(400, 618, 'Mix-up to avoid: a million is not a crore. 1 crore = 10 million.', 13.5, RD, 'middle', 1);
+    return S(800, 636, 'Conversion chart from one thousand to one arab or one billion: Indian names and commas on the left, the number of zeros in the middle, International commas and names on the right, with key conversions, comma rules and the worked example 7,52,30,416 = 75,230,416', BG2, out);
+  })();
 
   var P3 = S(800, 520, 'The five nearest neighbours of 2,84,67,539: nearest thousand, ten thousand, lakh, ten lakh and crore, with a number line for the nearest lakh', BG,
     tx(400, 38, 'Nearest neighbours of 2,84,67,539', 22, NV, 'middle', 1) +
@@ -518,7 +538,7 @@
     ],
     pics: [
       { title: 'The Indian place value chart', svg: P1, cap: 'Nine places, four groups, and the commas that separate them.' },
-      { title: 'Indian and International names', svg: P2, cap: 'The same numbers written and named in the two systems, from a thousand to a billion.' },
+      { title: 'Indian and International conversion chart', svg: P2, cap: 'Each row is the same value: Indian name and commas, the number of zeros, International commas and name. Key conversions and comma rules below.' },
       { title: 'Five nearest neighbours', svg: P3, cap: 'One number rounded to the nearest thousand, ten thousand, lakh, ten lakh and crore.' },
       { title: 'Button clicks and place value', svg: P4, cap: 'Many ways to make 3,206. The shortest way uses the digits themselves.' },
       { title: 'Patterns in products', svg: P5, cap: 'Shortcuts for multiplying by 5, 25 and 125, and how long a product can be.' }
