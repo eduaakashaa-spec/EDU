@@ -363,6 +363,8 @@
   };
 
   function rl(n) { return Math.round(n / 100000) * 100000; }
+  /* how far the nearest-lakh estimate is from the exact answer: always less than one lakh, because halves are never generated */
+  function gap(exact, E) { var d = Math.abs(exact - E); return d === 0 ? 'The estimate is exactly right.' : 'The estimate is off by ' + fI(d) + ', less than one lakh, so it is a good quick check.'; }
   function genEst() {
     var t = rnd(0, 2), a, b, r, E, exact, ab = function (x) { return 'about ' + fI(x); };
     if (t === 0) {
@@ -371,7 +373,7 @@
       E = rl(a) + rl(b); exact = a + b; r = opts(ab(E), [ab(E * 10), ab(E / 10), ab(Math.abs(rl(a) - rl(b)))]);
       if (!r) return genEst();
       r.q = pick(['Town A has ' + fI(a) + ' people and Town B has ' + fI(b) + ' people. About how many people live in the two towns together?', 'A mela sold ' + fI(a) + ' tickets on Saturday and ' + fI(b) + ' on Sunday. About how many tickets were sold in all?', 'A dairy packed ' + fI(a) + ' litres of milk in March and ' + fI(b) + ' litres in April. About how many litres is that altogether?']);
-      r.steps = 'Round each number to the nearest lakh: ' + fI(a) + ' → ' + fI(rl(a)) + ' and ' + fI(b) + ' → ' + fI(rl(b)) + '.<br>Add: ' + fI(rl(a)) + ' + ' + fI(rl(b)) + ' = ' + fI(E) + '.<br>Exact sum: ' + fI(exact) + ', which is close to ' + fI(E) + '.';
+      r.steps = 'Round each number to the nearest lakh: ' + fI(a) + ' → ' + fI(rl(a)) + ' and ' + fI(b) + ' → ' + fI(rl(b)) + '.<br>Add: ' + fI(rl(a)) + ' + ' + fI(rl(b)) + ' = ' + fI(E) + '.<br>Exact sum: ' + fI(exact) + '. ' + gap(exact, E);
       return r;
     }
     if (t === 1) {
@@ -380,7 +382,7 @@
       E = rl(a) - rl(b); exact = a - b; r = opts(ab(E), [ab(rl(a) + rl(b)), ab(E * 10), ab(E / 10)]);
       if (!r) return genEst();
       r.q = pick(['A city had ' + fI(b) + ' people in 2001 and ' + fI(a) + ' people in 2011. About how much did the population grow?', 'A new stadium needs ₹' + fI(a) + '. So far ₹' + fI(b) + ' has been collected. About how much more is needed?', 'A railway zone sold ' + fI(a) + ' tickets this month and ' + fI(b) + ' last month. About how many more this month?']);
-      r.steps = 'Round each number to the nearest lakh: ' + fI(a) + ' → ' + fI(rl(a)) + ' and ' + fI(b) + ' → ' + fI(rl(b)) + '.<br>Subtract: ' + fI(rl(a)) + ' − ' + fI(rl(b)) + ' = ' + fI(E) + '.<br>Exact difference: ' + fI(exact) + ', which is close to ' + fI(E) + '.';
+      r.steps = 'Round each number to the nearest lakh: ' + fI(a) + ' → ' + fI(rl(a)) + ' and ' + fI(b) + ' → ' + fI(rl(b)) + '.<br>Subtract: ' + fI(rl(a)) + ' − ' + fI(rl(b)) + ' = ' + fI(E) + '.<br>Exact difference: ' + fI(exact) + '. ' + gap(exact, E);
       return r;
     }
     var m = rnd(21, 88), p = rnd(2100, 9800), rm = Math.round(m / 10) * 10, rp = Math.round(p / 1000) * 1000;
