@@ -39,6 +39,33 @@ USER_AGENT = 'EduAakashaa/1.0'
 # MAIL_FROM). The composer can only pick from this list — never a free-form address.
 INFO_FROM = os.environ.get('INFO_MAIL_FROM', 'info@eduaakashaa.com')
 
+# Resend's daily quota (100 emails a day on the free plan). Once Resend answers
+# 429 for the daily quota, every further call that UTC day fails too, so this
+# process stops calling it until the next UTC midnight and list sends stop early
+# instead of burning through the rest of the list.
+BULK_MAX = int(os.environ.get('MAIL_BULK_MAX', '50'))   # most emails one list send may queue
+_quota_until = None          # epoch seconds (next 00:00 UTC) once the daily quota is hit
+
+
+class QuotaExceeded(RuntimeError):
+    """Resend refused the email because the daily (or monthly) sending quota is used up."""
+
+
+def _next_utc_midnight(now=None):
+    now = time.time() if now is None else now
+    return (int(now) // 86400 + 1) * 86400
+
+
+def quota_blocked(now=None):
+    """True while this process knows Resend's quota for today is used up."""
+    return _quota_until is not None and (time.time() if now is None else now) < _quota_until
+
+
+def _mark_quota_hit():
+    global _quota_until
+    _quota_until = _next_utc_midnight()
+    log.error('Resend daily quota reached: sends are paused until 00:00 UTC')
+
 
 def _resend_cfg():
     key = os.environ.get('RESEND_API_KEY')
@@ -156,6 +183,9 @@ def _send_resend(cfg, to, subject, text, html, from_name, cc=None, bcc=None,
         # surface Resend's own message (e.g. domain not verified) — it's the
         # difference between a useful error and a blank 4xx
         detail = (e.read() or b'').decode('utf-8', 'replace')[:400]
+        if e.code == 429 and 'quota' in detail.lower():
+            _mark_quota_hit()
+            raise QuotaExceeded(f'Resend API 429: {detail}') from None
         raise RuntimeError(f'Resend API {e.code}: {detail}') from None
 
 
@@ -189,6 +219,8 @@ def _send(to, subject, text, html, from_name='EduAakashaa', cc=None, bcc=None,
         return False
     chosen = transport()          # honours MAIL_TRANSPORT, so both configs can coexist
     if chosen == 'resend':
+        if quota_blocked():
+            raise QuotaExceeded('Daily email limit reached at Resend; sending resumes after 00:00 UTC.')
         return _send_resend(_resend_cfg(), to, subject, text, html, from_name,
                             cc=cc, bcc=bcc, from_addr=from_addr, reply_to=reply_to,
                             attachments=attachments)
@@ -217,6 +249,10 @@ def send_bulk(recipients, subject, text, html=None, from_name='EduAakashaa', fro
     thread-per-recipient would both blow past that and swamp the box. One bad
     address is logged and skipped rather than killing the whole run."""
     todo = [r for r in dict.fromkeys(recipients) if r]      # de-dup, keep order
+    if len(todo) > BULK_MAX:
+        log.warning('Bulk email capped at %d of %d recipients (MAIL_BULK_MAX) so sign-up '
+                    'emails keep room in the daily quota (subject=%r)', BULK_MAX, len(todo), subject)
+        todo = todo[:BULK_MAX]
     if not todo:
         log.warning('Bulk email skipped: no recipients (subject=%r)', subject)
         return 0
@@ -231,6 +267,11 @@ def send_bulk(recipients, subject, text, html=None, from_name='EduAakashaa', fro
             try:
                 _send(to, subject, text, html, from_name, from_addr=from_addr, reply_to=reply_to)
                 ok += 1
+            except QuotaExceeded:
+                left = len(todo) - ok - failed
+                log.error('Bulk email STOPPED: daily quota reached, %d sent, %d not sent (subject=%r)',
+                          ok, left, subject)
+                return
             except Exception:
                 failed += 1
                 log.exception('Bulk email FAILED to %s (subject=%r)', to, subject)

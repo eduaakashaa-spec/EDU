@@ -326,10 +326,15 @@ def templates_send():
                 try:
                     mailer.send_now(addr, subject, text or ' ', html or None, **extra)
                     sent.append(addr)
+                except mailer.QuotaExceeded as exc:
+                    failed.append({'to': addr, 'error': str(exc)})
+                    break                 # every later address would fail too
                 except Exception as exc:
                     failed.append({'to': addr, 'error': f'{type(exc).__name__}: {exc}'})
                 if i < len(to_list) - 1:
                     time.sleep(0.6)       # stay under the provider's rate limit
+    except mailer.QuotaExceeded as exc:
+        return jsonify({'ok': False, 'quota': True, 'error': f'Daily email limit reached: {exc}'}), 429
     except Exception as exc:
         return jsonify({'ok': False, 'error': f'{type(exc).__name__}: {exc}'}), 502
     if not sent:
