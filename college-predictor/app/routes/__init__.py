@@ -1350,6 +1350,28 @@ def physics11_chapter(slug):
     return render_template('physics11_chapter.html', ch=ch, ana=ana, chapters=ps.CHAPTERS)
 
 
+@main_bp.route('/maths-studio-11')
+@premium_required
+def maths11_studio():
+    # members hub: CBSE Class 11 Mathematics, chapter by chapter, in the Class 12 Maths Studio style (services/maths11_studio.py)
+    from app.services import maths11_studio as ms
+    return render_template('maths11_studio.html', chapters=ms.current(), units=ms.UNITS)
+
+
+@main_bp.route('/maths-studio-11/<slug>')
+@premium_required
+def maths11_chapter(slug):
+    # members page: one Class 11 maths chapter with topics, worked examples, formula sheet, interactive labs, exam weight (data/maths11_weights.py) and practice links
+    from flask import abort
+    from app.data import maths11_weights
+    from app.services import maths11_studio as ms
+    ch = next((c for c in ms.current() if c['slug'] == slug and c['live']), None) or abort(404)
+    ana = maths11_weights.build(_jee_syllabus_data(), ch['id'])
+    ana['links'] = {'mock': url_for('pulse_jee.home'), 'reinforce': url_for('reinforce.home'), 'map': url_for('main.jee_syllabus_map'),
+                    'next': url_for('main.maths12_studio'), 'hub': url_for('main.maths11_studio')}
+    return render_template('maths11_chapter.html', ch=ch, ana=ana, chapters=ms.current())
+
+
 @main_bp.route('/maths-studio-12')
 @premium_required
 def maths12_studio():

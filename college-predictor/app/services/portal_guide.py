@@ -13,7 +13,7 @@ added / updated (ISO dates; "New" shows for 30 days after `added`).
 """
 from datetime import date
 
-UPDATED = '2026-12-11'
+UPDATED = '2026-12-12'
 NEW_DAYS = 30
 
 ROLE_LABEL = {'student': 'Students & members', 'parent': 'Parents', 'mentor': 'Mentors', 'admin': 'Admins'}
@@ -67,6 +67,7 @@ COVERED_BLUEPRINTS = {
 }
 
 CHANGELOG = [
+    ('2026-12-12', 'New members page Maths Studio (Class 11) (Member Home, School; School menu, Class 11 to 12; Reports Library): all 14 chapters of CBSE Class 11 Mathematics, each with topics, worked examples, a formula sheet, six interactive labs, exam weight for the Class 11 paper and JEE Main, memory cards and exam strategy.'),
     ('2026-12-11', 'New members page Physics Studio (Class 11) (Member Home, School; School menu, Class 11 to 12; Reports Library): all 14 chapters of CBSE Class 11 Physics, each with topics, a formula sheet, six simulations, exam weight for the Class 11 paper and JEE Main, memory cards and exam strategy.'),
     ('2026-12-10', 'Member Home: the NIT Admissions Atlas also has a tile in the Gulf and NRI Routes section, named NITs for DASA and NRI families (it stays under Engineering too). Premium.'),
     ('2026-12-10', 'NIT Decision Matrix: campus photos on the college tiles. SWOT now picks an NIT from a strip of photo tiles, the SWOT card shows a small campus photo beside the name, and each Scoreboard row has a thumbnail. Twenty-seven NITs have a photo (nine taken from the official NIT websites); the rest show a plain tile (photos come from tools/nit_matrix/make_images.py).'),
@@ -525,6 +526,15 @@ GUIDE = [
                 'For staff. A chapter goes live as soon as its script exists: static/js/physics11_<id>.js. The chapter list is app/services/physics11_studio.py and the exam weights are app/data/physics11_weights.py.'],
          tips=['Built with AI assistance: check each chapter with a physics teacher against the current NCERT textbook and CBSE curriculum.'],
          tiles=['Physics Studio (Class 11)'], added='2026-12-11', updated='2026-12-11'),
+    dict(id='s-maths11', role='student', group='Exams', title='Maths Studio (Class 11)', summary='For Class 11 students preparing the school annual exam and JEE Main: mathematics chapter by chapter. All 14 chapters of the Class 11 syllabus, from Sets to Probability. Premium members.',
+         where=[('Maths Studio (Class 11)', 'main.maths11_studio')],
+         steps=['Open Maths Studio (Class 11) from Member Home (School) or the School menu (Class 11 to 12). Premium members only. The hub lists the 14 chapters by CBSE unit; pick one to open it.',
+                'Each chapter has seven tabs: Start here, Topics (the idea in plain words, formulas with when to use them, worked examples in exam-answer steps, thumb rules with exceptions, memory hooks and common mistakes), Formula sheet, Labs (six per chapter, with sliders and live working), Exam weight, Memory cards and Exam strategy.',
+                'Exam weight replaces the past-papers tab of the Class 12 studio, because Class 11 has no board paper. It shows the marks CBSE gives the unit the chapter sits in (80-mark theory paper, each school sets its own) and how many JEE Main 2026 questions came from the matching JEE chapters, shift by shift, with links to mock tests and Reinforce.',
+                'Portions CBSE removed for 2025-26 are left out or marked JEE where JEE Main still tests them. Nothing a student does on the page is stored.',
+                'For staff. A chapter goes live as soon as its script exists: static/js/maths11_<id>.js, drawn by static/js/maths11_core.js. The chapter list is app/services/maths11_studio.py and the exam weights are app/data/maths11_weights.py.'],
+         tips=['Built with AI assistance: check each chapter with a mathematics teacher against the current NCERT textbook and CBSE curriculum.'],
+         tiles=['Maths Studio (Class 11)'], added='2026-12-12', updated='2026-12-12'),
     dict(id='s-maths12', role='student', group='Exams', title='Maths Studio (Class 12)', summary='For Class 12 students preparing CBSE boards and JEE Main: mathematics chapter by chapter. All 13 chapters of the NCERT Class 12 textbook are ready, from Relations and Functions to Probability. Premium members.',
          where=[('Maths Studio (Class 12)', 'main.maths12_studio'), ('Content map', 'main.maths12_map')],
          steps=['Open Maths Studio (Class 12) from Member Home (School) or the School (Class 7–12) menu, under Learning studios. Premium members only. The first page lists the 13 chapters grouped by CBSE unit with the marks each unit carries (Relations and Functions 8, Algebra 10, Calculus 35, Vectors and Three-Dimensional Geometry 14, Linear Programming 5, Probability 8).',

@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}Maths Studio (Class 11): CBSE Class 11 Mathematics, chapter by chapter · EduAakashaA{% endblock %}
+{% block meta_description %}<meta name="description" content="Maths Studio for CBSE Class 11 and JEE Main: each of the fourteen NCERT chapters with formulas, worked examples, thumb rules, interactive labs, exam weight and practice links. Members only.">{% endblock %}
+{% block premium_notice %}{% endblock %}
+{% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='css/organic_guide.css') }}">{% endblock %}
+{% block content %}
+<div class="oc" data-no-rail>
+  <div class="oc-wrap">
+    <img class="oc-banner" src="{{ url_for('static', filename='img/studio/maths11-studio-banner.webp') }}" width="1800" height="450" alt="EduAakashaA Maths Studio banner, CBSE Class 11 and JEE Main: a curved surface, a cube, a sphere, a cone, compasses and a set square" decoding="async">
+    <header class="oc-hero">
+      <div class="oc-eyebrow">Members · CBSE Class 11 · JEE Main · Mathematics</div>
+      <h1>Maths you can <em>see</em>, then solve.</h1>
+      <p>All fourteen chapters of the rationalised NCERT Class 11 Mathematics textbook. For each one: the ideas in plain words, every formula with when to use it, worked examples in exam-answer steps, thumb rules with their exceptions, labs you can drag and change, and how much each chapter counts in the Class 11 paper and in JEE Main.</p>
+      <div class="oc-kpis">
+        <div class="oc-kpi"><b>{{ chapters|length }}</b><span>chapters</span></div>
+        <div class="oc-kpi"><b>{{ units|length }}</b><span>CBSE units</span></div>
+        <div class="oc-kpi"><b>80</b><span>marks in the theory paper</span></div>
+        <div class="oc-kpi"><b>25</b><span>of them from Algebra</span></div>
+      </div>
+      <div class="oc-btns">
+        <a class="oc-btn or" href="{{ url_for('main.maths11_chapter', slug=chapters[0].slug) }}">{{ chapters[0].icon }} Start Chapter 1: {{ chapters[0].title }}</a>
+        <a class="oc-btn" href="#m11-algebra">🔢 Jump to Algebra</a>
+        <a class="oc-btn" href="{{ url_for('main.maths12_studio') }}">∫ Maths Studio (Class 12)</a>
+      </div>
+    </header>
+    <main class="oc-main">
+      <h2 class="oc-sec">Chapters by CBSE unit</h2>
+      <p class="oc-lead">The units and their marks follow the CBSE 2025-26 course structure for Mathematics (041): Sets and Functions 23, Algebra 25, Coordinate Geometry 12, Calculus 8 and Statistics and Probability 12, out of 80; CBSE gives no chapter-wise weight inside a unit.</p>
+      {% for u in units %}
+      <h3 class="oc-sub"{% if 'Algebra' in u %} id="m11-algebra"{% endif %}>{{ u }}</h3>
+      <div class="oc-grid oc-g3">
+        {% for c in chapters if c.unit == u %}
+          {% if c.live %}<a class="oc-card oc-tool oc-feature" href="{{ url_for('main.maths11_chapter', slug=c.slug) }}"><span class="oc-ico or">{{ c.icon }}</span><span class="oc-chip or">Chapter {{ c.n }} · ready</span><h3>{{ c.title }}</h3><p>{{ c.desc }}</p><span class="oc-go">Open →</span></a>{% else %}<div class="oc-card oc-tool" style="opacity:.7"><span class="oc-ico">{{ c.icon }}</span><span class="oc-chip">Chapter {{ c.n }} · planned</span><h3>{{ c.title }}</h3><p>{{ c.desc }}</p></div>{% endif %}
+        {% endfor %}
+      </div>
+      {% endfor %}
+      <p class="oc-note">Aligned to the CBSE Class 11 Mathematics syllabus and the rationalised NCERT textbook, with JEE Main extensions marked JEE. Built with AI assistance: check it with your mathematics teacher against the current NCERT textbook and CBSE curriculum.</p>
+    </main>
+  </div>
+</div>
+{% endblock %}
