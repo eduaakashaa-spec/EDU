@@ -83,7 +83,8 @@ assert captured['headers']['content-type'] == 'application/json'
 ua = captured['headers'].get('user-agent', '')
 assert ua == mailer.USER_AGENT and 'python-urllib' not in ua.lower(), ua
 b = captured['body']
-assert b['from'] == 'EduAakashaa <noreply@eduaakashaa.in>', b['from']
+# every automated email goes out as info@ (INFO_MAIL_FROM), whatever MAIL_FROM says
+assert b['from'] == 'EduAakashaa <info@eduaakashaa.com>', b['from']
 assert b['to'] == ['priya@ex.com'] and b['subject'] == 'Subj'
 assert b['text'] == 'plain text' and b['html'] == '<b>html</b>'
 
