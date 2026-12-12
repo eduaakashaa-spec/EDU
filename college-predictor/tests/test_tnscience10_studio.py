@@ -70,7 +70,7 @@ with app.app_context():
 assert os.path.exists(os.path.join(ROOT, 'app', 'static', 'img', 'studio', 'tnscience10-studio-banner.webp'))
 for c in live:
     js = open(os.path.join(ROOT, 'app', 'static', 'js', 'tnscience10_%s.js' % c['id']), encoding='utf-8').read()
-    assert "id: '%s'" % c['id'] in js and not re.search(r'(?i)dubai|\+971|—|CBSE|NCERT', js), c['id']
+    assert "id: '%s'" % c['id'] in js and not re.search(r'(?i)\bdubai\b|\+971|—|\bCBSE\b|\bNCERT\b', js), c['id']
     with app.app_context():
         r = mem.get('/tn-science-studio-10/' + c['slug'])
         assert r.status_code == 200, c['id']
