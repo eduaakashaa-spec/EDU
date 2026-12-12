@@ -1787,6 +1787,43 @@ def tnscience10_sheet(slug):
     return render_template('tnscience10_sheet.html', ch=ch, prev=ready[i - 1] if i else None, nxt=ready[i + 1] if i + 1 < len(ready) else None)
 
 
+@main_bp.route('/tn-physics-studio-12')
+@premium_required
+def tnphysics12_studio():
+    # members hub: Tamil Nadu State Board Class 12 (+2) Physics, also followed by TN matriculation schools; the 11 textbook units in two
+    # volumes (services/tnphysics12_studio.py). Separate from the Class 12 Physics Studio, which follows the CBSE book.
+    from app.data import tnphysics12_weights as tw
+    from app.services import tnphysics12_studio as tp12
+    return render_template('tnphysics12_studio.html', chapters=tp12.current(), paper=tw.PAPER, board=tw.BOARD, syllabus=tw.SYLLABUS)
+
+
+@main_bp.route('/tn-physics-studio-12/<slug>')
+@premium_required
+def tnphysics12_chapter(slug):
+    # members page: one TN Class 12 physics unit drawn by static/js/tnphysics12_core.js from static/js/tnphysics12_<id>.js, with the +2
+    # paper design and how the unit is asked from data/tnphysics12_weights.py, and the matching CBSE Physics Studio chapters with their
+    # past JEE Main question counts
+    from flask import abort
+    from app.data import tnphysics12_weights as tw
+    from app.services import physics_studio, tnphysics12_studio as tp12, studio_xref
+    chapters = tp12.current()
+    ch = next((c for c in chapters if c['slug'] == slug and c['live']), None) or abort(404)
+    live = [c for c in chapters if c['live']]
+    i = live.index(ch)
+    nxt = live[i + 1] if i + 1 < len(live) else None
+    ana = tw.build(chapters, ch['id'])
+    by_id = {c['id']: c for c in physics_studio.CHAPTERS}
+    match = [{'n': by_id[cid]['n'], 'title': by_id[cid]['title'], 'why': why, 'url': url_for('main.physics_chapter', slug=by_id[cid]['slug']),
+              'jee': _jee_link('p12', cid)} for cid, why in tw.MATCH.get(ch['id'], []) if cid in by_id]
+    ana['links'] = {'hub': url_for('main.tnphysics12_studio'),
+                    'chapters': {c['id']: url_for('main.tnphysics12_chapter', slug=c['slug']) for c in live},
+                    'match': match,
+                    'next': {'title': 'Unit %d: %s' % (nxt['n'], nxt['title']), 'why': nxt['desc'],
+                             'url': url_for('main.tnphysics12_chapter', slug=nxt['slug'])} if nxt else None}
+    return render_template('tnphysics12_chapter.html', ch=ch, ana=ana, chapters=chapters, prev=live[i - 1] if i else None, nxt=nxt,
+                           xref=studio_xref.connected('tp12', ch['id'], url_for))
+
+
 @main_bp.route('/chemistry-studio-11')
 @premium_required
 def chemistry11_studio():

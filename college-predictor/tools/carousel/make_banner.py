@@ -51,6 +51,7 @@ STUDIOS = {      # name: (art, title, line under it)
     'maths10': ('maths12.jpg', 'Maths Studio', 'CBSE Class 10 &middot; Board year'),
     'tnmaths10': ('maths12.jpg', 'Maths Studio', 'Tamil Nadu Class 10 &middot; SSLC year'),
     'tnscience10': ('science.jpg', 'Science Studio', 'Tamil Nadu Class 10 &middot; SSLC year'),
+    'tnphysics12': ('physics.jpg', 'Physics Studio', 'Tamil Nadu Class 12 &middot; +2 year'),
     'science': ('science.jpg', 'Science Studio', 'CBSE Class 7'),
     'maths': ('maths.jpg', 'Maths Studio', 'CBSE Class 7'),
 }

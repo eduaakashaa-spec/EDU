@@ -118,6 +118,7 @@ R = [
     ('class11_12', 'TN Board 12 vs JEE & NEET', 'TN Class 11 and 12 chapters mapped to JEE Main and NEET, with the gaps.', '📘', 'main.tn_board_analytics'),
     ('class11_12', 'Physics Studio (Class 11): all 14 chapters', 'Formulas, thumb rules, simulations and exam weight for every Class 11 physics chapter, from Units and Measurements to Waves.', '🚀', 'main.physics11_studio'),
     ('class11_12', 'Physics Studio: all 14 chapters', 'Formulas, thumb rules, simulations, CBSE and JEE past papers for every Class 12 physics chapter.', '⚡', 'main.physics_studio'),
+    ('class11_12', 'Physics Studio (TN Class 12): all 11 units', 'Topics with labelled diagrams, every derivation step by step, worked numericals, practice labs, 1, 2, 3 and 5 mark +2-style questions with model answers and how each unit turns up in the paper, for every unit of Tamil Nadu Class 12 Physics (Samacheer Kalvi), from Electrostatics to Recent Developments in Physics.', '🧲', 'main.tnphysics12_studio'),
     ('class11_12', 'Maths Studio (Class 11): all 14 chapters', 'Formulas, worked examples, interactive labs and exam weight for every Class 11 mathematics chapter, from Sets to Probability.', '📐', 'main.maths11_studio'),
     ('class11_12', 'Maths Studio (Class 12): all 13 chapters', 'Formulas, worked examples, interactive labs, CBSE and JEE past papers for every Class 12 mathematics chapter.', '∫', 'main.maths12_studio'),
     ('class11_12', 'Chemistry Studio (Class 11): all 9 chapters', 'Key ideas, formulas, simulations and exam weight for every Class 11 chemistry chapter, from Some Basic Concepts to Hydrocarbons.', '⚗️', 'main.chemistry11_studio'),
@@ -195,7 +196,7 @@ _PREMIUM = {
     'main.stream_selection', 'planner.home', 'planner.self_assessment', 'main.dasa_2026_analytics',
     'main.dasa_prediction_report', 'main.gulf_caet_guide', 'main.europe_atlas', 'main.asia_atlas', 'main.anz_atlas', 'main.nit_atlas', 'main.iiit_atlas', 'main.nit_matrix',
     'main.tnea_expert', 'main.uceed_2027_roadmap', 'pulse.mock_home', 'nid_mock.home', 'nift_mock.home', 'iat.home',
-    'sat_mock.home', 'main.barch_mentorship', 'main.organic_studio', 'main.physics_studio', 'main.physics11_studio', 'main.maths11_studio', 'main.chemistry11_studio', 'main.accountancy11_studio', 'main.science10_studio', 'main.maths10_studio', 'main.tnmaths10_studio', 'main.tnscience10_studio', 'main.maths12_studio', 'main.jee_studio',
+    'sat_mock.home', 'main.barch_mentorship', 'main.organic_studio', 'main.physics_studio', 'main.physics11_studio', 'main.maths11_studio', 'main.chemistry11_studio', 'main.accountancy11_studio', 'main.science10_studio', 'main.maths10_studio', 'main.tnmaths10_studio', 'main.tnscience10_studio', 'main.tnphysics12_studio', 'main.maths12_studio', 'main.jee_studio',
     'main.career_explorer', 'main.commerce_explorer', 'main.medicine_explorer', 'main.law_explorer', 'main.design_explorer',
 }
 _ACCOUNT = set()
