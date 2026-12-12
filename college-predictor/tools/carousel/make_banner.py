@@ -44,6 +44,7 @@ STUDIOS = {      # name: (art, title, line under it)
     'chemistry': ('chemistry.jpg', 'Chemistry Studio', 'CBSE Class 12 &middot; JEE Main'),
     'chemistry11': ('chemistry.jpg', 'Chemistry Studio', 'CBSE Class 11 &middot; JEE Main'),
     'accountancy11': ('commerce.jpg', 'Accountancy Studio', 'CBSE Class 11 &middot; Commerce'),
+    'science10': ('science.jpg', 'Science Studio', 'CBSE Class 10 &middot; Board year'),
     'organic': ('organic.jpg', 'Organic Chemistry Studio', 'CBSE Class 12 &middot; JEE Main'),
     'maths12': ('maths12.jpg', 'Maths Studio', 'CBSE Class 12 &middot; JEE Main'),
     'maths11': ('maths12.jpg', 'Maths Studio', 'CBSE Class 11 &middot; JEE Main'),
