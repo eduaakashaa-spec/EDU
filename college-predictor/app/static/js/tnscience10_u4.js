@@ -48,7 +48,7 @@
     s += tx(120, 42, 'battery', { mid: 1, b: 1 }) + tx(220, 42, 'key (K)', { mid: 1, b: 1 }) + tx(320, 42, 'ammeter', { mid: 1, b: 1 }) + tx(425, 42, 'rheostat', { mid: 1, b: 1 });
     s += tx(270, 185, 'resistor R (nichrome wire)', { mid: 1, b: 1, c: OR });
     s += tx(296, 276, 'voltmeter across R', { b: 1, c: NAVY });
-    s += '<path d="M44 150 L50 136 L56 150 z" fill="' + NAVY + '"/>' + tx(62, 148, 'I', { b: 1, c: NAVY });
+    s += '<path d="M44 136 L50 150 L56 136 z" fill="' + NAVY + '"/>' + tx(62, 148, 'I', { b: 1, c: NAVY });
     s += tx(66, 236, 'Ammeter in series,', { c: MUT }) + tx(66, 252, 'voltmeter in parallel.', { c: MUT });
     return s + '</svg>';
   })();
@@ -61,7 +61,7 @@
     s += ln(30, B, 45, B) + zz(45, 95, B) + ln(95, B, 115, B) + zz(115, 165, B) + ln(165, B, 185, B) + zz(185, 235, B) + ln(235, B, 250, B);
     s += tx(70, 204, 'R₁', { mid: 1, b: 1 }) + tx(140, 204, 'R₂', { mid: 1, b: 1 }) + tx(210, 204, 'R₃', { mid: 1, b: 1 });
     s += tx(70, 246, 'V₁', { mid: 1, c: NAVY }) + tx(140, 246, 'V₂', { mid: 1, c: NAVY }) + tx(210, 246, 'V₃', { mid: 1, c: NAVY });
-    s += '<path d="M24 150 L30 136 L36 150 z" fill="' + NAVY + '"/>' + tx(40, 148, 'I', { b: 1, c: NAVY });
+    s += '<path d="M24 136 L30 150 L36 136 z" fill="' + NAVY + '"/>' + tx(40, 148, 'I', { b: 1, c: NAVY });
     s += tx(20, 280, 'Same current I in each.', { c: MUT }) + tx(20, 300, 'Rs = R₁ + R₂ + R₃', { b: 1 });
     s += tx(90, 60, 'V', { mid: 1, b: 1 });
     var X1 = 300, X2 = 520;
@@ -278,7 +278,7 @@
             return { q: 'How many electrons carry a charge of <b>' + Q + ' C</b>? (e = 1.6 × 10⁻¹⁹ C) Give the answer as a number times 10¹⁸.', ans: ans, unit: '× 10¹⁸ electrons', dp: 2,
               steps: 'n = Q/e = ' + Q + ' / (1.6 × 10⁻¹⁹) = ' + sci(n, 3) + ' = <b>' + fm(ans, 2) + ' × 10¹⁸ electrons</b>.' }; } },
           { name: 'Ohm’s law: V, I or R', gen: function (R) { var V = R.pick([1.5, 3, 4.5, 6, 9, 12, 24, 220]), Rr = V === 220 ? R.pick([110, 220, 440, 1100]) : R.pick([2, 4, 5, 6, 8, 10, 12, 20, 25, 40, 50, 100]), I = V / Rr, k = R.int(0, 2);
-            if (k === 0) return { q: 'A potential difference of <b>' + V + ' V</b> is applied across a resistor of <b>' + Rr + ' Ω</b>. Find the current.', ans: I, unit: 'A', dp: 3, steps: 'I = V/R = ' + V + ' / ' + Rr + ' = <b>' + fm(I, 3) + ' A</b>.' };
+            if (k === 0) return { q: 'A potential difference of <b>' + V + ' V</b> is applied across a resistor of <b>' + Rr + ' Ω</b>. Find the current.', ans: I, unit: 'A', dp: 4, steps: 'I = V/R = ' + V + ' / ' + Rr + ' = <b>' + fm(I, 4) + ' A</b>.' };
             if (k === 1) return { q: 'A current of <b>' + fm(I, 4) + ' A</b> flows through a <b>' + Rr + ' Ω</b> resistor. Find the potential difference across it.', ans: +fm(I, 4) * Rr, unit: 'V', dp: 2, steps: 'V = IR = ' + fm(I, 4) + ' × ' + Rr + ' = <b>' + fm(+fm(I, 4) * Rr, 2) + ' V</b>.' };
             return { q: 'A <b>' + V + ' V</b> supply drives a current of <b>' + fm(I, 4) + ' A</b> through a resistor. Find its resistance.', ans: V / +fm(I, 4), unit: 'Ω', dp: 2, steps: 'R = V/I = ' + V + ' / ' + fm(I, 4) + ' = <b>' + fm(V / +fm(I, 4), 2) + ' Ω</b>.' }; } },
           { name: 'Resistivity of a wire', gen: function (R) { var m = R.pick([['copper', 1.7], ['aluminium', 2.8], ['tungsten', 5.6], ['nichrome', 110]]), L = R.pick([0.5, 1, 2, 5, 10, 20]), A = R.pick([0.1, 0.2, 0.5, 1, 2]), Rw = sig(m[1] * 1e-8 * L / (A * 1e-6), 3), rho = Rw * A * 1e-6 / L, ans = rho / 1e-8;
@@ -307,8 +307,8 @@
         id: 'power', icon: '💡', title: 'Heat, power and electricity bill calculator', desc: 'New numbers each time: Joule heating, the current and resistance of an appliance from its rating, and a monthly bill in ₹.', type: 'calc',
         gens: [
           { name: 'Joule heating', gen: function (R) { var I = R.pick([0.5, 1, 1.5, 2, 2.5, 3, 4, 5]), Rr = R.pick([5, 10, 20, 25, 40, 50, 100]), m = R.pick([1, 2, 5, 10, 15]), t = m * 60, H = I * I * Rr * t;
-            return { q: 'A current of <b>' + I + ' A</b> flows through a <b>' + Rr + ' Ω</b> heating coil for <b>' + m + ' minute' + (m > 1 ? 's' : '') + '</b>. Find the heat produced in kilojoule.', ans: H / 1000, unit: 'kJ', dp: 2,
-              steps: 't = ' + m + ' × 60 = ' + t + ' s.<br>H = I²Rt = ' + I + '² × ' + Rr + ' × ' + t + ' = ' + fm(I * I, 2) + ' × ' + Rr + ' × ' + t + ' = ' + fm(H, 0) + ' J = <b>' + fm(H / 1000, 2) + ' kJ</b>.' }; } },
+            return { q: 'A current of <b>' + I + ' A</b> flows through a <b>' + Rr + ' Ω</b> heating coil for <b>' + m + ' minute' + (m > 1 ? 's' : '') + '</b>. Find the heat produced in kilojoule.', ans: H / 1000, unit: 'kJ', dp: 3,
+              steps: 't = ' + m + ' × 60 = ' + t + ' s.<br>H = I²Rt = ' + I + '² × ' + Rr + ' × ' + t + ' = ' + fm(I * I, 2) + ' × ' + Rr + ' × ' + t + ' = ' + fm(H, 0) + ' J = <b>' + fm(H / 1000, 3) + ' kJ</b>.' }; } },
           { name: 'Rating: current and resistance', gen: function (R) { var P = R.pick([15, 40, 60, 75, 100, 200, 500, 750, 1000, 1500, 2000]), V = 220, k = R.int(0, 1), I = P / V, Rr = V * V / P, nm = P >= 500 ? R.pick(['an electric iron', 'a room heater', 'an electric kettle']) : R.pick(['a bulb', 'a ceiling fan', 'a television']);
             if (k === 0) return { q: nm.charAt(0).toUpperCase() + nm.slice(1) + ' is rated <b>' + P + ' W, 220 V</b>. Find the current it draws.', ans: I, unit: 'A', dp: 3, steps: 'P = VI, so I = P/V = ' + P + '/220 = <b>' + fm(I, 3) + ' A</b>.' };
             return { q: nm.charAt(0).toUpperCase() + nm.slice(1) + ' is rated <b>' + P + ' W, 220 V</b>. Find its resistance when working.', ans: Rr, unit: 'Ω', dp: 1, steps: 'P = V²/R, so R = V²/P = 220²/' + P + ' = 48 400/' + P + ' = <b>' + fm(Rr, 1) + ' Ω</b>.' }; } },

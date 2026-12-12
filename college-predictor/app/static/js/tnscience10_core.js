@@ -136,6 +136,10 @@
   function num(x, d) { if (!isFinite(x)) return '∞'; var p = Math.pow(10, d == null ? 2 : d), v = Math.round(x * p) / p; return String(v).replace('-', '−'); }
   function parseNum(s) { s = String(s || '').trim().replace(/−/g, '-').replace(/,/g, ''); if (!s) return NaN; var m = s.match(/^(-?\d*\.?\d+)\s*\/\s*(-?\d*\.?\d+)$/); return m ? +m[1] / +m[2] : +s; }
   function st(l) { if (!LS[l.id]) LS[l.id] = { seed: Math.floor(Math.random() * 1e9), g: 0, pick: {}, ans: '', res: null, eq: 0, co: {}, done: [], u: -30, f: 15, mode: (l.modes || ['cmirror'])[0], items: null }; return LS[l.id]; }
+  function tolText(t) {
+    if (!t) return 'Give the answer to the decimal places shown in the working.';
+    return 'Answers within ' + (+(t * 100).toFixed(1)) + '% are marked right, so rounding at the last step is fine.';
+  }
   var KIND = {};
 
   KIND.sort = {
@@ -164,7 +168,7 @@
         '<button type="button" class="oc-btn or" data-act="check">Check</button><button type="button" class="oc-btn ghost" data-act="show">Show the working</button><button type="button" class="oc-btn ghost" data-act="next">New question →</button></div>' +
         (r === 'ok' ? '<div class="oc-good">✓ Right: ' + num(q.ans, q.dp == null ? 2 : q.dp) + ' ' + (q.unit || '') + '.</div>' : r === 'no' ? '<div class="oc-alert">✗ Not yet. Check your signs and units, or open the working.</div>' : r === 'nan' ? '<div class="oc-alert">Type a number (decimals and fractions such as 3/4 are fine).</div>' : '') +
         (S.show || r === 'ok' ? '<div class="oc-why" style="margin-top:10px">' + q.steps + '</div>' : '') + '</div>' +
-        '<p class="oc-small" style="margin-top:8px">Numbers change every time you press New question. Answers within ' + Math.round((q.tol == null ? 0.01 : q.tol) * 100) + '% are marked right, so rounding at the last step is fine.</p>';
+        '<p class="oc-small" style="margin-top:8px">Numbers change every time you press New question. ' + tolText(q.tol == null ? 0.01 : q.tol) + '</p>';
     },
     act: function (l, S, a) {
       if (a.indexOf('gen:') === 0) { S.g = +a.slice(4); S.cur = null; S.res = null; S.ans = ''; S.show = false; S.seed++; return; }

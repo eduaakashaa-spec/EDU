@@ -120,39 +120,39 @@ window.TS10 = {
         { name: 'Mass percentage', gen: function (R) {
           var s = R.int(2, 40), w = R.int(4, 40) * 5, tot = s + w, p = s / tot * 100;
           var f = function (x) { return String(+x.toFixed(2)); };
-          return { q: 'A solution is made by dissolving ' + s + ' g of ' + R.pick(['sugar', 'sodium chloride', 'glucose', 'potassium nitrate']) + ' in ' + w + ' g of water. Find the mass percentage of the solution.', ans: p, unit: '%', tol: 0.005, dp: 2,
+          return { q: 'A solution is made by dissolving ' + s + ' g of ' + R.pick(['sugar', 'sodium chloride', 'glucose', 'potassium nitrate']) + ' in ' + w + ' g of water. Find the mass percentage of the solution.', ans: p, unit: '%', tol: 0.01, dp: 2,
             steps: 'Mass of solution = mass of solute + mass of solvent = ' + s + ' + ' + w + ' = ' + tot + ' g.<br>$\\text{Mass \\%} = \\frac{' + s + '}{' + tot + '} \\times 100 = ' + f(p) + '$.<br>Mass percentage = <b>' + f(p) + '%</b>.' };
         } },
         { name: 'Volume percentage', gen: function (R) {
           var v = R.int(1, 12) * 5, w = R.int(4, 40) * 5, tot = v + w, p = v / tot * 100;
           var f = function (x) { return String(+x.toFixed(2)); };
           var liq = R.pick(['ethanol', 'acetone', 'glycerine']);
-          return { q: v + ' mL of ' + liq + ' is mixed with ' + w + ' mL of water. Find the volume percentage of ' + liq + ' in the solution.', ans: p, unit: '%', tol: 0.005, dp: 2,
+          return { q: v + ' mL of ' + liq + ' is mixed with ' + w + ' mL of water. Find the volume percentage of ' + liq + ' in the solution.', ans: p, unit: '%', tol: 0.01, dp: 2,
             steps: 'Volume of solution = volume of solute + volume of solvent = ' + v + ' + ' + w + ' = ' + tot + ' mL.<br>$\\text{Volume \\%} = \\frac{' + v + '}{' + tot + '} \\times 100 = ' + f(p) + '$.<br>Volume percentage = <b>' + f(p) + '%</b>.' };
         } },
         { name: 'Solubility from data', gen: function (R) {
           var S = R.int(8, 90), w = R.pick([20, 25, 40, 50, 60, 75, 80, 125, 150, 200, 250]), m = S * w / 100, T = R.pick([20, 30, 40, 50, 60]);
           var f = function (x) { return String(+x.toFixed(2)); };
-          return { q: 'At ' + T + ' °C, ' + f(m) + ' g of a salt dissolves in ' + w + ' g of water to form a saturated solution. Find the solubility of the salt at ' + T + ' °C.', ans: S, unit: 'g per 100 g water', tol: 0.005, dp: 2,
+          return { q: 'At ' + T + ' °C, ' + f(m) + ' g of a salt dissolves in ' + w + ' g of water to form a saturated solution. Find the solubility of the salt at ' + T + ' °C.', ans: S, unit: 'g per 100 g water', tol: 0.01, dp: 2,
             steps: '$\\text{Solubility} = \\frac{\\text{mass of solute}}{\\text{mass of solvent}} \\times 100 = \\frac{' + f(m) + '}{' + w + '} \\times 100 = ' + S + '$.<br>Solubility = <b>' + S + ' g per 100 g of water</b> at ' + T + ' °C.' };
         } },
         { name: 'Water needed to saturate', gen: function (R) {
           var S = R.pick([36, 20, 25, 30, 40, 45, 50, 60, 80]), m = R.int(3, 40), wat = m * 100 / S;
           var f = function (x) { return String(+x.toFixed(2)); };
           var name = S === 36 ? 'common salt (solubility 36 g at 25 °C)' : 'a salt whose solubility at that temperature is ' + S + ' g';
-          return { q: 'How much water is needed to prepare a saturated solution containing ' + m + ' g of ' + name + '?', ans: wat, unit: 'g', tol: 0.005, dp: 2,
+          return { q: 'How much water is needed to prepare a saturated solution containing ' + m + ' g of ' + name + '?', ans: wat, unit: 'g', tol: 0.01, dp: 2,
             steps: S + ' g of the salt saturates 100 g of water.<br>So ' + m + ' g needs $\\frac{' + m + ' \\times 100}{' + S + '} = ' + f(wat) + '$ g of water.<br>Water needed = <b>' + f(wat) + ' g</b>.' };
         } },
         { name: 'Extra salt to saturate', gen: function (R) {
           var S = 36, w = R.pick([50, 100, 150, 200, 250]), cap = S * w / 100, d = R.int(2, Math.floor(cap) - 1), more = cap - d;
           var f = function (x) { return String(+x.toFixed(2)); };
-          return { q: 'The solubility of NaCl at 25 °C is 36 g. ' + d + ' g of NaCl is dissolved in ' + w + ' g of water at 25 °C. How much more NaCl must be added to make the solution saturated?', ans: more, unit: 'g', tol: 0.005, dp: 2,
+          return { q: 'The solubility of NaCl at 25 °C is 36 g. ' + d + ' g of NaCl is dissolved in ' + w + ' g of water at 25 °C. How much more NaCl must be added to make the solution saturated?', ans: more, unit: 'g', tol: 0.01, dp: 2,
             steps: '100 g of water holds 36 g of NaCl, so ' + w + ' g of water holds $\\frac{36 \\times ' + w + '}{100} = ' + f(cap) + '$ g.<br>Already dissolved: ' + d + ' g.<br>More NaCl needed = ' + f(cap) + ' − ' + d + ' = <b>' + f(more) + ' g</b>.' };
         } },
         { name: 'Solute for a given %', gen: function (R) {
           var p = R.pick([2, 4, 5, 8, 10, 12, 15, 20, 25]), M = R.pick([50, 80, 100, 150, 200, 250, 400, 500]), s = p * M / 100, wat = M - s;
           var f = function (x) { return String(+x.toFixed(2)); };
-          return { q: 'What mass of sugar is needed to make ' + M + ' g of a ' + p + '% (by mass) sugar solution? (Then find the water too.)', ans: s, unit: 'g of sugar', tol: 0.005, dp: 2,
+          return { q: 'What mass of sugar is needed to make ' + M + ' g of a ' + p + '% (by mass) sugar solution? (Then find the water too.)', ans: s, unit: 'g of sugar', tol: 0.01, dp: 2,
             steps: '$\\text{mass of solute} = \\frac{\\text{mass \\%} \\times \\text{mass of solution}}{100} = \\frac{' + p + ' \\times ' + M + '}{100} = ' + f(s) + '$ g.<br>Mass of water = ' + M + ' − ' + f(s) + ' = ' + f(wat) + ' g.<br>Answer: <b>' + f(s) + ' g of sugar</b> and ' + f(wat) + ' g of water.' };
         } }
       ]

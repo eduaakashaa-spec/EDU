@@ -199,7 +199,7 @@ window.TS10 = {
         } },
         { name: 'Ruler-drop reaction time', gen: function (R) {
           var cm = R.int(8, 30), d = cm / 100, t = Math.sqrt(2 * d / 9.8);
-          return { q: 'A friend drops a ruler between your fingers and you catch it after it has fallen ' + cm + ' cm. Using $d = \\frac{1}{2}gt^{2}$ with $g = 9.8$ m/s², find your reaction time in seconds.', ans: t, unit: 's', tol: 0.01, dp: 2,
+          return { q: 'A friend drops a ruler between your fingers and you catch it after it has fallen ' + cm + ' cm. Using $d = \\frac{1}{2}gt^{2}$ with $g = 9.8$ m/s², find your reaction time in seconds.', ans: t, unit: 's', tol: 0.04, dp: 2,
             steps: '$d = ' + cm + '\\ \\text{cm} = ' + d + '\\ \\text{m}$<br>$t = \\sqrt{\\frac{2d}{g}} = \\sqrt{\\frac{2 \\times ' + d + '}{9.8}} = \\sqrt{' + (Math.round(2 * d / 9.8 * 10000) / 10000) + '} \\approx ' + (Math.round(t * 100) / 100).toFixed(2) + '$ s.<br>Catching the ruler is a voluntary action through the brain, so it takes longer than a spinal reflex.' };
         } }
       ]

@@ -193,7 +193,7 @@
             return { q: 'A ray of light passes from air into <b>' + md[0] + '</b> (μ = ' + md[1] + ') at an angle of incidence of <b>' + i + '°</b>. Find the angle of refraction.', ans: r, unit: '°', dp: 1,
               steps: 'Snell’s law: sin i / sin r = μ, so sin r = sin i / μ.<br>sin r = sin ' + i + '° / ' + md[1] + ' = ' + fm(sind(i), 4) + '/' + md[1] + ' = ' + fm(s, 4) + '.<br>r = sin⁻¹(' + fm(s, 4) + ') = <b>' + fm(r, 1) + '°</b>. It is smaller than ' + i + '°: the ray bends towards the normal.' }; } },
           { name: 'Refractive index from angles', gen: function (R) { var i = R.pick([30, 45, 60]), md = R.pick(MEDIA), r = Math.round(asind(sind(i) / md[1]) * 10) / 10, mu = sind(i) / sind(r);
-            return { q: 'A ray of light enters a liquid from air at an angle of incidence of <b>' + i + '°</b> and the angle of refraction is <b>' + r + '°</b>. Find the refractive index of the liquid.', ans: mu, unit: '', dp: 2,
+            return { q: 'A ray of light enters a transparent medium from air at an angle of incidence of <b>' + i + '°</b> and the angle of refraction is <b>' + r + '°</b>. Find the refractive index of the medium.', ans: mu, unit: '', dp: 2,
               steps: 'μ = sin i / sin r = sin ' + i + '° / sin ' + r + '° = ' + fm(sind(i), 4) + '/' + fm(sind(r), 4) + ' = <b>' + fm(mu) + '</b>.' }; } },
           { name: 'Speed of light in a medium', gen: function (R) { var md = R.pick(MEDIA), v = 3 / md[1];
             return { q: 'The refractive index of <b>' + md[0] + '</b> is <b>' + md[1] + '</b>. Find the speed of light in it (c = 3 × 10⁸ m/s). Give the answer as a number times 10⁸ m/s.', ans: v, unit: '× 10⁸ m/s', dp: 3,
