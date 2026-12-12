@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block title %}Chemistry Studio (TN Class 12): Tamil Nadu State Board +2 Chemistry, unit by unit · EduAakashaA{% endblock %}
+{% block meta_description %}<meta name="description" content="Chemistry Studio for Tamil Nadu Class 12 (State Board and matriculation, +2 Higher Secondary): all 15 textbook units with topics, labelled diagrams and structures, reactions and mechanisms step by step, worked numericals, a formula and reaction sheet, practice labs that check your answers, 1, 2, 3 and 5 mark board-style questions with model answers, and how each unit is asked in the paper. Members only.">{% endblock %}
+{% block premium_notice %}{% endblock %}
+{% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='css/organic_guide.css') }}">{% endblock %}
+{% block content %}
+<div class="oc" data-no-rail>
+  <div class="oc-wrap">
+    <img class="oc-banner" src="{{ url_for('static', filename='img/studio/tnchemistry12-studio-banner.webp') }}" width="1800" height="450" alt="EduAakashaA Chemistry Studio banner, Tamil Nadu Class 12" decoding="async">
+    <header class="oc-hero">
+      <div class="oc-eyebrow">Members · Tamil Nadu State Board and matriculation · Class 12 (+2) · Chemistry</div>
+      <h1>+2 chemistry, one <em>unit</em> at a time.</h1>
+      <p>All 15 units of the Tamil Nadu Class 12 Chemistry textbook: the ideas in plain words with labelled diagrams and structures, every reaction and mechanism step by step the way the paper is marked, worked numericals, the formulas and named reactions to know cold, practice labs with fresh numbers, one-mark and written questions with model answers, and how each unit is asked in the 70-mark theory paper.</p>
+      <div class="oc-btns">
+        {% for c in chapters if c.live %}{% if loop.first %}<a class="oc-btn or" href="{{ url_for('main.tnchemistry12_chapter', slug=c.slug) }}">{{ c.icon }} Start Unit {{ c.n }}: {{ c.title }}</a>{% endif %}{% endfor %}
+        <a class="oc-btn" href="{{ url_for('main.chemistry_studio') }}">⚗️ Chemistry Studio (Class 12, CBSE book)</a>
+        <a class="oc-btn" href="{{ url_for('main.jee_studio') }}">📝 JEE Main Studio</a>
+      </div>
+    </header>
+    <main class="oc-main">
+      {% set ready = chapters|selectattr('live')|list|length %}
+      <p class="oc-lead">{% if ready == chapters|length %}All {{ ready }} units are ready.{% else %}{{ ready }} of {{ chapters|length }} units are ready. The rest are being built in the same format.{% endif %} The +2 Chemistry exam is a {{ paper.total }}-mark theory paper in {{ paper.time }}, plus {{ paper.practical }} marks for the practical exam and {{ paper.internal }} for internal assessment. Tamil Nadu matriculation schools follow the same State Board syllabus at Higher Secondary and sit the same +2 paper.</p>
+      {% for g in ['Volume 1', 'Volume 2'] %}
+      {% set gs = chapters|selectattr('group', 'equalto', g)|list %}
+      <h2 class="oc-sec">{{ g }}: Units {{ gs[0].n }} to {{ gs[-1].n }}</h2>
+      <div class="oc-grid oc-g3">
+        {% for c in gs %}
+          {% if c.live %}
+          <a class="oc-card oc-tool oc-feature" href="{{ url_for('main.tnchemistry12_chapter', slug=c.slug) }}"><span class="oc-ico or">{{ c.icon }}</span><span class="oc-chip or">Unit {{ c.n }} · ready</span><h3>{{ c.title }}</h3><p>{{ c.desc }}</p><span class="oc-go">Open →</span></a>
+          {% else %}
+          <div class="oc-card oc-tool" style="opacity:.7"><span class="oc-ico">{{ c.icon }}</span><span class="oc-chip">Unit {{ c.n }} · planned</span><h3>{{ c.title }}</h3><p>{{ c.desc }}</p></div>
+          {% endif %}
+        {% endfor %}
+      </div>
+      {% endfor %}
+      <h3 class="oc-sub">The +2 Chemistry theory paper</h3>
+      <div class="oc-scroll"><table class="oc-tbl"><tr><th>Part</th><th>Questions</th><th>What you answer</th><th>Marks</th></tr>
+        {% for r in paper.parts %}<tr><td><b>Part {{ r.part }}</b></td><td>{{ r.q }}</td><td>{{ r.attempt }}</td><td><b>{{ r.marks }}</b> ({{ r.each }} each)</td></tr>{% endfor %}
+        <tr><td><b>Practical</b></td><td>In school, in February</td><td>Experiments and record</td><td><b>{{ paper.practical }}</b></td></tr>
+        <tr><td><b>Internal</b></td><td>Through the year</td><td>Assessment by your school</td><td><b>{{ paper.internal }}</b></td></tr>
+      </table></div>
+      <div class="oc-note"><b>No unit marks:</b> {{ paper.no_weight }}</div>
+      <div class="oc-note"><b>Passing:</b> {{ paper.pass_text }}</div>
+      <div class="oc-note"><b>2027 exam:</b> {{ board.text }} <span class="oc-small">Source: {{ board.source }}</span></div>
+      <div class="oc-note"><b>Syllabus:</b> {{ syllabus.text }}</div>
+      <h3 class="oc-sub">How this studio fits with our other chemistry studios</h3>
+      <div class="oc-grid oc-g2">
+        <a class="oc-card oc-tool" href="{{ url_for('main.chemistry_studio') }}"><span class="oc-ico">⚗️</span><h3>Chemistry Studio (Class 12)</h3><p>Follows the CBSE book. The d- and f-block, coordination compounds, kinetics and electrochemistry match Units 4, 5, 7 and 9 here: each unit page links to its matching chapter there. Use it for harder problems once a unit is secure.</p><span class="oc-go">Open →</span></a>
+        <a class="oc-card oc-tool" href="{{ url_for('main.chemistry11_studio') }}"><span class="oc-ico">🧪</span><h3>Chemistry Studio (Class 11)</h3><p>The CBSE book teaches ionic equilibrium, redox and bonding in Class 11. Units 2, 3, 8 and 9 here link to those chapters.</p><span class="oc-go">Open →</span></a>
+        <a class="oc-card oc-tool" href="{{ url_for('main.organic_studio') }}"><span class="oc-ico">🧬</span><h3>Organic Chemistry Studio</h3><p>Alcohols, carbonyl compounds, amines and biomolecules with mechanisms and practice. Units 11 to 14 here link to the matching topics.</p><span class="oc-go">Open →</span></a>
+        <a class="oc-card oc-tool" href="{{ url_for('main.jee_studio') }}"><span class="oc-ico">📝</span><h3>JEE Main Studio</h3><p>Past JEE Main chemistry questions filed by chapter. Each unit page here shows how many there are on the matching chapters, if you are also preparing for JEE.</p><span class="oc-go">Open →</span></a>
+      </div>
+      <p class="oc-note">Aligned to the Tamil Nadu Class 12 Chemistry textbook (Samacheer Kalvi, English medium, Volumes 1 and 2, Units 1 to 15), which is the current book for 2026-27. Built with AI assistance: check it with your chemistry teacher against the current textbook.</p>
+    </main>
+  </div>
+</div>
+{% endblock %}

@@ -1824,6 +1824,54 @@ def tnphysics12_chapter(slug):
                            xref=studio_xref.connected('tp12', ch['id'], url_for))
 
 
+
+@main_bp.route('/tn-chemistry-studio-12')
+@premium_required
+def tnchemistry12_studio():
+    # members hub: Tamil Nadu State Board Class 12 (+2) Chemistry, also followed by TN matriculation schools; the 15 textbook units in two
+    # volumes (services/tnchemistry12_studio.py). Separate from the Class 12 Chemistry Studio, which follows the CBSE book.
+    from app.data import tnchemistry12_weights as tw
+    from app.services import tnchemistry12_studio as tc12
+    return render_template('tnchemistry12_studio.html', chapters=tc12.current(), paper=tw.PAPER, board=tw.BOARD, syllabus=tw.SYLLABUS)
+
+
+@main_bp.route('/tn-chemistry-studio-12/<slug>')
+@premium_required
+def tnchemistry12_chapter(slug):
+    # members page: one TN Class 12 chemistry unit drawn by static/js/tnchemistry12_core.js from static/js/tnchemistry12_<id>.js, with the
+    # +2 paper design and how the unit is asked from data/tnchemistry12_weights.py, and the matching chapters of the CBSE Chemistry Studios
+    # (Class 11 and 12) and topics of the Organic Chemistry Studio, with their past JEE Main question counts
+    from flask import abort
+    from app.data import tnchemistry12_weights as tw
+    from app.data.studio_xref import ORGANIC
+    from app.services import chemistry_studio, chemistry11_studio, tnchemistry12_studio as tc12, studio_xref
+    chapters = tc12.current()
+    ch = next((c for c in chapters if c['slug'] == slug and c['live']), None) or abort(404)
+    live = [c for c in chapters if c['live']]
+    i = live.index(ch)
+    nxt = live[i + 1] if i + 1 < len(live) else None
+    ana = tw.build(chapters, ch['id'])
+    cbse = {'c12': ('Chemistry Studio (Class 12)', 'main.chemistry_chapter', {c['id']: c for c in chemistry_studio.CHAPTERS}),
+            'c11': ('Chemistry Studio (Class 11)', 'main.chemistry11_chapter', {c['id']: c for c in chemistry11_studio.current()})}
+    match = []
+    for key, cid, why in tw.MATCH.get(ch['id'], []):
+        if key == 'org' and cid in ORGANIC:
+            n, title = ORGANIC[cid]
+            match.append({'where': 'Organic Chemistry Studio', 'lab': 'Ch', 'n': n, 'title': title, 'why': why,
+                          'url': url_for('main.organic_studio'), 'jee': _jee_link('org', cid)})
+        elif key in cbse and cid in cbse[key][2]:
+            where, ep, by_id = cbse[key]
+            c = by_id[cid]
+            match.append({'where': where, 'lab': 'Ch', 'n': c['n'], 'title': c['title'], 'why': why,
+                          'url': url_for(ep, slug=c['slug']), 'jee': _jee_link(key, cid)})
+    ana['links'] = {'hub': url_for('main.tnchemistry12_studio'),
+                    'chapters': {c['id']: url_for('main.tnchemistry12_chapter', slug=c['slug']) for c in live},
+                    'match': match,
+                    'next': {'title': 'Unit %d: %s' % (nxt['n'], nxt['title']), 'why': nxt['desc'],
+                             'url': url_for('main.tnchemistry12_chapter', slug=nxt['slug'])} if nxt else None}
+    return render_template('tnchemistry12_chapter.html', ch=ch, ana=ana, chapters=chapters, prev=live[i - 1] if i else None, nxt=nxt,
+                           xref=studio_xref.connected('tc12', ch['id'], url_for))
+
 @main_bp.route('/chemistry-studio-11')
 @premium_required
 def chemistry11_studio():
