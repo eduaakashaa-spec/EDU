@@ -1,8 +1,20 @@
 """Email sender (stdlib only — no new dependencies).
 
-Two transports, picked automatically:
+Three transports, picked automatically:
 
-  1. Resend HTTP API  (preferred; used whenever RESEND_API_KEY is set)
+  0. Microsoft 365 via the Graph API (preferred when MS_TENANT_ID/MS_CLIENT_ID/
+     MS_CLIENT_SECRET are set). Sends as info@ from the company's own mailbox
+     over HTTPS, so it works on Render's free tier.
+         MS_TENANT_ID      Directory (tenant) ID of the Microsoft 365 organisation
+         MS_CLIENT_ID      Application (client) ID of the app the admin registered
+         MS_CLIENT_SECRET  that app's client secret
+         MS_MAILBOX        the mailbox the app sends through (its sign-in address;
+                           default INFO_MAIL_FROM)
+         MS_SAVE_SENT      '1' to keep a copy in that mailbox's Sent Items (default off,
+                           because welcome emails carry a login password)
+     Exchange Online allows 10,000 recipients a day and 30 messages a minute per
+     mailbox, so list sends stay on Resend when it is configured (see bulk_transport).
+  1. Resend HTTP API  (used whenever RESEND_API_KEY is set and Graph is not)
          RESEND_API_KEY   re_xxxxxxxx
          MAIL_FROM        noreply@eduaakashaa.com  (the domain here MUST be the one
                                                     verified in Resend, or it 403s)
@@ -23,6 +35,7 @@ import smtplib
 import threading
 import time
 import urllib.error
+import urllib.parse
 import urllib.request
 from email.message import EmailMessage
 from email.utils import formataddr
@@ -67,6 +80,117 @@ def _mark_quota_hit():
     log.error('Resend daily quota reached: sends are paused until 00:00 UTC')
 
 
+# --- Microsoft 365 (Graph API) -------------------------------------------------
+GRAPH_TOKEN_URL = 'https://login.microsoftonline.com/{tenant}/oauth2/v2.0/token'
+GRAPH_SEND_URL = 'https://graph.microsoft.com/v1.0/users/{mailbox}/sendMail'
+GRAPH_PER_MINUTE = 28            # Exchange Online allows 30 messages a minute per mailbox
+_graph_token = {'value': None, 'exp': 0.0}
+_graph_lock = threading.Lock()
+_graph_sent_at = []              # send times in the last minute (this process)
+
+
+def _graph_cfg():
+    tenant = os.environ.get('MS_TENANT_ID')
+    client = os.environ.get('MS_CLIENT_ID')
+    secret = os.environ.get('MS_CLIENT_SECRET')
+    if not (tenant and client and secret):
+        return None
+    mailbox = os.environ.get('MS_MAILBOX') or INFO_FROM
+    return {'tenant': tenant, 'client': client, 'secret': secret,
+            'mailbox': mailbox, 'from': INFO_FROM or mailbox,
+            'save_sent': os.environ.get('MS_SAVE_SENT', '').strip() in ('1', 'true', 'yes')}
+
+
+def _graph_access_token(cfg):
+    """App-only token (client credentials), cached until a minute before it expires."""
+    with _graph_lock:
+        if _graph_token['value'] and time.time() < _graph_token['exp'] - 60:
+            return _graph_token['value']
+        form = urllib.parse.urlencode({
+            'client_id': cfg['client'], 'client_secret': cfg['secret'],
+            'scope': 'https://graph.microsoft.com/.default',
+            'grant_type': 'client_credentials'}).encode('ascii')
+        req = urllib.request.Request(GRAPH_TOKEN_URL.format(tenant=urllib.parse.quote(cfg['tenant'])),
+                                     data=form, method='POST',
+                                     headers={'Content-Type': 'application/x-www-form-urlencoded',
+                                              'User-Agent': USER_AGENT})
+        try:
+            with urllib.request.urlopen(req, timeout=20) as resp:
+                tok = json.loads(resp.read() or b'{}')
+        except urllib.error.HTTPError as e:
+            detail = (e.read() or b'').decode('utf-8', 'replace')[:400]
+            raise RuntimeError(f'Microsoft sign-in failed ({e.code}): {detail}') from None
+        _graph_token['value'] = tok['access_token']
+        _graph_token['exp'] = time.time() + int(tok.get('expires_in', 3599))
+        return _graph_token['value']
+
+
+def _graph_pace():
+    """Keep this process under Exchange's per-minute limit by waiting when needed."""
+    while True:
+        with _graph_lock:
+            now = time.time()
+            _graph_sent_at[:] = [t for t in _graph_sent_at if now - t < 60]
+            if len(_graph_sent_at) < GRAPH_PER_MINUTE:
+                _graph_sent_at.append(now)
+                return
+            wait = 60 - (now - _graph_sent_at[0]) + 0.1
+        time.sleep(max(wait, 0.1))
+
+
+def _addr(a, name=None):
+    e = {'address': a}
+    if name:
+        e['name'] = name
+    return {'emailAddress': e}
+
+
+def _send_graph(cfg, to, subject, text, html, from_name, cc=None, bcc=None,
+                from_addr=None, reply_to=None, attachments=None):
+    import base64
+    message = {
+        'subject': subject,
+        'body': {'contentType': 'HTML', 'content': html} if html else
+                {'contentType': 'Text', 'content': text or ' '},
+        'toRecipients': [_addr(a) for a in _as_list(to)],
+        'from': _addr(from_addr or cfg['from'], from_name),
+        'replyTo': [_addr(reply_to or INFO_FROM or cfg['from'])],
+    }
+    if cc:
+        message['ccRecipients'] = [_addr(a) for a in _as_list(cc)]
+    if bcc:
+        message['bccRecipients'] = [_addr(a) for a in _as_list(bcc)]
+    if attachments:
+        message['attachments'] = [{'@odata.type': '#microsoft.graph.fileAttachment', 'name': n,
+                                   'contentType': m or 'application/octet-stream',
+                                   'contentBytes': base64.b64encode(d).decode('ascii')}
+                                  for n, d, m in attachments]
+    body = json.dumps({'message': message, 'saveToSentItems': cfg['save_sent']}).encode('utf-8')
+    url = GRAPH_SEND_URL.format(mailbox=urllib.parse.quote(cfg['mailbox']))
+    _graph_pace()
+    for attempt in (1, 2):
+        req = urllib.request.Request(url, data=body, method='POST', headers={
+            'Authorization': 'Bearer ' + _graph_access_token(cfg),
+            'Content-Type': 'application/json', 'User-Agent': USER_AGENT})
+        try:
+            with urllib.request.urlopen(req, timeout=20) as resp:
+                resp.read()
+            return True                      # Graph answers 202 Accepted with no body
+        except urllib.error.HTTPError as e:
+            detail = (e.read() or b'').decode('utf-8', 'replace')[:400]
+            retry_after = int(e.headers.get('Retry-After', '0') or 0) if e.headers else 0
+            if e.code == 401 and attempt == 1:
+                _graph_token['value'] = None          # token expired early: sign in again once
+                continue
+            if e.code in (429, 503) and attempt == 1 and 0 < retry_after <= 10:
+                time.sleep(retry_after)               # brief throttle: wait as asked, try once more
+                continue
+            if e.code == 429:
+                raise QuotaExceeded(f'Microsoft 365 is limiting sends from {cfg["mailbox"]} ({detail})') from None
+            raise RuntimeError(f'Microsoft Graph {e.code}: {detail}') from None
+    raise RuntimeError('Microsoft Graph: send failed after a retry')
+
+
 def _resend_cfg():
     key = os.environ.get('RESEND_API_KEY')
     if not key:
@@ -88,23 +212,41 @@ def _smtp_cfg():
 
 
 def transport():
-    """Which transport will actually be used: 'resend' | 'smtp' | None.
+    """Which transport one-to-one emails use: 'graph' | 'resend' | 'smtp' | None.
 
-    MAIL_TRANSPORT forces one ('resend' or 'smtp'); leave it unset for auto —
-    Resend when it's configured, else SMTP. Both configs can coexist: Resend is
-    the free path that works on Render today, SMTP becomes usable if the host
-    ever allows outbound SMTP (e.g. a paid Render instance) — then just set
-    MAIL_TRANSPORT=smtp, no key deletion and no redeploy of code."""
+    MAIL_TRANSPORT forces one ('graph', 'resend' or 'smtp'); leave it unset for
+    auto — Microsoft 365 when it's configured, else Resend, else SMTP. All configs
+    can coexist, so switching is a setting change, not a code change. Forcing a
+    transport that isn't configured reports None rather than falling back."""
     forced = (os.environ.get('MAIL_TRANSPORT') or '').strip().lower()
+    if forced == 'graph':
+        return 'graph' if _graph_cfg() else None
     if forced == 'resend':
         return 'resend' if _resend_cfg() else None
     if forced == 'smtp':
         return 'smtp' if _smtp_cfg() else None
+    if _graph_cfg():
+        return 'graph'
     if _resend_cfg():
         return 'resend'
     if _smtp_cfg():
         return 'smtp'
     return None
+
+
+def bulk_transport():
+    """Which transport list sends (announcements, exam alerts, CSV outreach) use.
+
+    MAIL_BULK_TRANSPORT forces one; otherwise Resend when it is configured, so a
+    list never runs through the company mailbox (Microsoft can block a mailbox
+    that sends bulk mail), else whatever one-to-one emails use."""
+    forced = (os.environ.get('MAIL_BULK_TRANSPORT') or '').strip().lower()
+    cfgs = {'graph': _graph_cfg, 'resend': _resend_cfg, 'smtp': _smtp_cfg}
+    if forced in cfgs:
+        return forced if cfgs[forced]() else None
+    if _resend_cfg():
+        return 'resend'
+    return transport()
 
 
 def is_configured():
@@ -114,10 +256,17 @@ def is_configured():
 def config_status():
     """What the app can see — for the admin diagnostics page. Never exposes the
     API key or SMTP password, only whether one is set."""
-    resend, smtp = _resend_cfg(), _smtp_cfg()
+    resend, smtp, graph = _resend_cfg(), _smtp_cfg(), _graph_cfg()
     return {
         'transport': transport() or '(none)',
+        'bulk_transport': bulk_transport() or '(none)',
         'forced': os.environ.get('MAIL_TRANSPORT') or 'auto',
+        # Microsoft 365 (Graph)
+        'graph_ready': bool(graph),
+        'graph_tenant_set': bool(os.environ.get('MS_TENANT_ID')),
+        'graph_client_set': bool(os.environ.get('MS_CLIENT_ID')),
+        'graph_secret_set': bool(os.environ.get('MS_CLIENT_SECRET')),
+        'graph_mailbox': (graph or {}).get('mailbox') or os.environ.get('MS_MAILBOX') or '(not set)',
         'resend_ready': bool(resend),
         'smtp_ready': bool(smtp),
         'configured': is_configured(),
@@ -142,7 +291,7 @@ def _as_list(v):
 def allowed_senders():
     """From addresses the admin composer may use: the transport default plus
     INFO_FROM. Anything else is refused server-side."""
-    base = (_resend_cfg() or _smtp_cfg() or {}).get('from') or DEFAULT_FROM
+    base = (_graph_cfg() or _resend_cfg() or _smtp_cfg() or {}).get('from') or DEFAULT_FROM
     out = []
     for a in (INFO_FROM, base):
         if a and a.lower() not in [x.lower() for x in out]:
@@ -214,10 +363,14 @@ def _send_smtp(cfg, to, subject, text, html, from_name, cc=None, bcc=None,
 
 
 def _send(to, subject, text, html, from_name='EduAakashaa', cc=None, bcc=None,
-          from_addr=None, reply_to=None, attachments=None):
+          from_addr=None, reply_to=None, attachments=None, via=None):
     if not to:
         return False
-    chosen = transport()          # honours MAIL_TRANSPORT, so both configs can coexist
+    chosen = via or transport()   # honours MAIL_TRANSPORT, so all configs can coexist
+    if chosen == 'graph':
+        return _send_graph(_graph_cfg(), to, subject, text, html, from_name,
+                           cc=cc, bcc=bcc, from_addr=from_addr, reply_to=reply_to,
+                           attachments=attachments)
     if chosen == 'resend':
         if quota_blocked():
             raise QuotaExceeded('Daily email limit reached at Resend; sending resumes after 00:00 UTC.')
@@ -232,14 +385,16 @@ def _send(to, subject, text, html, from_name='EduAakashaa', cc=None, bcc=None,
 
 
 def send_now(to, subject, text, html=None, from_name='EduAakashaa', cc=None, bcc=None,
-             from_addr=None, reply_to=None, attachments=None):
+             from_addr=None, reply_to=None, attachments=None, bulk=False):
     """Synchronous send that RAISES on failure — used by the admin email test so
     the real error reaches the screen instead of being swallowed.
 
     `to` may be one address or a list. `from_addr` overrides the default sender
-    (callers must validate it against allowed_senders())."""
+    (callers must validate it against allowed_senders()). bulk=True marks one
+    email of a list send, so it goes through bulk_transport()."""
     return _send(to, subject, text, html, from_name, cc=cc, bcc=bcc,
-                 from_addr=from_addr, reply_to=reply_to, attachments=attachments)
+                 from_addr=from_addr, reply_to=reply_to, attachments=attachments,
+                 via=bulk_transport() if bulk else None)
 
 
 def send_bulk(recipients, subject, text, html=None, from_name='EduAakashaa', from_addr=None, reply_to=None):
@@ -256,7 +411,8 @@ def send_bulk(recipients, subject, text, html=None, from_name='EduAakashaa', fro
     if not todo:
         log.warning('Bulk email skipped: no recipients (subject=%r)', subject)
         return 0
-    if not is_configured():
+    via = bulk_transport()
+    if not via:
         log.warning('Bulk email skipped: no transport configured — would have sent '
                     '%r to %d people', subject, len(todo))
         return 0
@@ -265,7 +421,7 @@ def send_bulk(recipients, subject, text, html=None, from_name='EduAakashaa', fro
         ok = failed = 0
         for to in todo:
             try:
-                _send(to, subject, text, html, from_name, from_addr=from_addr, reply_to=reply_to)
+                _send(to, subject, text, html, from_name, from_addr=from_addr, reply_to=reply_to, via=via)
                 ok += 1
             except QuotaExceeded:
                 left = len(todo) - ok - failed

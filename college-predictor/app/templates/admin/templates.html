@@ -676,7 +676,7 @@
       var r = list[i++], m = csvRender(r);
       r.__state = 'busy'; csvDraw();
       fetch('{{ url_for("admin_portal.templates_send") }}', { method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ to: [r.email], subject: m.subject, text: m.text, html: m.html, from: fromSel.value, mode: 'individual' }) })
+        body: JSON.stringify({ to: [r.email], subject: m.subject, text: m.text, html: m.html, from: fromSel.value, mode: 'individual', list: true }) })
         .then(function (res) { return res.json().then(function (d) { return { ok: res.ok, d: d }; }); })
         .then(function (res) { if (res.ok && res.d.ok) r.__state = 'ok'; else { r.__state = 'fail'; r.__msg = res.d.error || 'Send failed';
           if (res.d.quota) csvStopFlag = true; } })          // daily email limit reached: stop, the rest would fail too

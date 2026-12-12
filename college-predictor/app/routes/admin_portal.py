@@ -314,7 +314,11 @@ def templates_send():
         return jsonify({'ok': False, 'error': 'No email transport configured — set '
                                               'RESEND_API_KEY (see Broadcast → Email Test).'}), 503
 
-    extra = {'from_addr': from_addr or None, 'reply_to': from_addr or None}
+    # one email of a list (the CSV sender posts each row with list=true, or several
+    # people at once in individual mode) goes through the bulk transport, so lists
+    # never run through the company's Microsoft 365 mailbox when Resend is set up
+    is_list = bool(data.get('list')) or (mode == 'individual' and len(to_list) > 1)
+    extra = {'from_addr': from_addr or None, 'reply_to': from_addr or None, 'bulk': is_list}
     sent, failed = [], []
     try:
         if mode == 'group' or len(to_list) == 1:
@@ -341,7 +345,8 @@ def templates_send():
         return jsonify({'ok': False, 'error': failed[0]['error'] if failed else 'Send failed.',
                         'failed': failed}), 502
     return jsonify({'ok': not failed, 'to': ', '.join(sent), 'sent': len(sent), 'failed': failed,
-                    'mode': mode, 'from': from_addr or None, 'via': mailer.transport()})
+                    'mode': mode, 'from': from_addr or None,
+                    'via': mailer.bulk_transport() if is_list else mailer.transport()})
 
 
 @admin_portal_bp.route('/admin/email-test', methods=['GET', 'POST'])
@@ -983,7 +988,8 @@ def templates():
     # what "Send now" will actually send as, so the page can't promise a sender
     # that isn't configured
     st = mailer.config_status()
-    mail_from = st['mail_from'] if st['transport'] == 'resend' else st['from']
+    mail_from = (mailer.INFO_FROM if st['transport'] == 'graph'
+                 else st['mail_from'] if st['transport'] == 'resend' else st['from'])
     return render_template('admin/templates.html', admin_tab='templates',
                            email_templates=fill_bank_details(EMAIL_TEMPLATES), categories=categories,
                            recipients=_recipient_directory(), sender=SENDER_EMAIL,
