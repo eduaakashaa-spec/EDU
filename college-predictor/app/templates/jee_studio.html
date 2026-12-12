@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% block title %}JEE Main Studio: past JEE Main questions, chapter by chapter · EduAakashaA{% endblock %}
+{% block meta_description %}<meta name="description" content="JEE Main Studio: {{ tot.questions }} past JEE Main questions with the NTA answers, filed under the Class 11 and Class 12 Physics, Chemistry and Maths Studio chapters. Members only.">{% endblock %}
+{% block premium_notice %}{% endblock %}
+{% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='css/organic_guide.css') }}">
+<style>
+.js-subj{scroll-margin-top:90px}
+.js-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 6px}
+.js-card{display:flex;flex-direction:column;gap:6px}
+.js-card h3{margin:4px 0 0}
+.js-card .js-count{font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted,#5A6278)}
+.js-card .js-count b{font-family:'Fraunces',serif;font-size:26px;letter-spacing:-.02em;color:var(--navy,#0E3A8A);margin-right:4px;text-transform:none}
+.js-card .js-links{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:auto;padding-top:6px}
+.js-card .js-links a{font-weight:700;text-decoration:none}
+.js-card .js-links a.js-rev{font-weight:600;color:var(--muted,#5A6278)}
+.js-card.js-none{opacity:.62}
+.js-card.js-x{border-style:dashed}
+</style>{% endblock %}
+{% block content %}
+<div class="oc" data-no-rail>
+  <div class="oc-wrap">
+    <header class="oc-hero">
+      <div class="oc-eyebrow">Members · JEE Main · Physics · Chemistry · Maths</div>
+      <h1>Past JEE Main questions, <em>chapter by chapter</em>.</h1>
+      <p>Every question from {{ tot.papers }} JEE Main papers, filed under the Class 11 and Class 12 chapter it tests. Pick a chapter, try the questions, check each one against the NTA answer, and go straight to the studio chapter to revise what you missed.</p>
+      <div class="oc-kpis">
+        <div class="oc-kpi"><b>{{ tot.questions }}</b><span>questions with the NTA answer</span></div>
+        <div class="oc-kpi"><b>{{ tot.papers }}</b><span>JEE Main papers, 2024 to 2026</span></div>
+        {% for s in subjects %}<div class="oc-kpi"><b>{{ s.total }}</b><span>{{ s.name }}</span></div>{% endfor %}
+      </div>
+      <div class="oc-btns">
+        {% for s in subjects %}<a class="oc-btn{% if loop.first %} or{% endif %}" href="#jee-{{ s.letter }}">{{ s.icon }} {{ s.name }}</a>{% endfor %}
+        <a class="oc-btn" href="{{ url_for('pulse_jee.home') }}">⏱️ Full mock tests</a>
+      </div>
+    </header>
+    <main class="oc-main">
+      {% for s in subjects %}
+      <section class="js-subj" id="jee-{{ s.letter }}" aria-labelledby="jee-{{ s.letter }}-h">
+        <h2 class="oc-sec" id="jee-{{ s.letter }}-h">{{ s.icon }} {{ s.name }}</h2>
+        {% for g in s.groups %}
+        <h3 class="oc-sub">{{ g.label }}</h3>
+        <div class="oc-grid oc-g3">
+          {% for c in g['items'] %}
+          <div class="oc-card js-card{% if not c.count %} js-none{% endif %}{% if c.key.startswith('x.') %} js-x{% endif %}">
+            <span class="oc-chip{% if c.count %} or{% endif %}">{{ c.icon }} {% if c.cls %}Class {{ c.cls }} · Ch {{ c.n }}{% else %}Beyond the NCERT books{% endif %}</span>
+            <h3>{{ c.title }}</h3>
+            <span class="js-count">{% if c.count %}<b>{{ c.count }}</b>question{{ '' if c.count == 1 else 's' }}{% else %}No question in these papers{% endif %}</span>
+            {% if c.desc %}<p>{{ c.desc }}</p>{% endif %}
+            <div class="js-links">
+              {% if c.url %}<a href="{{ c.url }}">Practise →</a>{% endif %}
+              {% if c.studio_url %}<a class="js-rev" href="{{ c.studio_url }}">Revise in {{ c.studio if c.key.startswith('org.') or c.key.startswith('x.') else 'the studio' }}</a>{% endif %}
+            </div>
+          </div>
+          {% endfor %}
+        </div>
+        {% endfor %}
+      </section>
+      {% endfor %}
+      <h2 class="oc-sec" style="margin-top:30px">Where the questions and answers come from</h2>
+      <ul class="oc-list">
+        <li><b>JEE Main April 2024, 2025 and 2026 papers:</b> the questions as printed in the NTA question papers, with the answers from the NTA final answer keys.</li>
+        <li><b>JEE Main January 2026 papers:</b> retyped from the NTA papers, with our own worked steps. Numerical answers match the NTA final answer key; the answers to the lettered questions follow the official answer for the paper and were solved again by us. A few questions were left out when the papers were retyped (dropped by NTA, more than one accepted option, or a figure we could not read reliably).</li>
+        <li>Questions NTA dropped or gave full marks for are left out, because they have no single right answer. Our own mock tests are not in this studio.</li>
+        <li>Each question is filed under one chapter, from its JEE syllabus topic. A question that mixes two chapters sits under the one it tests most.</li>
+      </ul>
+      <p class="oc-note">Nothing you answer here is saved on our side; your score on each chapter is kept only in this browser. For a timed paper with a report, use the EduPulse-JEE mock tests. Chapter filing was done with AI assistance and checked by hand where the topic was unclear; tell your mentor if a question looks misfiled.</p>
+    </main>
+  </div>
+</div>
+{% endblock %}

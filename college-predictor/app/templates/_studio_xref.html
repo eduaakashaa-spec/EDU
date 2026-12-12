@@ -1,4 +1,13 @@
-{# Connected chapters across the Physics, Chemistry and Maths Studios (services/studio_xref.py). Needs `xref` and `ch`. #}
+{# Connected chapters across the Physics, Chemistry and Maths Studios (services/studio_xref.py). Needs `xref` and `ch`;
+   `jee` (services/jee_studio.link) adds the chapter's past JEE Main questions in the JEE Main Studio. #}
+{% if jee %}
+<section class="oc-xref" aria-labelledby="jee-h">
+  <h2 class="oc-sec" id="jee-h">📝 Past JEE Main questions on this chapter</h2>
+  <div class="oc-grid oc-g3">
+    <a class="oc-card oc-tool oc-feature" href="{{ jee.url }}"><span class="oc-chip or">JEE Main Studio</span><h3 style="margin-top:8px">{{ jee.count }} questions on {{ ch.title }}</h3><p>From the NTA papers of 2024 to 2026. Try each one, then check it against the NTA answer.</p><span class="oc-go">Practise them →</span></a>
+  </div>
+</section>
+{% endif %}
 {% if xref and (xref.before or xref.related or xref.after) %}
 <section class="oc-xref" aria-labelledby="xref-h">
   <h2 class="oc-sec" id="xref-h">🔗 Connected chapters</h2>

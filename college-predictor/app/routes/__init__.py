@@ -1295,12 +1295,49 @@ def arch_atlas_report():
     return resp
 
 
+def _jee_link(studio_key, chid):
+    # studio chapter pages: count of and link to this chapter's past JEE Main questions in the JEE Main Studio
+    from app.services import jee_studio
+    return jee_studio.link(studio_key, chid, url_for)
+
+
+@main_bp.route('/jee-main-studio')
+@premium_required
+def jee_studio():
+    # members hub: past JEE Main questions (NTA final-key answers) filed under the Class 11 and 12 Physics, Chemistry and Maths Studio chapters
+    from app.services import jee_studio as js
+    return render_template('jee_studio.html', subjects=js.hub(url_for), tot=js.totals())
+
+
+@main_bp.route('/jee-main-studio/<key>')
+@premium_required
+def jee_studio_chapter(key):
+    # members page: one chapter's JEE Main questions to try, check against the NTA answer and revise in the studio chapter
+    from flask import abort
+    from app.services import jee_studio as js
+    ch = js.chapter(key, url_for) or abort(404)
+    return render_template('jee_studio_chapter.html', ch=ch, subjects=js.hub(url_for))
+
+
+@main_bp.route('/jee-main-studio/q/<paper>/<int:n>.webp')
+@premium_required
+def jee_studio_img(paper, n):
+    # members only: a question as printed in the NTA paper (the paper files are never under /static)
+    from flask import abort
+    from app.services import jee_studio as js
+    data = js.image(paper, n) or abort(404)
+    resp = Response(data, mimetype='image/webp')
+    resp.headers['Cache-Control'] = 'private, max-age=86400'
+    return resp
+
+
 @main_bp.route('/organic-chemistry-studio')
 @premium_required
 def organic_studio():
     # members hub: the Study Guide (tips, memory hooks, thumb rules, simulations) and the six Organic Chemistry Studio tools (services/organic_studio.py)
     from app.services import organic_studio as os_
-    return render_template('organic_studio.html', tools=os_.TOOLS)
+    from app.services import jee_studio
+    return render_template('organic_studio.html', tools=os_.TOOLS, jee=jee_studio.organic_links(url_for))
 
 
 @main_bp.route('/organic-chemistry-studio/guide')
@@ -1347,7 +1384,7 @@ def physics_chapter(slug):
                     'boards': url_for('main.cbse12_boards'), 'pcm': url_for('pcm12.hub'), 'hub': url_for('main.physics_studio')}
     from app.services import studio_xref
     return render_template('physics_chapter.html', ch=ch, ana=ana, chapters=ps.CHAPTERS,
-                           xref=studio_xref.connected('p12', ch['id'], url_for))
+                           xref=studio_xref.connected('p12', ch['id'], url_for), jee=_jee_link('p12', ch['id']))
 
 
 @main_bp.route('/physics-studio-11')
@@ -1371,7 +1408,7 @@ def physics11_chapter(slug):
                     'boards': url_for('main.cbse12_boards'), 'pcm': url_for('pcm12.hub'), 'hub': url_for('main.physics11_studio')}
     from app.services import studio_xref
     return render_template('physics11_chapter.html', ch=ch, ana=ana, chapters=ps.CHAPTERS,
-                           xref=studio_xref.connected('p11', ch['id'], url_for))
+                           xref=studio_xref.connected('p11', ch['id'], url_for), jee=_jee_link('p11', ch['id']))
 
 
 @main_bp.route('/maths-studio-11')
@@ -1395,7 +1432,7 @@ def maths11_chapter(slug):
                     'next': url_for('main.maths12_studio'), 'hub': url_for('main.maths11_studio')}
     from app.services import studio_xref
     return render_template('maths11_chapter.html', ch=ch, ana=ana, chapters=ms.current(),
-                           xref=studio_xref.connected('m11', ch['id'], url_for))
+                           xref=studio_xref.connected('m11', ch['id'], url_for), jee=_jee_link('m11', ch['id']))
 
 
 @main_bp.route('/maths-studio-12')
@@ -1427,7 +1464,7 @@ def maths12_chapter(slug):
                     'boards': url_for('main.cbse12_boards'), 'pcm': url_for('pcm12.hub'), 'hub': url_for('main.maths12_studio'), 'cmap': url_for('main.maths12_map')}
     from app.services import studio_xref
     return render_template('maths12_chapter.html', ch=ch, ana=ana, chapters=ms.CHAPTERS,
-                           xref=studio_xref.connected('m12', ch['id'], url_for))
+                           xref=studio_xref.connected('m12', ch['id'], url_for), jee=_jee_link('m12', ch['id']))
 
 
 def _studio_mock(mod, key, name, subject, book, hub, chapter):
@@ -1563,7 +1600,7 @@ def chemistry11_chapter(slug):
                     'organic': url_for('main.organic_studio')}
     from app.services import studio_xref
     return render_template('chemistry11_chapter.html', ch=ch, ana=ana, chapters=chapters,
-                           xref=studio_xref.connected('c11', ch['id'], url_for))
+                           xref=studio_xref.connected('c11', ch['id'], url_for), jee=_jee_link('c11', ch['id']))
 
 
 @main_bp.route('/chemistry-studio')
@@ -1596,7 +1633,7 @@ def chemistry_chapter(slug):
                     'organic': url_for('main.organic_studio')}
     from app.services import studio_xref
     return render_template('chemistry_chapter.html', ch=ch, ana=ana, chapters=cs.CHAPTERS,
-                           xref=studio_xref.connected('c12', ch['id'], url_for))
+                           xref=studio_xref.connected('c12', ch['id'], url_for), jee=_jee_link('c12', ch['id']))
 
 
 @main_bp.route('/organic-chemistry-studio/<slug>')

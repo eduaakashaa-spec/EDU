@@ -45,6 +45,16 @@
         {% endfor %}
       </div>
 
+      {% if jee %}
+      <h2 class="oc-sec" style="margin-top:30px" id="jee-main">📝 Past JEE Main questions, chapter by chapter</h2>
+      <p class="oc-lead">Every JEE Main question from the papers in the JEE Main Studio, filed under the five organic chapters. Try each one and check it against the NTA answer.</p>
+      <div class="oc-grid oc-g3">
+        {% for j in jee if j.url %}
+        <a class="oc-card oc-tool" href="{{ j.url }}"><span class="oc-chip or">Class 12 · Ch {{ j.n }}</span><h3 style="margin-top:8px">{{ j.title }}</h3><p>{{ j.count }} JEE Main questions with the NTA answer.</p><span class="oc-go">Practise in the JEE Main Studio →</span></a>
+        {% endfor %}
+      </div>
+      {% endif %}
+
       <h2 class="oc-sec" style="margin-top:30px">How to use the Studio</h2>
       <ol class="oc-steps" style="margin-top:12px">
         <li><b>Learn the idea.</b> Read the chapter in the Study Guide and run its simulation until you can predict the result before you click.</li>

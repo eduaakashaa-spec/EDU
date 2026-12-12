@@ -120,6 +120,7 @@ R = [
     ('class11_12', 'Accountancy Studio (Class 11): all 10 chapters', 'Rules, formats, worked entries, practice labs and exam weight for every Class 11 accountancy chapter, from Introduction to Accounting to Incomplete Records.', '📒', 'main.accountancy11_studio'),
     ('class11_12', 'Chemistry Studio: Class 12 chemistry', 'Solutions, Electrochemistry, Kinetics, d- and f-Block and Coordination Compounds, plus the organic chapters.', '🧪', 'main.chemistry_studio'),
     ('class11_12', 'Organic Chemistry Studio', 'Board and JEE organic chemistry: thumb rules, memory hooks, seven simulations, mechanism labs and reaction maps.', '⚗️', 'main.organic_studio'),
+    ('class11_12', 'JEE Main Studio: past questions by chapter', 'Past JEE Main questions with the NTA answers, filed under the Class 11 and 12 Physics, Chemistry and Maths chapters.', '📝', 'main.jee_studio'),
     ('class11_12', 'Entrance Exam Equivalency', 'How boards and entrance exams line up, chapter by chapter.', '🔗', 'equivalency.hub'),
     ('class11_12', 'Board Score Playbook', 'How to lift board marks where they count for admissions.', '🎯', 'pcm12.board_playbook'),
     ('class11_12', 'Thumb Rules Handbook', 'Quick rules of thumb for Physics, Chemistry and Maths.', '👍', 'pcm12.thumb_rules'),
@@ -190,7 +191,7 @@ _PREMIUM = {
     'main.stream_selection', 'planner.home', 'planner.self_assessment', 'main.dasa_2026_analytics',
     'main.dasa_prediction_report', 'main.gulf_caet_guide', 'main.europe_atlas', 'main.asia_atlas', 'main.anz_atlas', 'main.nit_atlas', 'main.iiit_atlas', 'main.nit_matrix',
     'main.tnea_expert', 'main.uceed_2027_roadmap', 'pulse.mock_home', 'nid_mock.home', 'nift_mock.home', 'iat.home',
-    'sat_mock.home', 'main.barch_mentorship', 'main.organic_studio', 'main.physics_studio', 'main.physics11_studio', 'main.maths11_studio', 'main.chemistry11_studio', 'main.accountancy11_studio', 'main.maths12_studio',
+    'sat_mock.home', 'main.barch_mentorship', 'main.organic_studio', 'main.physics_studio', 'main.physics11_studio', 'main.maths11_studio', 'main.chemistry11_studio', 'main.accountancy11_studio', 'main.maths12_studio', 'main.jee_studio',
 }
 _ACCOUNT = set()
 

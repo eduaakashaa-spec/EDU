@@ -1,0 +1,111 @@
+{% extends "base.html" %}
+{% block title %}{{ ch.title }}: past JEE Main questions · JEE Main Studio · EduAakashaA{% endblock %}
+{% block meta_description %}<meta name="description" content="{{ ch.questions|length }} past JEE Main questions on {{ ch.title }} with the NTA answers. JEE Main Studio, members only.">{% endblock %}
+{% block premium_notice %}{% endblock %}
+{% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='css/organic_guide.css') }}">
+<style>
+.jq-bar{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:18px 0 8px;padding:14px 16px;background:var(--paper,#FFFDF7);border:1px solid var(--hairline,#E8DFC8);border-radius:14px}
+.jq-bar label{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted,#5A6278);display:flex;gap:8px;align-items:center}
+.jq-bar select{font:inherit;font-family:'Plus Jakarta Sans',sans-serif;font-size:14px;letter-spacing:0;text-transform:none;color:var(--ink,#0E1B3D);padding:7px 10px;border:1.5px solid var(--hairline,#E8DFC8);border-radius:10px;background:var(--cream,#FBF7EE)}
+.jq-score{margin-left:auto;font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--navy,#0E3A8A)}
+.jq{background:var(--paper,#FFFDF7);border:1px solid var(--hairline,#E8DFC8);border-radius:18px;padding:18px 20px;margin:16px 0;box-shadow:0 1px 2px rgba(14,27,61,.05),0 4px 12px rgba(14,27,61,.04);scroll-margin-top:90px}
+.jq-head{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin-bottom:12px}
+.jq-head .jq-no{font-family:'Fraunces',serif;font-weight:700;font-size:20px;color:var(--navy-ink,#071A44);margin-right:4px}
+.jq-head .jq-meta{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted,#5A6278)}
+.jq-sheet img{display:block;max-width:100%;height:auto;background:#fff;border-radius:8px}
+.jq-stem{margin:0 0 12px;max-width:72ch;line-height:1.6}
+.jq-opts{display:grid;gap:8px;margin:6px 0 4px}
+.jq-opts.grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.jq-opts .o{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border:1px solid var(--hairline,#E8DFC8);border-radius:10px;background:var(--cream,#FBF7EE)}
+.jq-opts .o b{font-family:'JetBrains Mono',monospace;color:var(--navy,#0E3A8A)}
+.jq-fig svg,.jq-viz svg{max-width:100%;height:auto}
+.jq-ans{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px}
+.jq-ans .ch{min-width:44px;padding:9px 14px;border-radius:999px;border:1.5px solid var(--navy-ink,#071A44);background:transparent;font:inherit;font-weight:700;color:var(--navy-ink,#071A44);cursor:pointer;transition:background .2s,color .2s}
+.jq-ans .ch[aria-pressed="true"]{background:var(--navy,#0E3A8A);border-color:var(--navy,#0E3A8A);color:#fff}
+.jq-ans input{font:inherit;width:9em;padding:9px 12px;border:1.5px solid var(--hairline,#E8DFC8);border-radius:10px;background:var(--cream,#FBF7EE)}
+.jq-ans input:focus,.jq-bar select:focus{outline:none;border-color:var(--navy,#0E3A8A);box-shadow:0 0 0 4px rgba(14,58,138,.08)}
+.jq-ans .go{padding:9px 18px;border-radius:999px;border:0;background:var(--navy,#0E3A8A);color:#fff;font:inherit;font-weight:700;cursor:pointer;transition:background .2s,transform .2s}
+.jq-ans .go:hover{background:var(--orange,#FF6B0A);transform:translateY(-2px)}
+.jq-ans .show{padding:9px 14px;border-radius:999px;border:1px solid var(--hairline,#E8DFC8);background:transparent;font:inherit;color:var(--muted,#5A6278);cursor:pointer}
+.jq-res{margin-top:12px;font-weight:700}
+.jq-res.ok{color:var(--green,#1F8B5C)}.jq-res.bad{color:var(--red,#C23A3A)}
+.jq-sol{display:none;margin-top:12px;padding:14px 16px;border-left:3px solid var(--orange,#FF6B0A);background:var(--cream-2,#F5EFDF);border-radius:0 12px 12px 0}
+.jq-sol.open{display:block;animation:jqIn .4s ease}
+.jq-sol ol{margin:8px 0 0 1.1em;padding:0}.jq-sol li{margin:4px 0;line-height:1.55}
+.jq-sol .trap{margin-top:10px;padding:10px 12px;border-radius:10px;background:var(--paper,#FFFDF7);border:1px solid var(--hairline,#E8DFC8)}
+@keyframes jqIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (max-width:720px){.jq-opts.grid{grid-template-columns:1fr}.jq-score{margin-left:0}}
+</style>{% endblock %}
+{% block content %}
+{% set lv = {1: 'Easy', 2: 'Medium', 3: 'Hard', '1': 'Easy', '2': 'Medium', '3': 'Hard'} %}
+<div class="oc" data-no-rail>
+  <div class="oc-wrap">
+    <header class="oc-hero">
+      <div class="oc-eyebrow">JEE Main Studio · {{ ch.subject }}{% if ch.cls %} · Class {{ ch.cls }} · Chapter {{ ch.n }}{% endif %}</div>
+      <h1>{{ ch.icon }} {{ ch.title }}</h1>
+      <p>{{ ch.questions|length }} past JEE Main question{{ '' if ch.questions|length == 1 else 's' }} on this chapter. Answer each one, press Check, and the NTA answer appears with the steps where we have them. Stuck? Revise the chapter first, then come back.</p>
+      <div class="oc-kpis">
+        <div class="oc-kpi"><b>{{ ch.questions|length }}</b><span>questions</span></div>
+        <div class="oc-kpi"><b>{{ ch.mcq }}</b><span>multiple choice</span></div>
+        <div class="oc-kpi"><b>{{ ch.questions|length - ch.mcq }}</b><span>numerical</span></div>
+      </div>
+      <div class="oc-btns">
+        {% if ch.studio_url %}<a class="oc-btn or" href="{{ ch.studio_url }}">📘 Revise in {{ ch.studio }}</a>{% endif %}
+        <a class="oc-btn" href="{{ url_for('main.jee_studio') }}">📝 All chapters</a>
+      </div>
+    </header>
+    <main class="oc-main">
+      <div class="jq-bar" role="group" aria-label="Filter the questions">
+        <label>Papers <select id="jq-src" aria-label="Which papers">
+          <option value="">All papers</option><option value="nta">NTA April papers (as printed)</option><option value="retyped">January 2026 (retyped, with steps)</option>
+        </select></label>
+        <label>Type <select id="jq-type" aria-label="Question type"><option value="">All</option><option value="MCQ">Multiple choice</option><option value="NAT">Numerical</option></select></label>
+        <label>Chapter <select id="jq-jump" aria-label="Go to another chapter">
+          {% for s in subjects if s.name == ch.subject %}{% for g in s.groups %}<optgroup label="{{ g.label }}">{% for c in g['items'] if c.url %}<option value="{{ c.url }}"{% if c.key == ch.key %} selected{% endif %}>{% if c.cls %}Ch {{ c.n }} · {% endif %}{{ c.title }} ({{ c.count }})</option>{% endfor %}</optgroup>{% endfor %}{% endfor %}
+        </select></label>
+        <span class="jq-score" id="jq-score" aria-live="polite"></span>
+      </div>
+
+      {% for q in ch.questions %}
+      <article class="jq" id="q-{{ q.id }}" data-id="{{ q.id }}" data-src="{{ q.src }}" data-t="{{ q.t }}" data-ans='{{ q.answer|tojson }}'>
+        <div class="jq-head">
+          <span class="jq-no">{{ loop.index }}</span>
+          <span class="oc-chip{% if q.src == 'nta' %} or{% endif %}">{{ q.paper }} · Q{{ q.n }}</span>
+          <span class="jq-meta">{{ 'Multiple choice' if q.t == 'MCQ' else 'Numerical answer' }}{% if q.lvl in lv %} · {{ lv[q.lvl] }}{% endif %}</span>
+        </div>
+        <div class="jq-sheet">
+          {% if q.img %}
+          <img loading="lazy" src="{{ q.img }}" width="{{ q.w }}" height="{{ q.h }}" style="width:{{ (q.w * 0.7)|round|int }}px" alt="{{ q.paper }} question {{ q.n }} as printed in the NTA paper">
+          {% else %}
+          <p class="jq-stem">{{ q.stem|safe }}</p>
+          {% if q.fig %}<div class="jq-fig">{{ q.fig|safe }}</div>{% endif %}
+          {% if q.opts %}<div class="jq-opts{% if q.layout == 'grid' %} grid{% endif %}">{% for o in q.opts %}<div class="o"><b>{{ 'ABCD'[loop.index0] }}</b><div>{{ o|safe }}</div></div>{% endfor %}</div>{% endif %}
+          {% endif %}
+        </div>
+        <div class="jq-ans">
+          {% if q.t == 'MCQ' %}
+            {% for L in 'ABCD' %}<button type="button" class="ch" data-v="{{ L }}" aria-pressed="false" aria-label="Option {{ L }}">{{ L }}</button>{% endfor %}
+          {% else %}
+            <input type="text" inputmode="decimal" autocomplete="off" aria-label="Your numerical answer" placeholder="Your answer">
+          {% endif %}
+          <button type="button" class="go">Check</button>
+          <button type="button" class="show">Show answer</button>
+        </div>
+        <div class="jq-res" aria-live="polite"></div>
+        <div class="jq-sol">
+          <div><b>NTA answer: {{ q.disp }}</b>{% if q.topic %} · <span class="jq-meta">{{ q.topic }}</span>{% endif %}</div>
+          {% if q.steps %}<ol>{% for s in q.steps %}<li>{{ s|safe }}</li>{% endfor %}</ol>{% endif %}
+          {% if q.note %}<p>{{ q.note|safe }}</p>{% endif %}
+          {% if q.svg %}<figure class="jq-viz">{{ q.svg|safe }}</figure>{% endif %}
+          {% if q.trap %}<div class="trap"><b>Common mistake:</b> {{ q.trap|safe }}</div>{% endif %}
+          {% if not q.steps and ch.studio_url %}<p style="margin:8px 0 0">Got it wrong? <a href="{{ ch.studio_url }}">Revise {{ ch.title }}</a>, then try again.</p>{% endif %}
+        </div>
+      </article>
+      {% endfor %}
+
+      <p class="oc-note">Questions from the NTA April papers are shown exactly as printed; their answers are from the NTA final answer keys. The January 2026 questions were retyped from the NTA papers with our own worked steps; numerical answers match the NTA final key, and the lettered answers follow the official answer for the paper and were solved again by us. Your answers are kept only in this browser.</p>
+    </main>
+  </div>
+</div>
+<script src="{{ url_for('static', filename='js/jee_studio.js') }}" defer></script>
+{% endblock %}
