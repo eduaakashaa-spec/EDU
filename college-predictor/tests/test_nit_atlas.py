@@ -31,6 +31,18 @@ for n in nits:
 by = {n['key']: n for n in nits}
 assert by['nitt']['cseOS'] < by['nitmz']['cseOS']                                              # Trichy CSE closes far tighter than Mizoram
 assert by['nitsri']['dasa'] == [] and by['nitt']['dasa']
+# DASA seat matrix 2026-27 and CIWG / Non-CIWG closing ranks (tools/nit_atlas/import_dasa.py)
+assert sum(n['dseatC'] + n['dseatN'] for n in nits) > 2500 and by['nitmn']['dseats'] == []          # NIT Manipur is not in the 2026-27 matrix
+for n in nits:
+    assert n['dseatC'] == sum(x[3] for x in n['dseats'] if x[2] == 'C') and all(x[2] in 'CN' and x[3] > 0 and x[4] in data['dasa_groups'] for x in n['dseats']), n['key']
+    assert all(x['q'] in 'CN' and (x['c26'] or 0) >= 0 for x in n['dasa_all']), n['key']
+assert by['nitt']['dasaN'] and by['nitt']['dasaC'] and by['nitt']['dseatC'] and by['nitt']['dseatN']
+for k in ('sii', 'iccr', 'spdc', 'josaa_oci'):
+    assert data['schemes'][k]['text'] and data['schemes'][k]['url'].startswith('https://'), k
+assert by['nitt']['routes']['sii_ug'] is True and all(n['routes'] is not None and set(n['routes']) >= {'sii_ug', 'iccr', 'sources'} for n in nits)
+assert data['dasa_fee']['sem_usd_nonsaarc'] == 4000 and data['dasa_fee']['sem_inr_ciwg'] == 62500
+for k in ('dkpi', 'dfout', 'xtable', 'dumb', 'gmed', 'rtable', 'schemes'):
+    assert 'id="%s"' % k in page, k
 # every finder row points at a known NIT and programme, and closing ranks are positive
 assert all(r[0] in by and 0 <= r[1] < len(data['progs']) and r[6] > 0 for r in data['rows'])
 for key in ('eligibility', 'home_state_quota', 'tuition', 'dasa'):

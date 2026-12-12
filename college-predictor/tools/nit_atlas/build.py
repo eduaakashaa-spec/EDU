@@ -4,7 +4,8 @@ Inputs
   data/nit_A.json, nit_B.json, nit_C.json   per-NIT facts from official pages (fees, NIRF, placements, location)
   data/nit_rules.json                        rules shared by all NITs (eligibility, quotas, fees, DASA, dates)
   app/static/data/josaa_2026.json            JoSAA 2026 opening and closing ranks, all rounds (josaa.nic.in)
-  app/static/js/dasa_2026_analytics.js       DASA 2025 and 2026 closing ranks (dasanit.org)
+  data/dasa_nit.json                         DASA seat matrix 2026-27 and DASA 2025/2026 closing ranks (import_dasa.py)
+  data/foreign_routes.json                   Study in India, ICCR, SPDC and other non-DASA routes per NIT (official pages)
 Run: python tools/nit_atlas/build.py
 """
 import json
@@ -15,7 +16,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
 APP = os.path.join(ROOT, 'app')
 
-# JoSAA institute name -> key; DASA name -> key; region of India
+# JoSAA institute name -> key; region of India
 KEYS = {
     'NIT Tiruchirappalli': 'nitt', 'NIT Karnataka, Surathkal': 'nitk', 'NIT Warangal': 'nitw', 'NIT Rourkela': 'nitr', 'NIT Calicut': 'nitc',
     'NIT Nagpur': 'vnit', 'NIT Surat': 'svnit', 'NIT Jaipur': 'mnit', 'NIT Bhopal': 'manit', 'NIT Allahabad': 'mnnit',
@@ -25,8 +26,6 @@ KEYS = {
     'NIT Arunachal Pradesh': 'nitarp', 'NIT Manipur': 'nitmn', 'NIT Meghalaya': 'nitm', 'NIT Mizoram': 'nitmz', 'NIT Nagaland': 'nitn',
     'NIT Sikkim': 'nitsk',
 }
-DASA = {'NIT Trichy': 'nitt', 'NIT Surathkal': 'nitk', 'VNIT Nagpur': 'vnit', 'SVNIT Surat': 'svnit', 'MNIT Jaipur': 'mnit',
-        'MANIT Bhopal': 'manit', 'MNNIT Allahabad': 'mnnit'}
 REGION = {'Tamil Nadu': 'South', 'Karnataka': 'South', 'Kerala': 'South', 'Telangana': 'South', 'Andhra Pradesh': 'South', 'Puducherry': 'South',
           'Goa': 'West', 'Gujarat': 'West', 'Maharashtra': 'West', 'Rajasthan': 'North', 'Madhya Pradesh': 'Central', 'Chhattisgarh': 'Central',
           'Uttar Pradesh': 'North', 'Haryana': 'North', 'Punjab': 'North', 'Himachal Pradesh': 'North', 'Uttarakhand': 'North', 'Delhi': 'North',
@@ -50,7 +49,7 @@ EXTRA = dict(
         ['Dec 2026', 'Check the JEE Main city slip and fix any Class 12 subject or category document now (EWS, OBC-NCL, PwD certificates take weeks).'],
         ['Jan 2027', 'Write Session 1 (20–28 Jan). Apply for Session 2 in the tentative 5 Jan–3 Feb window if you want a second attempt.'],
         ['Feb–Mar 2027', 'Use the Session 1 percentile with this atlas: shortlist NITs by home-state and other-state closing ranks. Class 12 board exams.'],
-        ['Apr–May 2027', 'Write Session 2 (2–7 April). Final JEE Main ranks follow. NRI families: watch dasanit.org for DASA 2027 registration.'],
+        ['Apr–May 2027', 'Write Session 2 (2–7 April). Final JEE Main ranks follow. NRI families: watch csab.nic.in (where DASA UG 2026 ran) and dasanit.org for DASA 2027.'],
         ['Jun–Jul 2027', 'JoSAA 2027 registration and choice filling. Put home-state NIT options where your HS rank is strong; keep a safe band. Report and pay on time each round.'],
         ['Jul–Aug 2027', 'CSAB special rounds for vacant NIT+ seats if you have no seat; then reporting and hostel at the institute.'],
     ],
@@ -90,6 +89,9 @@ def add_rules(rules):
         ['JoSAA (2026 pattern)', [[next_year(a), next_year(b), short(t)] for a, b, t in jo]],
         ['CSAB, DASA (2026 pattern)', [[next_year(a), next_year(b), short(t)] for a, b, t in cs]],
     ]
+# DASA 2026 first-semester tuition through DASA (Information Brochure DASA 2026, clause 11); later semesters assumed at the same rate
+DASA_FEE = dict(url='https://cdnbbsr.s3waas.gov.in/s305a70454516ecd9194c293b0e415777f/uploads/2026/06/202607281804466532.pdf',
+                reg_usd=300, sem_usd_nonsaarc=4000, sem_usd_saarc=2000, sem_inr_ciwg=62500)
 SEATS = [0, 2, 4, 6, 8]          # OPEN, EWS, OBC-NCL, SC, ST (PwD seats left out of the finder)
 
 
@@ -136,15 +138,9 @@ def josaa():
 
 
 def dasa():
-    s = open(os.path.join(APP, 'static', 'js', 'dasa_2026_analytics.js'), encoding='utf-8').read()
-    data = json.loads(re.search(r'const DATA = (\[.*?\]);', s, re.S).group(1))
-    out = {}
-    for d in data:
-        k = DASA.get(d['n']) or KEYS.get(d['n'])
-        if not k or d.get('f26') is None:
-            continue
-        out.setdefault(k, []).append(dict(p=d['p'], q=d['q'], c26=d['f26'], o26=d['o26'], c25=d.get('f25')))
-    return out
+    """DASA seat matrix 2026-27 and closing ranks 2025-2026 per NIT, from data/dasa_nit.json (see import_dasa.py)."""
+    d = json.load(open(os.path.join(HERE, 'data', 'dasa_nit.json'), encoding='utf-8'))
+    return d['seats'], d['ranks'], d['groups'], d['source']
 
 
 def main():
@@ -155,21 +151,29 @@ def main():
     rules = json.load(open(os.path.join(HERE, 'data', 'nit_rules.json'), encoding='utf-8'))
     add_rules(rules)
     js, progs, rows, built = josaa()
-    da = dasa()
+    dseats, dranks, dgroups, dsource = dasa()
+    fr_path = os.path.join(HERE, 'data', 'foreign_routes.json')
+    fr = json.load(open(fr_path, encoding='utf-8')) if os.path.exists(fr_path) else {'schemes': {}, 'nits': {}}
     assert sorted(n['key'] for n in nits) == sorted(KEYS.values()), set(KEYS.values()) ^ {n['key'] for n in nits}
     for n in nits:
         if isinstance(n.get('nirf2025'), str):          # ranked only in a band (e.g. 101-150): keep the band, no number
             n['nirf_band'], n['nirf2025'] = n['nirf2025'], None
         n.update(js[n['key']])
         n['region'] = REGION.get(n['state'], 'Other')
-        n['dasa'] = sorted(da.get(n['key'], []), key=lambda x: x['c26'])
+        n['dasa'] = [x for x in dranks.get(n['key'], []) if x.get('c26') is not None]
+        n['dasa_all'] = dranks.get(n['key'], [])
+        n['dseats'] = dseats.get(n['key'], [])
+        n['dseatC'] = sum(x[3] for x in n['dseats'] if x[2] == 'C')
+        n['dseatN'] = sum(x[3] for x in n['dseats'] if x[2] == 'N')
+        n['routes'] = fr['nits'].get(n['key'])
         c = [x for x in n['dasa'] if x['p'].startswith('Computer Science and Engineering') and '[' not in x['p']]
         n['dasaC'] = min([x['c26'] for x in c if x['q'] == 'C'], default=None)
         n['dasaN'] = min([x['c26'] for x in c if x['q'] == 'N'], default=None)
         t, h = n.get('tuition_sem_inr'), n.get('hostel_sem_inr')
         n['tot4'] = (t + h) * 8 if t is not None and h is not None else None
     nits.sort(key=lambda n: (n.get('nirf2025') or 999, n['short']))
-    D = dict(checked=rules.get('checked') or '2026-12-10', josaa_built=built, nits=nits, progs=progs, rows=rows, rules=rules, **EXTRA)
+    D = dict(checked=rules.get('checked') or '2026-12-10', josaa_built=built, nits=nits, progs=progs, rows=rows, rules=rules,
+             dasa_groups=dgroups, dasa_source=dsource, dasa_fee=DASA_FEE, schemes=fr['schemes'], schemes_checked=fr.get('checked'), **EXTRA)
     tpl = open(os.path.join(HERE, 'template.html'), encoding='utf-8').read().replace('\r\n', '\n')
     blob = json.dumps(D, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
     assert tpl.count('/*DATA*/null') == 1
