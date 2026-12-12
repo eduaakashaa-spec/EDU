@@ -1737,6 +1737,42 @@ def tnmaths10_chapter(slug):
                            xref=studio_xref.connected('tm10', ch['id'], url_for))
 
 
+@main_bp.route('/tn-science-studio-10')
+@premium_required
+def tnscience10_studio():
+    # members hub: Tamil Nadu State Board Class 10 (SSLC) Science, also followed by TN matriculation schools; the 23 textbook units in
+    # Physics, Chemistry, Biology and Computer science (services/tnscience10_studio.py). Separate from the CBSE Class 10 Science Studio.
+    from app.data import tnscience10_weights as tw
+    from app.services import tnscience10_studio as ts10
+    return render_template('tnscience10_studio.html', chapters=ts10.current(), paper=tw.PAPER, board=tw.BOARD, syllabus=tw.SYLLABUS)
+
+
+@main_bp.route('/tn-science-studio-10/<slug>')
+@premium_required
+def tnscience10_chapter(slug):
+    # members page: one TN Class 10 science unit drawn by static/js/tnscience10_core.js from static/js/tnscience10_<id>.js, with the SSLC
+    # paper design and how the unit is asked from data/tnscience10_weights.py, and a link to the EduPulse TN10 unit test where one exists
+    from flask import abort
+    from app.data import tnscience10_weights as tw
+    from app.services import tnscience10_studio as ts10, studio_xref
+    chapters = ts10.current()
+    ch = next((c for c in chapters if c['slug'] == slug and c['live']), None) or abort(404)
+    live = [c for c in chapters if c['live']]
+    i = live.index(ch)
+    nxt = live[i + 1] if i + 1 < len(live) else None
+    ana = tw.build(chapters, ch['id'])
+    practice = {'home': url_for('pulse_tn10.home')}
+    if ana['unit_test']:
+        practice.update(unit=url_for('pulse_tn10.take', mid=ana['unit_test']), n=ana['unit_test_n'])
+    ana['links'] = {'hub': url_for('main.tnscience10_studio'),
+                    'chapters': {c['id']: url_for('main.tnscience10_chapter', slug=c['slug']) for c in live},
+                    'practice': practice,
+                    'next': {'title': 'Unit %d: %s' % (nxt['n'], nxt['title']), 'why': nxt['desc'],
+                             'url': url_for('main.tnscience10_chapter', slug=nxt['slug'])} if nxt else None}
+    return render_template('tnscience10_chapter.html', ch=ch, ana=ana, chapters=chapters, prev=live[i - 1] if i else None, nxt=nxt,
+                           xref=studio_xref.connected('ts10', ch['id'], url_for))
+
+
 @main_bp.route('/chemistry-studio-11')
 @premium_required
 def chemistry11_studio():

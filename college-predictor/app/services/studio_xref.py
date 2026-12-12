@@ -3,17 +3,23 @@ The edges are in app/data/studio_xref.py; the within-class links of the Class 12
 from app.data.studio_xref import EDGES, ORGANIC
 
 SUBJECT = {'p': ('Physics', '🧲'), 'c': ('Chemistry', '⚗️'), 'm': ('Maths', '📐'), 'o': ('Chemistry', '⚗️'), 'a': ('Accountancy', '📒'), 's': ('Science', '🔬'), 't': ('Maths', '📐')}
-WHERE = {'tm10': ('Maths Studio (TN Class 10)', 'Unit')}   # studios whose cards need their own name and say Unit, not Ch
+WHERE = {'tm10': ('Maths Studio (TN Class 10)', 'Unit'), 'ts10': ('Science Studio (TN Class 10)', 'Unit')}   # studios whose cards need their own name and say Unit, not Ch
+
+KEY_SUBJECT = {'ts10': ('Science', '🔬')}   # studios whose key does not start with their subject letter
+
+
+def _subject(key):
+    return KEY_SUBJECT.get(key) or SUBJECT[key[0]]
 
 
 def _studios():
-    from app.services import accountancy11_studio, chemistry11_studio, chemistry_studio, maths10_studio, maths11_studio, maths12_studio, physics11_studio, physics_studio, science10_studio, tnmaths10_studio
+    from app.services import accountancy11_studio, chemistry11_studio, chemistry_studio, maths10_studio, maths11_studio, maths12_studio, physics11_studio, physics_studio, science10_studio, tnmaths10_studio, tnscience10_studio
     return {'p11': (11, 'main.physics11_chapter', physics11_studio.CHAPTERS), 'p12': (12, 'main.physics_chapter', physics_studio.CHAPTERS),
             'c11': (11, 'main.chemistry11_chapter', chemistry11_studio.current()), 'c12': (12, 'main.chemistry_chapter', chemistry_studio.CHAPTERS),
             'm11': (11, 'main.maths11_chapter', maths11_studio.current()), 'm12': (12, 'main.maths12_chapter', maths12_studio.CHAPTERS),
             'a11': (11, 'main.accountancy11_chapter', accountancy11_studio.current()),
             's10': (10, 'main.science10_chapter', science10_studio.current()), 'm10': (10, 'main.maths10_chapter', maths10_studio.current()),
-            'tm10': (10, 'main.tnmaths10_chapter', tnmaths10_studio.current())}
+            'tm10': (10, 'main.tnmaths10_chapter', tnmaths10_studio.current()), 'ts10': (10, 'main.tnscience10_chapter', tnscience10_studio.current())}
 
 
 def edges():
@@ -35,13 +41,13 @@ def _card(ref, why, studios, url_for):
     ch = next((c for c in chapters if c['id'] == cid), None)
     if not ch or not ch.get('live', True):
         return None
-    subject, icon = SUBJECT[s[0]]
+    subject, icon = _subject(s)
     where, lab = WHERE.get(s, ('%s Studio (Class %d)' % (subject, cls), 'Ch'))
     return dict(subject=subject, icon=icon, cls=cls, n=ch['n'], lab=lab, title=ch['title'], why=why, url=url_for(endpoint, slug=ch['slug']), where=where)
 
 
 def connected(key, chid, url_for):
-    """{'before': [...], 'related': [...], 'after': [...]} for the chapter `chid` of studio `key` (p11, p12, c11, c12, m11, m12, a11, s10, m10, tm10)."""
+    """{'before': [...], 'related': [...], 'after': [...]} for the chapter `chid` of studio `key` (p11, p12, c11, c12, m11, m12, a11, s10, m10, tm10, ts10)."""
     me, studios, out = key + '.' + chid, _studios(), {'before': [], 'related': [], 'after': []}
     seen = set()
     for a, b, why, kind in edges():
@@ -55,7 +61,7 @@ def connected(key, chid, url_for):
         if card:
             seen.add((slot, other))
             out[slot].append(card)
-    subj = SUBJECT[key[0]][0]
+    subj = _subject(key)[0]
     for v in out.values():
         v.sort(key=lambda c: (c['subject'] != subj, c['cls'], c['subject'], c['n']))
     return out

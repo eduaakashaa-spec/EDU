@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}Science Studio (TN Class 10): Tamil Nadu State Board SSLC Science, unit by unit · EduAakashaA{% endblock %}
+{% block meta_description %}<meta name="description" content="Science Studio for Tamil Nadu Class 10 (State Board and matriculation, SSLC): all 23 textbook units of Physics, Chemistry and Biology with topics, labelled diagrams, worked examples, practice labs that check your answers, SSLC-style questions with model answers, and how each unit is asked in the paper. Members only.">{% endblock %}
+{% block premium_notice %}{% endblock %}
+{% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='css/organic_guide.css') }}">{% endblock %}
+{% block content %}
+<div class="oc" data-no-rail>
+  <div class="oc-wrap">
+    <img class="oc-banner" src="{{ url_for('static', filename='img/studio/tnscience10-studio-banner.webp') }}" width="1800" height="450" alt="EduAakashaA Science Studio banner, Tamil Nadu Class 10" decoding="async">
+    <header class="oc-hero">
+      <div class="oc-eyebrow">Members · Tamil Nadu State Board and matriculation · Class 10 (SSLC) · Science</div>
+      <h1>SSLC science, one <em>unit</em> at a time.</h1>
+      <p>All 23 units of the Tamil Nadu Class 10 Science textbook: the ideas in plain words with labelled diagrams, worked examples written the way the paper is marked, the facts and formulas to know cold, practice labs with fresh numbers, one-mark and written questions with model answers, and how each unit is asked in the 75-mark theory paper.</p>
+      <div class="oc-btns">
+        {% for c in chapters if c.live %}{% if loop.first %}<a class="oc-btn or" href="{{ url_for('main.tnscience10_chapter', slug=c.slug) }}">{{ c.icon }} Start Unit {{ c.n }}: {{ c.title }}</a>{% endif %}{% endfor %}
+        <a class="oc-btn" href="{{ url_for('pulse_tn10.home') }}">⏱️ EduPulse TN10 mock tests</a>
+      </div>
+    </header>
+    <main class="oc-main">
+      {% set ready = chapters|selectattr('live')|list|length %}
+      <p class="oc-lead">{% if ready == chapters|length %}All {{ ready }} units are ready.{% else %}{{ ready }} of {{ chapters|length }} units are ready. The rest are being built in the same format.{% endif %} The SSLC Science exam is a {{ paper.total }}-mark theory paper in {{ paper.time }} plus {{ paper.practical }} marks for the practical exam. Tamil Nadu matriculation schools follow the same State Board syllabus and sit the same SSLC paper.</p>
+      {% for g in ['Physics', 'Chemistry', 'Biology', 'Computer science'] %}
+      {% set gs = chapters|selectattr('group', 'equalto', g)|list %}
+      <h2 class="oc-sec">{{ g }}{% if gs|length > 1 %}: Units {{ gs[0].n }} to {{ gs[-1].n }}{% else %}: Unit {{ gs[0].n }}{% endif %}</h2>
+      <div class="oc-grid oc-g3">
+        {% for c in gs %}
+          {% if c.live %}
+          <a class="oc-card oc-tool oc-feature" href="{{ url_for('main.tnscience10_chapter', slug=c.slug) }}"><span class="oc-ico or">{{ c.icon }}</span><span class="oc-chip or">Unit {{ c.n }} · ready</span><h3>{{ c.title }}</h3><p>{{ c.desc }}</p><span class="oc-go">Open →</span></a>
+          {% else %}
+          <div class="oc-card oc-tool" style="opacity:.7"><span class="oc-ico">{{ c.icon }}</span><span class="oc-chip">Unit {{ c.n }} · planned</span><h3>{{ c.title }}</h3><p>{{ c.desc }}</p></div>
+          {% endif %}
+        {% endfor %}
+      </div>
+      {% endfor %}
+      <h3 class="oc-sub">The SSLC Science theory paper</h3>
+      <div class="oc-scroll"><table class="oc-tbl"><tr><th>Part</th><th>Questions</th><th>What you answer</th><th>Marks</th></tr>
+        {% for r in paper.parts %}<tr><td><b>Part {{ r.part }}</b></td><td>{{ r.q }}</td><td>{{ r.attempt }}</td><td><b>{{ r.marks }}</b> ({{ r.each }} each)</td></tr>{% endfor %}
+        <tr><td><b>Practical</b></td><td>In school, before the theory exam</td><td>Experiments and record</td><td><b>{{ paper.practical }}</b></td></tr>
+      </table></div>
+      <div class="oc-note"><b>No unit marks:</b> {{ paper.no_weight }}</div>
+      <div class="oc-note"><b>Passing:</b> {{ paper.pass_text }}</div>
+      <div class="oc-note"><b>2027 exam:</b> {{ board.text }} <span class="oc-small">Source: {{ board.source }}</span></div>
+      <div class="oc-note"><b>Syllabus:</b> {{ syllabus.text }}</div>
+      <p class="oc-note">Aligned to the Tamil Nadu Class 10 Science textbook (Samacheer Kalvi, English medium, Units 1 to 23), which is the current book for 2026-27. Different from our CBSE Class 10 Science Studio, which follows the NCERT book. Built with AI assistance: check it with your science teacher against the current textbook.</p>
+    </main>
+  </div>
+</div>
+{% endblock %}
