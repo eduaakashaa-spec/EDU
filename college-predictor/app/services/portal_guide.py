@@ -67,6 +67,7 @@ COVERED_BLUEPRINTS = {
 }
 
 CHANGELOG = [
+    ('2026-12-12', 'NRI 1-week Premium form: the welcome email is now sent before the form answers, so the student sees what really happened: login emailed, an existing account (log in with the existing password, membership unchanged if longer), or the email could not be sent (a warning; the team inbox gets an ACTION NEEDED note to set a password in Admin > Users and send it on WhatsApp).'),
     ('2026-12-12', 'New members page Science Studio (Class 10) (Member Home, School; Learning studios menu; Reports Library): all 13 chapters of CBSE Class 10 Science (rationalised NCERT, 2026-27 syllabus) with topics and diagrams, solved examples, a printable formula sheet, interactive labs, practice questions in the board formats, exam weight by unit, memory cards and exam strategy, linked to the Class 11 and 12 studios.'),
     ('2026-12-12', 'New members page JEE Main Studio (Member Home, School; School menu, Class 11 to 12; Reports Library): 2,312 past JEE Main questions with the NTA answers from 31 papers (April 2024 to 2026 as printed, January 2026 retyped with worked steps), filed under every Class 11 and 12 Physics, Chemistry and Maths Studio chapter and the five organic chapters. Try each question, check it against the NTA answer and jump to the chapter to revise. Every studio chapter page and the Organic Chemistry Studio link to their questions.'),
     ('2026-12-12', 'Career explorers are now Premium: the Engineering, Commerce, Medicine, Law and Architecture and Design Career Explorers open for Premium members only. Everyone else lands on one public promotion page, Career Explorers (/career-explorers), which shows all five and leads to membership; menus, the School page, the Medicine page and the Reports Library mark them Premium.'),
@@ -1056,6 +1057,7 @@ GUIDE = [
                 'If email sending is not configured, nothing is activated automatically (the login can only be delivered by email): activate by hand and the temporary password is shown once so you can send it on WhatsApp. Reject, Reopen and Extend + resend work as for the other campaign.'],
          tips=['When the week ends the account stays as a free account; the welcome email points the family to the paid memberships on the same page.',
                'To invite families, open Email templates, Leads & enquiries, "NRI students: 1 week of Premium, free (campaign)": the invitation (poster, what the week includes and the registration link) or the short reminder, each with a WhatsApp version.',
+               'If the welcome email fails, the student sees a warning and the team inbox gets an "ACTION NEEDED, welcome email FAILED" note: set a new password for the member in Admin > Users, send it on WhatsApp, and check Admin > Email test.',
                'Facebook and Instagram posters (landscape, square, story) and the post captions are in marketing/nri-week in the project.',
                'To redraw the poster, edit the Canva design and export it again to static/img/campaign/nri-week-poster.webp and static/img/carousel/nri-week(-wide).webp.'],
          tiles=[], added='2026-12-12', updated='2026-12-12'),

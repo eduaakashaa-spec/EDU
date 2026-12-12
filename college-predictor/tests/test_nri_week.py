@@ -23,6 +23,16 @@ SENT = []
 mailer.is_configured = lambda: True
 mailer.send_async = lambda to, subject, text, *a, **k: SENT.append((to, subject, text))
 mailer.notify_admin = lambda subject, text, *a, **k: SENT.append(('team', subject, text))
+FAIL = []                                                                         # addresses whose synchronous send should fail
+
+
+def _send_now(to, subject, text, *a, **k):
+    if to in FAIL:
+        raise RuntimeError('Resend refused the message')
+    SENT.append((to, subject, text))
+
+
+mailer.send_now = _send_now
 
 app = create_app()
 app.config['TESTING'] = True
@@ -68,6 +78,7 @@ SENT.clear()
 r = post(form())
 j = r.get_json()
 assert r.status_code == 200 and j['ok'] and j['active'] and j['reference'].startswith('EA-NRI7-'), j
+assert j['emailed'] and not j['warn'] and not j['account_existed'] and 'emailed your login' in j['message'], j
 with app.app_context():
     u = User.query.filter_by(email='aisha@x.test').one()
     assert u.tier == 'premium' and timedelta(days=6, hours=23) < u.tier_expires_at - datetime.utcnow() <= timedelta(days=7, minutes=1)
@@ -86,6 +97,17 @@ r = post(form(email='paid@x.test', mobile='+97455512345', studentName='Paid Stud
 with app.app_context():
     u = User.query.filter_by(email='paid@x.test').one()
     assert u.tier_expires_at - datetime.utcnow() > timedelta(days=150)
+j = r.get_json()                                                                  # told the truth: existing account, existing password
+assert j['account_existed'] and 'already has an EduAakashaa account' in j['message'] and 'existing password' in j['message'], j
+
+# 5b. the welcome email fails: the student is told so (warning), the team gets an ACTION NEEDED note
+FAIL.append('noor@x.test')
+SENT.clear()
+r = post(form(email='noor@x.test', mobile='+96899912345', studentName='Noor Ali', country='Oman'), ip='10.1.0.5')
+j = r.get_json()
+assert j['ok'] and j['warn'] and not j['emailed'] and 'could not email your login' in j['message'] and 'emailed your login' not in j['message'], j
+assert any(s[0] == 'team' and 'FAILED' in s[1] and 'Admin > Users' in s[2] for s in SENT), SENT
+assert "!j.warn" in anon.get('/members-registration').get_data(as_text=True)
 
 # 6. admin switch off: registrations wait as New, received email only; admin activates with 7 days
 

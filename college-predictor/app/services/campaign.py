@@ -212,8 +212,9 @@ def activate(r, admin_id, days=None, notify=True, cfg=None):
         (' Login details emailed.' if sent else (' Email is not configured: share the login yourself.' if notify else '')), pw
 
 
-def send_welcome(r, user, password=None):
-    """Email the welcome (with the login for a new account). Returns True if an email transport is configured."""
+def send_welcome(r, user, password=None, sync=False):
+    """Email the welcome (with the login for a new account). Returns True if an email transport is configured.
+    sync=True sends now and returns False if the send fails, so the caller can tell the student the truth."""
     from flask import url_for
     from app.services import mailer
     if not mailer.is_configured():
@@ -236,7 +237,16 @@ def send_welcome(r, user, password=None):
                 f'Please change the password after your first login. When the week ends the account stays, and you can continue with a '
                 f'membership from {url_for("main.members_registration", _external=True)}.\n'
                 f'Questions? WhatsApp +91 80157 22706 or reply to this email.\n\nTeam EduAakashaa')
-        mailer.send_async(user.email, 'Welcome to EduAakashaa: your 1-week Premium membership is active', text)
+        subject = 'Welcome to EduAakashaa: your 1-week Premium membership is active'
+        if sync:
+            try:
+                mailer.send_now(user.email, subject, text)
+            except Exception:
+                import logging
+                logging.getLogger(__name__).exception('NRI welcome email FAILED for %s (%s)', r.reference, user.email)
+                return False
+            return True
+        mailer.send_async(user.email, subject, text)
         return True
     text = (f'Hi {first},\n\nYour complimentary EduAakashaa membership is active (Neikkarapatti & Palani, Class of 2027). It covers NEET, JEE and TNEA '
             f'guidance until {until}.\n{creds}\nPlease change the password after your first login. Questions? WhatsApp +91 80157 22706.\n\n— Team EduAakashaa')
@@ -251,14 +261,15 @@ def _endpoints():
     return {r.endpoint for r in current_app.url_map.iter_rules()}
 
 
-def notify_team(r):
+def notify_team(r, email_failed=False):
     """Heads-up to the team inbox; best effort."""
     from app.services import mailer
     if r.campaign == NRI7['campaign']:
-        mailer.notify_admin(f'NRI 1-week Premium: {r.name} ({r.reference}, {r.status})',
+        mailer.notify_admin(('ACTION NEEDED, welcome email FAILED: ' if email_failed else '') + f'NRI 1-week Premium: {r.name} ({r.reference}, {r.status})',
                             f'{r.name}\nClass: {r.stream}\nCountry and interests: {r.admissions}\nSchool: {r.school}\nWhatsApp: {r.mobile}\n'
                             f'Email: {r.email}\nParent: {r.parent_name}\nStatus: {r.status}'
-                            + (f' until {r.access_until:%d %b %Y}' if r.access_until else '') + '\n\nAdmin > Campaign registrations.')
+                            + (f' until {r.access_until:%d %b %Y}' if r.access_until else '') + ('\n\nThe welcome email with the login could NOT be sent. Set a new password for this member in Admin > Users and send it on WhatsApp, '
+                               'then check the email settings at Admin > Email test.' if email_failed else '') + '\n\nAdmin > Campaign registrations.')
         return
     mailer.notify_admin(f'New {NKP["code"]} registration: {r.name} ({r.reference})',
                         f'{r.name}\nSchool: {r.school}\nStream: {r.stream}\nAdmissions: {r.admissions}\nMobile: {r.mobile}\nEmail: {r.email}\n'
@@ -293,11 +304,25 @@ def nri_signup(data, ip):
                                  'or WhatsApp +91 80157 22706.')
     from app.services import mailer
     if auto_enrol_on() and mailer.is_configured():
-        activate(r, None, days=NRI7['access_days'], notify=True, cfg=NRI7)
-        notify_team(r)
-        return 200, dict(ok=True, reference=r.reference, existing=False, active=True,
-                         message=f'Done. Premium access is active until {r.access_until:%d %b %Y}. We have emailed your login to {r.email} '
-                                 '(check the spam folder too).')
+        _msg, pw = activate(r, None, days=NRI7['access_days'], notify=False, cfg=NRI7)
+        user = User.query.get(r.user_id)
+        new_account = pw is not None
+        sent = send_welcome(r, user, pw, sync=True)
+        notify_team(r, email_failed=not sent)
+        until = f'{r.access_until:%d %b %Y}' if r.access_until else 'further notice'
+        if new_account and sent:
+            msg = (f'Done. Premium access is active until {until}. We have emailed your login to {r.email} '
+                   '(check the spam or junk folder too).')
+        elif new_account:
+            msg = ('Your registration is saved and Premium is switched on, but we could not email your login just now. '
+                   'Our team will send it within one working day; for faster help WhatsApp +91 80157 22706.')
+        else:
+            msg = (f'This email already has an EduAakashaa account. It now has Premium until {until}: log in with your existing password, '
+                   'or use "Forgot password" on the login page.')
+            msg += (' We have also emailed these details (check the spam or junk folder too).' if sent else
+                    ' We could not send the confirmation email just now; WhatsApp +91 80157 22706 if you need help.')
+        return 200, dict(ok=True, reference=r.reference, existing=False, active=True, account_existed=not new_account,
+                         emailed=sent, warn=new_account and not sent, message=msg)
     send_received(r)
     notify_team(r)
     return 200, dict(ok=True, reference=r.reference, existing=False, active=False,
