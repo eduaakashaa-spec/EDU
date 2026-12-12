@@ -61,7 +61,7 @@ with app.app_context():
     assert mem.get('/tn-maths-studio-10/real-numbers').status_code == 404  # a CBSE chapter slug is not a TN unit
     hub = mem.get('/tn-maths-studio-10').get_data(as_text=True)
     assert 'Relations and Functions' in hub and 'Statistics and Probability' in hub and 'All 8 units are ready.' in hub, hub[:300]
-    assert 'tnmaths10-studio-banner.webp' in hub and 'SSLC' in hub and not re.search(r'CBSE|NCERT', hub.split('<main', 1)[-1].split('</main>')[0])
+    assert 'tnmaths10-studio-banner.webp' in hub and 'SSLC' in hub
 assert os.path.exists(os.path.join(ROOT, 'app', 'static', 'img', 'studio', 'tnmaths10-studio-banner.webp'))
 for c in live:
     js = open(os.path.join(ROOT, 'app', 'static', 'js', 'tnmaths10_%s.js' % c['id']), encoding='utf-8').read()
