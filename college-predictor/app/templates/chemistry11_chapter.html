@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}Chapter {{ ch.n }}: {{ ch.title }} · Chemistry Studio Class 11 · EduAakashaA{% endblock %}
+{% block meta_description %}<meta name="description" content="CBSE Class 11 Chemistry Chapter {{ ch.n }}, {{ ch.title }}: topics, formulas, thumb rules with exceptions, memory hooks, simulations, exam weight in CBSE and JEE Main, and practice links. Members only.">{% endblock %}
+{% block premium_notice %}{% endblock %}
+{% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='css/organic_guide.css') }}"><style>#oc .katex,#oc .oc-scroll{position:relative}</style><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css"><script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>{% endblock %}
+{% block content %}
+<div class="oc" id="oc" data-no-rail>
+  <div class="oc-wrap">
+    <img class="oc-banner" src="{{ url_for('static', filename='img/studio/chemistry11-studio-banner.webp') }}" width="1800" height="450" alt="EduAakashaA Chemistry Studio banner, CBSE Class 11 and JEE Main" decoding="async">
+    <header class="oc-hero">
+      <div class="oc-eyebrow">Chemistry Studio · Class 11 · Chapter {{ ch.n }} · {{ ch.unit }} · School exam + JEE</div>
+      <h1>{{ ch.icon }} {{ ch.title }}: <em>{{ ch.tag }}</em>, then solve it.</h1>
+      <p>Every idea in this chapter, the formula that goes with it and when to use it, thumb rules with their exceptions, memory hooks, simulations you can drag, and how much this chapter counts in the Class 11 paper and in JEE Main.</p>
+      <div class="oc-kpis" id="kpis"></div>
+      <div class="oc-btns">
+        <button type="button" class="oc-btn or" data-goto="topics">📚 Start with the topics</button>
+        <button type="button" class="oc-btn" data-goto="sims">🧪 Try a simulation</button>
+        <button type="button" class="oc-btn" data-goto="papers">📈 Exam weight</button>
+        <a class="oc-btn" href="{{ url_for('main.chemistry11_studio') }}">← Chemistry Studio (Class 11)</a>
+      </div>
+    </header>
+  </div>
+
+  <div class="oc-tabs"><nav role="tablist" aria-label="Chapter sections" id="tabs">
+    <button class="oc-tab" role="tab" data-tab="start" aria-selected="true">🧭 Start here</button>
+    <button class="oc-tab" role="tab" data-tab="topics" aria-selected="false">📚 Topics</button>
+    <button class="oc-tab" role="tab" data-tab="formulas" aria-selected="false">∑ Formula sheet</button>
+    <button class="oc-tab" role="tab" data-tab="sims" aria-selected="false">🧪 Simulations</button>
+    <button class="oc-tab" role="tab" data-tab="papers" aria-selected="false">📈 Exam weight</button>
+    <button class="oc-tab" role="tab" data-tab="cards" aria-selected="false">🃏 Memory cards</button>
+    <button class="oc-tab" role="tab" data-tab="exam" aria-selected="false">✍️ Exam strategy</button>
+  </nav></div>
+
+  <main class="oc-wrap oc-main">
+    <section class="oc-panel" data-panel="start" id="p-start"></section>
+    <section class="oc-panel" data-panel="topics" id="p-topics" hidden></section>
+    <section class="oc-panel" data-panel="formulas" id="p-formulas" hidden></section>
+    <section class="oc-panel" data-panel="sims" id="p-sims" hidden></section>
+    <section class="oc-panel" data-panel="papers" id="p-papers" hidden></section>
+    <section class="oc-panel" data-panel="cards" id="p-cards" hidden></section>
+    <section class="oc-panel" data-panel="exam" id="p-exam" hidden></section>
+    {% include "_studio_xref.html" %}
+    <p class="oc-foot">Aligned to the CBSE Class 11 Chemistry syllabus and the NCERT textbook (Chapter {{ ch.n }}), with JEE Main extensions marked JEE. Simulations are teaching models using standard constants, not measurements. Built with AI assistance: check it with your chemistry teacher against the current NCERT textbook and CBSE curriculum.</p>
+  </main>
+</div>
+<script id="oc-ana" type="application/json">{{ ana|tojson }}</script>
+<script src="{{ url_for('static', filename='js/oc_scripts.js') }}" defer></script>
+<script src="{{ url_for('static', filename='js/chemistry11_' ~ ch.id ~ '.js') }}" defer></script>
+{% endblock %}

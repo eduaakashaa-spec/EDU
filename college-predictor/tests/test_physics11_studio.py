@@ -56,7 +56,7 @@ for c in live:
     assert 'ANA.papers' not in js and 'unit_label' in js, c['id']                             # exam weight, not a past-paper table
     with app.app_context():
         pg = mem.get('/physics-studio-11/' + c['slug']).get_data(as_text=True)
-        assert ('physics11_%s.js' % c['id']) in pg and 'data-tab="papers"' in pg and 'Exam weight' in pg and 'Class 12' not in pg.split('<main')[1].split('</main>')[0]
+        assert ('physics11_%s.js' % c['id']) in pg and 'data-tab="papers"' in pg and 'Exam weight' in pg and 'Class 12' not in pg.split('<main')[1].split('</main>')[0].split('<section class="oc-xref"')[0]
         an = json.loads(re.search(r'<script id="oc-ana" type="application/json">(.*?)</script>', pg, re.S).group(1))
         assert an['chapter'] == c['id'] and an['papers'] == [] and an['unit'] in (23, 17, 20, 10) and an['unit_label']
         assert all(an['jee'][k]['n'] > 0 for k in pw11.JEE_CH[c['id']]) and an['links']['hub'] == '/physics-studio-11', c['id']

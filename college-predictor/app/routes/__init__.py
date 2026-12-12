@@ -1325,7 +1325,9 @@ def physics_chapter(slug):
     ana = physics_papers.build(_jee_syllabus_data(), ch['id'])
     ana['links'] = {'mock': url_for('pulse_jee.home'), 'reinforce': url_for('reinforce.home'), 'map': url_for('main.jee_syllabus_map'),
                     'boards': url_for('main.cbse12_boards'), 'pcm': url_for('pcm12.hub'), 'hub': url_for('main.physics_studio')}
-    return render_template('physics_chapter.html', ch=ch, ana=ana, chapters=ps.CHAPTERS)
+    from app.services import studio_xref
+    return render_template('physics_chapter.html', ch=ch, ana=ana, chapters=ps.CHAPTERS,
+                           xref=studio_xref.connected('p12', ch['id'], url_for))
 
 
 @main_bp.route('/physics-studio-11')
@@ -1347,7 +1349,9 @@ def physics11_chapter(slug):
     ana = physics11_weights.build(_jee_syllabus_data(), ch['id'])
     ana['links'] = {'mock': url_for('pulse_jee.home'), 'reinforce': url_for('reinforce.home'), 'map': url_for('main.jee_syllabus_map'),
                     'boards': url_for('main.cbse12_boards'), 'pcm': url_for('pcm12.hub'), 'hub': url_for('main.physics11_studio')}
-    return render_template('physics11_chapter.html', ch=ch, ana=ana, chapters=ps.CHAPTERS)
+    from app.services import studio_xref
+    return render_template('physics11_chapter.html', ch=ch, ana=ana, chapters=ps.CHAPTERS,
+                           xref=studio_xref.connected('p11', ch['id'], url_for))
 
 
 @main_bp.route('/maths-studio-11')
@@ -1369,7 +1373,9 @@ def maths11_chapter(slug):
     ana = maths11_weights.build(_jee_syllabus_data(), ch['id'])
     ana['links'] = {'mock': url_for('pulse_jee.home'), 'reinforce': url_for('reinforce.home'), 'map': url_for('main.jee_syllabus_map'),
                     'next': url_for('main.maths12_studio'), 'hub': url_for('main.maths11_studio')}
-    return render_template('maths11_chapter.html', ch=ch, ana=ana, chapters=ms.current())
+    from app.services import studio_xref
+    return render_template('maths11_chapter.html', ch=ch, ana=ana, chapters=ms.current(),
+                           xref=studio_xref.connected('m11', ch['id'], url_for))
 
 
 @main_bp.route('/maths-studio-12')
@@ -1399,7 +1405,9 @@ def maths12_chapter(slug):
     ana = maths_papers.build(_jee_syllabus_data(), ch['id'])
     ana['links'] = {'mock': url_for('pulse_jee.home'), 'reinforce': url_for('reinforce.home'), 'map': url_for('main.jee_syllabus_map'),
                     'boards': url_for('main.cbse12_boards'), 'pcm': url_for('pcm12.hub'), 'hub': url_for('main.maths12_studio'), 'cmap': url_for('main.maths12_map')}
-    return render_template('maths12_chapter.html', ch=ch, ana=ana, chapters=ms.CHAPTERS)
+    from app.services import studio_xref
+    return render_template('maths12_chapter.html', ch=ch, ana=ana, chapters=ms.CHAPTERS,
+                           xref=studio_xref.connected('m12', ch['id'], url_for))
 
 
 def _studio_mock(mod, key, name, subject, book, hub, chapter):
@@ -1488,6 +1496,32 @@ def science_chapter(slug):
     return render_template('science_chapter.html', ch=ch, prev=live[i - 1] if i else None, nxt=live[i + 1] if i + 1 < len(live) else None)
 
 
+@main_bp.route('/chemistry-studio-11')
+@premium_required
+def chemistry11_studio():
+    # members hub: CBSE Class 11 Chemistry, chapter by chapter, in the Class 12 Chemistry Studio style (services/chemistry11_studio.py)
+    from app.services import chemistry11_studio as cs
+    return render_template('chemistry11_studio.html', chapters=cs.current())
+
+
+@main_bp.route('/chemistry-studio-11/<slug>')
+@premium_required
+def chemistry11_chapter(slug):
+    # members page: one Class 11 chemistry chapter with topics, formulas, thumb rules, simulations, exam weight (data/chemistry11_weights.py) and practice links
+    from flask import abort
+    from app.data import chemistry11_weights
+    from app.services import chemistry11_studio as cs
+    chapters = cs.current()
+    ch = next((c for c in chapters if c['slug'] == slug and c['live']), None) or abort(404)
+    ana = chemistry11_weights.build(_jee_syllabus_data(), ch['id'])
+    ana['links'] = {'mock': url_for('pulse_jee.home'), 'reinforce': url_for('reinforce.home'), 'map': url_for('main.jee_syllabus_map'),
+                    'pcm': url_for('pcm12.hub'), 'hub': url_for('main.chemistry11_studio'), 'next': url_for('main.chemistry_studio'),
+                    'organic': url_for('main.organic_studio')}
+    from app.services import studio_xref
+    return render_template('chemistry11_chapter.html', ch=ch, ana=ana, chapters=chapters,
+                           xref=studio_xref.connected('c11', ch['id'], url_for))
+
+
 @main_bp.route('/chemistry-studio')
 @premium_required
 def chemistry_studio():
@@ -1516,7 +1550,9 @@ def chemistry_chapter(slug):
     ana['links'] = {'mock': url_for('pulse_jee.home'), 'reinforce': url_for('reinforce.home'), 'map': url_for('main.jee_syllabus_map'),
                     'boards': url_for('main.cbse12_boards'), 'pcm': url_for('pcm12.hub'), 'hub': url_for('main.chemistry_studio'),
                     'organic': url_for('main.organic_studio')}
-    return render_template('chemistry_chapter.html', ch=ch, ana=ana, chapters=cs.CHAPTERS)
+    from app.services import studio_xref
+    return render_template('chemistry_chapter.html', ch=ch, ana=ana, chapters=cs.CHAPTERS,
+                           xref=studio_xref.connected('c12', ch['id'], url_for))
 
 
 @main_bp.route('/organic-chemistry-studio/<slug>')

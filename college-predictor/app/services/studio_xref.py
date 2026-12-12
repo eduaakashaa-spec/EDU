@@ -1,0 +1,56 @@
+"""Connected chapters for the Physics, Chemistry and Maths Studios (Class 11 and 12): Revise first, Related and Where this leads.
+The edges are in app/data/studio_xref.py; the within-class links of the Class 12 content maps are read from where they already live."""
+from app.data.studio_xref import EDGES, ORGANIC
+
+SUBJECT = {'p': ('Physics', '🧲'), 'c': ('Chemistry', '⚗️'), 'm': ('Maths', '📐'), 'o': ('Chemistry', '⚗️')}
+
+
+def _studios():
+    from app.services import chemistry11_studio, chemistry_studio, maths11_studio, maths12_studio, physics11_studio, physics_studio
+    return {'p11': (11, 'main.physics11_chapter', physics11_studio.CHAPTERS), 'p12': (12, 'main.physics_chapter', physics_studio.CHAPTERS),
+            'c11': (11, 'main.chemistry11_chapter', chemistry11_studio.current()), 'c12': (12, 'main.chemistry_chapter', chemistry_studio.CHAPTERS),
+            'm11': (11, 'main.maths11_chapter', maths11_studio.current()), 'm12': (12, 'main.maths12_chapter', maths12_studio.CHAPTERS)}
+
+
+def edges():
+    from app.services import maths12_studio, studio_map
+    out = list(EDGES)
+    for key, links in (('p12', studio_map.PHYSICS['links']), ('c12', studio_map.CHEMISTRY['links']), ('m12', maths12_studio.LINKS)):
+        for a, b, why in links:
+            k = lambda x: ('org.' + x) if x in ORGANIC else key + '.' + x  # noqa: E731
+            out.append((k(a), k(b), why, 'b'))
+    return out
+
+
+def _card(ref, why, studios, url_for):
+    s, cid = ref.split('.')
+    if s == 'org':
+        n, title = ORGANIC[cid]
+        return dict(subject='Chemistry', icon='⚗️', cls=12, n=n, title=title, why=why, url=url_for('main.organic_studio'), where='Organic Chemistry Studio')
+    cls, endpoint, chapters = studios[s]
+    ch = next((c for c in chapters if c['id'] == cid), None)
+    if not ch or not ch.get('live', True):
+        return None
+    subject, icon = SUBJECT[s[0]]
+    return dict(subject=subject, icon=icon, cls=cls, n=ch['n'], title=ch['title'], why=why, url=url_for(endpoint, slug=ch['slug']), where='%s Studio (Class %d)' % (subject, cls))
+
+
+def connected(key, chid, url_for):
+    """{'before': [...], 'related': [...], 'after': [...]} for the chapter `chid` of studio `key` (p11, p12, c11, c12, m11, m12)."""
+    me, studios, out = key + '.' + chid, _studios(), {'before': [], 'related': [], 'after': []}
+    seen = set()
+    for a, b, why, kind in edges():
+        if me not in (a, b):
+            continue
+        other = b if a == me else a
+        slot = 'related' if kind == 'r' else ('before' if b == me else 'after')
+        if (slot, other) in seen:
+            continue
+        card = _card(other, why, studios, url_for)
+        if card:
+            seen.add((slot, other))
+            out[slot].append(card)
+    subj = SUBJECT[key[0]][0]
+    for v in out.values():
+        v.sort(key=lambda c: (c['subject'] != subj, c['cls'], c['subject'], c['n']))
+    return out

@@ -1,0 +1,17 @@
+{# Connected chapters across the Physics, Chemistry and Maths Studios (services/studio_xref.py). Needs `xref` and `ch`. #}
+{% if xref and (xref.before or xref.related or xref.after) %}
+<section class="oc-xref" aria-labelledby="xref-h">
+  <h2 class="oc-sec" id="xref-h">🔗 Connected chapters</h2>
+  <p class="oc-lead">What to revise before {{ ch.title }}, what other subjects use the same idea, and where this chapter leads. Each link says why.</p>
+  {% for slot, head, chip in [('before', '📘 Revise first: the basics', 'ok'), ('related', '🔀 Related in other subjects', 'vio'), ('after', '➡️ Where this leads', 'or')] %}
+    {% if xref[slot] %}
+    <h3 class="oc-sub" style="margin-top:22px">{{ head }}</h3>
+    <div class="oc-grid oc-g3">
+      {% for c in xref[slot] %}
+      <a class="oc-card oc-tool" href="{{ c.url }}"><span class="oc-chip {{ chip }}">{{ c.icon }} {{ c.subject }} · Class {{ c.cls }} · Ch {{ c.n }}</span><h3 style="margin-top:8px">{{ c.title }}</h3><p>{{ c.why }}</p><span class="oc-go">{{ c.where }} →</span></a>
+      {% endfor %}
+    </div>
+    {% endif %}
+  {% endfor %}
+</section>
+{% endif %}
