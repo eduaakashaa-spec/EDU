@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block title %}Chapter {{ ch.n }}: {{ ch.title }} · Maths Studio Class 10 · EduAakashaA{% endblock %}
+{% block meta_description %}<meta name="description" content="CBSE Class 10 Maths Chapter {{ ch.n }}, {{ ch.title }}: topics with figures, worked examples, formulas, practice labs, board-style questions for the Standard and Basic papers, memory cards, exam weight and exam strategy. Members only.">{% endblock %}
+{% block premium_notice %}{% endblock %}
+{% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='css/organic_guide.css') }}"><style>#oc .katex,#oc .oc-scroll{position:relative}#oc .oc-pill.ok[aria-pressed="true"]{background:var(--ok);border-color:var(--ok)}#oc .oc-pill[disabled]{cursor:default}#oc figure svg{width:100%;height:auto;background:#fff;border:1px solid var(--line);border-radius:14px}#oc button.oc-card{cursor:pointer}@media print{.oc-tabs,.oc-hero .oc-btns,.oc-banner{display:none}}</style><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css"><script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>{% endblock %}
+{% block content %}
+<div class="oc" id="oc" data-no-rail>
+  <div class="oc-wrap">
+    <img class="oc-banner" src="{{ url_for('static', filename='img/studio/maths10-studio-banner.webp') }}" width="1800" height="450" alt="EduAakashaA Maths Studio banner, CBSE Class 10" decoding="async">
+    <header class="oc-hero">
+      <div class="oc-eyebrow">Maths Studio · Class 10 · Chapter {{ ch.n }} · {{ ch.unit }}</div>
+      <h1>{{ ch.icon }} {{ ch.title }}: <em>{{ ch.tag }}</em>.</h1>
+      <p>Every idea in this chapter in plain words, worked examples step by step, the formulas to know cold, practice labs that check your answers, board-style questions with the working, and how much this unit counts in the Class 10 board paper.</p>
+      <div class="oc-kpis" id="kpis"></div>
+      <div class="oc-btns">
+        <button type="button" class="oc-btn or" data-goto="topics">📚 Start with the topics</button>
+        <button type="button" class="oc-btn" data-goto="sims">🧮 Try a practice lab</button>
+        <button type="button" class="oc-btn" data-goto="quiz">🎯 Practise</button>
+        <a class="oc-btn" href="{{ url_for('main.maths10_studio') }}">← Maths Studio (Class 10)</a>
+      </div>
+    </header>
+  </div>
+
+  <div class="oc-tabs"><nav role="tablist" aria-label="Chapter sections" id="tabs">
+    <button class="oc-tab" role="tab" data-tab="start" aria-selected="true">🧭 Start here</button>
+    <button class="oc-tab" role="tab" data-tab="topics" aria-selected="false">📚 Topics</button>
+    <button class="oc-tab" role="tab" data-tab="formulas" aria-selected="false">📋 Formula sheet</button>
+    <button class="oc-tab" role="tab" data-tab="sims" aria-selected="false">🧮 Practice labs</button>
+    <button class="oc-tab" role="tab" data-tab="quiz" aria-selected="false">🎯 Practice</button>
+    <button class="oc-tab" role="tab" data-tab="papers" aria-selected="false">📈 Exam weight</button>
+    <button class="oc-tab" role="tab" data-tab="cards" aria-selected="false">🃏 Memory cards</button>
+    <button class="oc-tab" role="tab" data-tab="exam" aria-selected="false">✍️ Exam strategy</button>
+  </nav></div>
+
+  <main class="oc-wrap oc-main">
+    <section class="oc-panel" data-panel="start" id="p-start"></section>
+    <section class="oc-panel" data-panel="topics" id="p-topics" hidden></section>
+    <section class="oc-panel" data-panel="formulas" id="p-formulas" hidden></section>
+    <section class="oc-panel" data-panel="sims" id="p-sims" hidden></section>
+    <section class="oc-panel" data-panel="quiz" id="p-quiz" hidden></section>
+    <section class="oc-panel" data-panel="papers" id="p-papers" hidden></section>
+    <section class="oc-panel" data-panel="cards" id="p-cards" hidden></section>
+    <section class="oc-panel" data-panel="exam" id="p-exam" hidden></section>
+    <div class="oc-btns" style="margin-top:24px">
+      {% if prev %}<a class="oc-btn ghost" href="{{ url_for('main.maths10_chapter', slug=prev.slug) }}">← Chapter {{ prev.n }}: {{ prev.title }}</a>{% endif %}
+      {% if nxt %}<a class="oc-btn ghost" href="{{ url_for('main.maths10_chapter', slug=nxt.slug) }}">Chapter {{ nxt.n }}: {{ nxt.title }} →</a>{% endif %}
+    </div>
+    {% include "_studio_xref.html" %}
+    <p class="oc-foot">Aligned to the CBSE Class 10 Mathematics curriculum for 2026-27 ({{ ch.unit }}), the same for the Standard (041) and Basic (241) papers, and the NCERT Mathematics textbook for Class 10. Numbers in the practice labs are made up for practice. Built with AI assistance: check it with your maths teacher against the current NCERT textbook and CBSE curriculum.</p>
+  </main>
+</div>
+<script id="oc-ana" type="application/json">{{ ana|tojson }}</script>
+<script src="{{ url_for('static', filename='js/oc_scripts.js') }}" defer></script>
+<script src="{{ url_for('static', filename='js/maths10_' ~ ch.id ~ '.js') }}" defer></script>
+<script src="{{ url_for('static', filename='js/maths10_core.js') }}" defer></script>
+{% endblock %}

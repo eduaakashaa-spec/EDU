@@ -1672,6 +1672,37 @@ def science10_chapter(slug):
                            xref=studio_xref.connected('s10', ch['id'], url_for))
 
 
+@main_bp.route('/maths-studio-10')
+@premium_required
+def maths10_studio():
+    # members hub: CBSE Class 10 Mathematics (Standard 041 and Basic 241 share one syllabus), all 14 NCERT chapters (services/maths10_studio.py)
+    from app.data import maths10_weights
+    from app.services import maths10_studio as m10
+    return render_template('maths10_studio.html', chapters=m10.current(), marks=maths10_weights.UNIT_MARKS, levels=maths10_weights.LEVELS)
+
+
+@main_bp.route('/maths-studio-10/<slug>')
+@premium_required
+def maths10_chapter(slug):
+    # members page: one Class 10 maths chapter drawn by static/js/maths10_core.js from static/js/maths10_<id>.js,
+    # with exam weight and sample-paper questions from data/maths10_weights.py and links to the Class 11 and 12 studios
+    from flask import abort
+    from app.data import maths10_weights
+    from app.services import maths10_studio as m10, studio_xref
+    chapters = m10.current()
+    ch = next((c for c in chapters if c['slug'] == slug and c['live']), None) or abort(404)
+    live = [c for c in chapters if c['live']]
+    i = live.index(ch)
+    nxt = live[i + 1] if i + 1 < len(live) else None
+    ana = maths10_weights.build(chapters, ch['id'])
+    ana['links'] = {'hub': url_for('main.maths10_studio'),
+                    'chapters': {c['id']: url_for('main.maths10_chapter', slug=c['slug']) for c in live},
+                    'next': {'title': 'Chapter %d: %s' % (nxt['n'], nxt['title']), 'why': nxt['desc'],
+                             'url': url_for('main.maths10_chapter', slug=nxt['slug'])} if nxt else None}
+    return render_template('maths10_chapter.html', ch=ch, ana=ana, chapters=chapters, prev=live[i - 1] if i else None, nxt=nxt,
+                           xref=studio_xref.connected('m10', ch['id'], url_for))
+
+
 @main_bp.route('/chemistry-studio-11')
 @premium_required
 def chemistry11_studio():

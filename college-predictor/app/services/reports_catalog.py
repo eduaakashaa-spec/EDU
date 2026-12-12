@@ -101,6 +101,7 @@ R = [
     ('class8_10', 'Maths Studio: Class 7 maths', 'All fifteen chapters of the NCERT textbook Ganita Prakash with pictures, worked examples, on-screen activities and quizzes.', '🧮', 'main.maths_studio'),
     ('class8_10', 'Science Studio: Class 7 science', 'All twelve chapters of the NCERT textbook Curiosity with pictures, infographics, on-screen activities and quizzes.', '🔬', 'main.science_studio'),
     ('class8_10', 'Science Studio (Class 10): all 13 chapters', 'Topics with diagrams, equations and facts, labs, board-style practice questions and exam weight for every CBSE Class 10 science chapter, from Chemical Reactions and Equations to Our Environment.', '🧫', 'main.science10_studio'),
+    ('class8_10', 'Maths Studio (Class 10): all 14 chapters', 'Worked examples, formulas, practice labs, board-style questions and exam weight for every CBSE Class 10 maths chapter, Standard and Basic, from Real Numbers to Probability, with each chapter in the last three CBSE sample papers.', '📏', 'main.maths10_studio'),
     ('class8_10', 'School Hub: Class 7 to 12', 'Every school tool by class and stream.', '🏫', 'main.school'),
     ('class8_10', 'Grade 7–10 Explorer', 'A discovery test, interest check, exam tasters and a Daily 10 review.', '🧭', 'main.explorer_landing'),
     ('class8_10', 'FutureReady (Class 8–9)', 'Assessments, engineering exploration, an action plan and reports.', '🚀', 'futureready.index'),
@@ -192,7 +193,7 @@ _PREMIUM = {
     'main.stream_selection', 'planner.home', 'planner.self_assessment', 'main.dasa_2026_analytics',
     'main.dasa_prediction_report', 'main.gulf_caet_guide', 'main.europe_atlas', 'main.asia_atlas', 'main.anz_atlas', 'main.nit_atlas', 'main.iiit_atlas', 'main.nit_matrix',
     'main.tnea_expert', 'main.uceed_2027_roadmap', 'pulse.mock_home', 'nid_mock.home', 'nift_mock.home', 'iat.home',
-    'sat_mock.home', 'main.barch_mentorship', 'main.organic_studio', 'main.physics_studio', 'main.physics11_studio', 'main.maths11_studio', 'main.chemistry11_studio', 'main.accountancy11_studio', 'main.science10_studio', 'main.maths12_studio', 'main.jee_studio',
+    'sat_mock.home', 'main.barch_mentorship', 'main.organic_studio', 'main.physics_studio', 'main.physics11_studio', 'main.maths11_studio', 'main.chemistry11_studio', 'main.accountancy11_studio', 'main.science10_studio', 'main.maths10_studio', 'main.maths12_studio', 'main.jee_studio',
     'main.career_explorer', 'main.commerce_explorer', 'main.medicine_explorer', 'main.law_explorer', 'main.design_explorer',
 }
 _ACCOUNT = set()

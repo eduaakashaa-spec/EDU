@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}Maths Studio (Class 10): CBSE Class 10 Maths, chapter by chapter · EduAakashaA{% endblock %}
+{% block meta_description %}<meta name="description" content="Maths Studio for CBSE Class 10: all 14 NCERT chapters with topics, worked examples, formulas, practice labs that check your answers, board-style questions for the Standard and Basic papers, and exam weight. Members only.">{% endblock %}
+{% block premium_notice %}{% endblock %}
+{% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='css/organic_guide.css') }}">{% endblock %}
+{% block content %}
+<div class="oc" data-no-rail>
+  <div class="oc-wrap">
+    <img class="oc-banner" src="{{ url_for('static', filename='img/studio/maths10-studio-banner.webp') }}" width="1800" height="450" alt="EduAakashaA Maths Studio banner, CBSE Class 10" decoding="async">
+    <header class="oc-hero">
+      <div class="oc-eyebrow">Members · CBSE Class 10 · Mathematics Standard (041) and Basic (241) · Board year</div>
+      <h1>Board maths, one <em>step</em> at a time.</h1>
+      <p>All fourteen NCERT chapters, one at a time: the ideas in plain words with figures, worked examples written the way the board marks them, every formula to know cold, practice labs with fresh numbers, board-style questions with the working, and this chapter’s questions in the last three CBSE sample papers.</p>
+      <div class="oc-btns">
+        {% for c in chapters if c.live %}{% if loop.first %}<a class="oc-btn or" href="{{ url_for('main.maths10_chapter', slug=c.slug) }}">{{ c.icon }} Start Chapter {{ c.n }}: {{ c.title }}</a>{% endif %}{% endfor %}
+        <a class="oc-btn" href="{{ url_for('main.maths11_studio') }}">📐 Next year: Maths Studio (Class 11)</a>
+        <a class="oc-btn" href="{{ url_for('main.science10_studio') }}">🔬 Science Studio (Class 10)</a>
+      </div>
+    </header>
+    <main class="oc-main">
+      <h2 class="oc-sec">Chapters by unit</h2>
+      {% set ready = chapters|selectattr('live')|list|length %}
+      <p class="oc-lead">{% if ready == chapters|length %}All {{ ready }} chapters are ready.{% else %}{{ ready }} of {{ chapters|length }} chapters are ready. The rest are being built in the same format.{% endif %} The board paper is 80 marks in 3 hours, and your school adds 20 marks of internal assessment. Standard and Basic follow the same chapters and unit marks; Basic has easier questions.</p>
+      <div class="oc-note"><b>Standard or Basic?</b> {{ levels }}</div>
+      {% for unit, group in chapters|groupby('unit_n') %}
+      <h3 class="oc-sub">{{ group[0].unit }} · {{ marks[unit] }} marks</h3>
+      <div class="oc-grid oc-g3">
+        {% for c in group %}
+          {% if c.live %}
+          <a class="oc-card oc-tool oc-feature" href="{{ url_for('main.maths10_chapter', slug=c.slug) }}"><span class="oc-ico or">{{ c.icon }}</span><span class="oc-chip or">Chapter {{ c.n }} · ready</span><h3>{{ c.title }}</h3><p>{{ c.desc }}</p><span class="oc-go">Open →</span></a>
+          {% else %}
+          <div class="oc-card oc-tool" style="opacity:.7"><span class="oc-ico">{{ c.icon }}</span><span class="oc-chip">Chapter {{ c.n }} · planned</span><h3>{{ c.title }}</h3><p>{{ c.desc }}</p></div>
+          {% endif %}
+        {% endfor %}
+      </div>
+      {% endfor %}
+      <p class="oc-note">Aligned to the CBSE Class 10 Mathematics curriculum for 2026-27 and the rationalised NCERT Mathematics textbook for Class 10 (14 chapters). Each chapter page lists the syllabus limits CBSE sets for it. Built with AI assistance: check it with your maths teacher against the current NCERT textbook and CBSE curriculum.</p>
+    </main>
+  </div>
+</div>
+{% endblock %}
