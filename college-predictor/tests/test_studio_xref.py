@@ -36,7 +36,7 @@ for a, b, why, kind in sx.edges():
     seen.add((a, b))
 
 PREFIX = {'p11': '/physics-studio-11/', 'p12': '/physics-studio/', 'c11': '/chemistry-studio-11/', 'c12': '/chemistry-studio/',
-          'm11': '/maths-studio-11/', 'm12': '/maths-studio-12/'}
+          'm11': '/maths-studio-11/', 'm12': '/maths-studio-12/', 'a11': '/accountancy-studio-11/'}
 c = app.test_client()
 with app.app_context():
     assert c.post('/login', data={'email': 'm@x.com', 'password': 'x'}).status_code == 302

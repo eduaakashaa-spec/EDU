@@ -2,14 +2,15 @@
 The edges are in app/data/studio_xref.py; the within-class links of the Class 12 content maps are read from where they already live."""
 from app.data.studio_xref import EDGES, ORGANIC
 
-SUBJECT = {'p': ('Physics', '🧲'), 'c': ('Chemistry', '⚗️'), 'm': ('Maths', '📐'), 'o': ('Chemistry', '⚗️')}
+SUBJECT = {'p': ('Physics', '🧲'), 'c': ('Chemistry', '⚗️'), 'm': ('Maths', '📐'), 'o': ('Chemistry', '⚗️'), 'a': ('Accountancy', '📒')}
 
 
 def _studios():
-    from app.services import chemistry11_studio, chemistry_studio, maths11_studio, maths12_studio, physics11_studio, physics_studio
+    from app.services import accountancy11_studio, chemistry11_studio, chemistry_studio, maths11_studio, maths12_studio, physics11_studio, physics_studio
     return {'p11': (11, 'main.physics11_chapter', physics11_studio.CHAPTERS), 'p12': (12, 'main.physics_chapter', physics_studio.CHAPTERS),
             'c11': (11, 'main.chemistry11_chapter', chemistry11_studio.current()), 'c12': (12, 'main.chemistry_chapter', chemistry_studio.CHAPTERS),
-            'm11': (11, 'main.maths11_chapter', maths11_studio.current()), 'm12': (12, 'main.maths12_chapter', maths12_studio.CHAPTERS)}
+            'm11': (11, 'main.maths11_chapter', maths11_studio.current()), 'm12': (12, 'main.maths12_chapter', maths12_studio.CHAPTERS),
+            'a11': (11, 'main.accountancy11_chapter', accountancy11_studio.current())}
 
 
 def edges():
@@ -36,7 +37,7 @@ def _card(ref, why, studios, url_for):
 
 
 def connected(key, chid, url_for):
-    """{'before': [...], 'related': [...], 'after': [...]} for the chapter `chid` of studio `key` (p11, p12, c11, c12, m11, m12)."""
+    """{'before': [...], 'related': [...], 'after': [...]} for the chapter `chid` of studio `key` (p11, p12, c11, c12, m11, m12, a11)."""
     me, studios, out = key + '.' + chid, _studios(), {'before': [], 'related': [], 'after': []}
     seen = set()
     for a, b, why, kind in edges():

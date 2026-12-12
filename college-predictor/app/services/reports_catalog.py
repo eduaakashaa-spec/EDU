@@ -117,6 +117,7 @@ R = [
     ('class11_12', 'Maths Studio (Class 11): all 14 chapters', 'Formulas, worked examples, interactive labs and exam weight for every Class 11 mathematics chapter, from Sets to Probability.', '📐', 'main.maths11_studio'),
     ('class11_12', 'Maths Studio (Class 12): all 13 chapters', 'Formulas, worked examples, interactive labs, CBSE and JEE past papers for every Class 12 mathematics chapter.', '∫', 'main.maths12_studio'),
     ('class11_12', 'Chemistry Studio (Class 11): all 9 chapters', 'Key ideas, formulas, simulations and exam weight for every Class 11 chemistry chapter, from Some Basic Concepts to Hydrocarbons.', '⚗️', 'main.chemistry11_studio'),
+    ('class11_12', 'Accountancy Studio (Class 11): all 10 chapters', 'Rules, formats, worked entries, practice labs and exam weight for every Class 11 accountancy chapter, from Introduction to Accounting to Incomplete Records.', '📒', 'main.accountancy11_studio'),
     ('class11_12', 'Chemistry Studio: Class 12 chemistry', 'Solutions, Electrochemistry, Kinetics, d- and f-Block and Coordination Compounds, plus the organic chapters.', '🧪', 'main.chemistry_studio'),
     ('class11_12', 'Organic Chemistry Studio', 'Board and JEE organic chemistry: thumb rules, memory hooks, seven simulations, mechanism labs and reaction maps.', '⚗️', 'main.organic_studio'),
     ('class11_12', 'Entrance Exam Equivalency', 'How boards and entrance exams line up, chapter by chapter.', '🔗', 'equivalency.hub'),
@@ -189,7 +190,7 @@ _PREMIUM = {
     'main.stream_selection', 'planner.home', 'planner.self_assessment', 'main.dasa_2026_analytics',
     'main.dasa_prediction_report', 'main.gulf_caet_guide', 'main.europe_atlas', 'main.asia_atlas', 'main.anz_atlas', 'main.nit_atlas', 'main.iiit_atlas', 'main.nit_matrix',
     'main.tnea_expert', 'main.uceed_2027_roadmap', 'pulse.mock_home', 'nid_mock.home', 'nift_mock.home', 'iat.home',
-    'sat_mock.home', 'main.barch_mentorship', 'main.organic_studio', 'main.physics_studio', 'main.physics11_studio', 'main.maths11_studio', 'main.chemistry11_studio', 'main.maths12_studio',
+    'sat_mock.home', 'main.barch_mentorship', 'main.organic_studio', 'main.physics_studio', 'main.physics11_studio', 'main.maths11_studio', 'main.chemistry11_studio', 'main.accountancy11_studio', 'main.maths12_studio',
 }
 _ACCOUNT = set()
 

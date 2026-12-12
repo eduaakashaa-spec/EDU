@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Accountancy Studio (Class 11): CBSE Class 11 Accountancy, chapter by chapter · EduAakashaA{% endblock %}
+{% block meta_description %}<meta name="description" content="Accountancy Studio for CBSE Class 11: each chapter with formats, rules, worked entries, memory hooks, practice labs and exam weight. Members only.">{% endblock %}
+{% block premium_notice %}{% endblock %}
+{% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='css/organic_guide.css') }}">{% endblock %}
+{% block content %}
+<div class="oc" data-no-rail>
+  <div class="oc-wrap">
+    <img class="oc-banner" src="{{ url_for('static', filename='img/studio/accountancy11-studio-banner.webp') }}" width="1800" height="450" alt="EduAakashaA Accountancy Studio banner, CBSE Class 11" decoding="async">
+    <header class="oc-hero">
+      <div class="oc-eyebrow">Members · CBSE Class 11 · Commerce · Accountancy</div>
+      <h1>Accounts you can <em>see</em>, then post.</h1>
+      <p>One chapter at a time: the ideas in plain words, every format and rule with when to use it, worked entries step by step, practice labs that check your debits and credits, and how much each unit counts in the Class 11 paper.</p>
+      <div class="oc-btns">
+        {% for c in chapters if c.live %}{% if loop.first %}<a class="oc-btn or" href="{{ url_for('main.accountancy11_chapter', slug=c.slug) }}">{{ c.icon }} Start Chapter {{ c.n }}: {{ c.title }}</a>{% endif %}{% endfor %}
+        <a class="oc-btn" href="{{ url_for('main.commerce_explorer') }}">💼 Commerce Career Explorer</a>
+      </div>
+    </header>
+    <main class="oc-main">
+      <h2 class="oc-sec">Chapters</h2>
+      {% set ready = chapters|selectattr('live')|list|length %}
+      <p class="oc-lead">{% if ready == chapters|length %}All {{ ready }} chapters are ready.{% else %}{{ ready }} of {{ chapters|length }} chapters are ready. The rest are being built in the same format.{% endif %}</p>
+      <div class="oc-grid oc-g3">
+        {% for c in chapters %}
+          {% if c.live %}
+          <a class="oc-card oc-tool oc-feature" href="{{ url_for('main.accountancy11_chapter', slug=c.slug) }}"><span class="oc-ico or">{{ c.icon }}</span><span class="oc-chip or">Chapter {{ c.n }} · ready</span><h3>{{ c.title }}</h3><p>{{ c.desc }}</p><span class="oc-go">Open →</span></a>
+          {% else %}
+          <div class="oc-card oc-tool" style="opacity:.7"><span class="oc-ico">{{ c.icon }}</span><span class="oc-chip">Chapter {{ c.n }} · planned</span><h3>{{ c.title }}</h3><p>{{ c.unit }}</p></div>
+          {% endif %}
+        {% endfor %}
+      </div>
+      <p class="oc-note">Aligned to the CBSE Class 11 Accountancy (055) syllabus for 2025-26 and the NCERT textbooks Financial Accounting I and Accountancy II. Built with AI assistance: check it with your accountancy teacher against the current NCERT textbooks and CBSE curriculum.</p>
+    </main>
+  </div>
+</div>
+{% endblock %}

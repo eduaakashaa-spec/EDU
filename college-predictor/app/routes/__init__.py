@@ -1516,6 +1516,30 @@ def science_chapter(slug):
     return render_template('science_chapter.html', ch=ch, prev=live[i - 1] if i else None, nxt=live[i + 1] if i + 1 < len(live) else None)
 
 
+@main_bp.route('/accountancy-studio-11')
+@premium_required
+def accountancy11_studio():
+    # members hub: CBSE Class 11 Accountancy, chapter by chapter, in the science studio style (services/accountancy11_studio.py)
+    from app.services import accountancy11_studio as acs
+    return render_template('accountancy11_studio.html', chapters=acs.current())
+
+
+@main_bp.route('/accountancy-studio-11/<slug>')
+@premium_required
+def accountancy11_chapter(slug):
+    # members page: one Class 11 accountancy chapter with topics, formats and rules, labs, exam weight (data/accountancy11_weights.py) and links
+    from flask import abort
+    from app.data import accountancy11_weights
+    from app.services import accountancy11_studio as acs, studio_xref
+    chapters = acs.current()
+    ch = next((c for c in chapters if c['slug'] == slug and c['live']), None) or abort(404)
+    ana = accountancy11_weights.build(chapters, ch['id'])
+    ana['links'] = {'hub': url_for('main.accountancy11_studio'), 'commerce': url_for('main.commerce_explorer'),
+                    'chapters': {c['id']: url_for('main.accountancy11_chapter', slug=c['slug']) for c in chapters if c['live']}}
+    return render_template('accountancy11_chapter.html', ch=ch, ana=ana, chapters=chapters,
+                           xref=studio_xref.connected('a11', ch['id'], url_for))
+
+
 @main_bp.route('/chemistry-studio-11')
 @premium_required
 def chemistry11_studio():
