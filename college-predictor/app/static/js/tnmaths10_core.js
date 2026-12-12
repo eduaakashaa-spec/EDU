@@ -118,6 +118,59 @@
       '<div class="oc-btns" style="margin-top:14px"><button type="button" class="oc-btn ghost" onclick="window.print()">🖨️ Print this sheet</button></div>';
   }
 
+  /* ------------------------------------------------------------------ quick-reference sheet (static/js/tnmaths10_sheet_<id>.js) */
+  function renderInfo() {
+    var S = window.TM10_SHEET && window.TM10_SHEET.id === D.id ? window.TM10_SHEET : null, k = 0;
+    if (!S) { $('#p-info').innerHTML = '<p class="oc-lead">The quick-reference sheet for this unit is on its way.</p>'; return; }
+    function panel(p) {
+      k++;
+      return '<article class="tsh-p' + (p.wide ? ' wide' : '') + '"><div class="tsh-hd"><b class="tsh-n">' + k + '</b><span class="tsh-name">' + esc(p.name) + '</span>' +
+        (p.given ? '<span class="tsh-given">' + p.given + '</span>' : '') + '</div><div class="tsh-body' + (p.fig ? '' : ' nofig') + '">' +
+        (p.fig ? '<div class="tsh-fig">' + p.fig + '</div>' : '') + '<div class="tsh-txt">' +
+        (p.f && p.f.length ? '<div class="tsh-fx">' + p.f.map(function (x) { return '<div>' + x + '</div>'; }).join('') + '</div>' : '') +
+        (p.pts && p.pts.length ? '<ul class="tsh-pts">' + p.pts.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>' : '') + '</div></div></article>';
+    }
+    var parts = S.parts || [], two = parts.length === 2;
+    var html = '<div class="tsh" id="tsh"><header class="tsh-top"><div class="tsh-eye">Unit ' + (ANA ? ANA.unit_n : D.id.slice(1)) + ' · Quick reference · SSLC Maths</div>' +
+      '<h2>' + esc(S.title) + '</h2>' + (S.sub ? '<p>' + S.sub + '</p>' : '') + '</header>' +
+      '<div class="tsh-cols' + (two ? ' two' : '') + '">' + parts.map(function (pt, i) {
+        return '<section class="tsh-part' + (i % 2 ? ' alt' : '') + '"><div class="tsh-ph"><span>' + esc(pt.name) + '</span></div><div class="tsh-grid">' + pt.panels.map(panel).join('') + '</div></section>';
+      }).join('') + '</div>' +
+      (S.boxes && S.boxes.length ? '<div class="tsh-boxes">' + S.boxes.map(function (b) {
+        k++;
+        return '<section class="tsh-box ' + (b.kind || 'tip') + '"><div class="tsh-hd"><b class="tsh-n">' + k + '</b><span class="tsh-name">' + esc(b.title) + '</span></div><ul>' +
+          b.items.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul></section>';
+      }).join('') + '</div>' : '') +
+      '<footer class="tsh-foot"><span>Edu<b>Aakashaa</b> · Maths Studio (TN Class 10)</span><span>' + esc(ANA && ANA.unit_name ? 'Unit ' + ANA.unit_n + ': ' + ANA.unit_name : '') + '</span></footer></div>';
+    $('#p-info').innerHTML = '<h2 class="oc-sec">Quick-reference sheet</h2><p class="oc-lead">The figures, formulas and key points of this unit on one sheet, for a last look before a test. Print it or save it as a PDF.</p>' +
+      html + '<div class="oc-btns" style="margin-top:14px"><button type="button" class="oc-btn or" onclick="window.print()">🖨️ Print or save as PDF</button><button type="button" class="oc-btn ghost" data-goto="formulas">📋 Full formula sheet</button></div>';
+  }
+
+  /* ------------------------------------------------------------------ tips and tricks page (static/js/tnmaths10_tips_<id>.js) */
+  function renderTips() {
+    var T = window.TM10_TIPS && window.TM10_TIPS.id === D.id ? window.TM10_TIPS : null, F = window.TM10_FIG;
+    if (!T) { $('#p-tips').innerHTML = '<p class="oc-lead">The tips and tricks page for this unit is on its way.</p>'; return; }
+    var TINT = ['navy', 'ok', 'or', 'vio', 'teal', 'amber'];
+    function ico(t, i) { return F && F.icon ? F.icon(t.icon || 'star', t.col || TINT[i % TINT.length]) : ''; }
+    var html = '<div class="ttp" id="ttp"><header class="ttp-top"><div class="tsh-eye">Unit ' + (ANA ? ANA.unit_n : D.id.slice(1)) + ' · Tips and tricks · SSLC Maths</div>' +
+      '<h2>' + esc(T.title) + ' <em>tips and tricks</em></h2>' + (T.tagline ? '<div class="ttp-tag">' + T.tagline + '</div>' : '') + '</header>' +
+      '<div class="ttp-intro"><section class="ttp-card"><div class="ttp-lbl">What this unit is about</div><div class="ttp-row"><p>' + T.about.text + '</p>' + (T.about.fig ? '<div class="ttp-fig">' + T.about.fig + '</div>' : '') + '</div></section>' +
+      '<section class="ttp-card ex"><div class="ttp-lbl">Example</div><div class="ttp-row"><p>' + T.example.text + '</p>' + (T.example.fig ? '<div class="ttp-fig">' + T.example.fig + '</div>' : '') + '</div></section>' +
+      '<section class="ttp-note"><div class="ttp-lbl or">Remember</div><ul>' + T.remember.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul></section></div>' +
+      '<div class="ttp-rib"><span>Helpful tips</span></div><div class="ttp-tips">' + T.tips.map(function (t, i) {
+        return '<article class="ttp-tip t' + (i % 6) + '"><div class="ttp-ico">' + ico(t, i) + '</div><h3>' + (i + 1) + '. ' + esc(t.title) + '</h3><p>' + t.how + '</p>' +
+          (t.fig ? '<div class="ttp-tfig">' + t.fig + '</div>' : '') +
+          (t.ex && t.ex.length ? '<div class="ttp-ex"><b>Example:</b>' + t.ex.map(function (x) { return '<div>' + x + '</div>'; }).join('') + '</div>' : '') + '</article>';
+      }).join('') + '</div>' +
+      '<div class="ttp-foot2">' + (T.types ? '<section class="ttp-types"><div class="ttp-lbl">' + esc(T.types.title) + '</div><div class="ttp-tyrow">' + T.types.items.map(function (x) {
+        return '<div class="ttp-ty">' + (x.fig ? '<div class="ttp-tyfig">' + x.fig + '</div>' : '') + '<b>' + esc(x.name) + '</b>' + (x.note ? '<span>' + x.note + '</span>' : '') + '</div>';
+      }).join('') + '</div></section>' : '') +
+      (T.checklist ? '<section class="ttp-check"><div class="ttp-lbl ok">Before the exam</div><ul>' + T.checklist.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul></section>' : '') + '</div>' +
+      (T.motto ? '<div class="ttp-motto"><span>' + T.motto + '</span></div>' : '') + '</div>';
+    $('#p-tips').innerHTML = '<h2 class="oc-sec">Tips and tricks</h2><p class="oc-lead">Short cuts, patterns and traps for this unit, each with a worked example. Print it or save it as a PDF.</p>' +
+      html + '<div class="oc-btns" style="margin-top:14px"><button type="button" class="oc-btn or" onclick="window.print()">🖨️ Print or save as PDF</button><button type="button" class="oc-btn ghost" data-goto="info">🗂️ Quick sheet</button></div>';
+  }
+
   /* ------------------------------------------------------------------ labs */
   var LS = {};                    // per-lab state
   function seeded(seed) { var s = seed >>> 0 || 1; return function () { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; }; }
@@ -299,7 +352,7 @@
   }
 
   /* ------------------------------------------------------------------ tabs and events */
-  var RENDER = { topics: renderTopics, formulas: renderSheet, sims: renderLabs, quiz: renderQuiz, papers: renderPapers, cards: renderCards, exam: renderExam };
+  var RENDER = { info: renderInfo, tips: renderTips, topics: renderTopics, formulas: renderSheet, sims: renderLabs, quiz: renderQuiz, papers: renderPapers, cards: renderCards, exam: renderExam };
   function show(tab, push) {
     state.tab = tab;
     $$('#tabs .oc-tab').forEach(function (b) { b.setAttribute('aria-selected', String(b.dataset.tab === tab)); });
@@ -343,5 +396,5 @@
   var h = (location.hash || '').slice(1).split('-');
   if (h[0] === 'topics' && T.some(function (t) { return t.id === h[1]; })) state.topic = h[1];
   if (h[0] === 'sims' && LABS.some(function (l) { return l.id === h[1]; })) state.lab = h[1];
-  show(['start', 'topics', 'formulas', 'sims', 'quiz', 'papers', 'cards', 'exam'].indexOf(h[0]) > -1 ? h[0] : 'start', false);
+  show(['start', 'info', 'tips', 'topics', 'formulas', 'sims', 'quiz', 'papers', 'cards', 'exam'].indexOf(h[0]) > -1 ? h[0] : 'start', false);
 })();
