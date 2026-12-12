@@ -438,6 +438,73 @@
         <p class="section__desc">Takes two minutes. We&rsquo;ll email you a confirmation with your reference number, then a mentor reviews and gets back within two working days. No payment now.</p>
       </div>
 
+      <!-- ======== NRI: one week of complimentary Premium (services/campaign.py NRI7; auto-enrolment switch in Admin > Campaign registrations) ======== -->
+      <div class="nri7" id="nri-week">
+        <a class="nri7-poster" href="#nri7Form"><img src="{{ url_for('static', filename='img/campaign/nri-week-poster.webp') }}" width="1600" height="900" loading="lazy" decoding="async"
+             alt="NRI students: one week of complimentary EduAakashaa Premium. DASA and CIWG tools, NIT and IIIT Admissions Atlases, studios, mock tests and reports. Register below; the login is emailed."></a>
+        <div class="contact-form-card nri7-card">
+          <span class="eyebrow">NRI students · Complimentary</span>
+          <h3 class="nri7-h">One week of Premium portal access, free</h3>
+          <p class="nri7-p">For students living outside India (Gulf and abroad) planning DASA / CIWG, JEE, NEET, design or B.Arch admissions in India. Register once with the student&rsquo;s email: the login is emailed and Premium stays on for 7 days. No payment, no card. One registration per student.</p>
+          <div id="nri7Result" class="nri7-msg" role="status" hidden></div>
+          <form id="nri7Form" class="contact-form" novalidate>
+            <div class="form-row">
+              <div class="form-group"><label for="n7name">Student&rsquo;s full name *</label><input type="text" id="n7name" required maxlength="160" autocomplete="name"></div>
+              <div class="form-group"><label for="n7email">Student&rsquo;s email (login is sent here) *</label><input type="email" id="n7email" required maxlength="200" autocomplete="email"></div>
+            </div>
+            <div class="form-row">
+              <div class="form-group"><label for="n7mobile">WhatsApp with country code *</label><input type="tel" id="n7mobile" required placeholder="+ country code and number" maxlength="24" autocomplete="tel"></div>
+              <div class="form-group"><label for="n7country">Country you live in *</label><select id="n7country" required><option value="">Choose…</option>{% for c in ('UAE', 'Saudi Arabia', 'Qatar', 'Kuwait', 'Oman', 'Bahrain', 'Singapore', 'Malaysia', 'USA', 'UK', 'Canada', 'Australia', 'Other country') %}<option>{{ c }}</option>{% endfor %}</select></div>
+            </div>
+            <div class="form-row">
+              <div class="form-group"><label for="n7class">Class *</label><select id="n7class" required><option value="">Choose…</option>{% for c in ('Class 10', 'Class 11', 'Class 12', 'Class 12 passed') %}<option>{{ c }}</option>{% endfor %}</select></div>
+              <div class="form-group"><label for="n7school">School (optional)</label><input type="text" id="n7school" maxlength="200"></div>
+            </div>
+            <div class="form-group"><label for="n7parent">Parent or guardian name (optional)</label><input type="text" id="n7parent" maxlength="160"></div>
+            <fieldset class="form-group nri7-int"><legend>Admissions you are interested in *</legend>
+              {% for a in ('DASA / CIWG (NITs, IIITs)', 'JEE Main / Advanced', 'NEET UG', 'Design (UCEED, NID, NIFT)', 'B.Arch (NATA, JEE Paper 2)', 'Other admissions') %}
+              <label><input type="checkbox" name="n7int" value="{{ a }}"> {{ a }}</label>{% endfor %}
+            </fieldset>
+            <label class="nri7-consent"><input type="checkbox" id="n7consent"> I agree that EduAakashaa may email and WhatsApp the student and parent about this membership.</label>
+            <button type="submit" class="btn-main" id="n7btn">Start my free week &rarr;</button>
+          </form>
+        </div>
+      </div>
+      <style>
+        .nri7{display:grid;gap:18px;margin:0 0 28px}
+        .nri7-poster{display:block;line-height:0;border-radius:14px;overflow:hidden;box-shadow:0 10px 30px rgba(14,58,138,.15)}
+        .nri7-poster img{display:block;width:100%;height:auto}
+        .nri7-h{margin:6px 0 4px;font-size:1.35rem}
+        .nri7-p{margin:0 0 14px;color:var(--text-dim,#5A6278);font-size:.95rem}
+        .nri7-int{border:0;padding:0;margin:0 0 12px;display:flex;flex-wrap:wrap;gap:6px 16px}
+        .nri7-int legend{font-weight:600;font-size:.9rem;margin-bottom:6px}
+        .nri7-int label,.nri7-consent{font-size:.9rem;display:flex;gap:6px;align-items:flex-start}
+        .nri7-consent{margin:0 0 14px}
+        .nri7-msg{padding:12px 14px;border-radius:8px;font-size:.92rem;margin:0 0 14px}
+        .nri7-msg.ok{background:#e6f9ed;color:#276738;border:1px solid #b8e6c8}
+        .nri7-msg.err{background:#fce4e4;color:#8a2323;border:1px solid #f1bcbc}
+      </style>
+      <script>
+      (function(){
+        var f = document.getElementById('nri7Form'), out = document.getElementById('nri7Result'), btn = document.getElementById('n7btn');
+        if (!f) return;
+        function show(msg, ok){ out.hidden = false; out.className = 'nri7-msg ' + (ok ? 'ok' : 'err'); out.textContent = msg; out.scrollIntoView({block:'nearest'}); }
+        f.addEventListener('submit', function(e){
+          e.preventDefault();
+          var v = function(id){ return document.getElementById(id).value.trim(); };
+          var data = {studentName: v('n7name'), email: v('n7email'), mobile: v('n7mobile'), country: v('n7country'), klass: v('n7class'),
+                      school: v('n7school'), parentName: v('n7parent'), consent: document.getElementById('n7consent').checked,
+                      interests: [].slice.call(f.querySelectorAll('input[name=n7int]:checked')).map(function(x){ return x.value; })};
+          btn.disabled = true;
+          fetch('{{ url_for('main.nri_week_register') }}', {method: 'POST', headers: {'Content-Type': 'application/json', 'X-CSRFToken': (document.querySelector('meta[name=csrf-token]') || {}).content || ''}, body: JSON.stringify(data)})
+            .then(function(r){ return r.json().then(function(j){ return [r.ok, j]; }); })
+            .then(function(x){ var j = x[1]; if (x[0] && j.ok) { show((j.message || 'Registered.') + (j.reference ? ' Reference: ' + j.reference + '.' : ''), true); if (!j.existing) f.reset(); } else { show(j.error || 'Something went wrong. Please try again or WhatsApp us.', false); } })
+            .catch(function(){ show('Could not reach the server. Please try again or WhatsApp us.', false); })
+            .then(function(){ btn.disabled = false; });
+        });
+      })();
+      </script>
+
       <div class="mem-form-wrap">
         <div class="contact-form-card">
           {% with messages = get_flashed_messages(with_categories=true) %}

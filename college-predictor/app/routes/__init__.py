@@ -695,6 +695,19 @@ def nkp_alias():
     return redirect(url_for('main.nkp_landing'), code=301)
 
 
+@main_bp.route('/members-registration/nri-week', methods=['POST'])
+def nri_week_register():
+    """Public: one week of complimentary Premium for NRI students (form on /members-registration#apply). With auto-enrolment on
+    (Admin > Campaign registrations) a valid registration is activated at once and the login is emailed (services/campaign.py)."""
+    from app.services import campaign as cp
+    xff = request.headers.get('X-Forwarded-For', '')
+    ip = (xff.split(',')[0].strip() if xff else request.remote_addr) or 'unknown'
+    if not cp.rate_ok(ip):
+        return jsonify(ok=False, error='Too many attempts from this connection. Please try again in an hour or WhatsApp us.'), 429
+    status, payload = cp.nri_signup(request.get_json(silent=True), ip)
+    return jsonify(payload), status
+
+
 @main_bp.route('/neikkarapatti-palani/register', methods=['POST'])
 def nkp_register():
     """Public registration for the complimentary membership. Stores a registration (status New): an admin verifies and activates it."""
@@ -820,13 +833,56 @@ def cbse12_boards_tool(filename='index.html'):
     return resp
 
 
+# ---- Career Explorers: Premium only. Everyone else lands on the one public promotion page (/career-explorers), which leads to membership.
+_EXPLORER_SLUGS = {'main.career_explorer': 'engineering', 'main.career_explorer_tool': 'engineering', 'main.commerce_explorer': 'commerce',
+                   'main.commerce_explorer_tool': 'commerce', 'main.medicine_explorer': 'medicine', 'main.medicine_explorer_tool': 'medicine',
+                   'main.law_explorer': 'law', 'main.law_explorer_tool': 'law', 'main.design_explorer': 'design', 'main.design_explorer_tool': 'design'}
+
+
+def _explorer_premium(f):
+    """Premium members (and admins) open the explorer; anyone else is sent to the public promotion page at that explorer's card."""
+    from functools import wraps
+    from flask_login import current_user
+
+    @wraps(f)
+    def wrapped(*args, **kwargs):
+        from app.services import tool_access
+        ok = False
+        if current_user.is_authenticated:
+            mode = tool_access.request_mode(current_user)
+            if mode == 'deny':
+                return render_template('tool_blocked.html'), 403
+            ok = current_user.is_premium or mode == 'allow'
+        if not ok:
+            return redirect(url_for('main.career_explorers', locked=_EXPLORER_SLUGS.get(request.endpoint, '')) + '#' + _EXPLORER_SLUGS.get(request.endpoint, 'explorers'))
+        return f(*args, **kwargs)
+    return wrapped
+
+
+@main_bp.route('/career-explorers')
+def career_explorers():
+    # public promotion page for the five Premium career explorers (engineering, commerce, medicine and health, law, architecture and design)
+    from flask_login import current_user
+    from app.data.career_explorers import EXPLORERS
+    member = current_user.is_authenticated and current_user.is_premium
+    return render_template('career_explorers.html', explorers=EXPLORERS, member=member, locked=request.args.get('locked', ''))
+
+
+@main_bp.route('/career-explorer')
+@main_bp.route('/career-explorers-premium')
+def career_explorers_alias():
+    return redirect(url_for('main.career_explorers'), code=301)
+
+
 @main_bp.route('/engineering-career-explorer')
+@_explorer_premium
 def career_explorer():
-    # public page (School and DASA / NRI menus): engineering branches, careers, skills, AI impact, pathways, a fit quiz and ROI for Class 12 and NRI families
+    # Premium page (School and DASA / NRI menus; others go to /career-explorers): engineering branches, careers, skills, AI impact, pathways, a fit quiz and ROI for Class 12 and NRI families
     return render_template('career_explorer.html')
 
 
 @main_bp.route('/engineering-career-explorer/tool')
+@_explorer_premium
 def career_explorer_tool():
     """The self-contained explorer (app/data/career_explorer/index.html, the owner's page). Sandboxed: it runs in its own opaque origin,
     so its scripts cannot read this site's cookies or pages."""
@@ -840,12 +896,14 @@ def career_explorer_tool():
 
 
 @main_bp.route('/commerce-career-explorer')
+@_explorer_premium
 def commerce_explorer():
-    # public page (School menu): commerce courses (B.Com, CA, CS, CMA, ACCA, economics, BBA, IPM, finance, law, actuarial, analytics), careers, AI impact, pathways, a fit quiz and ROI for Class 11-12 and NRI families
+    # Premium page (School menu; others go to /career-explorers): commerce courses (B.Com, CA, CS, CMA, ACCA, economics, BBA, IPM, finance, law, actuarial, analytics), careers, AI impact, pathways, a fit quiz and ROI for Class 11-12 and NRI families
     return render_template('commerce_explorer.html')
 
 
 @main_bp.route('/commerce-career-explorer/tool')
+@_explorer_premium
 def commerce_explorer_tool():
     """The self-contained explorer (app/data/commerce_explorer/index.html). Sandboxed like the engineering one: it runs in its own opaque origin,
     so its scripts cannot read this site's cookies or pages."""
@@ -859,12 +917,14 @@ def commerce_explorer_tool():
 
 
 @main_bp.route('/medicine-career-explorer')
+@_explorer_premium
 def medicine_explorer():
-    # public page (Medicine menu, School page): medicine and health courses (MBBS, BDS, AYUSH, nursing, pharmacy, physiotherapy, allied health, veterinary, biotech, public health, psychology, biomedical engineering), careers, AI impact, a fit quiz and ROI for Class 11-12 and NRI families
+    # Premium page (Medicine menu, School page; others go to /career-explorers): medicine and health courses (MBBS, BDS, AYUSH, nursing, pharmacy, physiotherapy, allied health, veterinary, biotech, public health, psychology, biomedical engineering), careers, AI impact, a fit quiz and ROI for Class 11-12 and NRI families
     return render_template('medicine_explorer.html')
 
 
 @main_bp.route('/medicine-career-explorer/tool')
+@_explorer_premium
 def medicine_explorer_tool():
     """The self-contained explorer (app/data/medicine_explorer/index.html). Sandboxed like the engineering and commerce ones: it runs in its own
     opaque origin, so its scripts cannot read this site's cookies or pages."""
@@ -878,12 +938,14 @@ def medicine_explorer_tool():
 
 
 @main_bp.route('/law-career-explorer')
+@_explorer_premium
 def law_explorer():
-    # public page (School menu, School page): law courses and routes (five-year LLB, three-year LLB, judiciary, litigation, law firms, in-house, study abroad), careers, pay, AI outlook, an ROI view and a fit quiz
+    # Premium page (School menu, School page; others go to /career-explorers): law courses and routes (five-year LLB, three-year LLB, judiciary, litigation, law firms, in-house, study abroad), careers, pay, AI outlook, an ROI view and a fit quiz
     return render_template('law_explorer.html')
 
 
 @main_bp.route('/law-career-explorer/tool')
+@_explorer_premium
 def law_explorer_tool():
     """The self-contained explorer (app/data/law_explorer/index.html). Sandboxed like the other explorers: it runs in its own
     opaque origin, so its scripts cannot read this site's cookies or pages."""
@@ -897,12 +959,14 @@ def law_explorer_tool():
 
 
 @main_bp.route('/design-career-explorer')
+@_explorer_premium
 def design_explorer():
-    # public page (School menu, Architecture menu, School page): architecture and design courses (B.Arch, B.Planning, interiors, product, communication, UX, fashion, animation, fine arts), careers, pay, AI outlook, an ROI view and a fit quiz
+    # Premium page (School menu, Architecture menu, School page; others go to /career-explorers): architecture and design courses (B.Arch, B.Planning, interiors, product, communication, UX, fashion, animation, fine arts), careers, pay, AI outlook, an ROI view and a fit quiz
     return render_template('design_explorer.html')
 
 
 @main_bp.route('/design-career-explorer/tool')
+@_explorer_premium
 def design_explorer_tool():
     """The self-contained explorer (app/data/design_explorer/index.html). Sandboxed like the other explorers: it runs in its own
     opaque origin, so its scripts cannot read this site's cookies or pages."""

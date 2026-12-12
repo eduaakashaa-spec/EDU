@@ -7,8 +7,8 @@ The menu and the overview page update on their own. Also add a Member Home tile 
 PAGES = [
     {'title': 'NEET UG 2027', 'endpoint': 'main.neet_2027', 'tag': 'MBBS · BDS · AYUSH · B.Sc. Nursing',
      'desc': 'What NTA has and has not announced, recent exam dates, pattern, eligibility, counselling and a month-by-month preparation plan.', 'status': 'Guide live'},
-    {'title': 'Medicine Career Explorer', 'endpoint': 'main.medicine_explorer', 'tag': 'MBBS · BDS · AYUSH · nursing · pharmacy · allied health',
-     'desc': 'Twelve medicine and health courses side by side: what you study, careers in India, the Gulf and abroad, pay, AI outlook, an ROI view and a fit quiz.', 'status': 'Explorer live'},
+    {'title': 'Medicine Career Explorer', 'endpoint': 'main.medicine_explorer', 'tag': 'MBBS · BDS · AYUSH · nursing · pharmacy · allied health', 'premium': True,
+     'desc': 'Twelve medicine and health courses side by side: what you study, careers in India, the Gulf and abroad, pay, AI outlook, an ROI view and a fit quiz.', 'status': 'Members'},
     {'title': 'NEET Papers Analysed', 'endpoint': 'main.neet_exam', 'tag': 'NEET UG · past papers',
      'desc': 'Past NEET question papers analysed chapter by chapter: what is asked most, marks by subject and topic trends.', 'status': 'Analysis live'},
     {'title': 'NEET MBBS Seat Analytics', 'endpoint': 'main.neet_seats_2025', 'tag': 'MBBS · seats · colleges', 'premium': True,

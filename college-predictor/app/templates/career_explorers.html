@@ -1,0 +1,99 @@
+{% extends "base.html" %}
+{% block title %}Career Explorers for Class 11-12 and NRI families: engineering, commerce, medicine, law, design · EduAakashaA Premium{% endblock %}
+{% block meta_description %}<meta name="description" content="Five interactive career explorers for Class 11-12 students and NRI families: engineering, commerce, medicine and health, law, architecture and design. Courses compared, careers, pay, AI impact, a fit quiz and ROI. Included with EduAakashaA Premium.">{% endblock %}
+{% block premium_notice %}{% endblock %}
+{% block head %}
+<style>
+  .cx { max-width: 1180px; width: 92%; margin: 0 auto; padding: 22px 0 48px; }
+  .cx-hero { background: linear-gradient(135deg, #0A2560, #0E3A8A 60%, #1E4291); color: #fff; border-radius: 20px; padding: 34px 32px; position: relative; overflow: hidden; }
+  .cx-hero::after { content: ""; position: absolute; right: -80px; top: -80px; width: 320px; height: 320px; border-radius: 50%; background: radial-gradient(circle, rgba(255,107,10,.45), transparent 70%); }
+  .cx-eyebrow { font-family: 'JetBrains Mono', monospace; font-size: .72rem; letter-spacing: .16em; text-transform: uppercase; color: #FFB37A; }
+  .cx-hero h1 { font-family: 'Fraunces', serif; font-size: clamp(1.6rem, 3.4vw, 2.5rem); margin: 8px 0 10px; line-height: 1.15; position: relative; z-index: 1; }
+  .cx-hero p { max-width: 68ch; color: #DCE6FA; margin: 0 0 18px; position: relative; z-index: 1; }
+  .cx-btns { display: flex; gap: 10px; flex-wrap: wrap; position: relative; z-index: 1; }
+  .cx-btn { display: inline-block; text-decoration: none; padding: 11px 20px; border-radius: 999px; font-weight: 700; font-size: .93rem; border: 1.5px solid #fff; color: #fff; }
+  .cx-btn.o { background: #FF6B0A; border-color: #FF6B0A; }
+  .cx-btn.n { background: #0E3A8A; border-color: #0E3A8A; color: #fff; }
+  .cx-btn.g { border-color: #0E3A8A; color: #0E3A8A; background: #fff; }
+  .cx-lock { margin: 16px 0 0; background: #FFF4EC; border: 1px solid #FFD2B3; color: #7A3A0C; border-radius: 12px; padding: 12px 16px; font-size: .93rem; }
+  .cx-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 16px; margin: 24px 0; }
+  .cx-card { background: #FFFDF7; border: 1px solid #E8DFC8; border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 10px; scroll-margin-top: 90px; }
+  .cx-card.hl { border: 2px solid #FF6B0A; box-shadow: 0 10px 28px rgba(255,107,10,.15); }
+  .cx-card h2 { font-family: 'Fraunces', serif; font-size: 1.2rem; color: #0E3A8A; margin: 0; display: flex; gap: 10px; align-items: center; }
+  .cx-ic { font-size: 1.5rem; }
+  .cx-who { font-family: 'JetBrains Mono', monospace; font-size: .68rem; letter-spacing: .1em; text-transform: uppercase; color: #5A6278; }
+  .cx-card p { margin: 0; color: #3B4560; font-size: .93rem; }
+  .cx-card ul { margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 6px; }
+  .cx-card li { font-size: .78rem; background: #F5EFDF; color: #0E1B3D; border-radius: 999px; padding: 4px 10px; }
+  .cx-card .cx-btn { align-self: flex-start; margin-top: auto; }
+  .cx-band { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin: 8px 0 24px; }
+  .cx-step { background: #fff; border: 1px solid #E8DFC8; border-radius: 14px; padding: 16px; }
+  .cx-step b { display: block; color: #0E3A8A; margin-bottom: 4px; }
+  .cx-step span { font-size: .9rem; color: #5A6278; }
+  .cx-foot { background: #FBF7EE; border: 1px solid #E8DFC8; border-radius: 16px; padding: 22px; text-align: center; }
+  .cx-foot h2 { font-family: 'Fraunces', serif; color: #0E3A8A; margin: 0 0 6px; }
+  .cx-foot p { color: #5A6278; margin: 0 0 14px; }
+  .cx-foot .cx-btns { justify-content: center; }
+  [data-theme="dark"] .cx-card, [data-theme="dark"] .cx-step, [data-theme="dark"] .cx-foot { background: #10203F; border-color: #2A3A60; }
+  [data-theme="dark"] .cx-card h2, [data-theme="dark"] .cx-step b, [data-theme="dark"] .cx-foot h2 { color: #A9C2F7; }
+  [data-theme="dark"] .cx-card p, [data-theme="dark"] .cx-step span, [data-theme="dark"] .cx-foot p { color: #B6C0DA; }
+  [data-theme="dark"] .cx-card li { background: #1B2C52; color: #DCE6FA; }
+</style>
+{% endblock %}
+{% block content %}
+<div class="cx" id="explorers">
+  <section class="cx-hero">
+    <span class="cx-eyebrow">EduAakashaA Premium · Career Explorers</span>
+    <h1>Five career explorers. One clear answer to &ldquo;which course is right for me?&rdquo;</h1>
+    <p>Interactive explorers for Class 11-12 students and NRI families: engineering, commerce, medicine and health, law, and architecture and design. Compare courses side by side, see where each one leads, what it costs and pays, how AI is changing the work, and take a quick fit quiz.</p>
+    <div class="cx-btns">
+      {% if member %}
+      <a class="cx-btn o" href="#cards">Open an explorer &rarr;</a>
+      {% else %}
+      <a class="cx-btn o" href="{{ url_for('main.members_registration') }}#apply">Become a Premium member &rarr;</a>
+      <a class="cx-btn" href="{{ url_for('main.members_registration') }}#nri-week">NRI students: free 1-week Premium</a>
+      {% if not current_user.is_authenticated %}<a class="cx-btn" href="{{ url_for('auth.login', next=request.path) }}">Member log in</a>{% endif %}
+      {% endif %}
+    </div>
+  </section>
+
+  {% if locked and not member %}
+  <div class="cx-lock" role="status">🔒 The {{ (explorers|selectattr('slug', 'equalto', locked)|map(attribute='title')|first) or 'career explorer' }} is part of <strong>EduAakashaA Premium</strong>. {% if current_user.is_authenticated %}Your account does not have an active Premium membership yet: {% else %}Log in with your Premium account, or {% endif %}<a href="{{ url_for('main.members_registration') }}#apply">join Premium</a> to open it.</div>
+  {% endif %}
+
+  <div class="cx-grid" id="cards">
+    {% for e in explorers %}
+    <article class="cx-card{{ ' hl' if locked == e.slug }}" id="{{ e.slug }}">
+      <h2><span class="cx-ic" aria-hidden="true">{{ e.icon }}</span>{{ e.title }}</h2>
+      <div class="cx-who">{{ e.who }}</div>
+      <p>{{ e.blurb }}</p>
+      <ul>{% for c in e.covers %}<li>{{ c }}</li>{% endfor %}</ul>
+      {% if member %}
+      <a class="cx-btn n" href="{{ url_for(e.endpoint) }}">Open the explorer &rarr;</a>
+      {% else %}
+      <a class="cx-btn g" href="{{ url_for('main.members_registration') }}#apply">🔒 Premium: unlock &rarr;</a>
+      {% endif %}
+    </article>
+    {% endfor %}
+  </div>
+
+  <div class="cx-band">
+    <div class="cx-step"><b>1 · Compare</b><span>Twelve courses or branches per field, side by side: what you study, where it leads, entrances and fees.</span></div>
+    <div class="cx-step"><b>2 · Look ahead</b><span>Careers, pay ranges and how AI is changing each kind of work, with the sources linked inside.</span></div>
+    <div class="cx-step"><b>3 · Decide</b><span>A short fit quiz and an ROI view, then talk it through with an EduAakashaA mentor.</span></div>
+  </div>
+
+  <section class="cx-foot">
+    {% if member %}
+    <h2>You have all five explorers</h2>
+    <p>Open any explorer above. Your quiz answers stay in your browser.</p>
+    <div class="cx-btns"><a class="cx-btn n" href="{{ url_for('memberhub.home') }}">Member Home</a><a class="cx-btn g" href="{{ url_for('main.elite_mentorship') }}">Talk to a mentor</a></div>
+    {% else %}
+    <h2>Included with EduAakashaA Premium</h2>
+    <p>Premium also brings the NIT and IIIT Admissions Atlases, the Studios, mock tests and every premium report, in one login.</p>
+    <div class="cx-btns"><a class="cx-btn o" href="{{ url_for('main.members_registration') }}#apply">See membership plans &rarr;</a><a class="cx-btn g" href="{{ url_for('main.members_registration') }}#nri-week">NRI students: 1 week free</a></div>
+    {% endif %}
+  </section>
+  <p style="font-size:.8rem;color:#5A6278;margin-top:12px">A planning aid made by EduAakashaA. Salary and job-market figures come from the sources linked inside each explorer and are indicative, not a promise of outcomes.</p>
+</div>
+{% endblock %}

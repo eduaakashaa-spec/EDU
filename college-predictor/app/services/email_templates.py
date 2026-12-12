@@ -430,6 +430,51 @@ FB_LEAD_WELCOME = {
 }
 
 
+# NRI students: one week of complimentary Premium (form on /members-registration#nri-week; services/campaign.py NRI7)
+_NRI7_URL = SITE + '/members-registration#nri-week'
+_NRI7_POINTS = [('\U0001F5FA', 'DASA and CIWG', 'NIT and IIIT Admissions Atlases, DASA rank finder and the NRI admission guide'),
+                ('\U0001F4DA', 'JEE, NEET, design and B.Arch', 'Physics, Chemistry and Maths Studios, the exam schedule and mock tests'),
+                ('\U0001F4C2', 'Reports Library', 'every premium report in one login')]
+_NRI7_HTML = ('<p>Hello {name},</p>'
+              '<p>EduAakashaA is giving <strong>students who live outside India one week of Premium portal access, free</strong>. '
+              'It is for families planning DASA / CIWG, JEE, NEET, design or B.Arch admissions in India.</p>'
+              '<p style="margin:14px 0"><a href="' + _NRI7_URL + '"><img src="' + SITE + '/static/img/campaign/nri-week-poster.webp" width="560" '
+              'alt="NRI students: one week of EduAakashaa Premium, free" style="display:block;width:100%;max-width:560px;height:auto;border:0;border-radius:10px"></a></p>'
+              '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:separate;border-spacing:0 8px;margin:6px 0 10px">'
+              + ''.join('<tr><td style="width:40px;vertical-align:top;font-size:20px;padding:10px 0 0 12px;background:#FBF7EE;border-radius:10px 0 0 10px">' + i + '</td>'
+                        '<td style="padding:10px 12px;background:#FBF7EE;border-radius:0 10px 10px 0;font-size:14px;line-height:1.5">'
+                        '<strong style="color:#0E1B3D">' + t + '</strong><br>' + d + '</td></tr>' for i, t, d in _NRI7_POINTS)
+              + '</table>'
+              '<p>Register once with the student’s email: the login is emailed straight away and Premium stays on for 7 days. No payment, no card.</p>'
+              + _btn(_NRI7_URL, 'Start the free week')
+              + '<p style="font-size:13px;color:#5A6278">Or open: <a href="' + _NRI7_URL + '" style="color:#0E3A8A">' + _NRI7_URL.replace('https://', '') + '</a></p>')
+_NRI7_TEXT = ('Hello {name},\n\nEduAakashaA is giving students who live outside India one week of Premium portal access, free. It is for families planning '
+              'DASA / CIWG, JEE, NEET, design or B.Arch admissions in India.\n\n'
+              + ''.join('- ' + t + ': ' + d + '\n' for _i, t, d in _NRI7_POINTS)
+              + '\nRegister once with the student\'s email: the login is emailed straight away and Premium stays on for 7 days. No payment, no card.\n'
+              'Register: ' + _NRI7_URL + '\n\nWarm regards,\nTeam EduAakashaA\nwww.eduaakashaa.com | +91 80157 22706')
+_NRI7_WA = ('Hello {name}, EduAakashaA is giving NRI students (living outside India) 1 week of Premium portal access, free: DASA and CIWG tools with the NIT and '
+            'IIIT Admissions Atlases, JEE / NEET / design studios, exam schedule, mock tests and every premium report. Register with the student\'s email and the '
+            'login is emailed at once. No payment, no card: ' + _NRI7_URL + '  Team EduAakashaA')
+NRI_WEEK_PROMO = {
+    'key': 'nri-week-promo', 'icon': '\U0001F30F', 'label': 'NRI students: 1 week of Premium, free (campaign)', 'category': 'Leads & enquiries',
+    'desc': 'Invite NRI families to the one-week complimentary Premium offer: the campaign poster, what the week includes and the registration link '
+            '(/members-registration#nri-week). Fill in the name only. A short reminder version and WhatsApp text are included.',
+    'versions': [{'key': 'invite', 'label': 'Invitation with poster', 'nosig': True, 'fields': [_f('name', 'Recipient name', 'there')],
+                  'subject': 'NRI students: one week of EduAakashaA Premium, free',
+                  'html': _NRI7_HTML, 'text': _NRI7_TEXT, 'wa': _NRI7_WA},
+                 {'key': 'reminder', 'label': 'Short reminder', 'nosig': True, 'fields': [_f('name', 'Recipient name', 'there')],
+                  'subject': 'Reminder: your free week of EduAakashaA Premium is waiting',
+                  'html': ('<p>Hello {name},</p><p>A quick reminder: students living outside India can still start <strong>one week of EduAakashaA Premium, free</strong> '
+                           '(DASA and CIWG tools, studios, mock tests and reports). It takes two minutes and the login is emailed at once.</p>'
+                           + _btn(_NRI7_URL, 'Register for the free week')),
+                  'text': ('Hello {name},\n\nA quick reminder: students living outside India can still start one week of EduAakashaA Premium, free (DASA and CIWG tools, '
+                           'studios, mock tests and reports). It takes two minutes and the login is emailed at once.\n\nRegister: ' + _NRI7_URL
+                           + '\n\nWarm regards,\nTeam EduAakashaA'),
+                  'wa': ('Hello {name}, a reminder from EduAakashaA: NRI students can still start 1 week of Premium, free. Register in two minutes, login emailed at once: '
+                         + _NRI7_URL)}],
+}
+
 # --------------------------------------------------------------------------- #
 # The registry. Grouped by `category` for the admin UI.
 # --------------------------------------------------------------------------- #
@@ -437,6 +482,7 @@ EMAIL_TEMPLATES = [
 
     # ===================== Leads & enquiries =============================== #
     FB_LEAD_WELCOME,
+    NRI_WEEK_PROMO,
 
     # ===================== School outreach ================================= #
     SCHOOL_OUTREACH,

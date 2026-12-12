@@ -24,7 +24,7 @@ STAGES = [
          ('Free', 'Class 12 PCM Analytics', 'The hub: four tools and a quick study plan counted back from your first paper.', 'pcm12.hub', ''),
          ('Free', 'Eligibility Gap Closer', 'Enter your marks, see the gap for every route, and a plan to close it.', 'pcm12.eligibility', ''),
          ('Free', 'CBSE Class 12 Boards 2027 planner', 'The 2027 date sheet, a road map, a syllabus gap finder and a self-study planner, with PDF reports.', 'main.cbse12_boards', ''),
-         ('Free', 'Engineering Career Explorer', 'Branches, careers, skills, AI impact, pathways in India, the Gulf and abroad, with a fit quiz and ROI view.', 'main.career_explorer', ''),
+         ('Members', 'Engineering Career Explorer', 'Branches, careers, skills, AI impact, pathways in India, the Gulf and abroad, with a fit quiz and ROI view.', 'main.career_explorer', ''),
          ('Free', 'Board Score Playbook', 'What to study first at your level, chapter focus by marks and the 2026-27 calendar.', 'pcm12.board_playbook', ''),
          ('Free', 'Thumb Rules Handbook', 'Rules, memory hooks and traps for 37 chapters, with flashcards.', 'pcm12.thumb_rules', ''),
          ('Free', 'Answer Sheet Lab', 'The same question answered three ways, with the examiner\'s marks.', 'pcm12.answer_lab', ''),
@@ -44,7 +44,7 @@ STAGES = [
          ('Free', 'CBSE Class 12 Boards 2027 planner', 'The 2027 date sheet, a road map, a syllabus gap finder and a self-study planner, with PDF reports.', 'main.cbse12_boards', ''),
          ('Free', 'NEET 2027 guide', 'What the National Testing Agency has announced, pattern, eligibility and counselling.', 'main.neet_2027', ''),
          ('Free', 'Medicine exams', 'NEET and the other medicine entrance exams in one place.', 'main.medicine', ''),
-         ('Free', 'Medicine Career Explorer', 'MBBS, BDS, AYUSH, nursing, pharmacy, physiotherapy, allied health and more: careers, pay, AI impact, a fit quiz and an ROI view.', 'main.medicine_explorer', ''),
+         ('Members', 'Medicine Career Explorer', 'MBBS, BDS, AYUSH, nursing, pharmacy, physiotherapy, allied health and more: careers, pay, AI impact, a fit quiz and an ROI view.', 'main.medicine_explorer', ''),
          ('Guide', 'NEET papers analysed', 'Nine papers, 2018 to 2026: questions by year, subject and topic, with free questions.', 'main.neet_exam', ''),
          ('Members', 'EduPulse-NEET mock test centre', 'Full 180-question mocks, earlier-paper questions and a daily review.', 'neet_mock.home', ''),
          ('Members', 'NEET MBBS seat analytics', 'Every MBBS college in the NMC seat matrix, by state and management.', 'main.neet_seats_2025', ''),
@@ -57,9 +57,9 @@ ALSO = [
     ('Members', 'EduPulse-SAT practice centre', 'A full practice SAT with fresh Math numbers every attempt.', 'sat_mock.home', ''),
     ('Free', 'Free sample mock tests', 'Ten free questions each for nine exams, scored with explanations.', 'free_mock.home', ''),
     ('Free', 'Student assessment', 'A stream and career that actually fits you.', 'main.student_assessment', ''),
-    ('Free', 'Commerce Career Explorer', 'Commerce stream? B.Com, CA, CS, CMA, ACCA, economics, BBA, IPM, finance and law: careers, AI impact, a fit quiz and an ROI view.', 'main.commerce_explorer', ''),
-    ('Free', 'Law Career Explorer', 'Any stream: five-year and three-year LLB, judiciary, litigation, law firms, in-house and study abroad: careers, pay, AI impact, a fit quiz and an ROI view.', 'main.law_explorer', ''),
-    ('Free', 'Architecture & Design Career Explorer', 'B.Arch, B.Planning, interiors, product, communication, UX, fashion, animation and fine arts: careers, pay, AI impact, a fit quiz and an ROI view.', 'main.design_explorer', ''),
+    ('Members', 'Commerce Career Explorer', 'Commerce stream? B.Com, CA, CS, CMA, ACCA, economics, BBA, IPM, finance and law: careers, AI impact, a fit quiz and an ROI view.', 'main.commerce_explorer', ''),
+    ('Members', 'Law Career Explorer', 'Any stream: five-year and three-year LLB, judiciary, litigation, law firms, in-house and study abroad: careers, pay, AI impact, a fit quiz and an ROI view.', 'main.law_explorer', ''),
+    ('Members', 'Architecture & Design Career Explorer', 'B.Arch, B.Planning, interiors, product, communication, UX, fashion, animation and fine arts: careers, pay, AI impact, a fit quiz and an ROI view.', 'main.design_explorer', ''),
 ]
 
 

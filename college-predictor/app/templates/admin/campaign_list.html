@@ -32,6 +32,18 @@
     <div class="adm-kpi"><div class="n">{{ counts.get('Rejected', 0) }}</div><div class="l">Rejected</div></div>
   </div>
 
+  <div class="adm-card" style="padding:14px 16px;margin:0 0 12px;border:1px solid var(--hairline,#E8DFC8);border-radius:10px;background:#fff;">
+    <strong>NRI students · 1-week complimentary Premium</strong> (form on <a href="{{ url_for('main.members_registration') }}#nri-week" target="_blank" rel="noopener">Membership registration</a>)
+    <div class="cr-sub" style="margin:4px 0 8px;">Auto-enrolment is <strong>{{ 'ON' if nri_auto else 'OFF' }}</strong>.
+      {% if nri_auto %}A valid registration gets Premium for {{ nri.access_days }} days at once (an existing account is upgraded, never shortened) and the welcome email with the login.{% else %}New registrations wait here; activate each one yourself.{% endif %}
+      {% if not mail_ok %}<br><strong style="color:#C23A3A">Email sending is not configured, so registrations wait for you even with auto-enrolment on (the login can only be sent by email).</strong>{% endif %}</div>
+    <form method="post" action="{{ url_for('membership.admin_campaign_nri_auto') }}" style="display:inline-flex;gap:8px;">
+      <input type="hidden" name="on" value="{{ '0' if nri_auto else '1' }}">
+      <button class="btn {{ 'btn-ghost' if nri_auto else 'btn-navy' }}" type="submit">{{ 'Turn auto-enrolment off' if nri_auto else 'Turn auto-enrolment on' }}</button>
+      <a class="btn btn-ghost" href="{{ url_for('membership.admin_campaigns', campaign=nri.campaign) }}">Show NRI registrations</a>
+    </form>
+  </div>
+
   <p class="cr-sub" style="margin:0 0 10px;">A registration gives no access by itself. Check the school and the student, then <strong>Activate</strong>: the portal login is created (or the existing account is upgraded) with complimentary Premium access for the number of days you set, and the login is emailed. Nothing is charged and no invoice is raised.</p>
 
   <form class="adm-bar" method="get" action="{{ url_for('membership.admin_campaigns') }}">
@@ -39,6 +51,10 @@
     <select name="status">
       <option value="">All statuses</option>
       {% for s in ('New', 'Activated', 'Rejected') %}<option {{ 'selected' if status == s }}>{{ s }}</option>{% endfor %}
+    </select>
+    <select name="campaign">
+      <option value="">All campaigns</option>
+      {% for k, c in campaigns.items() %}<option value="{{ k }}" {{ 'selected' if campaign == k }}>{{ c.label }}</option>{% endfor %}
     </select>
     <button class="btn btn-navy" type="submit">Filter</button>
     <a class="btn btn-ghost" href="{{ url_for('membership.admin_campaigns') }}">Reset</a>
@@ -52,7 +68,7 @@
         <tr>
           <td><span class="ref">{{ r.reference }}</span></td>
           <td>{{ r.created_at.strftime('%d %b %Y %H:%M') if r.created_at }}</td>
-          <td><strong>{{ r.name }}</strong><div class="cr-sub">Guidance: {{ r.language }} · page: {{ 'Tamil' if r.page_language == 'ta' else 'English' }}</div></td>
+          <td><strong>{{ r.name }}</strong><div class="cr-sub">{{ (campaigns.get(r.campaign) or {}).get('label', r.campaign) }}</div><div class="cr-sub">Guidance: {{ r.language }} · page: {{ 'Tamil' if r.page_language == 'ta' else 'English' }}</div></td>
           <td>{{ r.school }}<div class="cr-sub">{{ r.stream }}</div></td>
           <td>{{ r.admissions }}</td>
           <td>{{ r.mobile }}<div class="cr-sub">{{ r.email }}</div><div class="cr-sub">Parent: {{ r.parent_name }}{% if r.parent_mobile %} · {{ r.parent_mobile }}{% endif %}</div></td>
@@ -63,13 +79,13 @@
             <div class="cr-act">
               {% if r.status != 'Activated' %}
               <form method="post" action="{{ url_for('membership.admin_campaign_activate', rid=r.id, q=q, status=status) }}" onsubmit="return confirm('Activate complimentary membership for {{ r.name|e }}?')">
-                <input type="number" name="days" min="1" max="1100" value="{{ default_days }}" title="Days of complimentary access">
+                <input type="number" name="days" min="1" max="1100" value="{{ (campaigns.get(r.campaign) or {}).get('access_days', default_days) }}" title="Days of complimentary access">
                 <label style="font-size:.78rem"><input type="checkbox" name="notify" value="1" checked> email login</label>
                 <button class="btn btn-navy" type="submit">Activate</button>
               </form>
               {% else %}
               <form method="post" action="{{ url_for('membership.admin_campaign_activate', rid=r.id, q=q, status=status) }}" onsubmit="return confirm('Extend access and resend the welcome email?')">
-                <input type="number" name="days" min="1" max="1100" value="{{ default_days }}" title="Days to add">
+                <input type="number" name="days" min="1" max="1100" value="{{ (campaigns.get(r.campaign) or {}).get('access_days', default_days) }}" title="Days to add">
                 <input type="hidden" name="notify" value="1">
                 <button class="btn btn-ghost" type="submit">Extend + resend</button>
               </form>

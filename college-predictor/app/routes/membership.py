@@ -458,12 +458,17 @@ def admin_campaigns():
                                     CampaignRegistration.school.ilike(like), CampaignRegistration.reference.ilike(like)))
     if status in ('New', 'Activated', 'Rejected'):
         query = query.filter(CampaignRegistration.status == status)
+    campaign = request.args.get('campaign') or ''
+    if campaign:
+        query = query.filter(CampaignRegistration.campaign == campaign)
     page = request.args.get('page', 1, type=int)
     pagination = query.order_by(CampaignRegistration.created_at.desc()).paginate(page=page, per_page=30, error_out=False)
     counts = dict(db.session.query(CampaignRegistration.status, db.func.count(CampaignRegistration.id)).group_by(CampaignRegistration.status).all())
     from app.services import campaign as cp
+    from app.services import mailer
     return render_template('admin/campaign_list.html', admin_tab='campaigns', pagination=pagination, rows=pagination.items, q=q, status=status,
-                           counts=counts, total=sum(counts.values()), default_days=cp.NKP['access_days'])
+                           counts=counts, total=sum(counts.values()), default_days=cp.NKP['access_days'], campaigns=cp.CAMPAIGNS,
+                           campaign=campaign, nri=cp.NRI7, nri_auto=cp.auto_enrol_on(), mail_ok=mailer.is_configured())
 
 
 @membership_bp.route('/admin/campaigns/<int:rid>/activate', methods=['POST'])
@@ -472,12 +477,24 @@ def admin_campaign_activate(rid):
     from app.models_membership import CampaignRegistration
     from app.services import campaign as cp
     r = db.session.get(CampaignRegistration, rid) or abort(404)
-    days = request.form.get('days', type=int) or cp.NKP['access_days']
+    days = request.form.get('days', type=int) or cp.cfg_for(r)['access_days']
     msg, pw = cp.activate(r, current_user.id, days=days, notify=request.form.get('notify') == '1')
     if pw:
         msg += f' Temporary password (shown once): {pw}'
     flash(msg, 'success')
     return redirect(url_for('membership.admin_campaigns', **{k: v for k, v in request.args.items()}))
+
+
+@membership_bp.route('/admin/campaigns/nri-auto', methods=['POST'])
+@admin_required
+def admin_campaign_nri_auto():
+    """Switch auto-enrolment for the NRI one-week offer: on = a valid registration gets 7 days of Premium at once and the welcome email."""
+    from app.services import campaign as cp
+    on = request.form.get('on') == '1'
+    cp.set_auto_enrol(on)
+    flash('NRI 1-week offer: auto-enrolment is ' + ('ON. New registrations get Premium for 7 days at once and the welcome email.' if on else
+          'OFF. New registrations wait here for you to activate them.'), 'success')
+    return redirect(url_for('membership.admin_campaigns', campaign=cp.NRI7['campaign']))
 
 
 @membership_bp.route('/admin/campaigns/<int:rid>/status', methods=['POST'])

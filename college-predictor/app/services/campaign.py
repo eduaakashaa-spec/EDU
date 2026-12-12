@@ -17,6 +17,17 @@ from app.models_membership import CampaignRegistration
 
 NKP = dict(slug='neikkarapatti-palani', code='NKP', campaign='NKP-Neikkarapatti-Palani-2027', label='Neikkarapatti & Palani · Class of 2027',
            prefix='EA-NKP-', access_days=365)
+# NRI students (Gulf and abroad): one week of complimentary Premium, from the form on /members-registration#apply. With auto-enrolment on
+# (Admin > Campaign registrations), a valid registration is activated at once and the welcome email with the login is sent.
+NRI7 = dict(slug='nri-week', code='NRI7', campaign='NRI-Complimentary-1-Week', label='NRI students · 1-week complimentary Premium',
+            prefix='EA-NRI7-', access_days=7)
+CAMPAIGNS = {c['campaign']: c for c in (NKP, NRI7)}
+NRI_CLASSES = ('Class 10', 'Class 11', 'Class 12', 'Class 12 passed')
+NRI_COUNTRIES = ('UAE', 'Saudi Arabia', 'Qatar', 'Kuwait', 'Oman', 'Bahrain', 'Singapore', 'Malaysia', 'USA', 'UK', 'Canada', 'Australia',
+                 'Other country')
+NRI_INTERESTS = ('DASA / CIWG (NITs, IIITs)', 'JEE Main / Advanced', 'NEET UG', 'Design (UCEED, NID, NIFT)', 'B.Arch (NATA, JEE Paper 2)',
+                 'Other admissions')
+AUTO_KEY = 'campaign_nri7_auto_enrol'
 STREAMS = ('PCM', 'PCB', 'PCMB', 'Other')
 ADMISSIONS = ('NEET UG', 'JEE Main / Advanced', 'TNEA')
 LANGS = ('Tamil', 'English')
@@ -94,6 +105,51 @@ def validate(d, cfg=NKP):
                 page_language='ta' if d.get('pageLanguage') == 'ta' else 'en'), '', ''
 
 
+def cfg_for(r):
+    return CAMPAIGNS.get(r.campaign, NKP)
+
+
+def auto_enrol_on():
+    """NRI one-week offer: activate valid registrations at once (default on; switched in Admin > Campaign registrations)."""
+    from app.models_membership import Setting
+    row = db.session.get(Setting, AUTO_KEY)
+    return (row.value if row else '1') == '1'
+
+
+def set_auto_enrol(on):
+    from app.models_membership import Setting
+    row = db.session.get(Setting, AUTO_KEY) or Setting(key=AUTO_KEY)
+    row.value = '1' if on else '0'
+    db.session.add(row)
+    db.session.commit()
+
+
+def validate_nri(d):
+    """(clean, error). For families abroad: an international mobile with the country code, the country of residence and class."""
+    name, school = _s(d.get('studentName'), 160), _s(d.get('school'), 200)
+    email, parent = _s(d.get('email'), 200).lower(), _s(d.get('parentName'), 160)
+    raw = _s(d.get('mobile'), 24)
+    mob = re.sub(r'[\s\-()]', '', raw)
+    country, klass = _s(d.get('country'), 40), _s(d.get('klass'), 20)
+    interests = [a for a in (d.get('interests') or []) if a in NRI_INTERESTS] if isinstance(d.get('interests'), list) else []
+    if len(name) < 2:
+        return None, 'Please enter the student\'s full name.'
+    if not re.fullmatch(r'[^\s@]+@[^\s@]+\.[^\s@]{2,}', email):
+        return None, 'Enter a valid email address: the login is sent there.'
+    if not re.fullmatch(r'\+\d{8,15}', mob):
+        return None, 'Enter the WhatsApp number with the country code, starting with +.'
+    if country not in NRI_COUNTRIES:
+        return None, 'Please choose the country you live in.'
+    if klass not in NRI_CLASSES:
+        return None, 'Please choose the class.'
+    if not interests:
+        return None, 'Choose at least one admission you are interested in.'
+    if d.get('consent') is not True:
+        return None, 'Please tick the box to continue.'
+    return dict(name=name, school=school or '-', stream=klass, admissions=f'{country} · ' + ', '.join(interests), mobile=mob[:20], email=email,
+                parent_name=parent or '-', parent_mobile='', language='English', code=NRI7['code'], page_language='en'), ''
+
+
 def _reference(cfg):
     from app.routes.membership import _allocate     # the shared, transaction-safe numbering used by membership applications
     return _allocate('ref_' + cfg['slug'][:20], cfg['prefix'])
@@ -121,9 +177,10 @@ def _password():
     return ''.join(secrets.choice(alphabet) for _ in range(10))
 
 
-def activate(r, admin_id, days=None, notify=True, cfg=NKP):
+def activate(r, admin_id, days=None, notify=True, cfg=None):
     """Verify -> complimentary Premium access. Returns (message, temp_password or None). Creates the login, or upgrades an existing account;
     never lowers an Elite or staff account. The temporary password is returned once so the admin can pass it on if email is not configured."""
+    cfg = cfg or cfg_for(r)
     days = max(1, min(int(days or cfg['access_days']), 1100))
     now = datetime.now(timezone.utc).replace(tzinfo=None)
     user = User.query.filter(db.func.lower(User.email) == r.email.lower()).first()
@@ -169,6 +226,18 @@ def send_welcome(r, user, password=None):
         creds = f'\n  Login page : {login}\n  Email      : {user.email}\n  Password   : {password}\n'
     else:
         creds = f'\n  Login page : {login}\n  Use your existing EduAakashaa password (or "Forgot password" on the login page).\n'
+    if r.campaign == NRI7['campaign']:
+        home = url_for('memberhub.home', _external=True) if 'memberhub.home' in _endpoints() else login
+        text = (f'Hi {first},\n\nWelcome to EduAakashaa. Your complimentary Premium membership for NRI students is active until {until} '
+                f'(one week).\n{creds}\nWhat to open first (Member Home: {home}):\n'
+                f'  - DASA and CIWG: the NIT and IIIT Admissions Atlases, the DASA predictor and the NRI admission guide\n'
+                f'  - JEE, NEET and design: the Physics, Chemistry and Maths Studios, exam schedule and mock tests\n'
+                f'  - Reports Library: every premium report in one place\n\n'
+                f'Please change the password after your first login. When the week ends the account stays, and you can continue with a '
+                f'membership from {url_for("main.members_registration", _external=True)}.\n'
+                f'Questions? WhatsApp +91 80157 22706 or reply to this email.\n\nTeam EduAakashaa')
+        mailer.send_async(user.email, 'Welcome to EduAakashaa: your 1-week Premium membership is active', text)
+        return True
     text = (f'Hi {first},\n\nYour complimentary EduAakashaa membership is active (Neikkarapatti & Palani, Class of 2027). It covers NEET, JEE and TNEA '
             f'guidance until {until}.\n{creds}\nPlease change the password after your first login. Questions? WhatsApp +91 80157 22706.\n\n— Team EduAakashaa')
     if ta:
@@ -177,9 +246,20 @@ def send_welcome(r, user, password=None):
     return True
 
 
+def _endpoints():
+    from flask import current_app
+    return {r.endpoint for r in current_app.url_map.iter_rules()}
+
+
 def notify_team(r):
     """Heads-up to the team inbox; best effort."""
     from app.services import mailer
+    if r.campaign == NRI7['campaign']:
+        mailer.notify_admin(f'NRI 1-week Premium: {r.name} ({r.reference}, {r.status})',
+                            f'{r.name}\nClass: {r.stream}\nCountry and interests: {r.admissions}\nSchool: {r.school}\nWhatsApp: {r.mobile}\n'
+                            f'Email: {r.email}\nParent: {r.parent_name}\nStatus: {r.status}'
+                            + (f' until {r.access_until:%d %b %Y}' if r.access_until else '') + '\n\nAdmin > Campaign registrations.')
+        return
     mailer.notify_admin(f'New {NKP["code"]} registration: {r.name} ({r.reference})',
                         f'{r.name}\nSchool: {r.school}\nStream: {r.stream}\nAdmissions: {r.admissions}\nMobile: {r.mobile}\nEmail: {r.email}\n'
                         f'Parent: {r.parent_name} {r.parent_mobile or ""}\nGuidance language: {r.language}\n\nVerify and activate in Admin > Campaign registrations.')
@@ -189,7 +269,36 @@ def send_received(r):
     from app.services import mailer
     if not mailer.is_configured():
         return
+    if r.campaign == NRI7['campaign']:
+        mailer.send_async(r.email, 'We received your EduAakashaa NRI registration',
+                          f'Hi {(r.name or "").split(" ")[0]},\n\nThank you for registering for one week of complimentary Premium access for NRI '
+                          f'students (reference {r.reference}). Our team will confirm your details and email your portal login.\n\nTeam EduAakashaa')
+        return
     first = (r.name or '').split(' ')[0]
     mailer.send_async(r.email, 'We received your EduAakashaa registration',
                       f'Hi {first},\n\nThank you for registering for the complimentary membership for Grade 12 students of Neikkarapatti & Palani '
                       f'(reference {r.reference}). Our team will confirm your details and send your portal login on WhatsApp or email.\n\n— Team EduAakashaa')
+
+
+def nri_signup(data, ip):
+    """Public NRI one-week offer. Returns (http_status, payload). Auto-enrolment activates at once when it is on and email can be sent
+    (the login is only ever delivered by email); otherwise the registration waits for an admin."""
+    clean, err = validate_nri(data if isinstance(data, dict) else {})
+    if clean is None:
+        return 400, dict(ok=False, error=err)
+    r, created = register(clean, ip, cfg=NRI7)
+    if not created:
+        return 200, dict(ok=True, reference=r.reference, existing=True, active=r.status == 'Activated',
+                         message='You have already registered for this offer with this email or number. Check your inbox for the login, '
+                                 'or WhatsApp +91 80157 22706.')
+    from app.services import mailer
+    if auto_enrol_on() and mailer.is_configured():
+        activate(r, None, days=NRI7['access_days'], notify=True, cfg=NRI7)
+        notify_team(r)
+        return 200, dict(ok=True, reference=r.reference, existing=False, active=True,
+                         message=f'Done. Premium access is active until {r.access_until:%d %b %Y}. We have emailed your login to {r.email} '
+                                 '(check the spam folder too).')
+    send_received(r)
+    notify_team(r)
+    return 200, dict(ok=True, reference=r.reference, existing=False, active=False,
+                     message='Registered. Our team will confirm your details and email your login, usually within one working day.')

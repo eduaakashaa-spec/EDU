@@ -193,6 +193,7 @@ _PREMIUM = {
     'main.dasa_prediction_report', 'main.gulf_caet_guide', 'main.europe_atlas', 'main.asia_atlas', 'main.anz_atlas', 'main.nit_atlas', 'main.iiit_atlas', 'main.nit_matrix',
     'main.tnea_expert', 'main.uceed_2027_roadmap', 'pulse.mock_home', 'nid_mock.home', 'nift_mock.home', 'iat.home',
     'sat_mock.home', 'main.barch_mentorship', 'main.organic_studio', 'main.physics_studio', 'main.physics11_studio', 'main.maths11_studio', 'main.chemistry11_studio', 'main.accountancy11_studio', 'main.science10_studio', 'main.maths12_studio', 'main.jee_studio',
+    'main.career_explorer', 'main.commerce_explorer', 'main.medicine_explorer', 'main.law_explorer', 'main.design_explorer',
 }
 _ACCOUNT = set()
 
