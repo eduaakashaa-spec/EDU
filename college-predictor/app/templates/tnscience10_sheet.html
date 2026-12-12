@@ -1,0 +1,137 @@
+{% extends "base.html" %}
+{% block title %}Unit {{ ch.n }} quick-reference sheet: {{ ch.title }} · Science Studio TN Class 10 · EduAakashaA{% endblock %}
+{% block meta_description %}<meta name="description" content="Tamil Nadu Class 10 (SSLC) Science Unit {{ ch.n }}, {{ ch.title }}: a one-page infographic sheet with drawn figures, the key formulas and facts, quick tricks, scoring shortcuts and common mistakes. Members only.">{% endblock %}
+{% block premium_notice %}{% endblock %}
+{% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='css/organic_guide.css') }}"><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css"><script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<style>
+#oc{--navy-deep:#0A2560;--navy-ink:#071A44;--orange:#FF6B0A;--cream2:#F5EFDF;--paper:#FFFDF7;--hair:#E8DFC8;--green:#1F8B5C;--red:#C23A3A;--amber:#E89A1C;
+  --shadow-1:0 1px 2px rgba(14,27,61,.05),0 4px 12px rgba(14,27,61,.04);--shadow-2:0 10px 30px rgba(14,27,61,.10),0 2px 6px rgba(14,27,61,.06)}
+#oc{background-color:var(--cream);background-image:radial-gradient(rgba(14,27,61,.35) .5px,transparent .6px);background-size:3px 3px;background-blend-mode:multiply}
+.tss-wrap{max-width:1240px;margin:0 auto;padding:0 28px}
+.tss-head{position:relative;overflow:hidden;margin-top:18px;border-radius:18px;padding:30px 30px 26px;color:#fff;background:linear-gradient(135deg,var(--navy) 0%,var(--navy-deep) 100%);box-shadow:var(--shadow-2)}
+.tss-head::before{content:"";position:absolute;right:-120px;top:-120px;width:400px;height:400px;border-radius:50%;background:radial-gradient(circle,rgba(255,107,10,.22) 0%,transparent 65%)}
+.tss-head>*{position:relative}
+.tss-eyebrow{display:inline-flex;align-items:center;gap:8px;font:500 12px/1 'JetBrains Mono',monospace;letter-spacing:.2em;text-transform:uppercase;color:#fff;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:7px 12px}
+.tss-eyebrow::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--orange);box-shadow:0 0 0 3px rgba(255,107,10,.25)}
+.tss-head h1{font-family:'Fraunces',Georgia,serif;font-weight:700;font-size:clamp(34px,5.4vw,64px);letter-spacing:-.035em;line-height:1.02;color:#fff;margin:14px 0 8px}
+.tss-head h1 em{font-style:italic;font-weight:500;color:var(--orange)}
+.tss-head p{margin:0;max-width:780px;color:rgba(255,255,255,.86);font-size:15px}
+.tss-btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.tss-btn{display:inline-flex;align-items:center;gap:8px;padding:11px 20px;border-radius:999px;font:700 14px/1 'Plus Jakarta Sans',sans-serif;text-decoration:none;cursor:pointer;border:0;background:#fff;color:var(--navy);transition:background .2s,color .2s,transform .2s}
+.tss-btn:hover{background:var(--orange);color:#fff;transform:translateY(-2px)}
+.tss-btn .ar{transition:transform .2s}.tss-btn:hover .ar{transform:translateX(4px)}
+.tss-btn.ghost{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.6)}
+.tss-btn:focus-visible{outline:none;box-shadow:0 0 0 4px rgba(255,107,10,.35)}
+.tss-sheet{margin-top:22px}
+.tss-part{margin-top:22px}
+.tss-pt{display:inline-flex;align-items:center;gap:10px;font-family:'Fraunces',serif;font-weight:600;font-size:clamp(20px,2.4vw,28px);letter-spacing:-.025em;color:#fff;background:linear-gradient(135deg,var(--navy),var(--navy-deep));padding:9px 22px;border-radius:999px;margin:0 0 12px;box-shadow:var(--shadow-1)}
+.tss-pt::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--orange);box-shadow:0 0 0 3px rgba(255,107,10,.3)}
+.tss-part.p1 .tss-pt{background:linear-gradient(135deg,#123f93,#0E3A8A)}
+.tss-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--hair);border:1px solid var(--hair);border-radius:18px;overflow:hidden;box-shadow:var(--shadow-2)}
+.tss-panel{background:var(--paper);padding:16px 18px 18px;position:relative}
+.tss-panel.wide{grid-column:1/-1}
+.tss-grid>.tss-panel:last-child:nth-child(odd){grid-column:1/-1}
+.tss-ph{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.tss-n{flex:none;display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--navy);color:#fff;font:700 14px/1 'JetBrains Mono',monospace;box-shadow:0 0 0 3px rgba(14,58,138,.12)}
+.tss-ph h3{font-family:'Fraunces',serif;font-weight:600;font-size:18px;letter-spacing:-.015em;color:var(--navy-ink);margin:0;line-height:1.2}
+.tss-given{margin:0 0 8px 40px;font-size:12.5px;color:var(--mut)}
+.tss-body{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:14px;align-items:start}
+.tss-panel.nofig .tss-body,.tss-panel.wide.nofig .tss-body{grid-template-columns:1fr}
+.tss-panel.wide .tss-body{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}
+.tss-fig{margin:0}
+.tss-fig svg{display:block;width:100%;height:auto;max-height:230px;background:linear-gradient(180deg,#fff,#FBF8F0);border:1px solid var(--hair);border-radius:12px}
+.tss-fig figcaption{font-size:11.5px;color:var(--mut);margin-top:4px;line-height:1.35}
+.tss-box{background:var(--cream2);border:1px solid var(--hair);border-left:3px solid var(--orange);border-radius:10px;padding:10px 12px;display:grid;gap:6px;font-weight:600;color:var(--navy-ink);font-size:14px}
+.tss-box .katex{font-size:1.06em}
+.tss-pts{margin:10px 0 0;padding:0;list-style:none;display:grid;gap:5px;font-size:13.5px;line-height:1.45}
+.tss-pts li{position:relative;padding-left:16px}
+.tss-pts li::before{content:"";position:absolute;left:2px;top:.55em;width:6px;height:6px;border-radius:50%;background:var(--orange)}
+.tss-tbl{width:100%;border-collapse:collapse;margin-top:8px;font-size:12.5px;background:#fff;border:1px solid var(--hair);border-radius:10px;overflow:hidden}
+.tss-tbl th{background:var(--navy);color:#fff;text-align:left;font:600 11px/1.2 'JetBrains Mono',monospace;letter-spacing:.06em;text-transform:uppercase;padding:7px 8px}
+.tss-tbl td{padding:6px 8px;border-top:1px solid var(--hair);vertical-align:top}
+.tss-extras{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:22px}
+.tss-extra{background:var(--paper);border:1px solid var(--hair);border-radius:18px;padding:16px 18px;box-shadow:var(--shadow-2);position:relative;overflow:hidden}
+.tss-extra::before{content:"";position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,107,10,.10),transparent 50%);pointer-events:none}
+.tss-extra ul{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:7px;font-size:13.5px;line-height:1.45;position:relative}
+.tss-extra li{display:grid;grid-template-columns:18px 1fr;gap:6px}
+.tss-extra .mk{font-weight:800}
+.tss-extra.trk .mk{color:var(--orange)}.tss-extra.tip .mk{color:var(--green)}.tss-extra.mis .mk{color:var(--red)}
+.tss-extra.tip .tss-n{background:var(--green)}.tss-extra.mis .tss-n{background:var(--red)}.tss-extra.trk .tss-n{background:var(--orange)}
+.tss-foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin-top:22px;padding-top:12px;border-top:1px solid var(--hair);font:500 11.5px/1.5 'JetBrains Mono',monospace;letter-spacing:.06em;color:var(--mut);text-transform:uppercase}
+.tss-foot b{color:var(--navy)}.tss-foot b span{color:var(--orange)}
+.tss-note{font-size:12.5px;color:var(--mut);margin-top:10px}
+.tss-nav{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.tss-nav a{display:inline-flex;align-items:center;gap:6px;padding:10px 18px;border-radius:999px;border:1.5px solid var(--navy-ink);color:var(--navy-ink);text-decoration:none;font-weight:700;font-size:14px;transition:background .2s,color .2s}
+.tss-nav a:hover{background:var(--navy-ink);color:#fff}
+.rv{opacity:0;transform:translateY(20px);transition:opacity .7s ease,transform .7s ease}.rv.visible{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}}
+@media (max-width:920px){.tss-grid{grid-template-columns:1fr}.tss-grid>.tss-panel:last-child:nth-child(odd){grid-column:auto}.tss-extras{grid-template-columns:1fr}}
+@media (max-width:560px){.tss-wrap{padding:0 14px}.tss-body,.tss-panel.wide .tss-body{grid-template-columns:1fr}.tss-head{padding:22px 18px}.tss-given{margin-left:0}}
+@media print{
+  @page{size:A4;margin:10mm}
+  header.header,.header,footer.footer,.footer,.tss-btns,.tss-nav,#xref,.studio-xref{display:none!important}
+  #oc{background:#fff!important;font-size:12px}
+  .tss-wrap{max-width:none;padding:0}
+  .tss-head{box-shadow:none;-webkit-print-color-adjust:exact;print-color-adjust:exact;padding:16px 18px}
+  .tss-head h1{font-size:34px}
+  .tss-grid,.tss-extra{box-shadow:none}
+  .tss-panel,.tss-extra{break-inside:avoid}
+  .tss-pt,.tss-n,.tss-tbl th,.tss-box{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .rv{opacity:1!important;transform:none!important}
+  .tss-fig svg{max-height:180px}
+}
+</style>{% endblock %}
+{% block content %}
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="tsg-face" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EEF3FD"/><stop offset="1" stop-color="#C9D8F5"/></linearGradient>
+    <linearGradient id="tsg-side" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#B7CBF0"/><stop offset="1" stop-color="#8EA9DE"/></linearGradient>
+    <linearGradient id="tsg-top" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#DCE6FA"/></linearGradient>
+    <linearGradient id="tsg-cyl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9DB6E6"/><stop offset=".35" stop-color="#F3F7FE"/><stop offset=".7" stop-color="#C6D6F4"/><stop offset="1" stop-color="#7F9DD8"/></linearGradient>
+    <radialGradient id="tsg-ball" cx=".35" cy=".32" r=".7"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".45" stop-color="#9DB8EA"/><stop offset="1" stop-color="#0E3A8A"/></radialGradient>
+    <radialGradient id="tsg-ball-or" cx=".35" cy=".32" r=".7"><stop offset="0" stop-color="#FFF4EC"/><stop offset=".45" stop-color="#FFA766"/><stop offset="1" stop-color="#C24E00"/></radialGradient>
+    <radialGradient id="tsg-ball-gr" cx=".35" cy=".32" r=".7"><stop offset="0" stop-color="#F1FBF5"/><stop offset=".45" stop-color="#7CCB9E"/><stop offset="1" stop-color="#146642"/></radialGradient>
+    <radialGradient id="tsg-ball-red" cx=".35" cy=".32" r=".7"><stop offset="0" stop-color="#FFF1F1"/><stop offset=".45" stop-color="#E68A8A"/><stop offset="1" stop-color="#8E2424"/></radialGradient>
+    <radialGradient id="tsg-ball-grey" cx=".35" cy=".32" r=".7"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".45" stop-color="#C4C9D4"/><stop offset="1" stop-color="#5A6278"/></radialGradient>
+    <linearGradient id="tsg-metal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E9ECF2"/><stop offset=".5" stop-color="#9AA3B5"/><stop offset="1" stop-color="#D6DAE3"/></linearGradient>
+    <linearGradient id="tsg-copper" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F6C9A3"/><stop offset=".5" stop-color="#C46A2B"/><stop offset="1" stop-color="#E7A673"/></linearGradient>
+    <linearGradient id="tsg-water" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#CFE8FA" stop-opacity=".9"/><stop offset="1" stop-color="#7DBBE8" stop-opacity=".9"/></linearGradient>
+    <linearGradient id="tsg-glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F4FAFF" stop-opacity=".95"/><stop offset=".5" stop-color="#CFE3F8" stop-opacity=".85"/><stop offset="1" stop-color="#A9CBEE" stop-opacity=".9"/></linearGradient>
+    <linearGradient id="tsg-leaf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#B9E5C9"/><stop offset="1" stop-color="#2E9A63"/></linearGradient>
+    <linearGradient id="tsg-flesh" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FCE1DC"/><stop offset="1" stop-color="#D9847A"/></linearGradient>
+    <linearGradient id="tsg-paper" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFDF7"/><stop offset="1" stop-color="#F5EFDF"/></linearGradient>
+    <filter id="tsg-shadow" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="3" stdDeviation="2.5" flood-color="#0E1B3D" flood-opacity=".18"/></filter>
+    <marker id="tsa-navy" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#0E3A8A"/></marker>
+    <marker id="tsa-or" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#FF6B0A"/></marker>
+    <marker id="tsa-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#C23A3A"/></marker>
+    <marker id="tsa-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1F8B5C"/></marker>
+    <marker id="tsa-navy-s" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10 0L0 5L10 10z" fill="#0E3A8A"/></marker>
+    <marker id="tsa-or-s" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10 0L0 5L10 10z" fill="#FF6B0A"/></marker>
+    <marker id="tsa-red-s" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10 0L0 5L10 10z" fill="#C23A3A"/></marker>
+    <marker id="tsa-green-s" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10 0L0 5L10 10z" fill="#1F8B5C"/></marker>
+  </defs>
+</svg>
+<div class="oc" id="oc" data-no-rail>
+  <div class="tss-wrap">
+    <header class="tss-head" id="tss-head">
+      <span class="tss-eyebrow">Quick-reference sheet · {{ ch.group }} · Unit {{ ch.n }}</span>
+      <h1>{{ ch.title }}: <em>on one page</em>.</h1>
+      <p id="tss-sub">The figures, formulas and facts of this unit for quick revision.</p>
+      <div class="tss-btns">
+        <button type="button" class="tss-btn" id="tss-print">🖨️ Print or save as PDF</button>
+        <a class="tss-btn ghost" href="{{ url_for('main.tnscience10_chapter', slug=ch.slug) }}">Open the full unit <span class="ar">→</span></a>
+      </div>
+    </header>
+    <main class="tss-sheet" id="tss" aria-live="polite"></main>
+    <p class="tss-note">Aligned to the Tamil Nadu Class 10 Science textbook (Samacheer Kalvi, English medium), {{ ch.unit }}, for the 2026-27 SSLC exam. Built with AI assistance: check it with your science teacher against the current textbook.</p>
+    <div class="tss-foot"><b>Edu<span>Aakashaa</span> · Science Studio TN Class 10</b><span>www.eduaakashaa.in · +91-80157 22706 · info@eduaakashaa.com</span></div>
+    <nav class="tss-nav" aria-label="Other sheets">
+      <a href="{{ url_for('main.tnscience10_studio') }}">← Science Studio (TN Class 10)</a>
+      {% if prev %}<a href="{{ url_for('main.tnscience10_sheet', slug=prev.slug) }}">← Unit {{ prev.n }} sheet</a>{% endif %}
+      {% if nxt %}<a href="{{ url_for('main.tnscience10_sheet', slug=nxt.slug) }}">Unit {{ nxt.n }} sheet →</a>{% endif %}
+    </nav>
+  </div>
+</div>
+<script src="{{ url_for('static', filename='js/tnscience10_sheet_' ~ ch.id ~ '.js') }}" defer></script>
+<script src="{{ url_for('static', filename='js/tnscience10_sheet.js') }}" defer></script>
+{% endblock %}

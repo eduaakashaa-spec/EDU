@@ -88,6 +88,28 @@ for c in live:
         assert an['how']['summary'] and an['how']['parts'], c['id']
         assert bool(an['how']['part4']) == (c['unit_n'] <= 22), c['id']
     assert studio_xref.connected('ts10', c['id'], lambda *a, **k: '/x') is not None
+# quick-reference sheets: one per unit, members only, linked from the unit page and the hub
+assert all(c['sheet'] for c in live), [c['id'] for c in live if not c['sheet']]
+for c in live:
+    u = '/tn-science-studio-10/%s/sheet' % c['slug']
+    with app.app_context():
+        assert anon.get(u).status_code in (302, 401, 403), u
+    with app.app_context():
+        assert free.get(u).status_code in (302, 403), u
+    with app.app_context():
+        r = mem.get(u)
+        assert r.status_code == 200, u
+        pg = r.get_data(as_text=True)
+        assert ('tnscience10_sheet_%s.js' % c['id']) in pg and 'tnscience10_sheet.js' in pg and c['title'] in pg and 'id="tsg-shadow"' in pg, c['id']
+        assert not re.search(r'(?i)\bdubai\b|\+971|—', pg), c['id']
+    with app.app_context():
+        assert u in mem.get('/tn-science-studio-10/' + c['slug']).get_data(as_text=True), c['id']
+with app.app_context():
+    assert mem.get('/tn-science-studio-10/not-a-unit/sheet').status_code == 404
+    assert all(('/tn-science-studio-10/%s/sheet' % c['slug']) in hub for c in live)
+if shutil.which('node'):
+    r = subprocess.run(['node', os.path.join(ROOT, 'tools', 'tnscience10', 'check_sheet.js')], capture_output=True, text=True)
+    assert r.returncode == 0, r.stdout + r.stderr
 with app.app_context():
     home = mem.get('/member-home').get_data(as_text=True)
     assert 'Science Studio (TN Class 10)' in home and 'Science Studio (Class 10)' in home

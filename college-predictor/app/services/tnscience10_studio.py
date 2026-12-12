@@ -3,6 +3,9 @@ other studios. Tamil Nadu matriculation schools follow the State Board (Samachee
 matriculation students alike. Each unit is a data file, static/js/tnscience10_<id>.js (u1 to u23), drawn by the shared engine
 static/js/tnscience10_core.js on templates/tnscience10_chapter.html. A unit is live as soon as its data file exists. Exam information
 (the SSLC Science paper design, how each unit is asked, the 2027 exam date) is in app/data/tnscience10_weights.py.
+Each live unit can also have a one-page quick-reference infographic sheet (figures, formulas, tricks and mistakes) at
+/tn-science-studio-10/<slug>/sheet: data in static/js/tnscience10_sheet_<id>.js, drawn by static/js/tnscience10_sheet.js on
+templates/tnscience10_sheet.html.
 Not to be confused with the CBSE Class 10 Science Studio (services/science10_studio.py, pages at /science-studio-10) or the Class 7
 Science Studio (services/science_studio.py)."""
 import os
@@ -62,5 +65,7 @@ CHAPTERS = [{'n': n, 'slug': s, 'id': 'u%d' % n, 'title': t, 'unit': 'Unit %d: %
 
 
 def current():
-    # units with 'live' checked now, so a unit file added while the server runs shows up without a restart
-    return [dict(c, live=os.path.exists(os.path.join(_JS, 'tnscience10_%s.js' % c['id']))) for c in CHAPTERS]
+    # units with 'live' checked now, so a unit file added while the server runs shows up without a restart; 'sheet' is true when the unit's
+    # quick-reference infographic sheet (static/js/tnscience10_sheet_<id>.js, drawn by tnscience10_sheet.js) exists
+    return [dict(c, live=os.path.exists(os.path.join(_JS, 'tnscience10_%s.js' % c['id'])),
+                 sheet=os.path.exists(os.path.join(_JS, 'tnscience10_sheet_%s.js' % c['id']))) for c in CHAPTERS]

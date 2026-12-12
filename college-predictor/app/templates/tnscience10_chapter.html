@@ -16,6 +16,7 @@
         <button type="button" class="oc-btn or" data-goto="topics">📚 Start with the topics</button>
         <button type="button" class="oc-btn" data-goto="sims">🧪 Try a practice lab</button>
         <button type="button" class="oc-btn" data-goto="quiz">🎯 Practise</button>
+        {% if ch.sheet %}<a class="oc-btn" href="{{ url_for('main.tnscience10_sheet', slug=ch.slug) }}">🖼️ Quick-reference sheet</a>{% endif %}
         <a class="oc-btn" href="{{ url_for('main.tnscience10_studio') }}">← Science Studio (TN Class 10)</a>
       </div>
     </header>

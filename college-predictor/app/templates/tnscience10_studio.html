@@ -32,6 +32,12 @@
         {% endfor %}
       </div>
       {% endfor %}
+      {% set sheets = chapters|selectattr('live')|selectattr('sheet')|list %}
+      {% if sheets %}
+      <h2 class="oc-sec">🖼️ Quick-reference sheets</h2>
+      <p class="oc-lead">One page per unit with drawn figures, the key formulas and facts, quick tricks and common mistakes. Print one before a test or keep it open for revision.</p>
+      <div class="oc-chbar">{% for c in sheets %}<a class="oc-chbtn" style="text-decoration:none" href="{{ url_for('main.tnscience10_sheet', slug=c.slug) }}">{{ c.icon }} {{ c.n }}. {{ c.title }}</a>{% endfor %}</div>
+      {% endif %}
       <h3 class="oc-sub">The SSLC Science theory paper</h3>
       <div class="oc-scroll"><table class="oc-tbl"><tr><th>Part</th><th>Questions</th><th>What you answer</th><th>Marks</th></tr>
         {% for r in paper.parts %}<tr><td><b>Part {{ r.part }}</b></td><td>{{ r.q }}</td><td>{{ r.attempt }}</td><td><b>{{ r.marks }}</b> ({{ r.each }} each)</td></tr>{% endfor %}

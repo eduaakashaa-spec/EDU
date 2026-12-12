@@ -1773,6 +1773,20 @@ def tnscience10_chapter(slug):
                            xref=studio_xref.connected('ts10', ch['id'], url_for))
 
 
+@main_bp.route('/tn-science-studio-10/<slug>/sheet')
+@premium_required
+def tnscience10_sheet(slug):
+    # members page: one TN Class 10 science unit as a one-page quick-reference infographic sheet (figures, boxed formulas, tricks, scoring
+    # shortcuts and common mistakes) drawn by static/js/tnscience10_sheet.js from static/js/tnscience10_sheet_<id>.js; prints on A4
+    from flask import abort
+    from app.services import tnscience10_studio as ts10
+    chapters = ts10.current()
+    ch = next((c for c in chapters if c['slug'] == slug and c['live'] and c['sheet']), None) or abort(404)
+    ready = [c for c in chapters if c['live'] and c['sheet']]
+    i = ready.index(ch)
+    return render_template('tnscience10_sheet.html', ch=ch, prev=ready[i - 1] if i else None, nxt=ready[i + 1] if i + 1 < len(ready) else None)
+
+
 @main_bp.route('/chemistry-studio-11')
 @premium_required
 def chemistry11_studio():
