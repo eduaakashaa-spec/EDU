@@ -1703,6 +1703,40 @@ def maths10_chapter(slug):
                            xref=studio_xref.connected('m10', ch['id'], url_for))
 
 
+@main_bp.route('/tn-maths-studio-10')
+@premium_required
+def tnmaths10_studio():
+    # members hub: Tamil Nadu State Board Class 10 (SSLC) Mathematics, also followed by TN matriculation schools; the eight textbook units
+    # (services/tnmaths10_studio.py). Separate from the CBSE Class 10 studio above.
+    from app.data import tnmaths10_weights
+    from app.services import tnmaths10_studio as tm10
+    return render_template('tnmaths10_studio.html', chapters=tm10.current(), paper=tnmaths10_weights.PAPER, board=tnmaths10_weights.BOARD,
+                           part4=tnmaths10_weights.PART4)
+
+
+@main_bp.route('/tn-maths-studio-10/<slug>')
+@premium_required
+def tnmaths10_chapter(slug):
+    # members page: one TN Class 10 maths unit drawn by static/js/tnmaths10_core.js from static/js/tnmaths10_<id>.js, with the SSLC paper
+    # design and how the unit is asked from data/tnmaths10_weights.py, and links to the EduPulse TN10 unit test
+    from flask import abort
+    from app.data import tnmaths10_weights
+    from app.services import tnmaths10_studio as tm10, studio_xref
+    chapters = tm10.current()
+    ch = next((c for c in chapters if c['slug'] == slug and c['live']), None) or abort(404)
+    live = [c for c in chapters if c['live']]
+    i = live.index(ch)
+    nxt = live[i + 1] if i + 1 < len(live) else None
+    ana = tnmaths10_weights.build(chapters, ch['id'])
+    ana['links'] = {'hub': url_for('main.tnmaths10_studio'),
+                    'chapters': {c['id']: url_for('main.tnmaths10_chapter', slug=c['slug']) for c in live},
+                    'practice': {'unit': url_for('pulse_tn10.take', mid=ana['unit_test']), 'home': url_for('pulse_tn10.home')},
+                    'next': {'title': 'Unit %d: %s' % (nxt['n'], nxt['title']), 'why': nxt['desc'],
+                             'url': url_for('main.tnmaths10_chapter', slug=nxt['slug'])} if nxt else None}
+    return render_template('tnmaths10_chapter.html', ch=ch, ana=ana, chapters=chapters, prev=live[i - 1] if i else None, nxt=nxt,
+                           xref=studio_xref.connected('tm10', ch['id'], url_for))
+
+
 @main_bp.route('/chemistry-studio-11')
 @premium_required
 def chemistry11_studio():

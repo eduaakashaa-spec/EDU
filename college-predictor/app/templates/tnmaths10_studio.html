@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}Maths Studio (TN Class 10): Tamil Nadu State Board SSLC Maths, unit by unit · EduAakashaA{% endblock %}
+{% block meta_description %}<meta name="description" content="Maths Studio for Tamil Nadu Class 10 (State Board and matriculation, SSLC): all eight textbook units with topics, worked examples, formulas, practice labs that check your answers, SSLC-style questions with model answers, and how each unit is asked in the paper. Members only.">{% endblock %}
+{% block premium_notice %}{% endblock %}
+{% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='css/organic_guide.css') }}">{% endblock %}
+{% block content %}
+<div class="oc" data-no-rail>
+  <div class="oc-wrap">
+    <img class="oc-banner" src="{{ url_for('static', filename='img/studio/tnmaths10-studio-banner.webp') }}" width="1800" height="450" alt="EduAakashaA Maths Studio banner, Tamil Nadu Class 10" decoding="async">
+    <header class="oc-hero">
+      <div class="oc-eyebrow">Members · Tamil Nadu State Board and matriculation · Class 10 (SSLC) · Mathematics</div>
+      <h1>SSLC maths, one <em>unit</em> at a time.</h1>
+      <p>All eight units of the Tamil Nadu Class 10 Mathematics textbook: the ideas in plain words with figures, worked examples written the way the paper is marked, every formula to know cold, practice labs with fresh numbers, one-mark and written questions with model answers, and how each unit is asked in the 100-mark paper.</p>
+      <div class="oc-btns">
+        {% for c in chapters if c.live %}{% if loop.first %}<a class="oc-btn or" href="{{ url_for('main.tnmaths10_chapter', slug=c.slug) }}">{{ c.icon }} Start Unit {{ c.n }}: {{ c.title }}</a>{% endif %}{% endfor %}
+        <a class="oc-btn" href="{{ url_for('pulse_tn10.home') }}">⏱️ EduPulse TN10 mock tests</a>
+      </div>
+    </header>
+    <main class="oc-main">
+      <h2 class="oc-sec">The eight units</h2>
+      {% set ready = chapters|selectattr('live')|list|length %}
+      <p class="oc-lead">{% if ready == chapters|length %}All {{ ready }} units are ready.{% else %}{{ ready }} of {{ chapters|length }} units are ready. The rest are being built in the same format.{% endif %} The SSLC Mathematics paper is {{ paper.total }} marks in {{ paper.time }}, and you need {{ paper.pass }} to pass. Tamil Nadu matriculation schools follow the same State Board syllabus and sit the same SSLC paper.</p>
+      <div class="oc-grid oc-g3">
+        {% for c in chapters %}
+          {% if c.live %}
+          <a class="oc-card oc-tool oc-feature" href="{{ url_for('main.tnmaths10_chapter', slug=c.slug) }}"><span class="oc-ico or">{{ c.icon }}</span><span class="oc-chip or">Unit {{ c.n }} · ready</span><h3>{{ c.title }}</h3><p>{{ c.desc }}{% if part4[c.id] %} <b>{{ part4[c.id] }}</b>{% endif %}</p><span class="oc-go">Open →</span></a>
+          {% else %}
+          <div class="oc-card oc-tool" style="opacity:.7"><span class="oc-ico">{{ c.icon }}</span><span class="oc-chip">Unit {{ c.n }} · planned</span><h3>{{ c.title }}</h3><p>{{ c.desc }}</p></div>
+          {% endif %}
+        {% endfor %}
+      </div>
+      <h3 class="oc-sub">The SSLC Mathematics paper</h3>
+      <div class="oc-scroll"><table class="oc-tbl"><tr><th>Part</th><th>Questions</th><th>What you answer</th><th>Marks</th></tr>
+        {% for r in paper.parts %}<tr><td><b>Part {{ r.part }}</b></td><td>{{ r.q }}</td><td>{{ r.attempt }}</td><td><b>{{ r.marks }}</b> ({{ r.each }} each)</td></tr>{% endfor %}
+      </table></div>
+      <div class="oc-note"><b>No unit marks:</b> {{ paper.no_weight }}</div>
+      <div class="oc-note"><b>2027 exam:</b> {{ board.text }} <span class="oc-small">Source: {{ board.source }}</span></div>
+      <p class="oc-note">Aligned to the Tamil Nadu Class 10 Mathematics textbook (Samacheer Kalvi, English medium, Units 1 to 8), which is the current book for 2026-27. Different from our CBSE Class 10 Maths Studio, which follows the NCERT book. Built with AI assistance: check it with your maths teacher against the current textbook.</p>
+    </main>
+  </div>
+</div>
+{% endblock %}

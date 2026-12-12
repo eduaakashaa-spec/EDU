@@ -17,7 +17,7 @@
     <h3 class="oc-sub" style="margin-top:22px">{{ head }}</h3>
     <div class="oc-grid oc-g3">
       {% for c in xref[slot] %}
-      <a class="oc-card oc-tool" href="{{ c.url }}"><span class="oc-chip {{ chip }}">{{ c.icon }} {{ c.subject }} · Class {{ c.cls }} · Ch {{ c.n }}</span><h3 style="margin-top:8px">{{ c.title }}</h3><p>{{ c.why }}</p><span class="oc-go">{{ c.where }} →</span></a>
+      <a class="oc-card oc-tool" href="{{ c.url }}"><span class="oc-chip {{ chip }}">{{ c.icon }} {{ c.subject }} · Class {{ c.cls }} · {{ c.lab or 'Ch' }} {{ c.n }}</span><h3 style="margin-top:8px">{{ c.title }}</h3><p>{{ c.why }}</p><span class="oc-go">{{ c.where }} →</span></a>
       {% endfor %}
     </div>
     {% endif %}
