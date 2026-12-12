@@ -127,6 +127,8 @@ def main():
         img = os.path.join(APP, 'static', 'img', 'iiits', k + '.webp')
         n['img'] = '/static/img/iiits/%s.webp' % k if os.path.exists(img) else None
         n['img_src'] = (photos.get(k) or {}).get('page')
+        n['img_note'] = (photos.get(k) or {}).get('note')
+        n['img_render'] = bool((photos.get(k) or {}).get('rendering'))   # architect's rendering, labelled as such
         t, h = n.get('tuition_sem_inr'), n.get('hostel_sem_inr')
         n['tot4'] = (t + h) * 8 if t is not None and h is not None else None
     items.sort(key=lambda n: (n['nirf2025'] or (150 if n['nirf_band'] == '101-150' else 200 if n['nirf_band'] == '151-200' else 300 if n['nirf_band'] else 999), n['short']))

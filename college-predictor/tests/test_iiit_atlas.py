@@ -59,7 +59,7 @@ for banned in ('+971', 'gmail.com', 'Yusra', 'Kazi', 'NIT Admissions Atlas</titl
     assert banned not in page, banned
 f = os.path.join(ROOT, 'app', 'static', 'img', 'iiits', 'banner.jpg')
 assert open(f, 'rb').read(2) == b'\xff\xd8' and os.path.getsize(f) < 200000
-assert sum(1 for n in iiits if n['img']) >= 5
+assert sum(1 for n in iiits if n['img']) >= 30                                                 # every IIIT but Bhubaneswar (site unreachable)
 
 # 2. access, wrapper and sandbox
 app = create_app()

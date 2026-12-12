@@ -4,7 +4,7 @@ Two sources:
   PICK   photos in the EduAakashaA NITs photo folder (pass its path as the first argument)
   data/photos.json   photos from each IIIT's own official website, downloaded into a folder (pass it as the second argument;
                      files named <key>.<ext>); the page each came from is kept in photos.json and shown under the photo.
-Run: python tools/iiit_atlas/make_images.py "<EduAakashaA NITs folder>" ["<downloaded official photos folder>"]
+Run: python tools/iiit_atlas/make_images.py "<EduAakashaA NITs folder>" ["<downloaded official photos folder>" ...]
 IIITs without a photo get no image in the atlas."""
 import os
 import sys
@@ -18,7 +18,7 @@ PICK = {'abviiitm': r'ATAL BIHARI VAJPAYEE IIIT AND MANAGMENT GWALIOR\Atal Bihar
         'iiita': r'IIIT Allahbad\IIIT, Allahabad_1.jpg', 'iiitdmk': r'IIIT DESIGM AM MANUFACTURING KANCHEEPURAM\IIIT, Design & Manufacturing, Kancheepuram_1.jpg',
         'iiitp': r'IIIT PUNE\IIIT (IIIT) Pune_1.jpg'}
 
-SKIP = {'iiitl'}   # the official IIIT Lucknow image is mostly sky; Sri City's library photo is a rendering (left out of PICK)
+# Sri City's library photo is a rendering, so it is left out of PICK; its official photo comes from the downloads.
 
 
 def save(path, key):
@@ -30,12 +30,12 @@ if __name__ == '__main__':
     os.makedirs(DST, exist_ok=True)
     for k, f in PICK.items():
         save(os.path.join(sys.argv[1], f.replace('\\', os.sep)), k)
-    if len(sys.argv) > 2:
-        for f in sorted(os.listdir(sys.argv[2])):
+    for folder in sys.argv[2:]:                     # later folders win
+        for f in sorted(os.listdir(folder)):
             k = os.path.splitext(f)[0]
-            if k not in PICK and k not in SKIP:
+            if k not in PICK:
                 try:
-                    save(os.path.join(sys.argv[2], f), k)
+                    save(os.path.join(folder, f), k)
                 except Exception as e:  # not an image, or unreadable
                     print('skipped', f, e)
     print(len(os.listdir(DST)), 'photos,', sum(os.path.getsize(os.path.join(DST, f)) for f in os.listdir(DST)) // 1024, 'KB')
