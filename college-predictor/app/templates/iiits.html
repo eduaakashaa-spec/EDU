@@ -12,7 +12,7 @@
       <strong>This guide is a general overview.</strong>
       For the latest admission data and analytics, join Premium Membership.
       {% if current_user.is_authenticated and current_user.is_premium %}
-      <br><a class="dg-alert__cta" href="{{ url_for('main.dasa_2026_analytics') }}">Open DASA 2026 analytics &rarr;</a>
+      <br><a class="dg-alert__cta" href="{{ url_for('main.iiit_atlas') }}">Open the IIIT Admissions Atlas &rarr;</a>
       {% else %}
       <br><a class="dg-alert__cta" href="{{ url_for('main.members_registration') }}">Join Premium Membership &rarr;</a>
       {% endif %}
@@ -61,6 +61,33 @@
 </section>
 
 <div class="main-content">
+  <!-- IIIT Admissions Atlas (members) -->
+  <section class="section" id="atlas">
+    <div class="section__header">
+      <span class="eyebrow">MEMBERS&rsquo; ATLAS &middot; UPDATED 12 DECEMBER 2026</span>
+      <h2 class="section__title">IIIT Admissions Atlas</h2>
+      <p class="section__desc">All 31 IIITs on one map of India with campus photos: JoSAA 2026 closing ranks and a rank finder for the 28 IIITs in JoSAA, the DASA 2026&ndash;27 seat matrix with CIWG and Non-CIWG closing ranks for 2025 and 2026, the DASA fee at each IIIT, tuition, hostel, NIRF and placement data from each institute&rsquo;s own pages.</p>
+    </div>
+    <a href="{{ url_for('main.iiit_atlas') }}" style="display:block">
+      <img src="{{ url_for('static', filename='img/iiits/banner.jpg') }}" width="1584" height="396" loading="lazy" style="width:100%;height:auto;border-radius:16px;box-shadow:0 10px 30px rgba(7,26,68,.14)"
+           alt="IIIT Admissions Atlas: 31 IIITs, JoSAA and DASA 2026, fees and routes">
+    </a>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:14px 0">
+      <div style="padding:12px 14px;border:1px solid #E8DFC8;border-radius:12px;background:#FFFDF7;color:#0E1B3D"><b style="font-size:1.4rem">31</b><br><span>IIITs: 28 in JoSAA, plus Hyderabad, Bangalore and Delhi on their own admissions</span></div>
+      <div style="padding:12px 14px;border:1px solid #E8DFC8;border-radius:12px;background:#FFFDF7;color:#0E1B3D"><b style="font-size:1.4rem">1,051</b><br><span>DASA seats at 18 IIITs in the 2026&ndash;27 seat matrix</span></div>
+      <div style="padding:12px 14px;border:1px solid #E8DFC8;border-radius:12px;background:#FFFDF7;color:#0E1B3D"><b style="font-size:1.4rem">2025 &amp; 2026</b><br><span>DASA closing ranks, CIWG and Non-CIWG, with the year-on-year trend</span></div>
+      <div style="padding:12px 14px;border:1px solid #E8DFC8;border-radius:12px;background:#FFFDF7;color:#0E1B3D"><b style="font-size:1.4rem">2 finders</b><br><span>JoSAA rank finder by category and DASA rank finder by CIWG tag</span></div>
+    </div>
+    <p style="display:flex;gap:10px;flex-wrap:wrap">
+      {% if current_user.is_authenticated and current_user.is_premium %}
+      <a class="btn-primary" href="{{ url_for('main.iiit_atlas') }}">Open the IIIT Admissions Atlas <span class="arrow">&rarr;</span></a>
+      {% else %}
+      <a class="btn-primary" href="{{ url_for('main.members_registration') }}">Join Premium to open the atlas <span class="arrow">&rarr;</span></a>
+      {% endif %}
+      <a class="btn-ghost" href="{{ url_for('main.nit_atlas') }}" style="color:#0E3A8A;border-color:#0E3A8A">NIT Admissions Atlas</a>
+    </p>
+  </section>
+
   <!-- Routes Overview -->
   <section class="section">
     <div class="section__header">

@@ -1143,6 +1143,26 @@ def gulf_caet_guide_file():
     return resp
 
 
+@main_bp.route('/iiit-atlas')
+@premium_required
+def iiit_atlas():
+    return render_template('iiit_atlas.html')
+
+
+@main_bp.route('/iiit-atlas/report')
+@premium_required
+def iiit_atlas_report():
+    # self-contained report built by tools/iiit_atlas/build.py; sandboxed like the NIT Atlas
+    import os
+    from flask import current_app, send_file
+    path = os.path.join(current_app.root_path, 'data', 'iiits', 'atlas.html')
+    resp = send_file(path, mimetype='text/html', max_age=0)
+    resp.headers['Content-Security-Policy'] = 'sandbox allow-scripts allow-popups allow-popups-to-escape-sandbox allow-downloads allow-forms'
+    resp.headers['X-Content-Type-Options'] = 'nosniff'
+    resp.headers['Cache-Control'] = 'private, no-cache'
+    return resp
+
+
 @main_bp.route('/nits')
 @premium_required
 def nit_atlas():

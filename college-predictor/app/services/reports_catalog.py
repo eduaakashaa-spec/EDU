@@ -38,6 +38,7 @@ R = [
     # ---------------- Engineering
     ('engineering', 'JoSAA 2026 Seat Allotment & Analytics', 'Round 1 to 5 opening and closing ranks for 138 institutes, seat supply, cut-off drift and a rank finder.', '🏛️', 'main.josaa_2026_analytics'),
     ('engineering', 'NIT Admissions Atlas', 'All 31 NITs on a map: closing ranks, rank finder, fees, NIRF, placements, home-state quota and DASA.', '🧭', 'main.nit_atlas'),
+    ('engineering', 'IIIT Admissions Atlas', 'All 31 IIITs on a map with campus photos: JoSAA and DASA closing ranks, rank finders, fees, NIRF, placements and routes.', '🛰️', 'main.iiit_atlas'),
     ('engineering', 'NIT Decision Matrix', 'SWOT, Centres of Excellence and future jobs for all 31 NITs, with a weighted matrix, a family worksheet and a PDF.', '🎯', 'main.nit_matrix'),
     ('engineering', 'JoSAA Predictor', 'Enter your JEE rank and category to see the IIT, NIT and IIIT branches within reach.', '🎯', 'main.josaa'),
     ('engineering', 'JoSAA Assessment', 'A short assessment to check your JoSAA readiness and choice-filling plan.', '📝', 'main.josaa_assessment'),
@@ -186,7 +187,7 @@ _PREMIUM = {
     'bitsat_mock.home', 'main.members_report', 'main.neet_seats_2025', 'neet_mock.home', 'main.law_2027_roadmap',
     'main.ipm_2027_roadmap', 'main.arch_atlas', 'jeep2_mock.home', 'pulse_tn10.home', 'olympiad_mock.home',
     'main.stream_selection', 'planner.home', 'planner.self_assessment', 'main.dasa_2026_analytics',
-    'main.dasa_prediction_report', 'main.gulf_caet_guide', 'main.europe_atlas', 'main.asia_atlas', 'main.anz_atlas', 'main.nit_atlas', 'main.nit_matrix',
+    'main.dasa_prediction_report', 'main.gulf_caet_guide', 'main.europe_atlas', 'main.asia_atlas', 'main.anz_atlas', 'main.nit_atlas', 'main.iiit_atlas', 'main.nit_matrix',
     'main.tnea_expert', 'main.uceed_2027_roadmap', 'pulse.mock_home', 'nid_mock.home', 'nift_mock.home', 'iat.home',
     'sat_mock.home', 'main.barch_mentorship', 'main.organic_studio', 'main.physics_studio', 'main.physics11_studio', 'main.maths11_studio', 'main.chemistry11_studio', 'main.maths12_studio',
 }

@@ -1,0 +1,626 @@
+<title>IIIT Admissions Atlas</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* digits and money signs are always Arial; every font stack below starts with "Num" */
+@font-face{font-family:"Num";src:local("Arial"),local("ArialMT");font-weight:100 500;unicode-range:U+0024,U+0025,U+0030-0039,U+20B9}
+@font-face{font-family:"Num";src:local("Arial Bold"),local("Arial-BoldMT");font-weight:600 900;unicode-range:U+0024,U+0025,U+0030-0039,U+20B9}
+:root{--bg:#fbf7ee;--card:#fffdf7;--card2:#f5efdf;--ink:#0e1b3d;--mut:#555e75;--line:#e5dcc4;--navy:#0e3a8a;--head:#071a44;--or:#c24f00;--orb:#ff6b0a;--ok:#14704a;--warn:#8a5a00;--bad:#ad2f2f;--okbg:#e3f2ea;--warnbg:#fbefd2;--badbg:#fbe4e4;--sea:#e6eef8;--land:#e9e2cf;--b1:#c9d8f2;--b2:#93b0e4;--b3:#5580cc;--b4:#16408f}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1126;--card:#121a35;--card2:#192345;--ink:#e9edfa;--mut:#a3aecb;--line:#2a355c;--navy:#8fb0f5;--head:#f4f6ff;--or:#ff9a56;--orb:#ff7a24;--ok:#6fd3a4;--warn:#eec06a;--bad:#f39a9a;--okbg:#12392b;--warnbg:#3b2f12;--badbg:#43202a;--sea:#0d1731;--land:#222c4d;--b1:#2b4476;--b2:#3d65b0;--b3:#6c93dc;--b4:#b4ccfa}}
+:root[data-theme="dark"]{--bg:#0b1126;--card:#121a35;--card2:#192345;--ink:#e9edfa;--mut:#a3aecb;--line:#2a355c;--navy:#8fb0f5;--head:#f4f6ff;--or:#ff9a56;--orb:#ff7a24;--ok:#6fd3a4;--warn:#eec06a;--bad:#f39a9a;--okbg:#12392b;--warnbg:#3b2f12;--badbg:#43202a;--sea:#0d1731;--land:#222c4d;--b1:#2b4476;--b2:#3d65b0;--b3:#6c93dc;--b4:#b4ccfa}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.55 "Num",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:1120px;margin:0 auto;padding:18px max(16px,env(safe-area-inset-right)) 48px max(16px,env(safe-area-inset-left))}
+h1,h2,h3,h4{font-family:"Num",Georgia,"Times New Roman",serif;color:var(--head);margin:0;text-wrap:balance;line-height:1.2}
+h1{font-size:clamp(24px,4.6vw,38px)}h2{font-size:20px;margin:4px 0 8px}h3{font-size:16px}h4{font-size:14px;margin:0 0 4px}
+a{color:var(--navy);text-underline-offset:2px}
+.eyebrow{font:600 11px/1 "Num",ui-monospace,Consolas,monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--or)}
+.sub{color:var(--mut);max-width:70ch;margin:8px 0 0}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:14px 0}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.stat b{display:block;font:700 22px "Num",Georgia,serif;color:var(--head);font-variant-numeric:tabular-nums}
+.stat span{font-size:12px;color:var(--mut)}
+.alert{background:var(--warnbg);border:1px solid var(--warn);border-radius:10px;padding:10px 12px;margin:0 0 12px}
+.alert ul{margin:4px 0 0;padding-left:18px}
+nav{position:sticky;top:env(preview-safe-area-inset-top,0px);z-index:20;background:var(--bg);display:flex;gap:6px;overflow-x:auto;padding:8px 0;border-bottom:1px solid var(--line)}
+button,select,input{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 12px}
+button{cursor:pointer;white-space:nowrap}button:hover{border-color:var(--navy)}
+:focus-visible{outline:2px solid var(--orb);outline-offset:2px}
+button[aria-pressed="true"],button[aria-selected="true"]{background:var(--navy);border-color:var(--navy);color:var(--bg)}
+section{padding-top:16px}section[hidden]{display:none}
+.filters{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:10px}
+.filters label{font-size:12px;color:var(--mut);display:flex;gap:5px;align-items:center}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px}
+.maprow{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:12px}
+@media(max-width:800px){.maprow{grid-template-columns:minmax(0,1fr)}}
+#map{width:100%;height:auto;display:block;background:var(--sea);border-radius:10px;touch-action:none}
+#map path.c{fill:var(--land);stroke:var(--card);stroke-width:.7}
+#map path.out{fill:none;stroke:var(--mut);stroke-width:.8}
+.band-safe{background:var(--okbg);color:var(--ok)}.band-real{background:var(--warnbg);color:var(--warn)}.band-str{background:var(--badbg);color:var(--bad)}
+.finder{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-bottom:10px}.finder label{display:block;font-size:12px;color:var(--mut)}.finder input,.finder select{width:100%}
+.rules p{margin:6px 0}.rules .src{font-size:11.5px}
+#map path.c.has{cursor:pointer}#map path.c.sel{stroke:var(--orb);stroke-width:2}
+.pin{cursor:pointer}.pin text{font:600 11px "Num",system-ui,sans-serif;fill:var(--ink)}
+.pin rect.bgl{fill:var(--card);stroke:var(--line)}.pin:hover rect.bgl,.pin.sel rect.bgl,.pin:focus rect.bgl{stroke:var(--orb);stroke-width:2}
+.legend{display:flex;flex-wrap:wrap;gap:10px;font-size:12px;color:var(--mut);margin-top:8px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+.flag{display:inline-block;width:21px;height:14px;border-radius:2px;vertical-align:-2px;box-shadow:0 0 0 1px rgba(0,0,0,.18);flex:none}
+.rank{display:grid;gap:5px;margin-top:10px}
+.rrow{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) auto;gap:8px;align-items:center;text-align:left;border-radius:8px;width:100%;padding:5px 8px}
+.gauge{height:7px;background:var(--card2);border-radius:4px;overflow:hidden}.gauge i{display:block;height:100%;background:var(--orb)}
+.num{font-variant-numeric:tabular-nums}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px;margin-top:12px}
+.ucard{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--navy);border-radius:10px;padding:10px 12px;text-align:left;white-space:normal;display:flex;flex-direction:column;gap:6px}
+.ucard header{display:flex;gap:8px;align-items:center}
+.chips{display:flex;flex-wrap:wrap;gap:4px}
+.chip{font-size:11px;border-radius:999px;padding:2px 8px;background:var(--card2);color:var(--ink)}
+.chip.ok{background:var(--okbg);color:var(--ok)}.chip.warn{background:var(--warnbg);color:var(--warn)}.chip.bad{background:var(--badbg);color:var(--bad)}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;font-size:12.5px;margin:0}.kv dt{color:var(--mut)}.kv dd{margin:0;text-align:right}
+.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+table{border-collapse:collapse;width:100%;min-width:720px;font-size:12.5px}
+th,td{padding:7px 9px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:var(--card2);position:sticky;top:0;cursor:pointer;user-select:none;white-space:nowrap}
+td.num{text-align:right}
+td button{border:0;background:none;padding:0;color:var(--navy);text-decoration:underline;text-align:left;white-space:normal}
+.tl{position:relative;min-width:760px;padding:8px 10px 10px}
+.tlr{display:grid;grid-template-columns:130px 1fr;gap:8px;align-items:center;min-height:30px;border-bottom:1px dashed var(--line)}
+.track{position:relative;height:24px}
+.bar{position:absolute;top:3px;height:18px;border-radius:4px;background:var(--navy);color:var(--bg);font-size:10.5px;overflow:hidden;white-space:nowrap;padding:0 5px;line-height:18px;border:0}
+.bar.alt{background:var(--or)}
+.months{display:grid;grid-template-columns:130px 1fr;gap:8px;font:600 10px "Num",ui-monospace,monospace;color:var(--mut)}
+.mtrack{position:relative;height:16px}.mtrack span{position:absolute;transform:translateX(2px)}
+.today{position:absolute;top:0;bottom:0;width:2px;background:var(--bad)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:10px}
+.roi{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-bottom:10px}
+.roi label{display:block;font-size:12px;color:var(--mut)}.roi input[type=range]{width:100%;padding:0}.roi select{width:100%}
+.stack{display:flex;height:22px;border-radius:6px;overflow:hidden;background:var(--card2)}.stack i{display:block;height:100%}
+.swot{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+@media(max-width:460px){.swot{grid-template-columns:1fr}}
+.swot div{border-radius:8px;padding:8px 10px}.swot ul{margin:2px 0 0;padding-left:16px;font-size:12.5px}
+.s{background:var(--okbg)}.w{background:var(--warnbg)}.o{background:var(--card2)}.t{background:var(--badbg)}
+dialog{width:min(760px,calc(100vw - 20px));max-height:calc(100% - 24px);border:1px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink);padding:0}
+dialog::backdrop{background:rgba(4,10,28,.6)}
+.dhead{position:sticky;top:0;background:var(--card);border-bottom:1px solid var(--line);padding:12px 14px;display:flex;gap:10px;align-items:center;justify-content:space-between;z-index:2}
+.dbody{padding:12px 14px 22px;display:grid;gap:10px}
+details{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 12px}summary{cursor:pointer;font-weight:600}
+details p{margin:6px 0}details ul{margin:6px 0;padding-left:18px}
+.links{display:flex;flex-wrap:wrap;gap:6px}.links a{border:1px solid var(--navy);border-radius:999px;padding:4px 11px;text-decoration:none;font-size:12.5px}
+.src{font-size:11.5px;word-break:break-all}
+.note{font-size:12px;color:var(--mut)}
+footer{margin-top:28px;border-top:1px solid var(--line);padding-top:12px;font-size:12px;color:var(--mut)}
+.tile{display:block;width:100%;height:auto;aspect-ratio:2/1;object-fit:cover;border-radius:8px;background:var(--card2)}
+figure.hero{margin:0}figure.hero .tile{border-radius:12px;max-height:300px}figure.hero figcaption{margin-top:3px}
+@media(prefers-reduced-motion:no-preference){.gauge i,.stack i{transition:width .35s}}
+.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;counter-reset:st;margin:10px 0}
+.flow div{position:relative;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--orb);border-radius:10px;padding:8px 10px 8px 40px;font-size:12.5px}
+.flow div::before{counter-increment:st;content:counter(st);position:absolute;left:9px;top:8px;width:22px;height:22px;border-radius:50%;background:var(--navy);color:var(--bg);font:700 12px/22px "Num",sans-serif;text-align:center}
+.flow b{display:block;color:var(--head);font-size:13px}
+.vs{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px}
+.vs .panel{border-top:5px solid var(--navy)}.vs .panel.c{border-top-color:var(--ok)}.vs .panel.n{border-top-color:var(--orb)}
+.vs dl{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;margin:8px 0 0;font-size:12.5px}.vs dt{color:var(--mut)}.vs dd{margin:0;text-align:right;font-weight:600}
+.ins{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:8px;margin:10px 0}
+.ins div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:9px 12px;font-size:12.8px}.ins div b{color:var(--head)}
+.hb{display:grid;grid-template-columns:minmax(90px,150px) 1fr auto;gap:8px;align-items:center;font-size:12.5px;margin:3px 0;text-align:left;width:100%;border-radius:8px;padding:3px 6px}
+.hb .tr{position:relative;height:14px;background:var(--card2);border-radius:4px;overflow:hidden;display:flex}
+.hb .tr i{display:block;height:100%}
+.qC{background:var(--ok)}.qN{background:var(--orb)}
+.db{position:relative;height:16px;background:linear-gradient(var(--line),var(--line)) center/100% 1px no-repeat}
+.db .ln{position:absolute;top:7px;height:2px;background:var(--mut)}
+.db .d{position:absolute;top:3px;width:10px;height:10px;border-radius:50%;margin-left:-5px;border:2px solid var(--card)}
+.db .d25{background:var(--mut)}.db .d26{background:var(--navy)}
+.axis{display:grid;grid-template-columns:minmax(90px,150px) 1fr auto;gap:8px;font-size:10.5px;color:var(--mut)}.axis div{display:flex;justify-content:space-between}
+h3.sec{margin:18px 0 6px}
+</style>
+
+<div class="wrap">
+  <div class="eyebrow">EduAakashaA &middot; JEE Main 2027 &middot; Indian and NRI students</div>
+  <h1>IIIT Admissions Atlas</h1>
+  <p class="sub">All 31 IIITs on one map: the 28 IIITs in JoSAA with 2026 closing ranks and a rank finder, IIIT Hyderabad, Bangalore and Delhi with their own admissions, fees, hostel, NIRF, placements, campus photos, and NRI analytics: the DASA 2026&ndash;27 seat matrix, CIWG and Non-CIWG closing ranks, and the DASA fee at each IIIT. Checked against official pages on <span id="chk"></span>; confirm every figure on the linked page before paying or choosing.</p>
+  <div class="stats" id="stats"></div>
+  <div class="alert" id="alert"></div>
+  <nav role="tablist" aria-label="Report sections" id="tabs"></nav>
+
+  <section id="atlas">
+    <div class="filters" id="filters"></div>
+    <div class="maprow">
+      <div class="panel">
+        <div class="filters">
+          <label>Shade states by <select id="metric"></select></label>
+          <button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">&minus;</button><button id="zreset">Reset</button>
+        </div>
+        <svg id="map" viewBox="0 0 600 660" role="img" aria-label="Map of India with the 31 IIITs"></svg>
+        <div class="legend" id="legend"></div>
+        <div class="note">Tap a label to open the IIIT. Tap a shaded state to filter. Drag or pinch to move.</div>
+      </div>
+      <div class="panel">
+        <h3 id="rtitle">IIITs in view</h3>
+        <div class="filters" style="margin:6px 0 0"><label>Rank by <select id="rby"></select></label></div>
+        <div class="rank" id="rank"></div>
+      </div>
+    </div>
+    <div class="cards" id="cards"></div>
+  </section>
+
+  <section id="finder" hidden>
+    <h2>Rank finder: which JoSAA IIITs could your rank have reached in 2026?</h2>
+    <div class="panel">
+      <div class="finder">
+        <div><label for="fr">Your rank (CRL for OPEN, category rank otherwise)</label><input type="number" id="fr" min="1" step="1" placeholder="e.g. 25000" inputmode="numeric"></div>
+        <div><label for="fc">Category</label><select id="fc"><option value="0">OPEN</option><option value="1">EWS</option><option value="2">OBC-NCL</option><option value="3">SC</option><option value="4">ST</option></select></div>
+        <div><label for="fp">Programme contains</label><input type="search" id="fp" placeholder="e.g. Computer, Electrical"></div>
+        <div><label><input type="checkbox" id="ff"> Include female-only (supernumerary) seats</label></div>
+      </div>
+      <div id="fout"><p class="note">Enter a rank to see programmes by band.</p></div>
+      <p class="note">IIIT seats in JoSAA are All India seats (no home-state quota), so the same closing rank applies to every candidate. Bands compare your rank with the 2026 final-round closing rank: <b>Safe</b> = closing rank at least 25% weaker than yours, <b>Realistic</b> = between yours and 25% weaker, <b>Stretch</b> = up to 20% better than yours. 2027 cut-offs will move. Source: JoSAA 2026 opening and closing ranks, all rounds, as loaded on <span id="jb"></span>.</p>
+    </div>
+  </section>
+
+  <section id="compare" hidden>
+    <h2>Side-by-side comparison</h2>
+    <p class="note">Tap a column heading to sort, or a name for the full profile. Filters from the Atlas tab apply. Closing ranks are JoSAA 2026 final round, OPEN, All India, gender-neutral, B.Tech CSE (B.Tech IT at IIIT Allahabad and Lucknow, which have no plain CSE branch). IIIT Hyderabad, Bangalore and Delhi are not in JoSAA, so their rank columns are empty. A dash means no verified figure.</p>
+    <div class="scroll"><table id="ctable"></table></div>
+  </section>
+
+  <section id="cost" hidden>
+    <h2>Four-year cost and estimated return</h2>
+    <div class="panel">
+      <div class="roi">
+        <div><label for="ru">IIIT</label><select id="ru"></select></div>
+        <div><label for="rw">Tuition waiver</label><select id="rw"><option value="0">None (full fee)</option><option value="0.5">Half (if the IIIT gives one)</option><option value="1">Full (if the IIIT gives one)</option></select></div>
+        <div><label for="rs">Starting salary, &#8377; a year: <b id="rsv" class="num"></b></label><input type="range" id="rs" min="300000" max="3000000" step="50000"></div>
+        <div><label for="rk">Share of salary used to recover cost: <b id="rkv" class="num"></b></label><input type="range" id="rk" min="10" max="50" step="1" value="30"></div>
+        <div><label for="rf">Yearly fee increase: <b id="rfv" class="num"></b></label><input type="range" id="rf" min="0" max="10" step="1" value="0"></div>
+      </div>
+      <div id="roiout"></div>
+      <p class="note">Waivers differ between IIITs (many PPP IIITs waive tuition for SC/ST/PwD and some income groups): read the IIIT&rsquo;s fee notice. Salary starts at the IIIT&rsquo;s median UG package from its NIRF data where verified, otherwise &#8377;6 lakh (an EduAakashaA planning assumption). Recovery years = total cost &divide; (salary &times; share). Tax, loan interest, one-time admission charges, books, travel and the chance of not being placed are not modelled.</p>
+    </div>
+    <h2 style="margin-top:16px">Four-year tuition and hostel, lowest first</h2>
+    <div class="panel"><div class="rank" id="costbars"></div><div class="legend"><span><i style="background:var(--navy)"></i>Tuition</span><span><i style="background:var(--orb)"></i>Hostel and mess</span></div></div>
+    <p class="note">Total = (tuition per semester + hostel and mess per semester) &times; 8 semesters, full fee, at the latest published rates. IIITs whose hostel charges were not published are left out of the bars.</p>
+  </section>
+
+  <section id="dates" hidden>
+    <h2>Admission calendar, December 2026 to August 2027</h2>
+    <div class="scroll"><div class="tl" id="timeline"></div></div>
+    <p class="note">Red line: today. Bars marked &ldquo;pattern&rdquo; follow the 2026 schedule and are not announced 2027 dates.</p>
+    <h2 style="margin-top:16px">Month-by-month action plan</h2>
+    <div class="two" id="plan"></div>
+  </section>
+
+  <section id="rules" hidden>
+    <h2>JoSAA rules that apply to the 28 IIITs in JoSAA</h2>
+    <p class="note">IIIT Hyderabad, IIIT Bangalore and IIIT Delhi run their own admissions: see their profiles. The rules below are the JoSAA, JEE Main and CSAB rules (the same as for NITs).</p>
+    <div class="rules" id="rulebody"></div>
+  </section>
+
+  <section id="nri" hidden>
+    <h2>NRI and DASA analytics</h2>
+    <p class="note" id="dsrc"></p>
+    <div class="stats" id="dkpi"></div>
+    <div class="vs" id="dvs"></div>
+    <h3 class="sec">How a DASA seat at an IIIT works</h3>
+    <div class="flow" id="dflow"></div>
+    <h3 class="sec">💡 What the numbers say</h3>
+    <div class="ins" id="dins"></div>
+
+    <h3 class="sec">🎯 DASA rank finder</h3>
+    <div class="panel">
+      <div class="finder">
+        <div><label for="dr">Your JEE Main CRL (expected or actual)</label><input type="number" id="dr" min="1" step="1" placeholder="e.g. 150000" inputmode="numeric"></div>
+        <div><label for="dq">DASA category tag</label><select id="dq"><option value="N">Non-CIWG (NRI, OCI/PIO, foreign)</option><option value="C">CIWG only</option><option value="B">CIWG + Non-CIWG (double tag)</option></select></div>
+        <div><label for="dg">Branch group</label><select id="dg"></select></div>
+        <div><label for="dn">Programme or IIIT contains</label><input type="search" id="dn" placeholder="e.g. Computer, Gwalior"></div>
+      </div>
+      <div id="dfout"><p class="note">Enter a rank to see IIIT programmes by band.</p></div>
+      <p class="note">Bands compare your rank with the DASA 2026 final-round (Round II) closing rank: <b>Safe</b> = closed at least 25% beyond your rank, <b>Realistic</b> = closed between your rank and 25% beyond, <b>Stretch</b> = closed up to 20% ahead of your rank. IIIT Hyderabad admits DASA students on SAT scores, not JEE Main, so it is not in the finder. DASA 2027 cut-offs will move.</p>
+    </div>
+
+    <h3 class="sec">🪑 DASA seat matrix 2026&ndash;27 explorer</h3>
+    <div class="panel">
+      <div class="filters">
+        <label>IIIT <select id="xn"></select></label>
+        <label>Category <select id="xq"><option value="">CIWG and Non-CIWG</option><option value="C">CIWG</option><option value="N">Non-CIWG</option></select></label>
+        <label>Branch group <select id="xg"></select></label>
+        <input type="search" id="xs" placeholder="Programme contains" aria-label="Programme contains">
+      </div>
+      <div id="xbars"></div>
+      <div class="legend"><span><i class="qC"></i>CIWG seats</span><span><i class="qN"></i>Non-CIWG seats</span></div>
+      <div class="scroll" style="margin-top:10px"><table id="xtable"></table></div>
+      <p class="note">2026 and 2025 columns are final-round closing ranks (2026 Round II, 2025 Round III). A dash means no closing rank in the data: the seat was not offered that year or may have stayed vacant. Trend: ▲ eased (closed more than 10% further down the list), ▼ tougher (more than 10% higher up), ● within 10%.</p>
+    </div>
+
+    <h3 class="sec">📉 B.Tech CSE closing rank, DASA 2025 → 2026</h3>
+    <div class="panel">
+      <div class="filters"><label>Category <select id="cq"><option value="N">Non-CIWG</option><option value="C">CIWG</option></select></label><span class="legend" style="margin:0"><span><i style="background:var(--mut);border-radius:50%"></i>2025 (Round III)</span><span><i style="background:var(--navy);border-radius:50%"></i>2026 (Round II)</span></span></div>
+      <div id="dumb"></div>
+    </div>
+    <div class="two" style="margin-top:10px">
+      <div class="panel"><h4>Median 2026 closing rank by branch group</h4><div id="gmed"></div><div class="legend"><span><i class="qC"></i>CIWG</span><span><i class="qN"></i>Non-CIWG</span></div><p class="note">Lower = harder to get. Architecture uses Paper 2A ranks, so it is shown on its own scale.</p></div>
+      <div class="panel"><h4>Where the DASA seats are (branch groups)</h4><div id="gseat"></div><h4 style="margin-top:12px">Cut-off movement, programmes in both years</h4><div id="gmove"></div></div>
+    </div>
+
+    <h3 class="sec">💵 Four-year DASA tuition at an IIIT</h3>
+    <div class="vs" id="dcost"></div>
+    <p class="note" id="dcostnote"></p>
+
+    <h3 class="sec">🌐 Routes into each IIIT for NRIs and foreign nationals: DASA, own admissions, Study in India</h3>
+    <div class="ins" id="schemes"></div>
+    <div class="scroll"><table id="rtable"></table></div>
+    <p class="note" id="rnote"></p>
+
+    <h2 style="margin-top:16px">DASA rules (official brochure)</h2>
+    <div class="panel rules" id="dasarules"></div>
+    <h2 style="margin-top:16px">Checklist for Gulf-based and other NRI applicants</h2>
+    <div class="panel" id="check"></div>
+  </section>
+
+  <footer id="foot"></footer>
+</div>
+
+<dialog id="dlg" aria-labelledby="dtitle"><div class="dhead" id="dhead"></div><div class="dbody" id="dbody"></div></dialog>
+
+<script src="https://cdn.jsdelivr.net/npm/d3@7.8.5/dist/d3.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/datamaps@0.5.9/dist/datamaps.world.min.js"></script>
+<script>
+(function(){
+var D=/*DATA*/null;
+var $=function(s){return document.querySelector(s)};
+var esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
+var inr=function(v){return v==null?'—':'₹'+Math.round(v).toLocaleString('en-IN')};
+var lakh=function(v){return v==null?'—':'₹'+(v/1e5).toFixed(v<1e6?2:1)+' L'};
+var rk=function(v){return v==null?'—':Number(v).toLocaleString('en-IN')};
+var link=function(u,t){return u&&/^https?:/.test(u)?'<a href="'+esc(u)+'" target="_blank" rel="noopener">'+esc(t||u)+'</a>':''};
+var chip=function(c,t){return '<span class="chip '+(c||'')+'">'+t+'</span>'};
+var N={};D.nits.forEach(function(n){N[n.key]=n});
+var nirf=function(n){return n.nirf2026||n.nirf2025};
+var nirfT=function(n){return n.nirf2025?'NIRF 2025 #'+n.nirf2025:n.nirf_band?'NIRF 2025 band '+n.nirf_band:'Not in the NIRF 2025 ranked list'};
+var photo=function(n,cls){return n.img?'<img class="'+(cls||'tile')+'" src="'+esc(n.img)+'" alt="'+esc(n.short)+' campus" loading="lazy" onerror="this.remove()">':''};
+var rte=function(n){return n.josaa?(n.dseatC+n.dseatN?'JoSAA + DASA':'JoSAA'):'Own admission'};
+var REG={'South':'#0e3a8a','West':'#c24f00','North':'#14704a','Central':'#8a5a00','East':'#6b3fa0','North-East':'#ad2f2f'};
+var daysTo=function(d){var n=new Date(),p=d.split('-');return Math.round((Date.UTC(+p[0],p[1]-1,+p[2])-Date.UTC(n.getFullYear(),n.getMonth(),n.getDate()))/864e5)};
+$('#chk').textContent=new Date(D.checked).toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});$('#jb').textContent=D.josaa_built;
+/* framed inside the portal page, the banner above already gives the title; full screen keeps it */
+if(window.self!==window.top)document.querySelectorAll('.wrap>.eyebrow,.wrap>h1,.wrap>.sub').forEach(function(e){e.hidden=true});
+
+/* ---------- header ---------- */
+(function(){
+  var jo=D.nits.filter(function(n){return n.josaa}).length,ds=D.nits.reduce(function(a,n){return a+n.dseatC+n.dseatN},0),t=D.nits.filter(function(n){return n.tuition_sem_inr!=null}).map(function(n){return n.tuition_sem_inr});
+  var s=[[D.nits.length,'IIITs in '+new Set(D.nits.map(function(n){return n.state})).size+' states and UTs'],[jo+' + '+(D.nits.length-jo),'in JoSAA 2026 + own admissions (Hyderabad, Bangalore, Delhi)'],[ds.toLocaleString('en-IN'),'DASA seats 2026–27 at '+D.nits.filter(function(n){return n.dseatC+n.dseatN}).length+' IIITs'],[D.nits.filter(function(n){return nirf(n)&&nirf(n)<=100}).length,'in the NIRF 2025 engineering top 100'],[!t.length?'—':Math.min.apply(null,t)===Math.max.apply(null,t)?inr(t[0]):inr(Math.min.apply(null,t))+'–'+inr(Math.max.apply(null,t)),'B.Tech tuition a semester, full fee ('+t.length+' IIITs published it)']];
+  $('#stats').innerHTML=s.map(function(a){return '<div class="stat"><b>'+a[0]+'</b><span>'+a[1]+'</span></div>'}).join('');
+  var urgent=D.deadlines.filter(function(a){return daysTo(a[0])>=0}).slice(0,4);
+  $('#alert').innerHTML=urgent.length?'<b>⏰ Coming up</b><ul>'+urgent.map(function(a){return '<li><b class="num">'+daysTo(a[0])+' days</b> — '+esc(a[1])+'</li>'}).join('')+'</ul>':'<b>These dates have passed.</b> Check jeemain.nta.nic.in and josaa.nic.in for the next notice.';
+})();
+
+/* ---------- tabs ---------- */
+var TABS=[['atlas','🗺️ Atlas'],['finder','🎯 Rank finder'],['compare','📊 Compare'],['cost','💵 Cost & ROI'],['dates','📅 Calendar'],['rules','📜 Rules & quotas'],['nri','🌏 NRI & DASA analytics']];
+$('#tabs').innerHTML=TABS.map(function(t,i){return '<button role="tab" data-tab="'+t[0]+'" aria-selected="'+(i===0)+'">'+t[1]+'</button>'}).join('');
+$('#tabs').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;TABS.forEach(function(t){$('#'+t[0]).hidden=t[0]!==b.dataset.tab});document.querySelectorAll('#tabs button').forEach(function(x){x.setAttribute('aria-selected',x===b)})});
+
+/* ---------- filters ---------- */
+var F={q:'',region:'',state:'',top:false,dasa:false,own:false};
+var REGIONS=['North','South','East','West','Central','North-East'];
+$('#filters').innerHTML='<input type="search" id="q" placeholder="Search IIIT, city, state" aria-label="Search">'
+ +'<label>Region <select id="region"><option value="">All</option>'+REGIONS.map(function(r){return '<option>'+r+'</option>'}).join('')+'</select></label>'
+ +'<button data-f="top" aria-pressed="false">🏅 NIRF top 100</button><button data-f="dasa" aria-pressed="false">🌏 DASA seats 2026–27</button><button data-f="own" aria-pressed="false">🏛️ Own admission (not JoSAA)</button>';
+function visible(){return D.nits.filter(function(n){return (!F.q||(n.name+' '+n.short+' '+n.city+' '+n.state).toLowerCase().indexOf(F.q)>=0)&&(!F.region||n.region===F.region)&&(!F.state||n.state===F.state)&&(!F.top||(nirf(n)&&nirf(n)<=100))&&(!F.dasa||n.dseatC+n.dseatN>0)&&(!F.own||!n.josaa)})}
+$('#q').addEventListener('input',function(e){F.q=e.target.value.trim().toLowerCase();refresh()});
+$('#region').addEventListener('change',function(e){F.region=e.target.value;refresh()});
+$('#filters').addEventListener('click',function(e){var b=e.target.closest('button[data-f]');if(!b)return;F[b.dataset.f]=!F[b.dataset.f];b.setAttribute('aria-pressed',F[b.dataset.f]);refresh()});
+
+/* ---------- ranking panel ---------- */
+var RBY={cse:{t:'CSE closing rank (JoSAA 2026)',v:function(n){return n.cseAI},f:rk,low:true},nirf:{t:'NIRF engineering rank',v:nirf,f:function(v){return v?'#'+v:'—'},low:true},
+  median:{t:'Median UG salary (NIRF data)',v:function(n){return n.median_ug_inr},f:lakh},tot:{t:'Four-year tuition and hostel',v:function(n){return n.tot4},f:lakh,low:true},
+  placed:{t:'Placed (NIRF data)',v:function(n){return n.placed_pct},f:function(v){return v==null?'—':v+'%'}},dasa:{t:'DASA seats 2026–27',v:function(n){return (n.dseatC+n.dseatN)||null},f:rk},dasaN:{t:'DASA CSE close, Non-CIWG',v:function(n){return n.dasaN},f:rk,low:true},wide:{t:'Widest closing rank (JoSAA 2026)',v:function(n){return n.wideAI},f:rk}};
+$('#rby').innerHTML=Object.keys(RBY).map(function(k){return '<option value="'+k+'">'+RBY[k].t+'</option>'}).join('');
+$('#rby').addEventListener('change',ranking);
+function ranking(){
+  var m=RBY[$('#rby').value],v=visible().map(function(n){return{n:n,v:m.v(n)}}).sort(function(a,b){if(a.v==null)return 1;if(b.v==null)return -1;return m.low?a.v-b.v:b.v-a.v});
+  var max=d3.max(v,function(r){return r.v})||1;
+  $('#rtitle').textContent=F.state?'IIITs in '+F.state:'IIITs in view ('+v.length+')';
+  $('#rank').innerHTML=v.map(function(r){var w=r.v==null?0:m.low?Math.max(4,100-r.v/max*92):Math.max(4,r.v/max*100);return '<button class="rrow" data-u="'+r.n.key+'"><span>'+esc(r.n.short)+'</span><span class="gauge"><i style="width:'+w+'%"></i></span><span class="num">'+m.f(r.v)+'</span></button>'}).join('')+(F.state?'<button id="sclear" style="margin-top:6px">Show all states</button>':'');
+  var b=$('#sclear');if(b)b.onclick=function(e){e.stopPropagation();selectState('')};
+}
+
+/* ---------- map ---------- */
+function byState(s){return D.nits.filter(function(n){return n.state===s})}
+var SM={count:{t:'IIITs in the state',v:function(s){return byState(s).length||null},f:function(v){return v}},
+  cse:{t:'Best CSE closing rank (JoSAA 2026)',v:function(s){return d3.min(byState(s),function(n){return n.cseAI})},f:rk,low:true},
+  tot:{t:'Lowest four-year cost',v:function(s){return d3.min(byState(s),function(n){return n.tot4})},f:lakh,low:true},
+  dasa:{t:'DASA seats 2026–27',v:function(s){return d3.sum(byState(s),function(n){return n.dseatC+n.dseatN})||null},f:rk}};
+$('#metric').innerHTML=Object.keys(SM).map(function(m){return '<option value="'+m+'">'+SM[m].t+'</option>'}).join('');
+$('#metric').addEventListener('change',paint);
+var STATES=Array.from(new Set(D.nits.map(function(n){return n.state}))).sort();
+var BANDS=['var(--b1)','var(--b2)','var(--b3)','var(--b4)'];
+var svg=d3.select('#map'),root=svg.append('g'),gc=root.append('g'),gp=svg.append('g'),proj,zoomT=d3.zoomIdentity,pins=[],mapOK=false,W=600,H=660;
+var ALIAS={'Orissa':'Odisha','Uttaranchal':'Uttarakhand','Pondicherry':'Puducherry','NCT of Delhi':'Delhi','Delhi (NCT)':'Delhi','Jammu & Kashmir':'Jammu and Kashmir','Jammu And Kashmir':'Jammu and Kashmir','Telengana':'Telangana','Andaman & Nicobar Island':'Andaman and Nicobar Islands','Andaman & Nicobar Islands':'Andaman and Nicobar Islands'};
+var sname=function(d){var p=d.properties||{},n=p.st_nm||p.NAME_1||p.STATE||p.name||p.State_Name||p.ST_NM||'';return ALIAS[n]||n};
+var GEO=['https://cdn.jsdelivr.net/gh/udit-001/india-maps-data@ef25ebc/geojson/india.geojson','https://cdn.jsdelivr.net/gh/udit-001/india-maps-data@main/geojson/india.geojson','https://cdn.jsdelivr.net/gh/Anuj-Gupta4/india-states-and-uts-geojson@main/india_state.geojson'];
+function buildMap(geo){
+  var feats=geo?geo.features:null,path;
+  proj=d3.geoMercator();proj.fitExtent([[12,12],[W-12,H-12]],{type:'MultiPoint',coordinates:[[68.2,8],[97.4,8],[97.4,35.6],[68.2,35.6]]});
+  path=d3.geoPath(proj);
+  if(feats){
+    gc.selectAll('path').data(feats).enter().append('path').attr('d',path).attr('class',function(d){return 'c'+(byState(sname(d)).length?' has':'')}).attr('data-s',sname)
+      .on('click',function(e,d){var s=sname(d);if(byState(s).length)selectState(F.state===s?'':s)}).append('title').text(sname);
+  }else{
+    var topo=window.Datamap&&window.Datamap.prototype.worldTopo;
+    if(!topo||typeof topojson==='undefined'){svg.append('text').attr('x',20).attr('y',40).attr('fill','currentColor').text('Map data could not load. Use the cards and tables below.');return}
+    gc.selectAll('path').data(topojson.feature(topo,topo.objects.world).features.filter(function(f){return f.id==='IND'})).enter().append('path').attr('d',path).attr('class','c');
+  }
+  D.nits.forEach(function(n){var p=proj([n.lon,n.lat]);pins.push({u:n,ax:p[0],ay:p[1],w:n.tag.length*6.2+12})});
+  mapOK=true;
+  var z=d3.zoom().scaleExtent([1,8]).translateExtent([[0,0],[W,H]]).on('zoom',function(e){zoomT=e.transform;root.attr('transform',zoomT);gc.selectAll('path').attr('vector-effect','non-scaling-stroke');drawPins()});
+  svg.call(z).on('dblclick.zoom',null);
+  $('#zin').onclick=function(){svg.call(z.scaleBy,1.6)};$('#zout').onclick=function(){svg.call(z.scaleBy,1/1.6)};$('#zreset').onclick=function(){svg.call(z.transform,d3.zoomIdentity)};
+  window.__zoomTo=function(s){var p=byState(s).map(function(n){return proj([n.lon,n.lat])});if(!p.length){svg.call(z.transform,d3.zoomIdentity);return}
+    var x=d3.mean(p,function(a){return a[0]}),y=d3.mean(p,function(a){return a[1]}),sc=2.6;svg.call(z.transform,d3.zoomIdentity.translate(W/2-sc*x,H/2-sc*y).scale(sc))};
+  refresh();
+}
+/* labels are pushed apart; a leader line ties each one to its true position */
+function drawPins(){
+  if(!mapOK)return;
+  var show={};visible().forEach(function(n){show[n.key]=1});
+  var list=pins.filter(function(p){if(!show[p.u.key])return false;var a=zoomT.apply([p.ax,p.ay]);p.sx=a[0];p.sy=a[1];p.x=p.sx;p.y=p.sy-12;return a[0]>-20&&a[0]<W+20&&a[1]>-20&&a[1]<H+20});
+  for(var it=0;it<200;it++){for(var i=0;i<list.length;i++){var a=list[i];
+    for(var j=i+1;j<list.length;j++){var b=list[j],dx=b.x-a.x,dy=b.y-a.y,ox=(a.w+b.w)/2+3-Math.abs(dx),oy=20-Math.abs(dy);
+      if(ox>0&&oy>0){if(ox<oy){var t=(dx>=0?1:-1)*ox/2;a.x-=t;b.x+=t}else{var s=(dy>=0?1:-1)*oy/2;a.y-=s;b.y+=s}}}
+    a.x=Math.max(a.w/2+2,Math.min(W-2-a.w/2,a.x));a.y=Math.max(11,Math.min(H-11,a.y))}}
+  var sel=gp.selectAll('g.pin').data(list,function(p){return p.u.key});sel.exit().remove();
+  var en=sel.enter().append('g').attr('class','pin').attr('tabindex',0).attr('role','button').attr('aria-label',function(p){return p.u.name})
+    .on('click',function(e,p){openNit(p.u.key)}).on('keydown',function(e,p){if(e.key==='Enter'||e.key===' '){e.preventDefault();openNit(p.u.key)}});
+  en.append('line').attr('stroke','var(--or)').attr('stroke-width',1);
+  en.append('circle').attr('r',3.4).attr('stroke','var(--card)').attr('fill',function(p){return REG[p.u.region]||'var(--orb)'});
+  var lab=en.append('g').attr('class','lab');
+  lab.append('rect').attr('class','bgl').attr('height',18).attr('y',-9).attr('rx',5).attr('x',function(p){return -p.w/2}).attr('width',function(p){return p.w}).style('stroke',function(p){return REG[p.u.region]});
+  lab.append('text').attr('text-anchor','middle').attr('y',4).text(function(p){return p.u.tag});
+  en.append('title').text(function(p){return p.u.name+' • '+nirfT(p.u)+' • '+rte(p.u)+(p.u.cseAI?' • CSE close '+rk(p.u.cseAI):'')});
+  var all=en.merge(sel);
+  all.select('line').attr('x1',function(p){return p.sx}).attr('y1',function(p){return p.sy}).attr('x2',function(p){return p.x}).attr('y2',function(p){return p.y});
+  all.select('circle').attr('cx',function(p){return p.sx}).attr('cy',function(p){return p.sy});
+  all.select('g.lab').attr('transform',function(p){return 'translate('+p.x+','+p.y+')'});
+}
+function paint(){
+  var m=SM[$('#metric').value],vals=STATES.map(function(s){return m.v(s)}).filter(function(v){return v!=null}).sort(d3.ascending);
+  var q=[.25,.5,.75].map(function(p){return d3.quantile(vals,p)}),band=function(v){var b=v>q[2]?3:v>q[1]?2:v>q[0]?1:0;return m.low?3-b:b};
+  gc.selectAll('path.has').style('fill',function(){var v=m.v(this.dataset.s);return v==null?'var(--land)':BANDS[band(v)]}).classed('sel',function(){return this.dataset.s===F.state});
+  $('#legend').innerHTML=(m.low?['Highest quarter','Upper middle','Lower middle','Best (lowest) quarter']:['Lowest quarter','Lower middle','Upper middle','Highest quarter']).map(function(t,i){return '<span><i style="background:'+BANDS[i]+'"></i>'+t+'</span>'}).join('')+'<span><i style="background:var(--land)"></i>No IIIT / not verified</span>'
+    +'<span style="flex-basis:100%"></span>'+REGIONS.map(function(r){return '<span><i style="background:'+REG[r]+';border-radius:50%"></i>'+r+'</span>'}).join('');
+}
+function selectState(s){F.state=s;if(window.__zoomTo)window.__zoomTo(s);refresh()}
+
+/* ---------- cards & compare ---------- */
+function cards(){
+  var v=visible();
+  $('#cards').innerHTML=v.length?v.map(function(n){return '<button class="ucard" data-u="'+n.key+'" style="border-top-color:'+REG[n.region]+'">'+photo(n)+'<header><h3>'+esc(n.short)+'</h3></header><span class="note">'+esc(n.city)+', '+esc(n.state)+' • '+nirfT(n)+'</span><span class="chips">'+chip('',esc(n.region))+chip('',esc(n.type||''))+(n.josaa?'':chip('warn','🏛️ Own admission'))+(n.dseatC+n.dseatN?chip('ok','🌏 '+(n.dseatC+n.dseatN)+' DASA seats'):n.key==='iiith'?chip('ok','🌏 DASA on SAT'):chip('warn','🌏 No DASA seats 2026–27'))+'</span><dl class="kv"><dt>🎯 '+(n.cse_prog==='IT'?'IT':'CSE')+' close, JoSAA 2026</dt><dd class="num">'+(n.josaa?rk(n.cseAI):'not in JoSAA')+'</dd><dt>🌏 DASA CSE close, Non-CIWG</dt><dd class="num">'+rk(n.dasaN)+'</dd><dt>🎓 Tuition / semester</dt><dd class="num">'+inr(n.tuition_sem_inr)+'</dd><dt>💼 Median UG salary</dt><dd class="num">'+lakh(n.median_ug_inr)+'</dd><dt>📈 Placed</dt><dd class="num">'+(n.placed_pct==null?'—':n.placed_pct+'%')+'</dd></dl></button>'}).join(''):'<p class="panel">No IIIT matches these filters. Remove a filter to see more.</p>';
+}
+var COLS=[['IIIT',function(n){return n.short},function(n){return '<button data-u="'+n.key+'">'+esc(n.short)+'</button><div class="note">'+esc(n.state)+'</div>'}],
+ ['NIRF',function(n){return nirf(n)},function(n){return nirf(n)?'#'+nirf(n):n.nirf_band?esc(n.nirf_band):'—'},1],['Est.',function(n){return n.est},function(n){return esc(n.est||'—')}],['Type',function(n){return n.type},function(n){return esc(n.type||'—')}],['Route',function(n){return rte(n)},function(n){return esc(rte(n))}],
+ ['CSE close',function(n){return n.cseAI},function(n){return rk(n.cseAI)},1],['Best close',function(n){return n.bestAI},function(n){return rk(n.bestAI)},1],['Widest close',function(n){return n.wideAI},function(n){return rk(n.wideAI)},1],
+ ['Tuition/sem',function(n){return n.tuition_sem_inr},function(n){return inr(n.tuition_sem_inr)},1],['Hostel/sem',function(n){return n.hostel_sem_inr},function(n){return inr(n.hostel_sem_inr)},1],
+ ['Median UG',function(n){return n.median_ug_inr},function(n){return lakh(n.median_ug_inr)},1],['Placed',function(n){return n.placed_pct},function(n){return n.placed_pct==null?'—':n.placed_pct+'%'},1],
+ ['DASA seats',function(n){return n.dseatC+n.dseatN},function(n){return rk(n.dseatC+n.dseatN)},1],['DASA CSE (CIWG)',function(n){return n.dasaC},function(n){return rk(n.dasaC)},1],['DASA CSE (Non-CIWG)',function(n){return n.dasaN},function(n){return rk(n.dasaN)},1]];
+var sort={i:1,d:1};
+function table(){
+  var v=visible().slice().sort(function(a,b){var x=COLS[sort.i][1](a),y=COLS[sort.i][1](b);if(x==null)return 1;if(y==null)return -1;return (x>y?1:x<y?-1:0)*sort.d});
+  $('#ctable').innerHTML='<thead><tr>'+COLS.map(function(c,i){return '<th data-i="'+i+'" tabindex="0">'+c[0]+(sort.i===i?(sort.d>0?' ▲':' ▼'):'')+'</th>'}).join('')+'</tr></thead><tbody>'+v.map(function(n){return '<tr>'+COLS.map(function(c){return '<td'+(c[3]?' class="num"':'')+'>'+c[2](n)+'</td>'}).join('')+'</tr>'}).join('')+'</tbody>';
+}
+function sortBy(th){var i=+th.dataset.i;sort.d=sort.i===i?-sort.d:1;sort.i=i;table()}
+$('#ctable').addEventListener('click',function(e){var th=e.target.closest('th');if(th)sortBy(th)});
+$('#ctable').addEventListener('keydown',function(e){var th=e.target.closest('th');if(th&&e.key==='Enter')sortBy(th)});
+document.addEventListener('click',function(e){var b=e.target.closest('[data-u]');if(b)openNit(b.dataset.u)});
+
+/* ---------- rank finder ---------- */
+var CAT=['OPEN','EWS','OBC-NCL','SC','ST'],QN={HS:'Home state',OS:'Other state',GO:'Goa',JK:'J&K',LA:'Ladakh',AI:'All India'};
+var ALLST=['Andaman and Nicobar Islands','Andhra Pradesh','Arunachal Pradesh','Assam','Bihar','Chandigarh','Chhattisgarh','Dadra and Nagar Haveli and Daman and Diu','Delhi','Goa','Gujarat','Haryana','Himachal Pradesh','Jammu and Kashmir','Jharkhand','Karnataka','Kerala','Ladakh','Lakshadweep','Madhya Pradesh','Maharashtra','Manipur','Meghalaya','Mizoram','Nagaland','Odisha','Puducherry','Punjab','Rajasthan','Sikkim','Tamil Nadu','Telangana','Tripura','Uttar Pradesh','Uttarakhand','West Bengal'];
+/* IIIT seats in JoSAA are All India seats only */
+function quotaFor(){return 'AI'}
+function finder(){
+  var r=+$('#fr').value,c=+$('#fc').value,hs='',fem=$('#ff').checked,pq=$('#fp').value.trim().toLowerCase();
+  if(!r||r<1){$('#fout').innerHTML='<p class="note">Enter a rank to see programmes by band.</p>';return}
+  var q={};D.nits.forEach(function(n){q[n.key]=quotaFor(n,hs)});
+  var hits=D.rows.filter(function(x){return x[3]===c&&(x[4]===0||(fem&&x[4]===1))&&x[2]===q[x[0]]&&x[6]>=r*0.8&&(!pq||D.progs[x[1]][0].toLowerCase().indexOf(pq)>=0)}).map(function(x){return{n:N[x[0]],p:D.progs[x[1]],q:x[2],g:x[4],c:x[6],b:x[6]>=r*1.25?0:x[6]>=r?1:2}});
+  hits.sort(function(a,b){return a.c-b.c});
+  var cnt=[0,0,0];hits.forEach(function(h){cnt[h.b]++});
+  var BN=[['band-safe','Safe'],['band-real','Realistic'],['band-str','Stretch']];
+  var nits=new Set(hits.filter(function(h){return h.b<2}).map(function(h){return h.n.key})).size;
+  $('#fout').innerHTML='<div class="stats" style="margin:0 0 10px">'+BN.map(function(b,i){return '<div class="stat '+b[0]+'"><b>'+cnt[i]+'</b><span>'+b[1]+' programme seats</span></div>'}).join('')+'<div class="stat"><b>'+nits+'</b><span>IIITs with a safe or realistic option</span></div></div>'
+   +(hits.length?'<div class="scroll"><table><thead><tr><th>Band</th><th>IIIT</th><th>Programme</th><th>Quota</th><th>Seat</th><th>2026 closing rank</th></tr></thead><tbody>'+hits.slice(0,400).map(function(h){return '<tr><td>'+chip(BN[h.b][0],BN[h.b][1])+'</td><td><button data-u="'+h.n.key+'">'+esc(h.n.short)+'</button></td><td>'+esc(h.p[0])+(h.p[1]?' <span class="note">('+esc(h.p[1])+')</span>':'')+'</td><td>'+QN[h.q]+'</td><td>'+(h.g?'Female-only':'Gender-neutral')+'</td><td class="num">'+rk(h.c)+'</td></tr>'}).join('')+'</tbody></table></div>'+(hits.length>400?'<p class="note">Showing the first 400 of '+hits.length+'. Narrow with the programme box.</p>':''):'<p class="panel">No JoSAA IIIT programme closed near this rank in 2026 for this category. Look at NITs, GFTIs, IIIT Bangalore and Delhi (own admissions) and state counselling as well.</p>')
+   +(c?'<p class="note">For '+CAT[c]+' the closing ranks are category ranks: compare your '+CAT[c]+' rank, not your CRL.</p>':'');
+}
+['#fr','#fc','#fp','#ff'].forEach(function(i){$(i).addEventListener('input',finder);$(i).addEventListener('change',finder)});
+
+/* ---------- cost & ROI ---------- */
+$('#ru').innerHTML=D.nits.filter(function(n){return n.tuition_sem_inr!=null}).map(function(n){return '<option value="'+n.key+'">'+esc(n.short)+'</option>'}).join('');
+function roi(reset){
+  var n=N[$('#ru').value];if(!n)return;if(reset===true)$('#rs').value=n.median_ug_inr||600000;
+  var s=+$('#rs').value,sh=+$('#rk').value/100,w=+$('#rw').value,g=+$('#rf').value/100,t=0,h=0,hs=n.hostel_sem_inr||0;
+  for(var y=0;y<4;y++){var m=Math.pow(1+g,y);t+=2*n.tuition_sem_inr*(1-w)*m;h+=2*hs*m}
+  var tot=t+h,yrs=tot/(s*sh),v=yrs<=1.5?['ok','Fast recovery']:yrs<=3?['warn','Medium recovery']:['bad','Slow recovery'];
+  $('#rsv').textContent=inr(s);$('#rkv').textContent=Math.round(sh*100)+'%';$('#rfv').textContent=Math.round(g*100)+'%';
+  $('#roiout').innerHTML='<div class="stats"><div class="stat"><b>'+lakh(tot)+'</b><span>tuition'+(n.hostel_sem_inr==null?' only (hostel not published)':' and hostel')+' over 4 years</span></div><div class="stat"><b>'+yrs.toFixed(1)+' yrs</b><span>to recover from salary '+chip(v[0],v[1])+'</span></div><div class="stat"><b>'+lakh(n.median_ug_inr)+'</b><span>median UG salary'+(n.median_year?' ('+esc(n.median_year)+')':'')+'</span></div></div><div class="stack" role="img" aria-label="Tuition and hostel split"><i style="width:'+(tot?t/tot*100:0)+'%;background:var(--navy)"></i><i style="width:'+(tot?h/tot*100:0)+'%;background:var(--orb)"></i></div><p class="note">Tuition '+lakh(t)+' • hostel and mess '+lakh(h)+'. Basis: '+esc(n.fee_text||'')+' '+esc(n.hostel_text||'')+'</p>';
+}
+$('#ru').addEventListener('change',function(){roi(true)});['#rs','#rk','#rf','#rw'].forEach(function(i){$(i).addEventListener('input',function(){roi()})});
+(function(){
+  var a=D.nits.filter(function(n){return n.tot4!=null}).sort(function(a,b){return a.tot4-b.tot4}),max=d3.max(a,function(n){return n.tot4});
+  $('#costbars').innerHTML=a.map(function(n){var t=n.tuition_sem_inr*8,h=n.tot4-t;return '<button class="rrow" data-u="'+n.key+'"><span>'+esc(n.short)+'</span><span class="stack" style="height:10px"><i style="width:'+(t/max*100)+'%;background:var(--navy)"></i><i style="width:'+(h/max*100)+'%;background:var(--orb)"></i></span><span class="num">'+lakh(n.tot4)+'</span></button>'}).join('')||'<p class="note">No IIIT published both figures.</p>';
+})();
+
+/* ---------- calendar ---------- */
+(function(){
+  var s=new Date('2026-12-01'),e=new Date('2027-09-01'),span=e-s,pos=function(d){return Math.max(0,Math.min(100,(new Date(d)-s)/span*100))};
+  var months='';for(var i=0;i<9;i++){var m=new Date(2026,11+i,1);months+='<span style="left:'+pos(m.getFullYear()+'-'+('0'+(m.getMonth()+1)).slice(-2)+'-01')+'%">'+m.toLocaleString('en',{month:'short'})+(m.getMonth()===0?' 27':'')+'</span>'}
+  var t=pos(new Date().toISOString().slice(0,10));
+  $('#timeline').innerHTML='<div class="months"><span></span><div class="mtrack">'+months+'</div></div>'+D.calendar.map(function(row){var ends=[];var bars=row[1].map(function(w,i){var a=pos(w[0]),b=pos(w[1]),wd=Math.max(1.5,b-a),l=0;while(ends[l]!=null&&a<ends[l]-.2)l++;ends[l]=a+wd;return '<span class="bar'+(i%2?' alt':'')+'" style="left:'+a+'%;width:'+wd+'%;top:'+(3+l*22)+'px" title="'+esc(w[2]+': '+w[0]+' to '+w[1])+'">'+esc(w[2])+'</span>'}).join('');return '<div class="tlr"><span>'+esc(row[0])+'</span><div class="track" style="height:'+(2+ends.length*22)+'px">'+(t>0&&t<100?'<span class="today" style="left:'+t+'%"></span>':'')+bars+'</div></div>'}).join('');
+  $('#plan').innerHTML=D.plan.map(function(p){return '<div class="panel"><h4>🗓️ '+esc(p[0])+'</h4><p style="margin:0">'+esc(p[1])+'</p></div>'}).join('');
+})();
+
+/* ---------- rules (rendered from the official-source file) ---------- */
+var TITLES={eligibility:'🎓 Eligibility',home_state_quota:'🏠 Home-state and other-state quota',supernumerary:'👩 Supernumerary seats',reservation:'⚖️ Reservation',tuition:'💳 Tuition and fee waivers',jee_main_2027:'📝 JEE Main 2027',josaa_2026:'🔁 JoSAA 2026 (last cycle)',josaa_2027:'🔜 JoSAA 2027',csab:'🧭 CSAB special rounds',nirf:'🏅 NIRF',dasa:'🌏 DASA (NRI, OCI/PIO, foreign nationals)'};
+function rend(v){
+  if(v==null)return '';
+  if(typeof v!=='object')return '<p>'+esc(v)+'</p>';
+  if(Array.isArray(v))return v.map(rend).join('');
+  if(v.text!=null)return '<p>'+(v.year?'<b>'+esc(v.year)+':</b> ':'')+esc(v.text)+(v.url?' <span class="src">'+link(v.url,'Source')+'</span>':'')+'</p>';
+  return Object.keys(v).filter(function(k){return k!=='url'}).map(function(k){var x=v[k];return (x&&typeof x==='object'&&!Array.isArray(x)&&x.text==null)||Array.isArray(x)?'<h4 style="margin-top:8px">'+esc(k.replace(/_/g,' '))+'</h4>'+rend(x):k==='notes'?'<p class="note">'+esc(x)+'</p>':rend(x)}).join('')+(v.url?'<p class="src">'+link(v.url,'Source')+'</p>':'');
+}
+$('#rulebody').innerHTML=Object.keys(TITLES).filter(function(k){return k!=='dasa'&&D.rules[k]}).map(function(k,i){return '<details'+(i<3?' open':'')+'><summary>'+TITLES[k]+'</summary>'+rend(D.rules[k])+'</details>'}).join('')+(D.rules.notes?'<p class="note">'+esc(D.rules.notes)+'</p>':'');
+$('#dasarules').innerHTML='<h3>'+TITLES.dasa+'</h3>'+rend(D.rules.dasa);
+(function(){
+  $('#check').innerHTML=D.checklist.map(function(x,i){return '<label style="display:flex;gap:8px;margin:6px 0"><input type="checkbox" data-c="'+i+'"> <span>'+esc(x)+'</span></label>'}).join('');
+  var saved={};try{saved=JSON.parse(localStorage.getItem('iiit-check')||'{}')}catch(e){}
+  document.querySelectorAll('#check input').forEach(function(i){i.checked=!!saved[i.dataset.c];i.addEventListener('change',function(){saved[i.dataset.c]=i.checked;try{localStorage.setItem('iiit-check',JSON.stringify(saved))}catch(e){}})});
+})();
+
+/* ---------- NRI & DASA analytics (seat matrix 2026-27, closing ranks 2025 and 2026) ---------- */
+var QL={C:'CIWG',N:'Non-CIWG'};
+var sum=function(a,f){return a.reduce(function(s,x){return s+(f?f(x):x)},0)};
+var med=function(a){a=a.filter(function(v){return v!=null}).sort(function(x,y){return x-y});if(!a.length)return null;var m=a.length>>1;return a.length%2?a[m]:Math.round((a[m-1]+a[m])/2)};
+var isArch=function(g){return g==='Architecture/Planning'};
+var pn=function(p){return String(p).replace(' (4 Years, Bachelor of Technology)','').replace(/\((\d) Years?, /,'($1 yrs, ')};
+var isCSE=function(p){return /^Computer Science (and|&) Engineering \(4 Years, Bachelor of Technology\)$/.test(p)};
+var trend=function(c25,c26){if(c25==null||c26==null)return '';var r=c26/c25;return r>1.1?chip('ok','▲ eased'):r<0.9?chip('bad','▼ tougher'):chip('','● steady')};
+/* one row per IIIT x programme: seats and closing ranks for both categories */
+var DX={},DXL=[];
+D.nits.forEach(function(n){
+  var get=function(p,g){var k=n.key+'|'+p;if(!DX[k]){DX[k]={n:n,p:p,g:g,s:{C:0,N:0},c26:{},c25:{},o26:{}};DXL.push(DX[k])}return DX[k]};
+  (n.dseats||[]).forEach(function(x){get(x[0],x[4]).s[x[2]]+=x[3]});
+  (n.dasa_all||[]).forEach(function(x){var r=get(x.p,x.g);r.c26[x.q]=x.c26;r.c25[x.q]=x.c25;r.o26[x.q]=x.o26});
+});
+var seatT={C:sum(DXL,function(r){return r.s.C}),N:sum(DXL,function(r){return r.s.N})};
+var ranked=function(q,f){return DXL.filter(function(r){return r.c26[q]!=null&&!isArch(r.g)&&(!f||f(r))})};
+var fee=D.dasa_fee;
+$('#dsrc').innerHTML='Seat matrix: DASA 2026&ndash;27. Closing ranks: DASA 2026 final round (Round II) and DASA 2025 final round (Round III), OPEN, gender-neutral, on the JEE Main CRL, from the official DASA / CSAB tables compiled in the EduAakashaA DASA workbooks. Use them to plan for DASA 2027: seats and cut-offs change every year.';
+(function(){
+  var withS=D.nits.filter(function(n){return n.dseatC+n.dseatN>0}).length,share=Math.round(seatT.C/(seatT.C+seatT.N)*100);
+  var cseC=med(ranked('C',function(r){return isCSE(r.p)}).map(function(r){return r.c26.C})),cseN=med(ranked('N',function(r){return isCSE(r.p)}).map(function(r){return r.c26.N}));
+  $('#dkpi').innerHTML=[[rk(seatT.C+seatT.N),'DASA seats at IIITs (2026–27 seat matrix)'],[rk(seatT.C)+' <small>('+share+'%)</small>','CIWG seats, for Gulf families'],[rk(seatT.N),'Non-CIWG seats: other NRI, OCI/PIO, foreign'],[withS+' of '+D.nits.length,'IIITs in the DASA seat matrix (IIIT Hyderabad admits DASA students on SAT)'],[rk(cseC),'median CSE closing rank, CIWG 2026'],[rk(cseN),'median CSE closing rank, Non-CIWG 2026']].map(function(a){return '<div class="stat"><b>'+a[0]+'</b><span>'+a[1]+'</span></div>'}).join('');
+  var card=function(q,who){var rr=ranked(q),c=rr.map(function(r){return r.c26[q]}),cse=ranked(q,function(r){return isCSE(r.p)}).map(function(r){return r.c26[q]});
+    var f=q==='C'?'The IIIT’s Indian (full) fee, paid in rupees':'US$'+fee.sem_usd_nonsaarc.toLocaleString('en-IN')+' a semester (SAARC nationals US$'+fee.sem_usd_saarc.toLocaleString('en-IN')+')';
+    return '<div class="panel '+q.toLowerCase()+'"><h3>'+(q==='C'?'🟢 CIWG':'🟠 Non-CIWG')+'</h3><p class="note" style="margin:4px 0 0">'+who+'</p><dl><dt>Seats at IIITs</dt><dd class="num">'+rk(seatT[q])+'</dd><dt>Programmes with a 2026 closing rank</dt><dd class="num">'+rr.length+'</dd><dt>Median closing rank, all branches</dt><dd class="num">'+rk(med(c))+'</dd><dt>Median closing rank, B.Tech CSE</dt><dd class="num">'+rk(med(cse))+'</dd><dt>Widest closing rank (last seat filled)</dt><dd class="num">'+rk(d3.max(c))+'</dd><dt>Tuition through DASA</dt><dd>'+f+'</dd></dl></div>'};
+  $('#dvs').innerHTML=card('C','NRI students with a parent working, or who worked, in UAE, Bahrain, Iraq, Iran, Kuwait, Oman, Qatar or Saudi Arabia in the admission year. One-third of DASA seats are kept for CIWG.')+card('N','Other NRIs, OCI and PIO card holders and foreign nationals. CIWG-eligible students can also compete here by paying the Non-CIWG fee (double tag).');
+  $('#dflow').innerHTML=[['JEE Main','Write JEE Main 2027 (Paper 1). DASA allots IIIT seats on the JEE Main CRL (IIIT Hyderabad: SAT, own DASA page).'],['Eligibility','Class 12 with 75% (CGPA 7.5); two years of schooling abroad incl. Class 11–12 for Indian nationals; age limit.'],['Register and pay','On the DASA portal (csab.nic.in in 2026). Pay the DASA Enrolment Fee: US$300 plus first-semester tuition.'],['Documents and choices','Upload documents; fill choices only after verification. Pick CIWG and/or Non-CIWG seats.'],['Rounds','Round I and Round II in 2026 (August). Freeze, slide, float or withdraw after each round.'],['Report','Physical reporting at the IIIT, pay the remaining institute fees, hostel.']].map(function(x){return '<div><b>'+x[0]+'</b>'+x[1]+'</div>'}).join('');
+})();
+/* insights, computed from the data so they update when the data does */
+(function(){
+  var out=[],mC=med(ranked('C').map(function(r){return r.c26.C})),mN=med(ranked('N').map(function(r){return r.c26.N}));
+  out.push(['Which category is harder?',mC&&mN?(mC<mN?'CIWG closed tighter: median closing rank '+rk(mC)+' against '+rk(mN)+' for Non-CIWG. CIWG has about half as many seats as Non-CIWG and a much lower fee.':'Non-CIWG closed tighter: median '+rk(mN)+' against '+rk(mC)+' for CIWG.'):'Not enough data.']);
+  var both=function(q){return DXL.filter(function(r){return r.c26[q]!=null&&r.c25[q]!=null&&!isArch(r.g)})};
+  ['C','N'].forEach(function(q){var b=both(q),t=b.filter(function(r){return r.c26[q]<r.c25[q]*0.9}).length,e=b.filter(function(r){return r.c26[q]>r.c25[q]*1.1}).length;if(b.length)out.push(['2025 → 2026, '+QL[q],t+' of '+b.length+' IIIT programmes got tougher, '+e+' eased and '+(b.length-t-e)+' stayed within 10%. Expect similar swings in 2027: keep a safe band.'])});
+  var top=D.nits.slice().sort(function(a,b){return (b.dseatC+b.dseatN)-(a.dseatC+a.dseatN)}).slice(0,3);
+  out.push(['Most DASA seats',top.map(function(n){return esc(n.short)+' ('+(n.dseatC+n.dseatN)+')'}).join(', ')+'. These IIITs offer DASA seats in more branches, so a wider list of choices is possible there.']);
+  var wide=ranked('N').concat(ranked('C')).sort(function(a,b){return Math.max(b.c26.C||0,b.c26.N||0)-Math.max(a.c26.C||0,a.c26.N||0)})[0];
+  if(wide)out.push(['A JEE Main rank in lakhs can still work','The last DASA seat filled at an IIIT in 2026 closed at rank '+rk(Math.max(wide.c26.C||0,wide.c26.N||0))+' ('+esc(pn(wide.p))+', '+esc(wide.n.short)+'). Many IIIT DASA seats close far beyond JoSAA cut-offs.']);
+  var cse=ranked('N',function(r){return isCSE(r.p)}).sort(function(a,b){return a.c26.N-b.c26.N});
+  if(cse.length)out.push(['CSE through DASA','Non-CIWG CSE closed between '+rk(cse[0].c26.N)+' ('+esc(cse[0].n.short)+') and '+rk(cse[cse.length-1].c26.N)+' ('+esc(cse[cse.length-1].n.short)+') in 2026. Rank finder below shows where your rank fits.']);
+  var none=D.nits.filter(function(n){return n.dseatC+n.dseatN>0&&!n.dasa.length});
+  if(none.length)out.push(['Seats but no closing rank',none.length+' IIITs ('+none.map(function(n){return esc(n.short)}).join(', ')+') had DASA seats in the matrix but no 2026 closing rank in the data: their DASA seats may have gone unfilled. Worth a place lower on your list as a safety.']);
+  var miss=D.nits.filter(function(n){return n.dseatC+n.dseatN===0&&n.key!=='iiith'});
+  if(miss.length)out.push(['Not in the DASA 2026–27 seat matrix',miss.map(function(n){return esc(n.short)}).join(', ')+'. They were not in the DASA 2026 IIIT list; check the DASA 2027 brochure when it is published.']);
+  $('#dins').innerHTML=out.map(function(x){return '<div><b>'+x[0]+(/[?.]$/.test(x[0])?'':'.')+'</b> '+x[1]+'</div>'}).join('');
+})();
+/* rank finder */
+$('#dg').innerHTML='<option value="">All branches (not architecture)</option>'+D.dasa_groups.map(function(g){return '<option>'+esc(g)+'</option>'}).join('');
+function dfind(){
+  var r=+$('#dr').value,q=$('#dq').value,g=$('#dg').value,t=$('#dn').value.trim().toLowerCase();
+  if(!r||r<1){$('#dfout').innerHTML='<p class="note">Enter a rank to see IIIT programmes by band.</p>';return}
+  var qs=q==='B'?['C','N']:[q],hits=[];
+  DXL.forEach(function(x){if(g?x.g!==g:isArch(x.g))return;if(t&&(x.p+' '+x.n.short+' '+x.n.name).toLowerCase().indexOf(t)<0)return;
+    qs.forEach(function(k){var c=x.c26[k];if(c!=null&&c>=r*0.8)hits.push({x:x,q:k,c:c,b:c>=r*1.25?0:c>=r?1:2})})});
+  hits.sort(function(a,b){return a.c-b.c});
+  var BN=[['band-safe','Safe'],['band-real','Realistic'],['band-str','Stretch']],cnt=[0,0,0],seats=[0,0,0];hits.forEach(function(h){cnt[h.b]++;seats[h.b]+=h.x.s[h.q]});
+  var nits=new Set(hits.filter(function(h){return h.b<2}).map(function(h){return h.x.n.key})).size;
+  $('#dfout').innerHTML='<div class="stats" style="margin:0 0 10px">'+BN.map(function(b,i){return '<div class="stat '+b[0]+'"><b>'+cnt[i]+'</b><span>'+b[1]+' programmes · '+seats[i]+' seats</span></div>'}).join('')+'<div class="stat"><b>'+nits+'</b><span>IIITs with a safe or realistic option</span></div></div>'
+   +(hits.length?'<div class="scroll"><table><thead><tr><th>Band</th><th>IIIT</th><th>Programme</th><th>Category</th><th>Seats 2026–27</th><th>2026 close</th><th>2025 close</th><th>Trend</th></tr></thead><tbody>'+hits.map(function(h){return '<tr><td>'+chip(BN[h.b][0],BN[h.b][1])+'</td><td><button data-u="'+h.x.n.key+'">'+esc(h.x.n.short)+'</button></td><td>'+esc(pn(h.x.p))+'</td><td>'+QL[h.q]+'</td><td class="num">'+(h.x.s[h.q]||'—')+'</td><td class="num">'+rk(h.c)+'</td><td class="num">'+rk(h.x.c25[h.q])+'</td><td>'+trend(h.x.c25[h.q],h.c)+'</td></tr>'}).join('')+'</tbody></table></div>':'<p class="panel">No IIIT DASA programme closed near this rank in 2026 for this choice. Look at the NITs and other institutes in DASA as well.</p>');
+}
+['#dr','#dq','#dg','#dn'].forEach(function(i){$(i).addEventListener('input',dfind);$(i).addEventListener('change',dfind)});
+/* seat matrix explorer */
+$('#xn').innerHTML='<option value="">All IIITs</option>'+D.nits.filter(function(n){return n.dseatC+n.dseatN>0}).slice().sort(function(a,b){return a.short<b.short?-1:1}).map(function(n){return '<option value="'+n.key+'">'+esc(n.short)+'</option>'}).join('');
+$('#xg').innerHTML='<option value="">All</option>'+D.dasa_groups.map(function(g){return '<option>'+esc(g)+'</option>'}).join('');
+function xplore(){
+  var nk=$('#xn').value,q=$('#xq').value,g=$('#xg').value,t=$('#xs').value.trim().toLowerCase();
+  var rows=DXL.filter(function(x){return (x.s.C+x.s.N>0||x.c26.C!=null||x.c26.N!=null)&&(!nk||x.n.key===nk)&&(!g||x.g===g)&&(!t||x.p.toLowerCase().indexOf(t)>=0)&&(!q||x.s[q]>0||x.c26[q]!=null)});
+  var per={};rows.forEach(function(x){var p=per[x.n.key]=per[x.n.key]||{n:x.n,C:0,N:0};p.C+=x.s.C;p.N+=x.s.N});
+  var list=Object.keys(per).map(function(k){return per[k]}).sort(function(a,b){return (b.C+b.N)-(a.C+a.N)}),mx=d3.max(list,function(p){return p.C+p.N})||1;
+  $('#xbars').innerHTML='<p class="note" style="margin:0 0 6px"><b class="num">'+rk(sum(list,function(p){return q==='N'?p.N:q==='C'?p.C:p.C+p.N}))+'</b> seats in '+list.length+' IIITs for this filter.</p>'+list.map(function(p){var c=q==='N'?0:p.C,n=q==='C'?0:p.N;return '<button class="hb" data-u="'+p.n.key+'"><span>'+esc(p.n.short)+'</span><span class="tr"><i class="qC" style="width:'+c/mx*100+'%"></i><i class="qN" style="width:'+n/mx*100+'%"></i></span><span class="num">'+(c+n)+'</span></button>'}).join('');
+  rows.sort(function(a,b){return a.n.short<b.n.short?-1:a.n.short>b.n.short?1:(b.s.C+b.s.N)-(a.s.C+a.s.N)});
+  var col=function(x,k){return '<td class="num">'+(x.s[k]||'—')+'</td><td class="num">'+rk(x.c26[k])+'</td><td class="num">'+rk(x.c25[k])+'</td><td>'+trend(x.c25[k],x.c26[k])+'</td>'};
+  var qs=q?[q]:['C','N'];
+  $('#xtable').innerHTML='<thead><tr><th rowspan="2">IIIT</th><th rowspan="2">Programme</th>'+qs.map(function(k){return '<th colspan="4" style="text-align:center">'+QL[k]+'</th>'}).join('')+'</tr><tr>'+qs.map(function(){return '<th>Seats</th><th>2026</th><th>2025</th><th>Trend</th>'}).join('')+'</tr></thead><tbody>'+rows.map(function(x){return '<tr><td><button data-u="'+x.n.key+'">'+esc(x.n.short)+'</button></td><td>'+esc(pn(x.p))+(isArch(x.g)?' <span class="note">(Paper 2A rank)</span>':'')+'</td>'+qs.map(function(k){return col(x,k)}).join('')+'</tr>'}).join('')+'</tbody>';
+}
+['#xn','#xq','#xg','#xs'].forEach(function(i){$(i).addEventListener('input',xplore);$(i).addEventListener('change',xplore)});
+xplore();
+/* charts */
+function dumb(){
+  var q=$('#cq').value,rows=ranked(q,function(r){return isCSE(r.p)}).sort(function(a,b){return a.c26[q]-b.c26[q]});
+  var mx=d3.max(rows,function(r){return Math.max(r.c26[q],r.c25[q]||0)})||1,X=function(v){return v/mx*100};
+  $('#dumb').innerHTML=rows.length?'<div class="axis"><span></span><div><span>0</span><span class="num">'+rk(Math.round(mx/2))+'</span><span class="num">'+rk(mx)+'</span></div><span></span></div>'+rows.map(function(r){var a=r.c25[q],b=r.c26[q];return '<button class="hb" data-u="'+r.n.key+'" title="2025: '+rk(a)+' · 2026: '+rk(b)+'"><span>'+esc(r.n.short)+'</span><span class="db">'+(a!=null?'<i class="ln" style="left:'+Math.min(X(a),X(b))+'%;width:'+Math.abs(X(a)-X(b))+'%"></i><i class="d d25" style="left:'+X(a)+'%"></i>':'')+'<i class="d d26" style="left:'+X(b)+'%"></i></span><span class="num">'+rk(b)+(a!=null?' '+trend(a,b):'')+'</span></button>'}).join(''):'<p class="note">No CSE closing ranks for this category.</p>';
+}
+$('#cq').addEventListener('change',dumb);dumb();
+(function(){
+  var gs=D.dasa_groups,m={};gs.forEach(function(g){m[g]={C:med(DXL.filter(function(r){return r.g===g}).map(function(r){return r.c26.C})),N:med(DXL.filter(function(r){return r.g===g}).map(function(r){return r.c26.N}))}});
+  var mx=d3.max(gs.filter(function(g){return !isArch(g)}),function(g){return Math.max(m[g].C||0,m[g].N||0)})||1,ma=Math.max(m['Architecture/Planning'].C||0,m['Architecture/Planning'].N||0)||1;
+  $('#gmed').innerHTML=gs.map(function(g){var M=isArch(g)?ma:mx;return ['C','N'].map(function(q,i){return '<div class="hb" style="padding:1px 6px"><span>'+(i?'':esc(g))+'</span><span class="tr"><i class="q'+q+'" style="width:'+((m[g][q]||0)/M*100)+'%"></i></span><span class="num">'+rk(m[g][q])+'</span></div>'}).join('')}).join('');
+  var sg={};gs.forEach(function(g){sg[g]={C:sum(DXL.filter(function(r){return r.g===g}),function(r){return r.s.C}),N:sum(DXL.filter(function(r){return r.g===g}),function(r){return r.s.N})}});
+  var smx=d3.max(gs,function(g){return sg[g].C+sg[g].N})||1;
+  $('#gseat').innerHTML=gs.slice().sort(function(a,b){return (sg[b].C+sg[b].N)-(sg[a].C+sg[a].N)}).map(function(g){return '<div class="hb" style="padding:1px 6px"><span>'+esc(g)+'</span><span class="tr"><i class="qC" style="width:'+sg[g].C/smx*100+'%"></i><i class="qN" style="width:'+sg[g].N/smx*100+'%"></i></span><span class="num">'+(sg[g].C+sg[g].N)+'</span></div>'}).join('');
+  $('#gmove').innerHTML=['C','N'].map(function(q){var b=DXL.filter(function(r){return r.c26[q]!=null&&r.c25[q]!=null&&!isArch(r.g)}),t=b.filter(function(r){return r.c26[q]<r.c25[q]*0.9}).length,e=b.filter(function(r){return r.c26[q]>r.c25[q]*1.1}).length,s=b.length-t-e,T=b.length||1;
+    return '<div class="hb" style="padding:1px 6px"><span>'+QL[q]+' ('+b.length+')</span><span class="tr"><i style="width:'+t/T*100+'%;background:var(--bad)" title="tougher"></i><i style="width:'+s/T*100+'%;background:var(--mut)" title="steady"></i><i style="width:'+e/T*100+'%;background:var(--ok)" title="eased"></i></span><span class="num">'+t+' / '+s+' / '+e+'</span></div>'}).join('')+'<div class="legend"><span><i style="background:var(--bad)"></i>Tougher</span><span><i style="background:var(--mut)"></i>Within 10%</span><span><i style="background:var(--ok)"></i>Eased</span></div>';
+})();
+(function(){
+  var ci=D.nits.filter(function(n){return n.dseatC>0&&n.tuition_sem_inr!=null}).map(function(n){return n.tuition_sem_inr*8});
+  var c=[['c','🟢 CIWG',ci.length?lakh(d3.min(ci))+' – '+lakh(d3.max(ci)):'—','Usually the IIIT’s own Indian tuition (full fee) in rupees: the range is four years of tuition at the '+ci.length+' DASA IIITs that published it, plus US$'+fee.reg_usd+' registration. A few IIITs quote a different CIWG amount: see the table below.'],
+    ['n','🟠 Non-CIWG (NRI, OCI/PIO, foreign)','US$'+(fee.sem_usd_nonsaarc*8).toLocaleString('en-IN'),'US$'+fee.sem_usd_nonsaarc.toLocaleString('en-IN')+' a semester × 8 at the DASA brochure rate, plus US$'+fee.reg_usd+' registration. Some IIITs set their own DASA fee (IIIT Pune, for example, quotes it in rupees): see the table below.'],
+    ['','🔵 SAARC nationals','US$'+(fee.sem_usd_saarc*8).toLocaleString('en-IN'),'US$'+fee.sem_usd_saarc.toLocaleString('en-IN')+' a semester × 8 at the brochure rate for eligible SAARC nationals, plus US$'+fee.reg_usd+'.']];
+  $('#dcost').innerHTML=c.map(function(x){return '<div class="panel '+x[0]+'"><h3>'+x[1]+'</h3><div class="stat" style="border:0;padding:6px 0 0;background:none"><b>'+x[2]+'</b><span>tuition over four years (estimate)</span></div><p class="note" style="margin:6px 0 0">'+x[3]+'</p></div>'}).join('');
+  $('#dcostnote').innerHTML='First-semester DASA amounts are from the DASA 2026 Information Brochure ('+link(fee.url,'official PDF')+'); the four-year figures assume the same rate each semester. Hostel, mess and one-time institute charges are paid to the IIIT at its own rates. IIIT Hyderabad (SAT route) charges US$15,000 a year; IIIT Delhi (own international admissions) US$7,500 a semester: see their profiles.';
+})();
+/* routes into each IIIT: JoSAA, DASA, own admissions; DASA fee at the IIIT; national schemes */
+(function(){
+  var SN={sii:'🇮🇳 Study in India (SII)',spdc:'💠 Scholarship Programme for Diaspora Children (SPDC)',josaa_oci:'🔁 JoSAA for OCI/PIO card holders'};
+  var sc=D.schemes||{};
+  $('#schemes').innerHTML=Object.keys(SN).filter(function(k){return sc[k]}).map(function(k){return '<div><b>'+SN[k]+'</b><p style="margin:4px 0 0">'+esc(sc[k].text)+(sc[k].url?' <span class="src">'+link(sc[k].url,'Source')+'</span>':'')+'</p></div>'}).join('');
+  $('#rtable').innerHTML='<thead><tr><th>IIIT</th><th>Route</th><th>DASA seats CIWG</th><th>DASA seats Non-CIWG</th><th>DASA 2026 closing ranks</th><th>DASA fee at the IIIT</th><th>NRI and other routes</th></tr></thead><tbody>'+D.nits.slice().sort(function(a,b){return (b.dseatC+b.dseatN)-(a.dseatC+a.dseatN)||(a.short<b.short?-1:1)}).map(function(n){var r=n.routes||{};return '<tr><td><button data-u="'+n.key+'">'+esc(n.short)+'</button></td><td>'+esc(rte(n))+'</td><td class="num">'+(n.dseatC||'—')+'</td><td class="num">'+(n.dseatN||'—')+'</td><td class="num">'+(n.dasa.length?n.dasa.length+' rows':'none')+'</td><td>'+esc(n.dasa_fee_text||'Not published')+'</td><td>'+esc([r.own,n.nri_text].filter(Boolean).join(' · ')||'—')+'</td></tr>'}).join('')+'</tbody>';
+  $('#rnote').innerHTML='DASA is the main route for NRI, OCI/PIO and foreign-national students into IIIT B.Tech at the 18 IIITs in the DASA 2026 list. IIIT Hyderabad runs its own DASA admissions on SAT scores; IIIT Delhi has its own international admissions and is not in DASA 2026–27; IIIT Bangalore admits on its own application with no NRI quota found. &ldquo;Not published&rdquo; means we found no IIIT fee notice for DASA students: the brochure rate applies unless the IIIT says otherwise. Checked '+esc(D.checked)+'. Confirm with the IIIT&rsquo;s academic office before paying.';
+})();
+
+/* ---------- IIIT profile ---------- */
+var dlg=$('#dlg'),opener=null;
+function openNit(key){
+  var n=N[key];if(!n)return;
+  $('#dhead').innerHTML='<div><span class="note">'+esc(n.city)+', '+esc(n.state)+' • '+esc(n.region)+'</span><h2 id="dtitle" style="margin:2px 0 0">'+esc(n.name)+'</h2></div><button id="dclose" aria-label="Close profile">✕</button>';
+  var d=function(t,b,o){return '<details'+(o?' open':'')+'><summary>'+t+'</summary>'+b+'</details>'};
+  var mine=D.rows.filter(function(x){return x[0]===key&&x[3]===0&&x[4]===0}),pr={};
+  mine.forEach(function(x){var p=D.progs[x[1]],k=p[0]+(p[1]?' ('+p[1]+')':'');pr[k]=x[6]});
+  var ptab=n.josaa?'<div class="scroll"><table style="min-width:0"><thead><tr><th>Programme</th><th>Closing rank, All India</th></tr></thead><tbody>'+Object.keys(pr).sort(function(a,b){return pr[a]-pr[b]}).map(function(p){return '<tr><td>'+esc(p)+'</td><td class="num">'+rk(pr[p])+'</td></tr>'}).join('')+'</tbody></table></div><p class="note">Other categories and female-only seats are in the Rank finder.</p>':'<p>'+esc(n.short)+' is not in JoSAA. '+esc((n.routes||{}).own||'')+'</p>';
+  var mineD=DXL.filter(function(x){return x.n.key===key}).sort(function(a,b){return (b.s.C+b.s.N)-(a.s.C+a.s.N)});
+  var dl='<div class="stats" style="margin:0"><div class="stat"><b>'+(n.dseatC||0)+'</b><span>CIWG seats 2026–27</span></div><div class="stat"><b>'+(n.dseatN||0)+'</b><span>Non-CIWG seats 2026–27</span></div><div class="stat"><b>'+rk(n.dasaC)+'</b><span>CSE close, CIWG 2026</span></div><div class="stat"><b>'+rk(n.dasaN)+'</b><span>CSE close, Non-CIWG 2026</span></div></div>'
+   +(mineD.length?'<div class="scroll"><table style="min-width:0"><thead><tr><th rowspan="2">Programme</th><th colspan="3" style="text-align:center">CIWG</th><th colspan="3" style="text-align:center">Non-CIWG</th></tr><tr><th>Seats</th><th>2026</th><th>2025</th><th>Seats</th><th>2026</th><th>2025</th></tr></thead><tbody>'+mineD.map(function(x){return '<tr><td>'+esc(pn(x.p))+'</td><td class="num">'+(x.s.C||'—')+'</td><td class="num">'+rk(x.c26.C)+'</td><td class="num">'+rk(x.c25.C)+'</td><td class="num">'+(x.s.N||'—')+'</td><td class="num">'+rk(x.c26.N)+'</td><td class="num">'+rk(x.c25.N)+'</td></tr>'}).join('')+'</tbody></table></div><p class="note">Seats: DASA 2026–27 seat matrix. Ranks: final-round closing rank, JEE Main CRL (2026 Round II, 2025 Round III). A dash: not offered, or no closing rank in the data.</p>':'<p>No seats for this IIIT in the DASA 2026–27 seat matrix.</p>')
+   +'<p><b>DASA fee at this IIIT:</b> '+esc(n.dasa_fee_text||'No IIIT notice found; the DASA brochure rate applies unless the IIIT says otherwise.')+'</p>'
+   +(n.nri_text?'<p><b>NRI and other routes:</b> '+esc(n.nri_text)+'</p>':'');
+  $('#dbody').innerHTML=(n.img?'<figure class="hero">'+photo(n)+'<figcaption class="note">Photo: '+(n.img_src?esc(n.short)+' official website ('+link(n.img_src,'source')+')':'EduAakashaA photo library')+'</figcaption></figure>':'')
+   +'<div class="chips">'+chip('',nirfT(n))+chip('',esc(n.type||''))+chip(n.josaa?'ok':'warn',esc(rte(n)))+chip('','Est. '+esc(n.est||'—'))+'</div>'
+   +'<div class="links">'+link(n.web,'🌐 Website')+link(n.adm_url,'📥 Admissions')+link(n.fee_url,'💳 Fees')+link(n.nirf_url,'🏅 NIRF')+link(n.place_url,'💼 Placements')+'</div>'
+   +'<div class="stats" style="margin:0"><div class="stat"><b>'+(n.josaa?rk(n.cseAI):'—')+'</b><span>'+(n.josaa?(n.cse_prog==='IT'?'IT':'CSE')+' closing rank, JoSAA 2026':'not in JoSAA (own admission)')+'</span></div><div class="stat"><b>'+inr(n.tuition_sem_inr)+'</b><span>tuition a semester</span></div><div class="stat"><b>'+lakh(n.median_ug_inr)+'</b><span>median UG salary'+(n.median_year?' '+esc(n.median_year):'')+'</span></div><div class="stat"><b>'+(n.placed_pct==null?'—':n.placed_pct+'%')+'</b><span>placed (NIRF data)</span></div></div>'
+   +d(n.josaa?'🎯 JoSAA 2026 closing ranks (OPEN, All India, gender-neutral, final round)':'🎯 How admission works',ptab,true)
+   +d('🎓 Programmes','<p><b>Known for:</b> '+esc((n.flagship||[]).join(', ')||'Not verified')+'</p>'+(n.josaa?'<p><b>In JoSAA 2026:</b> '+n.progs+' programmes ('+n.btech+' B.Tech branches)</p>':''))
+   +d('💳 Fees and hostel','<p><b>Tuition:</b> '+inr(n.tuition_sem_inr)+' a semester. '+esc(n.fee_text||'')+'</p><p><b>Hostel and mess:</b> '+inr(n.hostel_sem_inr)+' a semester. '+esc(n.hostel_text||'')+'</p><p><b>Four-year estimate:</b> '+lakh(n.tot4)+' (full fee).</p>')
+   +d('💼 Placements','<p>'+(n.median_ug_inr?'<b>Median UG salary:</b> '+inr(n.median_ug_inr)+(n.median_year?' ('+esc(n.median_year)+')':'')+'. ':'')+(n.placed_pct!=null?'<b>Placed:</b> '+n.placed_pct+'% of UG graduates in that batch. ':'')+esc(n.place_text||'No official figure verified.')+'</p>')
+   +d('🌏 DASA seats, closing ranks and fees (NRI, OCI/PIO, foreign nationals)',dl)
+   +d('🏫 Campus and climate','<p><b>Campus:</b> '+esc(n.campus||'—')+'</p><p><b>Climate:</b> '+esc(n.climate||'—')+' <span class="note">(general knowledge)</span></p>')
+   +d('🔎 Sources and verification notes','<p>'+esc(n.notes||'')+'</p><ul class="src">'+(n.sources||[]).map(function(s){return '<li>'+link(s)+'</li>'}).join('')+'</ul>');
+  $('#dclose').onclick=function(){dlg.close()};
+  document.querySelectorAll('.pin').forEach(function(p){p.classList.toggle('sel',p.__data__&&p.__data__.u.key===key)});
+  if(!dlg.open){opener=document.activeElement;dlg.showModal()}
+  $('#dbody').scrollTop=0;dlg.scrollTop=0;
+}
+dlg.addEventListener('click',function(e){if(e.target===dlg)dlg.close()});
+dlg.addEventListener('close',function(){if(opener&&opener.focus)opener.focus()});
+
+$('#foot').innerHTML='<p><b>How to read this report.</b> Closing ranks are JoSAA 2026 (josaa.nic.in), final round of each seat, All India quota. DASA seats are the DASA 2026&ndash;27 seat matrix and DASA closing ranks are 2025 (Round III) and 2026 (Round II), from the DASA / CSAB portals (csab.nic.in). Fees, hostel, placement figures, routes and campus photos come from each IIIT&rsquo;s own website and its NIRF 2026 data submission; NIRF ranks from nirfindia.org (2025, the latest published). Checked on '+esc(D.checked)+'; each profile lists its sources and anything that could not be confirmed. Rank bands, salary defaults and recovery years are EduAakashaA planning aids, not predictions.</p><p><b>AI disclaimer:</b> prepared with AI assistance from public sources. Rules, fees and dates change; verify on the official page before any decision or payment. Nothing here guarantees admission or a seat.</p><p>EduAakashaA • Guiding students towards the right future • '+link('https://www.eduaakashaa.com','www.eduaakashaa.com')+' • info@eduaakashaa.com • +91 80157 22706</p>';
+
+function refresh(){cards();table();ranking();paint();drawPins()}
+refresh();roi(true);
+(function load(i){if(i>=GEO.length){try{buildMap(null)}catch(e){console.error('map',e)}return}
+  d3.json(GEO[i]).then(function(g){if(!g||!g.features)throw 0;buildMap(g)}).catch(function(){load(i+1)})})(0);
+})();
+</script>
