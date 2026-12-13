@@ -491,9 +491,9 @@ footer .fine{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.14);padding
 <main id="top" tabindex="-1">
   <section class="hero">
     <div class="wrap">
-      <span class="eyebrow">Roadmap · Ten stages</span>
+      <span class="eyebrow">Roadmap · Eleven stages · Class 11 to 12</span>
       <h1>A path through every reaction, <em>in the right order</em></h1>
-      <p class="sub">Ten stages that follow how the chemistry builds on itself, from the five ideas behind every reaction to the final revision laps. Pick a pace, work through each stage’s checklist and checkpoint, and tick reactions off as you master them.</p>
+      <p class="sub">Eleven stages that follow how the chemistry builds on itself, from Class 11 GOC and Hydrocarbons through the five Class 12 units to the final revision laps. Pick a pace, work through each stage’s checklist and checkpoint, and tick reactions off as you master them.</p>
     </div>
   </section>
 
@@ -511,7 +511,7 @@ footer .fine{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.14);padding
           <div class="pan">
             <h3>Your pace</h3>
             <div class="chips" id="pace" role="group" aria-label="Days available">
-              <button class="chip" type="button" data-d="10" aria-pressed="false">10 days</button>
+              <button class="chip" type="button" data-d="12" aria-pressed="false">12 days</button>
               <button class="chip" type="button" data-d="14" aria-pressed="false">14 days</button>
               <button class="chip on" type="button" data-d="21" aria-pressed="true">21 days</button>
               <button class="chip" type="button" data-d="30" aria-pressed="false">30 days</button>
@@ -556,7 +556,7 @@ footer .fine{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.14);padding
     <div><h4>Edu<span style="color:var(--orange)">Aakashaa</span></h4><p>Guiding students towards the right future. Making difficult concepts simple.</p></div>
     <div><b>Call</b><p>India: +91-80157 22706</p><b>Email</b><p>info@eduaakashaa.com</p></div>
     <div><b>Website</b><p>www.eduaakashaa.com</p><b>Location</b><p>Coimbatore, Tamil Nadu</p></div>
-    <p class="fine">Aligned to the CBSE Class 12 Chemistry syllabus and NCERT, with JEE Main level extensions. Reagents are the standard textbook ones; real yields and conditions vary. Content was built with AI assistance and should be reviewed with your chemistry teacher; always cross-check with the current NCERT textbook and the latest CBSE syllabus.</p>
+    <p class="fine">Aligned to the CBSE Class 11 and Class 12 Chemistry syllabus (Class 11 units 8 and 9, Class 12 units 6 to 10) and NCERT, with JEE Main level extensions. Reagents are the standard textbook ones; real yields and conditions vary. Content was built with AI assistance and should be reviewed with your chemistry teacher; always cross-check with the current NCERT textbook and the latest CBSE syllabus.</p>
   </div>
 </footer>
 <script>
@@ -721,7 +721,7 @@ function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').repl
 var S={done:{},pace:21};
 try{
   var raw=JSON.parse(localStorage.getItem(KEY)||'null');
-  if(raw){(raw.done||[]).forEach(function(k){S.done[k]=1});if([10,14,21,30].indexOf(raw.pace)>-1)S.pace=raw.pace}
+  if(raw){(raw.done||[]).forEach(function(k){S.done[k]=1});if([12,14,21,30].indexOf(raw.pace)>-1)S.pace=raw.pace}
 }catch(e){}
 function save(){try{localStorage.setItem(KEY,JSON.stringify({done:Object.keys(S.done),pace:S.pace}))}catch(e){}}
 
@@ -743,40 +743,56 @@ var CV=[
 ];
 
 var STAGES=[
- {t:'Toolkit',sb:'Five ideas behind every reaction',w:1,
-  why:'Every reaction in the later stages is one of these five ideas in disguise. Ten quiet minutes here save hours later.',need:'',kind:'c',
+ {t:'Class 11 · General Organic Chemistry',sb:'The ideas behind every reaction',w:1.2,
+  why:'Every reaction in the later stages is one of these ideas in disguise. This is Class 11 Unit 8: learn it properly once and the Class 12 units become pattern spotting.',need:'',kind:'c',gh:'Ideas to be able to explain',
   items:[
+   {id:'k1',a:'IUPAC names and isomers',b:'principal group first, lowest locants, prefixes in alphabetical order; structural and stereo isomers'},
    {id:'t1',a:'Inductive and resonance effects',b:'decide which carbon is δ+ and which atom is δ−'},
+   {id:'k2',a:'Hyperconjugation and the electromeric effect',b:'more α-H, more stable; the electromeric effect acts only while a reagent attacks'},
    {id:'t2',a:'Nucleophile, electrophile, leaving group',b:'who attacks whom, and what leaves'},
-   {id:'t3',a:'SN1, SN2, E1, E2',b:'the substrate class, solvent and base decide which one runs'},
    {id:'t4',a:'Carbocation stability and Markovnikov',b:'3° > 2° > 1°, so the more substituted carbon wins'},
-   {id:'t5',a:'The oxidation ladder',b:'alcohol → aldehyde or ketone → acid, and the reductions back down'}],
-  cp:['Which is the better leaving group, Cl⁻ or I⁻, and why?','Why does a 3° alkyl halide prefer SN1 or E1 over SN2?','Write the oxidation ladder for a 1° alcohol, with the reagent for each step.']},
- {br:0,sb:'The hub of the whole syllabus',w:1.1,need:'Stage 1',
-  why:'R–X is the hub: it becomes alcohols, nitriles, amines, Grignard reagents and alkenes. Learn the hub first and the rest hang off it.',
+   {id:'k3',a:'Acid and base strength',b:'compare the anion (or the lone pair): −I and −R make acids stronger and bases weaker'},
+   {id:'t3',a:'SN1, SN2, E1, E2',b:'the substrate class, solvent and base decide which one runs'},
+   {id:'t5',a:'The oxidation ladder',b:'alcohol → aldehyde or ketone → acid, and the reductions back down'},
+   {id:'k4',a:'Purification and analysis',b:'distillation, steam distillation, chromatography; Lassaigne’s test; Dumas, Kjeldahl and Carius'}],
+  cp:['Rank CH₃COOH, ClCH₂COOH and Cl₃CCOOH by acid strength, and say why.','Why does a 3° alkyl halide prefer SN1 or E1 over SN2?','Which method finds nitrogen in pyridine, Kjeldahl or Dumas, and why?']},
+ {t:'Class 11 · Hydrocarbons',sb:'The skeletons everything is made from',w:1.2,need:'Stage 1',kind:'h',gh:'Reactions and ideas to be able to write',
+  why:'Class 11 Unit 9. Alkenes, alkynes and benzene are where most Class 12 compounds start: haloalkanes and alcohols are made from alkenes, and every ring reaction uses the directing groups learnt here.',
+  items:[
+   {id:'y1',a:'Alkanes',b:'Wurtz, Kolbe electrolysis and decarboxylation; free-radical halogenation; staggered and eclipsed ethane'},
+   {id:'y2',a:'Alkenes: addition of HX',b:'Markovnikov through the carbocation; anti-Markovnikov for HBr with a peroxide'},
+   {id:'y3',a:'Alkenes: tests and cleavage',b:'Br₂ water and Baeyer’s test for unsaturation; ozonolysis to locate the C=C'},
+   {id:'y4',a:'Cis and trans isomers',b:'two different groups on each C=C carbon; cis boils higher, trans melts higher'},
+   {id:'y5',a:'Alkynes',b:'acidic terminal H (Na, ammoniacal AgNO₃); hydration gives ketones (ethanal from ethyne); Lindlar cis, Na in NH₃ trans'},
+   {id:'y6',a:'Aromaticity',b:'Hückel’s rule: planar, cyclic, conjugated, 4n + 2 π electrons'},
+   {id:'y7',a:'Benzene substitution',b:'nitration, halogenation, sulphonation, Friedel–Crafts alkylation and acylation'},
+   {id:'y8',a:'Directing groups',b:'–OH, –NH₂, –CH₃ activate, ortho/para; –NO₂, –CHO, –COOH deactivate, meta; halogens deactivate but direct ortho/para'}],
+  cp:['Propene with HBr, with and without a peroxide: name both products.','Which alkyne gives an aldehyde on hydration, and what does propyne give?','Nitration of toluene and of nitrobenzene: where does the new group go, and which is faster?']},
+ {br:0,sb:'The hub of the whole syllabus',w:1.1,need:'Stage 2',
+  why:'R–X is the hub, made from the alkenes and arenes of stage 2: it becomes alcohols, nitriles, amines, Grignard reagents and alkenes. Learn the hub first and the rest hang off it.',
   cp:['aq. KOH or alc. KOH: which gives the alcohol and which the alkene?','Why does chlorobenzene resist hydrolysis, and what changes with –NO₂ at ortho or para?','Give the reagent for Finkelstein and for Swarts, and what each makes.']},
- {br:1,sb:'From halides and carbonyls, and on to carbonyls',w:1.1,need:'Stage 2',
+ {br:1,sb:'From halides and carbonyls, and on to carbonyls',w:1.1,need:'Stage 3',
   why:'Alcohols are made from halides and carbonyls and lead back to carbonyls, ethers and esters. The oxidation ladder from stage 1 earns its keep here.',
   cp:['Oxidation of 1°, 2° and 3° alcohols with PCC and with KMnO₄: what do you get each time?','Lucas test: which alcohol turns cloudy at once, in about five minutes, or only on heating?','Hydration or hydroboration–oxidation: which follows Markovnikov?']},
- {br:2,sb:'Alcohol ideas plus an activated ring',w:1.1,need:'Stage 3',
+ {br:2,sb:'Alcohol ideas plus an activated ring',w:1.1,need:'Stage 4',
   why:'Phenol reuses alcohol ideas, then adds the activated benzene ring. Ethers bring in Williamson, which is just SN2 again.',
   cp:['Why is phenol more acidic than ethanol, but too weak to react with NaHCO₃?','Reimer–Tiemann and Kolbe: reagents and products.','Why does Williamson fail with a 3° halide?']},
- {br:3,sb:'The biggest topic: give it the most days',w:1.6,need:'Stage 3',
+ {br:3,sb:'The biggest topic: give it the most days',w:1.6,need:'Stage 4',
   why:'Nucleophilic addition, a stack of tests and the most named reactions all live here. It is the largest topic, so it gets the most days.',
   cp:['α-H present or absent: Aldol or Cannizzaro?','Which reagents separate an aldehyde from a ketone, and which one flags a methyl ketone?','Which reduction turns C=O into CH₂ in acid, and which in base?']},
- {br:4,sb:'Acyl substitution in one family',w:1.4,need:'Stage 5',
+ {br:4,sb:'Acyl substitution in one family',w:1.4,need:'Stage 6',
   why:'Acids and their derivatives are one idea, acyl substitution, repeated. Learn the reactivity order once and most products follow.',
   cp:['Rank by acid strength: HCOOH, CH₃COOH, ClCH₂COOH.','Rank acyl chloride, anhydride, ester and amide by reactivity.','Which two reactions shorten the chain by one carbon?']},
- {br:5,sb:'Nitrogen versions of everything so far',w:1.3,need:'Stage 6',
+ {br:5,sb:'Nitrogen versions of everything so far',w:1.3,need:'Stage 7',
   why:'Amines are the nitrogen versions of what you have already learnt, plus the 1°, 2° and 3° tests that both boards and JEE ask.',
   cp:['Carbylamine and Hinsberg: what does each tell you?','Why does aniline give 2,4,6-tribromoaniline, and how do you stop at the para product?','Rank the basic strength of the ethylamines in water.']},
- {br:6,sb:'Short topic, big payoff in conversions',w:0.9,need:'Stage 7',
+ {br:6,sb:'Short topic, big payoff in conversions',w:0.9,need:'Stage 8',
   why:'A short topic that pays back in conversions: it turns aniline into almost any substituted benzene.',
   cp:['Diazotisation: reagents and temperature, and why it must stay cold.','Which replacements lose N₂, and which keep it?','Coupling: which pH for phenol, and which for aniline?']},
- {br:7,sb:'Mostly structure proof',w:0.6,need:'Stage 5',
+ {br:7,sb:'Mostly structure proof',w:0.6,need:'Stage 6',
   why:'Mostly structure proof. Revise it as a small set of reagent and clue pairs, not as separate reactions.',
   cp:['Which reaction shows a straight six-carbon chain?','Which reaction shows the carbonyl is an aldehyde rather than a ketone?','Why does glucose not give Schiff’s test?']},
- {t:'Revision laps',sb:'Sweep by type, then convert',w:1.2,need:'Stages 2 to 9',kind:'f',
+ {t:'Revision laps',sb:'Sweep by type, then convert',w:1.2,need:'Stages 3 to 10',kind:'f',
   why:'Now sweep the whole syllabus by type instead of by chapter, then test yourself with mixed conversions.',
   items:[
    {id:'f1',a:'Named reactions',b:'write all '+cNamed+' from memory, with reagent and one example each'},
@@ -791,7 +807,7 @@ STAGES.forEach(function(s,i){
   s.n=i+1;
   if(s.br!==undefined){var b=BR[s.br];s.t=b.t;s.groups=b.g.map(function(g,gi){return {h:g.h,items:g.l.map(function(l){return {id:l.id,a:l.a,b:l.b,nm:l.nm,t:l.t,c:l.c,r:1}})}});s.ids=[];s.groups.forEach(function(g){g.items.forEach(function(it){s.ids.push(it.id)})})}
   else{
-    s.groups=[{h:s.kind==='c'?'Five ideas to be able to explain':'Three sweeps',items:s.items}];
+    s.groups=[{h:s.gh||(s.kind==='c'?'Ideas to be able to explain':'Three sweeps'),items:s.items}];
     s.ids=s.items.map(function(x){return x.id});
     if(s.conv){s.conv.forEach(function(c){s.ids.push(c.id)})}
   }
@@ -842,6 +858,7 @@ function stageHTML(s){
 $('trail').innerHTML=STAGES.map(stageHTML).join('');
 function unitWord(s,n){
   if(s.kind==='c')return n===1?'idea':'ideas';
+  if(s.kind==='h')return n===1?'topic':'topics';
   if(s.kind==='f')return n===1?'task':'tasks';
   return n===1?'reaction':'reactions';
 }
@@ -885,7 +902,7 @@ function refresh(){
   $('ring').classList.toggle('full',rd===total);
   /* pace note */
   var bd=0;STAGES.forEach(function(s,i){if(s.br!==undefined)bd+=dl.days[i]});
-  $('plan').textContent='About '+(total/bd).toFixed(1)+' reactions a day across stages 2 to 9. Stage 1 and the revision laps get days of their own.';
+  $('plan').textContent='About '+(total/bd).toFixed(1)+' reactions a day across stages 3 to 10. The two Class 11 stages and the revision laps get days of their own.';
   Array.prototype.forEach.call(document.querySelectorAll('#pace .chip'),function(c){
     var on=+c.getAttribute('data-d')===S.pace;c.classList.toggle('on',on);c.setAttribute('aria-pressed',on?'true':'false');
   });

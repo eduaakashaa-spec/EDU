@@ -1401,13 +1401,13 @@ def organic_studio():
     # members hub: the Study Guide (tips, memory hooks, thumb rules, simulations) and the six Organic Chemistry Studio tools (services/organic_studio.py)
     from app.services import organic_studio as os_
     from app.services import jee_studio
-    return render_template('organic_studio.html', tools=os_.TOOLS, jee=jee_studio.organic_links(url_for))
+    return render_template('organic_studio.html', tools=os_.TOOLS, jee=jee_studio.organic_links(url_for), course=os_.course(url_for))
 
 
 @main_bp.route('/organic-chemistry-studio/guide')
 @premium_required
 def organic_guide():
-    # members page: CBSE Class 12 organic chemistry study guide with chapter thumb rules, memory hooks, tips and seven simulations (static/js/organic_guide.js)
+    # members page: the whole organic course (Class 11 GOC and Hydrocarbons, then the five Class 12 units) with chapter thumb rules, memory hooks, tips and ten simulations (static/js/organic_guide.js)
     # plus past-paper analytics: CBSE sample papers tagged in data/organic_papers.py and the JEE Main 2026 chapter file
     from app.data import organic_papers
     from app.services import organic_studio as os_
@@ -1416,7 +1416,8 @@ def organic_guide():
     ana['links'] = {'mock': url_for('pulse_jee.home'), 'mock_n': len(pj.papers()), 'analysis': url_for('pulse_jee.analysis'),
                     'map': url_for('main.jee_syllabus_map'), 'reinforce': url_for('reinforce.home'), 'boards': url_for('main.cbse12_boards'),
                     'free': url_for('free_mock.home'), 'qbank': url_for('main.organic_tool_raw', slug='studio') + '#prac-qbank'}
-    return render_template('organic_guide.html', tools=os_.TOOLS, ana=ana)
+    links = {'c11': {c['id']: c['page'] for c in os_.course(url_for) if c['page']}}
+    return render_template('organic_guide.html', tools=os_.TOOLS, ana=ana, links=links)
 
 
 @main_bp.route('/physics-studio')

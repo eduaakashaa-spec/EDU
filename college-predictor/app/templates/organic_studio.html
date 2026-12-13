@@ -1,20 +1,20 @@
 {% extends "base.html" %}
-{% block title %}Organic Chemistry Studio: CBSE Class 12 and JEE · EduAakashaA{% endblock %}
-{% block meta_description %}<meta name="description" content="Organic Chemistry Studio for CBSE Class 12 and JEE Main: a study guide with thumb rules, memory hooks, tips and simulations, plus mechanism labs, reaction maps, wheels, a mind map and a study roadmap. Members only.">{% endblock %}
+{% block title %}Organic Chemistry Studio: CBSE Class 11 and 12 and JEE · EduAakashaA{% endblock %}
+{% block meta_description %}<meta name="description" content="Organic Chemistry Studio for CBSE Class 11 and 12 and JEE Main: the whole organic course from GOC and Hydrocarbons to Biomolecules, a study guide with thumb rules, memory hooks, tips and simulations, plus mechanism labs, reaction maps, wheels, a mind map and a study roadmap. Members only.">{% endblock %}
 {% block premium_notice %}{% endblock %}
 {% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='css/organic_guide.css') }}">{% endblock %}
 {% block content %}
 <div class="oc" data-no-rail>
   <div class="oc-wrap">
-    <img class="oc-banner" src="{{ url_for('static', filename='img/studio/organic-studio-banner.webp') }}" width="1800" height="450" alt="EduAakashaA Organic Chemistry Studio banner, CBSE Class 12 and JEE Main: a benzene ring model, a carbon chain model and a distillation flask" decoding="async">
+    <img class="oc-banner" src="{{ url_for('static', filename='img/studio/organic-studio-banner.webp') }}" width="1800" height="450" alt="EduAakashaA Organic Chemistry Studio banner, CBSE Class 11 and 12 and JEE Main: a benzene ring model, a carbon chain model and a distillation flask" decoding="async">
     <header class="oc-hero">
-      <div class="oc-eyebrow">Members · CBSE Class 12 · JEE Main · Organic Chemistry</div>
+      <div class="oc-eyebrow">Members · CBSE Class 11 &amp; 12 · JEE Main · Organic Chemistry</div>
       <h1>Organic chemistry, <em>simplified</em>: see it, remember it, score it.</h1>
-      <p>Five chapters worth 33 of the 70 theory marks in the CBSE Class 12 Chemistry paper, and a large share of JEE Main chemistry. Start with the Study Guide, then use the Studio tools to practise every reaction.</p>
+      <p>The whole organic course in one place: General Organic Chemistry and Hydrocarbons from Class 11, then the five Class 12 units worth 33 of the 70 theory marks. Together they are a large share of JEE Main chemistry. Start with the Study Guide, then use the Studio tools to practise every reaction.</p>
       <div class="oc-kpis">
-        <div class="oc-kpi"><b>33/70</b><span>board marks, five units</span></div>
-        <div class="oc-kpi"><b>107</b><span>reactions mapped</span></div>
-        <div class="oc-kpi"><b>7</b><span>new simulations</span></div>
+        <div class="oc-kpi"><b>7</b><span>chapters, Class 11 to 12</span></div>
+        <div class="oc-kpi"><b>33/70</b><span>Class 12 board marks</span></div>
+        <div class="oc-kpi"><b>10</b><span>simulations</span></div>
         <div class="oc-kpi"><b>7</b><span>study tools</span></div>
       </div>
       <div class="oc-btns">
@@ -26,13 +26,31 @@
     </header>
 
     <main class="oc-main">
-      <h2 class="oc-sec">Seven tools, one syllabus</h2>
+      {% if course %}
+      <h2 class="oc-sec" id="course">The course: seven chapters in order</h2>
+      <p class="oc-lead">Class 11 lays the base, Class 12 builds every functional group on it. Work through the chapters in this order: each one uses the ideas of the one before.</p>
+      <div class="oc-grid oc-g4 oc-course">
+        {% for c in course %}
+        <div class="oc-card">
+          <span class="oc-chip{% if c.cls == 11 %} vio{% endif %}">{{ loop.index }} · Class {{ c.cls }} · {{ c.unit }}</span>
+          <h3 style="margin-top:8px">{{ c.icon }} {{ c.title }}</h3>
+          <p>{{ c.desc }}</p>
+          <div class="oc-btns" style="margin-top:10px">
+            <a class="oc-btn ghost" href="{{ c.guide }}">Study Guide chapter</a>
+            {% if c.page %}<a class="oc-btn ghost" href="{{ c.page }}">Full Class 11 chapter</a>{% endif %}
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+      {% endif %}
+
+      <h2 class="oc-sec" style="margin-top:30px">Seven tools, one syllabus</h2>
       <p class="oc-lead">Understand first with the guide and the simulations, map the reactions, then make them stick with recall and practice.</p>
       <div class="oc-grid oc-g3">
         <a class="oc-card oc-tool oc-feature" href="{{ url_for('main.organic_guide') }}">
           <span class="oc-ico or">📘</span><span class="oc-chip or">New</span>
           <h3>Study Guide &amp; Simulations</h3>
-          <p>Chapter by chapter: thumb rules with their exceptions, memory hooks, tips and tricks, named reactions, common mistakes and board versus JEE focus. Seven hands-on simulations for carbonyls, amines and biomolecules.</p>
+          <p>Chapter by chapter: thumb rules with their exceptions, memory hooks, tips and tricks, named reactions, common mistakes and board versus JEE focus. Ten hands-on simulations, from acid strength and alkene addition to carbonyls, amines and biomolecules.</p>
           <span class="oc-go">Open →</span>
         </a>
         {% for t in tools %}
@@ -47,10 +65,10 @@
 
       {% if jee %}
       <h2 class="oc-sec" style="margin-top:30px" id="jee-main">📝 Past JEE Main questions, chapter by chapter</h2>
-      <p class="oc-lead">Every JEE Main question from the papers in the JEE Main Studio, filed under the five organic chapters. Try each one and check it against the NTA answer.</p>
+      <p class="oc-lead">Every JEE Main question from the papers in the JEE Main Studio, filed under the seven organic chapters, from Class 11 GOC to Class 12 Biomolecules. Try each one and check it against the NTA answer.</p>
       <div class="oc-grid oc-g3">
         {% for j in jee if j.url %}
-        <a class="oc-card oc-tool" href="{{ j.url }}"><span class="oc-chip or">Class 12 · Ch {{ j.n }}</span><h3 style="margin-top:8px">{{ j.title }}</h3><p>{{ j.count }} JEE Main questions with the NTA answer.</p><span class="oc-go">Practise in the JEE Main Studio →</span></a>
+        <a class="oc-card oc-tool" href="{{ j.url }}"><span class="oc-chip{% if j.cls == 11 %} vio{% else %} or{% endif %}">{{ j.label }}</span><h3 style="margin-top:8px">{{ j.title }}</h3><p>{{ j.count }} JEE Main questions with the NTA answer.</p><span class="oc-go">Practise in the JEE Main Studio →</span></a>
         {% endfor %}
       </div>
       {% endif %}
@@ -62,7 +80,7 @@
         <li><b>Recall it.</b> Use flashcards, golden rules and the daily five in the Visual Learning Studio. Tick reactions off in the Study Roadmap only when you can write them from memory.</li>
         <li><b>Test it.</b> Finish with the question bank, then check the common mistakes list for the chapter.</li>
       </ol>
-      <p class="oc-note">The Studio tools run in a protected frame on this site, so flags, ticks and progress you make inside them last for the visit and are not kept after you leave. The content is aligned to the CBSE Class 12 Chemistry syllabus and NCERT, with JEE Main extensions; it was built with AI assistance and should be checked with your chemistry teacher against the current NCERT textbook and CBSE curriculum.</p>
+      <p class="oc-note">The Studio tools run in a protected frame on this site, so flags, ticks and progress you make inside them last for the visit and are not kept after you leave. The content is aligned to the CBSE Class 11 and Class 12 Chemistry syllabus and NCERT, with JEE Main extensions; it was built with AI assistance and should be checked with your chemistry teacher against the current NCERT textbook and CBSE curriculum.</p>
     </main>
   </div>
 </div>

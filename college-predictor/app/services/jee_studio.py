@@ -170,11 +170,20 @@ def link(studio_key, chid, url_for):
     return dict(count=n, url=url_for('main.jee_studio_chapter', key=slug(key))) if n else None
 
 
+# The two Class 11 organic chapters that open the Organic Chemistry Studio course (Chemistry Studio 11 keys).
+ORGANIC_C11 = (('ch8', 8, 'General Organic Chemistry (GOC)'), ('ch9', 9, 'Hydrocarbons'))
+
+
 def organic_links(url_for):
-    """For the Organic Chemistry Studio: the five organic chapters with their JEE Main question counts."""
+    """For the Organic Chemistry Studio: the two Class 11 organic chapters, then the five Class 12 ones, with their JEE Main question counts."""
     idx = _index()
     out = []
+    for k, unit, title in ORGANIC_C11:
+        n = len(idx['chapters'].get('c11.' + k, []))
+        out.append(dict(n=unit, cls=11, label='Class 11 · Unit %d' % unit, title=title, count=n,
+                        url=url_for('main.jee_studio_chapter', key='c11-' + k) if n else None))
     for k in sorted(ORGANIC, key=lambda k: ORGANIC[k][0]):
         n = len(idx['chapters'].get('org.' + k, []))
-        out.append(dict(n=ORGANIC[k][0], title=ORGANIC[k][1], count=n, url=url_for('main.jee_studio_chapter', key='org-' + k) if n else None))
+        out.append(dict(n=ORGANIC[k][0], cls=12, label='Class 12 · Ch %d' % ORGANIC[k][0], title=ORGANIC[k][1], count=n,
+                        url=url_for('main.jee_studio_chapter', key='org-' + k) if n else None))
     return out

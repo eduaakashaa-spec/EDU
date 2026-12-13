@@ -125,7 +125,7 @@ R = [
     ('class11_12', 'Chemistry Studio (Class 11): all 9 chapters', 'Key ideas, formulas, simulations and exam weight for every Class 11 chemistry chapter, from Some Basic Concepts to Hydrocarbons.', '⚗️', 'main.chemistry11_studio'),
     ('class11_12', 'Accountancy Studio (Class 11): all 10 chapters', 'Rules, formats, worked entries, practice labs and exam weight for every Class 11 accountancy chapter, from Introduction to Accounting to Incomplete Records.', '📒', 'main.accountancy11_studio'),
     ('class11_12', 'Chemistry Studio: Class 12 chemistry', 'Solutions, Electrochemistry, Kinetics, d- and f-Block and Coordination Compounds, plus the organic chapters.', '🧪', 'main.chemistry_studio'),
-    ('class11_12', 'Organic Chemistry Studio', 'Board and JEE organic chemistry: thumb rules, memory hooks, seven simulations, mechanism labs and reaction maps.', '⚗️', 'main.organic_studio'),
+    ('class11_12', 'Organic Chemistry Studio', 'Board and JEE organic chemistry from Class 11 GOC and Hydrocarbons to Class 12: thumb rules, memory hooks, ten simulations, mechanism labs and reaction maps.', '⚗️', 'main.organic_studio'),
     ('class11_12', 'JEE Main Studio: past questions by chapter', 'Past JEE Main questions with the NTA answers, filed under the Class 11 and 12 Physics, Chemistry and Maths chapters.', '📝', 'main.jee_studio'),
     ('class11_12', 'Entrance Exam Equivalency', 'How boards and entrance exams line up, chapter by chapter.', '🔗', 'equivalency.hub'),
     ('class11_12', 'Board Score Playbook', 'How to lift board marks where they count for admissions.', '🎯', 'pcm12.board_playbook'),

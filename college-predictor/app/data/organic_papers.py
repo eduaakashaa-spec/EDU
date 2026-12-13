@@ -100,7 +100,7 @@ THEMES = [
 ]
 
 JEE_ORGANIC = [  # chapter names in jee_syllabus_2026.json, and the guide chapter they belong to
-    ('General Organic Chemistry (GOC)', 'goc'), ('Hydrocarbons', 'goc'), ('Purification & Practical Organic (incl. salt analysis)', 'goc'),
+    ('General Organic Chemistry (GOC)', 'goc'), ('Hydrocarbons', 'hyd'), ('Purification & Practical Organic (incl. salt analysis)', 'goc'),
     ('Haloalkanes & Haloarenes', 'halo'), ('Alcohols, Phenols & Ethers', 'alc'), ('Aldehydes, Ketones & Carboxylic Acids', 'carb'),
     ('Amines', 'ami'), ('Biomolecules', 'bio'),
 ]

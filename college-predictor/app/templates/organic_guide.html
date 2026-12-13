@@ -1,6 +1,6 @@
 {% extends "base.html" %}
-{% block title %}Organic Chemistry Study Guide: thumb rules, memory hooks and simulations for CBSE Class 12 and JEE · EduAakashaA{% endblock %}
-{% block meta_description %}<meta name="description" content="CBSE Class 12 organic chemistry study guide for board and JEE Main: chapter thumb rules with exceptions, memory hooks, tips and tricks, named reactions, common mistakes and seven simulations. Members only.">{% endblock %}
+{% block title %}Organic Chemistry Study Guide: thumb rules, memory hooks and simulations for CBSE Class 11 and 12 and JEE · EduAakashaA{% endblock %}
+{% block meta_description %}<meta name="description" content="Organic chemistry study guide for CBSE Class 11 and 12 and JEE Main, from GOC and Hydrocarbons to Biomolecules: chapter thumb rules with exceptions, memory hooks, tips and tricks, named reactions, common mistakes and ten simulations. Members only.">{% endblock %}
 {% block premium_notice %}{% endblock %}
 {% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='css/organic_guide.css') }}">{% endblock %}
 {% block content %}
@@ -10,7 +10,7 @@
     <header class="oc-hero">
       <div class="oc-eyebrow">Organic Chemistry Studio · Study Guide · Board + JEE</div>
       <h1>Understand it once. <em>Remember it</em> for the exam.</h1>
-      <p>Every Class 12 organic chapter in one guide: the idea behind it, thumb rules with their exceptions, memory hooks, tricks that save time, the named reactions and the mistakes examiners see most. Then play with seven simulations until the rules feel obvious.</p>
+      <p>Every organic chapter in one course, from Class 11 GOC and Hydrocarbons to the five Class 12 units: the idea behind each one, thumb rules with their exceptions, memory hooks, tricks that save time, the named reactions and the mistakes examiners see most. Then play with ten simulations until the rules feel obvious.</p>
       <div class="oc-kpis" id="kpis"></div>
       <div class="oc-btns">
         <button type="button" class="oc-btn or" data-goto="chapters">📚 Start with the chapters</button>
@@ -47,10 +47,11 @@
         {% endfor %}
       </div>
     </section>
-    <p class="oc-foot">Aligned to the CBSE Class 12 Chemistry curriculum (units 6 to 10, 33 of 70 theory marks) and the NCERT textbook, with JEE Main extensions marked JEE. Reagents and conditions are the standard textbook ones; pKb values are the NCERT table values. Thumb rules are teaching shortcuts and each lists its exception. Built with AI assistance: check it with your chemistry teacher against the current NCERT textbook and CBSE curriculum.</p>
+    <p class="oc-foot">Aligned to the CBSE Class 11 Chemistry curriculum (units 8 and 9, 21 of 70 theory marks), the CBSE Class 12 Chemistry curriculum (units 6 to 10, 33 of 70 theory marks) and the NCERT textbooks, with JEE Main extensions marked JEE. Reagents and conditions are the standard textbook ones; pKb values are the NCERT table values and pKa values are approximate textbook values. Thumb rules are teaching shortcuts and each lists its exception. Built with AI assistance: check it with your chemistry teacher against the current NCERT textbook and CBSE curriculum.</p>
   </main>
 </div>
 <script id="oc-ana" type="application/json">{{ ana|tojson }}</script>
+<script id="oc-links" type="application/json">{{ (links or {})|tojson }}</script>
 <script src="{{ url_for('static', filename='js/oc_scripts.js') }}" defer></script>
 <script src="{{ url_for('static', filename='js/organic_guide.js') }}" defer></script>
 {% endblock %}
