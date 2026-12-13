@@ -26,7 +26,7 @@
     studio: 'maths7',
     pattern: {
       paper: 'Example of a school year-end Mathematics paper for Class 7', total: 80, time: '3 hours',
-      extra: 'This layout is only an example. Class 7 has no board exam: your school sets the paper and decides its marks, time and sections, so ask your teacher for your own school’s pattern',
+      extra: 'Class 7 has no board exam. Your school sets the paper and decides its sections, the number of questions and the time, so your paper may look different: ask your teacher for your own school’s pattern. The 80 marks follow the yearly exam in a scheme CBSE set for Classes 6 to 8 in 2017 and withdrew for those classes in January 2018 (see the source below), so they are an example too, like the 3 hours and the sections',
       rows: [
         ['A', '1 to 20', 'Multiple-choice, fill in the blanks and one-word answers', 1, 20],
         ['B', '21 to 25', 'Very short answers', 2, 10],
@@ -34,13 +34,13 @@
         ['D', '32 to 34', 'Answers with a figure, a table or a few steps', 4, 12],
         ['E', '35 to 38', 'Long answers and word problems', 5, 20]
       ],
-      choice: 'The school sets the paper and its pattern. Whether there is any choice between questions, and how much of the year’s marks come from tests, projects or class work, is also the school’s decision. The six questions on this page are placed in Sections B, C and E of the example layout.',
-      source: 'We found no paper pattern for Class 7 from CBSE or NCERT, so the layout above is EduAakashaA’s example of a typical school year-end paper. Read on 13 December 2026: the National Curriculum Framework for School Education 2023 (Ministry of Education, on dsel.education.gov.in), section 1.4.3 on the Middle Stage (Grades 6 to 8), which says assessment at this stage can be more formal, should move the focus from remembering content to understanding, and that summative assessment at the end of the stage should rest on the competencies in its Learning Standards; it gives no marks or paper design. CBSE’s Holistic Progress Card page on cbseacademic.nic.in, which describes regular, competency-based assessment with projects, quizzes, group work, portfolios, and self, peer and parent feedback. CBSE’s Curriculum 2026-27 page on cbseacademic.nic.in, which lists curricula for Classes IX to XII only. NCERT PARAKH’s article of 22 June 2026 on competency-based assessment in the Middle Stage, which gives no format, marks or duration. A document on cbseacademic.nic.in, the CBSE assessment framework for science, mathematics and English for Classes 6 to 10 (prepared by AlphaPlus for the British Council, January 2021), calls itself a suggested framework, not a rule.',
+      choice: 'This is an example layout, not an official one. Your school sets the paper, including whether any question has a choice, so always follow the instructions printed on your own paper. Many schools also give marks for tests and class work through the year, beside the yearly paper. The six questions on this page are placed in Sections B, C and E of the example layout.',
+      source: 'Class 7 has no board exam, and we found no official CBSE or NCERT paper pattern (sections, marks per question or time) for Class 7 Mathematics. We read, on 13 December 2026: CBSE Circular No. Acad-14/2017 of 21 March 2017 on cbseacademic.nic.in, which set up, from 2017-18, two terms for Classes 6 to 8, each of 100 marks: 20 marks of periodic assessment (periodic test 10, notebook submission 5, subject enrichment 5) and an 80-mark half-yearly or yearly exam, the Class 7 yearly exam covering 20% of the first term’s syllabus (significant topics) and all of the second term’s. It gives no time, no sections and no question paper design. CBSE’s notification of 22 January 2018 on cbseacademic.nic.in says that this circular “stands repealed to the extent it applies to classes VI to VIII”, so it is no longer CBSE’s rule for Class 7; we use its 80 marks only as an example. We found no later CBSE document that sets a paper pattern for Class 7. The National Curriculum Framework for School Education 2023 (Ministry of Education, section 1.4.3 on the Middle Stage) says that in the Middle Stage “assessments can be more formal and explicit” and that summative assessments at the end of the stage should be based on the competencies in its Learning Standards; it gives no paper pattern. The time, the sections and the step marks on this page are EduAakashaA’s example.',
       marking: [
-        'Your own teacher marks a school paper. On this page, as in CBSE’s marking schemes for the board classes, marks are given for steps, so the working counts as well as the answer. The step marks here are an example, not an official scheme.',
-        'A right answer with no working may earn only the mark for the answer. A right answer reached by a wrong method earns nothing.',
+        'Your own teacher marks a school paper. Most teachers mark in steps, so the working counts as well as the answer. The step marks on this page are our example, not an official scheme.',
+        'A right answer with no working may earn only the mark for the answer. On this page, a right answer reached by a wrong method earns nothing.',
         'In a geometry question, each angle needs its value and its reason. Here each carries half a mark.',
-        'In a word problem, marks go to what the letter or number stands for, the expression or equation, each step, and the final answer in words with its unit.',
+        'In a word problem on this page, marks go to what the letter or number stands for, the expression or equation, each step, and the final answer in words with its unit.',
         'In this example layout, a 1-mark question is right or wrong, with no part marks.'
       ]
     },
@@ -62,11 +62,11 @@
             '= 300 + 4 × 6 = 304 × 6',
             { t: '= 1824', k: 'no' }
           ] },
-          medium: { score: 1, why: 'Both products are right. Then 120 − 60 + 24 was read as 120 − (60 + 24). The minus belongs to 60 only, and 24 is added. The terms are −60 and +24.', lines: [
+          medium: { score: 1, why: 'Both products are right. Then the terms were written as 120 − (60 + 24), with a bracket that is not in the question. The minus belongs to 60 only, and 24 is added: the terms are 120, −60 and +24.', lines: [
             'Ans 21 120 − (35 − 15) × 3 + 4 × 6',
             { t: '35 − 15 = 20', m: 0.5, k: 'ok' },
             { t: '20 × 3 = 60, 4 × 6 = 24', m: 0.5, k: 'ok' },
-            { t: '= 120 − 60 + 24 = 120 − (60 + 24)', k: 'no', n: 'the minus is only on 60' },
+            { t: '= 120 − (60 + 24)', k: 'no', n: 'the minus is only on 60' },
             { t: '= 120 − 84 = 36', k: 'no' }
           ] },
           good: { score: 1.5, why: 'Every step is right until the very end. Then 60 + 24 was added as 94 instead of 84. A quick check, 60 + 20 = 80 and 4 more is 84, would have caught it.', lines: [
@@ -102,17 +102,17 @@
           ['Reason: z and x are vertically opposite angles', 0.5]
         ],
         sheets: {
-          poor: { score: 0.5, why: 'x is right, but with no reason. y and z were guessed from the picture. y is clearly bigger than a right angle, so it cannot be 65°. Every angle in this question needs a reason.', lines: [
+          poor: { score: 0.5, why: 'x is right, but with no reason. y and z were guessed from the look of the picture, and both are wrong. x and y sit side by side on line m, so they add up to 180°, and z is opposite x. Every angle in this question needs a reason.', lines: [
             { t: 'Q.27 x = 65°', m: 0.5, k: 'half', n: 'reason?' },
-            { t: 'y = 65° (it looks the same)', k: 'no', n: 'y is more than 90°' },
-            { t: 'z = 115°', k: 'no', n: 'reason?' }
+            { t: 'y = 65° (it looks the same)', k: 'no', n: 'x + y = 180°' },
+            { t: 'z = 115°', k: 'no', n: 'z is opposite x' }
           ] },
           medium: { score: 1, why: 'x is right with the right reason. y was called an alternate angle of 65°, but y is next to x on the same straight line. Then z was taken as opposite to y. The number 65° for z is right, but the reason is wrong, so it earns nothing.', lines: [
             { t: 'Ans 27 x = 65° (corresponding angles, l ∥ m)', m: 1, k: 'ok' },
             { t: 'y = 65° (alternate angles)', k: 'no', n: 'x + y = 180°' },
             { t: 'z = y = 65° (vertically opposite)', k: 'no', n: 'z is opposite x, not y' }
           ] },
-          good: { score: 2.5, why: 'x and y are right with their reasons. z = 65° is right too, but the reason is missing. In a geometry answer, the reason carries half of the mark.', lines: [
+          good: { score: 2.5, why: 'x and y are right with their reasons. z = 65° is right too, but the reason is missing. In this marking scheme, the reason carries half of each angle’s mark.', lines: [
             { t: 'Ans 27 x = 65° (corresponding angles, l ∥ m)', m: 1, k: 'ok' },
             { t: 'x + y = 180° (linear pair)', m: 0.5, k: 'ok' },
             { t: 'y = 180° − 65° = 115°', m: 0.5, k: 'ok' },
@@ -129,7 +129,7 @@
         },
         gap: {
           concept: 'Three facts do all the work: corresponding angles are equal when the lines are parallel, angles on a straight line add up to 180°, and vertically opposite angles are equal. Poor guessed from the look of the figure. Medium mixed up which angle is next to which.',
-          question: '“Give a reason for each answer” means half of every mark is for the reason. Good knew all three angles and still lost half a mark, because one reason was left out.'
+          question: '“Give a reason for each answer” means each reason earns marks: in this scheme, half of each angle’s mark. Good knew all three angles and still lost half a mark, because one reason was left out.'
         }
       },
       {
@@ -305,9 +305,9 @@
     ],
     tips: [
       { t: 'Read the question twice', d: 'Underline what it asks for. If it says “find x, y and z” or “the mean and the median”, each one needs its own answer.' },
-      { t: 'One step on each line', d: 'Marks are given for the steps you write. A step done in your head cannot get a mark, even if the answer is right.' },
+      { t: 'One step on each line', d: 'Teachers give marks for the steps they can see. A step done in your head cannot get a mark, even if the answer is right.' },
       { t: 'Brackets first, then each term', d: 'Work out the bracket, then the products, then add and subtract the terms. Do not just go from left to right.' },
-      { t: 'Give a reason for every angle', d: 'Write it in brackets after the angle: (corresponding angles), (linear pair), (vertically opposite angles). The reason is half of the mark.' },
+      { t: 'Give a reason for every angle', d: 'Write it in brackets after the angle: (corresponding angles), (linear pair), (vertically opposite angles). In the scheme on this page, the reason is half of the mark.' },
       { t: 'Write what your letter stands for', d: 'Start word problems with “Let the breadth be b cm”. Then write the equation, solve it, and answer in a sentence.' },
       { t: 'Write the sign rules down', d: 'In an integer problem, say which way is negative before you start. Then (+) × (−) = (−) and (−) × (−) = (+).' },
       { t: 'Box the answer, with its unit', d: 'cm, m, °, runs, pieces. An answer like −18 should say what it means: 18 m below sea level.' },

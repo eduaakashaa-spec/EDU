@@ -40,7 +40,7 @@
     studio: 'science7',
     pattern: {
       paper: 'Year-end Science paper (an example: your school sets the real paper)', total: 80, time: '3 hours',
-      extra: 'Class 7 has no board exam. Each school writes its own Science papers and decides the sections, the number of questions and the time, so your paper may look different. The table below is only an example of a common layout. The 80 marks match the yearly exam in CBSE’s 2017 scheme for Classes 6 to 8 (see the source below); the 3 hours and the sections are our example',
+      extra: 'Class 7 has no board exam. Each school writes its own Science papers and decides the sections, the number of questions and the time, so your paper may look different. The table below is only an example of a common layout. The 80 marks follow the yearly exam in a scheme CBSE set for Classes 6 to 8 in 2017 and withdrew for those classes in January 2018 (see the source below), so they are an example too, like the 3 hours and the sections',
       rows: [
         ['A', '1 to 20', 'Objective: multiple choice, fill in the blank, true or false', 1, 20],
         ['B', '21 to 26', 'Very short answers', 2, 12],
@@ -49,7 +49,7 @@
         ['E', '37 to 39', 'Long answers', 5, 15]
       ],
       choice: 'This is an example layout, not an official one. Your school sets the paper and its pattern, including whether any question has a choice. Always follow the instructions printed on your own paper.',
-      source: 'Class 7 has no board exam, and we found no official CBSE paper pattern (sections, marks per question or time) for Class 7 Science. We read, on 13 December 2026: CBSE Circular No. Acad-14/2017 of 21 March 2017 on cbseacademic.nic.in, which set up, from 2017-18, two terms for Classes 6 to 8, each of 100 marks: 20 marks of periodic assessment (periodic test 10, notebook submission 5, subject enrichment 5) and an 80-mark half-yearly or yearly exam, the Class 7 yearly exam covering 20% of the first term’s syllabus and all of the second term’s. It gives no time and no sections. We found no later CBSE document that sets a different pattern. The National Curriculum Framework for School Education 2023 (section 1.4.3) says that in the Middle Stage “assessments can be more formal and explicit” and that summative assessments should be based on the competencies in its Learning Standards; it gives no paper pattern. The layout above is our example.',
+      source: 'Class 7 has no board exam, and we found no official CBSE paper pattern (sections, marks per question or time) for Class 7 Science. We read, on 13 December 2026: CBSE Circular No. Acad-14/2017 of 21 March 2017 on cbseacademic.nic.in, which set up, from 2017-18, two terms for Classes 6 to 8, each of 100 marks: 20 marks of periodic assessment (periodic test 10, notebook submission 5, subject enrichment 5) and an 80-mark half-yearly or yearly exam, the Class 7 yearly exam covering 20% of the first term’s syllabus and all of the second term’s. It gives no time and no sections. CBSE’s notification of 22 January 2018 on cbseacademic.nic.in says that this circular “stands repealed to the extent it applies to classes VI to VIII”, so it is no longer CBSE’s rule for Class 7; we use its 80 marks only as an example. We found no later CBSE document that sets a paper pattern for Class 7. The National Curriculum Framework for School Education 2023 (section 1.4.3) says that in the Middle Stage “assessments can be more formal and explicit” and that summative assessments at the end of the stage should be based on the competencies in its Learning Standards; it gives no paper pattern. The layout above is our example.',
       marking: [
         'Your school writes its own marking scheme, but most teachers mark in steps: each fact, reason or label can earn its own mark, often half a mark.',
         'In a “give reasons” or “what happens and why” answer, one mark is for what happens and one is for why. The why must be the cause, not the same thing said again.',
@@ -60,7 +60,7 @@
     },
     questions: [
       {
-        ch: 'Chapter 2 · Exploring Substances: Acidic, Basic and Neutral', sec: 'Section B', marks: 2, kind: 'Give reasons',
+        ch: 'Chapter 2 · Exploring Substances: Acidic, Basic, and Neutral', sec: 'Section B', marks: 2, kind: 'Give reasons',
         q: 'Riya spills dal cooked with haldi (turmeric) on her white school shirt, and it leaves a yellow stain. When she rubs soap on the stain, it turns red. (a) Give a reason for this change of colour. (b) What will happen if she now puts lemon juice on the red spot? Why?',
         scheme: [
           ['(a) Turmeric in the stain is a natural indicator', 0.5],
@@ -91,7 +91,7 @@
             { t: 'Soap is basic, and turmeric turns red in a base.', m: 0.5, k: 'ok' },
             { t: '(b) The red spot turns yellow again.', m: 0.5, k: 'ok' },
             'Lemon juice is acidic. It neutralises the soap,',
-            { t: 'so the base is gone and turmeric is yellow again.', m: 0.5, k: 'ok' }
+            { t: 'so the spot is not basic now: turmeric is yellow again.', m: 0.5, k: 'ok' }
           ] }
         },
         gap: {
@@ -274,7 +274,7 @@
       },
       {
         ch: 'Chapter 10 · Life Processes in Plants', sec: 'Section E', marks: 5, kind: 'Long answer',
-        q: 'Lata has a croton plant whose leaves are green in the middle and pale yellow at the edges. She keeps the plant in the dark for two days, then in bright sunlight for six hours. Her teacher plucks a leaf, warms it in alcohol in a water bath, washes it and puts a few drops of iodine solution on it.<br>(a) Why was the plant kept in the dark first? (1)<br>(b) Why was the leaf warmed in alcohol? (1)<br>(c) Which part of the leaf turns blue-black? What does this show? (2)<br>(d) Write the word equation for photosynthesis. (1)',
+        q: 'Lata has a croton plant whose leaves are green in the middle and pale yellow at the edges. She keeps the plant in the dark for two days, then in bright sunlight for six hours. Her teacher plucks a leaf, boils it in water, warms it in alcohol in a water bath, washes it and puts a few drops of iodine solution on it.<br>(a) Why was the plant kept in the dark first? (1)<br>(b) Why was the leaf warmed in alcohol? (1)<br>(c) Which part of the leaf turns blue-black? What does this show? (2)<br>(d) Write the word equation for photosynthesis. (1)',
         scheme: [
           ['(a) To use up the starch already in the leaves (destarching)', 0.5],
           ['(a) So that any starch found later was made during the experiment', 0.5],
@@ -286,7 +286,7 @@
           ['(d) Sunlight and chlorophyll written on the arrow', 0.5]
         ],
         sheets: {
-          poor: { score: 1, why: 'Plants do not rest in the dark, and the whole leaf does not turn blue-black. The marks are for removing the green colour and for the word equation, which is missing sunlight and chlorophyll.', lines: [
+          poor: { score: 1, why: 'The dark is not for rest: it lets the plant use up its old starch. And only the green part turns blue-black, not the whole leaf. The marks are for removing the green colour and for the word equation, which is missing sunlight and chlorophyll.', lines: [
             { t: 'Ans (a) So that the plant can rest.', k: 'no', n: 'to use up old starch' },
             { t: '(b) To remove the green colour.', m: 0.5, k: 'ok' },
             { t: '(c) The whole leaf turns blue-black.', k: 'no', n: 'only the green part' },
