@@ -301,4 +301,8 @@ def create_app():
     app.jinja_env.globals['ea_icon'] = _icons.ic
     app.jinja_env.globals['ea_icon_i'] = _icons.ic_i
 
+    # Quick sheet, Tips and tricks and Infographic tabs on studio chapter pages: {% set sx = sx_tabs('physics', ch) %}
+    from app.services import studio_extras as _sx
+    app.jinja_env.globals['sx_tabs'] = _sx.tabs
+
     return app

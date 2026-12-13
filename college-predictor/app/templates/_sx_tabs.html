@@ -1,0 +1,3 @@
+{# Quick sheet, Tips and tricks and Infographic tab buttons (services/studio_extras.py). Needs sx = sx_tabs('<studio>', ch). #}
+{% if sx %}{% for key, label in sx.labels %}
+    <button class="oc-tab" role="tab" data-tab="{{ key }}" aria-selected="false">{{ label }}</button>{% endfor %}{% endif %}

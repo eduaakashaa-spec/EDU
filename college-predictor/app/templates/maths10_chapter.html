@@ -4,6 +4,7 @@
 {% block premium_notice %}{% endblock %}
 {% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='css/organic_guide.css') }}"><style>#oc .katex,#oc .oc-scroll{position:relative}#oc .oc-pill.ok[aria-pressed="true"]{background:var(--ok);border-color:var(--ok)}#oc .oc-pill[disabled]{cursor:default}#oc figure svg{width:100%;height:auto;background:#fff;border:1px solid var(--line);border-radius:14px}#oc button.oc-card{cursor:pointer}@media print{.oc-tabs,.oc-hero .oc-btns,.oc-banner{display:none}}</style><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css"><script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>{% endblock %}
 {% block content %}
+{% set sx = sx_tabs('maths10', ch) %}
 <div class="oc" id="oc" data-no-rail>
   <div class="oc-wrap">
     <img class="oc-banner" src="{{ url_for('static', filename='img/studio/maths10-studio-banner.webp') }}" width="1800" height="450" alt="EduAakashaA Maths Studio banner, CBSE Class 10" decoding="async">
@@ -22,7 +23,7 @@
   </div>
 
   <div class="oc-tabs"><nav role="tablist" aria-label="Chapter sections" id="tabs">
-    <button class="oc-tab" role="tab" data-tab="start" aria-selected="true">🧭 Start here</button>
+    <button class="oc-tab" role="tab" data-tab="start" aria-selected="true">🧭 Start here</button>{% include "_sx_tabs.html" %}
     <button class="oc-tab" role="tab" data-tab="topics" aria-selected="false">📚 Topics</button>
     <button class="oc-tab" role="tab" data-tab="formulas" aria-selected="false">📋 Formula sheet</button>
     <button class="oc-tab" role="tab" data-tab="sims" aria-selected="false">🧮 Practice labs</button>
@@ -33,7 +34,7 @@
   </nav></div>
 
   <main class="oc-wrap oc-main">
-    <section class="oc-panel" data-panel="start" id="p-start"></section>
+    <section class="oc-panel" data-panel="start" id="p-start"></section>{% include "_sx_panels.html" %}
     <section class="oc-panel" data-panel="topics" id="p-topics" hidden></section>
     <section class="oc-panel" data-panel="formulas" id="p-formulas" hidden></section>
     <section class="oc-panel" data-panel="sims" id="p-sims" hidden></section>
@@ -53,4 +54,5 @@
 <script src="{{ url_for('static', filename='js/oc_scripts.js') }}" defer></script>
 <script src="{{ url_for('static', filename='js/maths10_' ~ ch.id ~ '.js') }}" defer></script>
 <script src="{{ url_for('static', filename='js/maths10_core.js') }}" defer></script>
+{% include "_sx_scripts.html" %}
 {% endblock %}

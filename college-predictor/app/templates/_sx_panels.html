@@ -1,0 +1,3 @@
+{# Panels for the Quick sheet, Tips and tricks and Infographic tabs, drawn by static/js/studio_extras.js. Needs sx = sx_tabs('<studio>', ch). #}
+{% if sx %}<link rel="stylesheet" href="{{ url_for('static', filename='css/studio_extras.css') }}">{% for key in sx.parts %}
+    <section class="oc-panel sx-panel" data-panel="{{ key }}" id="p-{{ key }}" data-sx-eye="{{ sx.eye }}" data-sx-subject="{{ sx.subject }}" data-sx-name="{{ sx.name }}" data-sx-title="{{ sx.title }}" hidden></section>{% endfor %}{% endif %}
