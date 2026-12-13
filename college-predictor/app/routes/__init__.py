@@ -1451,6 +1451,17 @@ def organic_guide():
     return render_template('organic_guide.html', tools=os_.TOOLS, ana=ana, links=links)
 
 
+@main_bp.route('/answer-writing/<studio>')
+@premium_required
+def answer_writing(studio):
+    # members page: how to write answers that score well in one studio's board paper: pattern and step marks, the same question answered four ways
+    # on handwritten-style sheets with the examiner's marks, tips, common and careless mistakes, and an infographic (services/answer_writing.py)
+    from flask import abort
+    from app.services import answer_writing as aw
+    pg = aw.page(studio) or abort(404)
+    return render_template('answer_writing.html', aw=pg)
+
+
 @main_bp.route('/physics-studio')
 @premium_required
 def physics_studio():

@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{# Answer writing page of one studio (services/answer_writing.py): drawn by static/js/answer_writing.js from static/js/aw/<studio>.js #}
+{% block title %}Answer writing: {{ aw.name }} · EduAakashaA{% endblock %}
+{% block meta_description %}<meta name="description" content="How to write answers that score well in {{ aw.eye }}: the paper pattern and step marks, one question answered four ways with the examiner's marks, exam tips, common and careless mistakes. Members only.">{% endblock %}
+{% block premium_notice %}{% endblock %}
+{% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='css/organic_guide.css') }}">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Caveat:wght@600;700&display=swap">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/answer_writing.css') }}">{% endblock %}
+{% block content %}
+<div class="oc aw" id="oc" data-no-rail>
+  <div class="oc-wrap">
+    <header class="oc-hero">
+      <div class="oc-eyebrow">Members · {{ aw.eye }} · Answer writing</div>
+      <h1>Answer <em>wisely</em>, score fully.</h1>
+      <p>Four students can study the same chapter and still end up marks apart. The difference is on the answer sheet: what the question asked, which steps were shown, and the small slips. Here the same questions are answered four ways, with the examiner's marks beside each line.</p>
+      <div class="oc-btns">
+        <a class="oc-btn or" href="#aw-sheets">✍️ See the four answer sheets</a>
+        <a class="oc-btn" href="#aw-pattern">📋 How the paper is marked</a>
+        <a class="oc-btn" href="#aw-tips">💡 Exam tips</a>
+        <a class="oc-btn" href="#aw-mistakes">⚠️ Mistakes</a>
+        <a class="oc-btn" href="#aw-info">🧠 Infographic</a>
+        <a class="oc-btn ghost" href="{{ url_for(aw.hub) }}">← {{ aw.name }}</a>
+      </div>
+    </header>
+    <main class="oc-main" id="aw-root" data-aw-name="{{ aw.name }}" data-aw-eye="{{ aw.eye }}" data-aw-board="{{ aw.board }}">
+      <noscript><p class="oc-lead">This page needs JavaScript to draw the answer sheets.</p></noscript>
+    </main>
+    {% if aw.others %}<nav class="aw-others" aria-label="Answer writing in other studios"><span>Answer writing in other studios:</span>{% for k, n in aw.others %} <a href="{{ url_for('main.answer_writing', studio=k) }}">{{ n }}</a>{% if not loop.last %} ·{% endif %}{% endfor %}</nav>{% endif %}
+  </div>
+</div>
+<script src="{{ url_for('static', filename=aw.file) }}" defer></script>
+<script src="{{ url_for('static', filename='js/answer_writing.js') }}" defer></script>
+{% endblock %}
