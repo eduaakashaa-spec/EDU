@@ -305,4 +305,8 @@ def create_app():
     from app.services import studio_extras as _sx
     app.jinja_env.globals['sx_tabs'] = _sx.tabs
 
+    # Answer writing pages (services/answer_writing.py): {% if aw_ready('physics') %} links a studio to /answer-writing/physics once its data file exists
+    from app.services import answer_writing as _aw
+    app.jinja_env.globals['aw_ready'] = _aw.ready
+
     return app

@@ -1,3 +1,5 @@
-{# Quick sheet, Tips and tricks and Infographic tab buttons (services/studio_extras.py). Needs sx = sx_tabs('<studio>', ch). #}
+{# Quick sheet, Tips and tricks and Infographic tab buttons (services/studio_extras.py). Needs sx = sx_tabs('<studio>', ch).
+   The Answer writing link (services/answer_writing.py) is a plain link with no data-tab, so the studio engines leave it alone. #}
 {% if sx %}{% for key, label in sx.labels %}
-    <button class="oc-tab" role="tab" data-tab="{{ key }}" aria-selected="false">{{ label }}</button>{% endfor %}{% endif %}
+    <button class="oc-tab" role="tab" data-tab="{{ key }}" aria-selected="false">{{ label }}</button>{% endfor %}{% if aw_ready(sx.studio) %}
+    <a class="oc-tab" href="{{ url_for('main.answer_writing', studio=sx.studio) }}">✍️ Answer writing</a>{% endif %}{% endif %}

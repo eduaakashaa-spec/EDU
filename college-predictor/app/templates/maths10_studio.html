@@ -13,6 +13,7 @@
       <p>All fourteen NCERT chapters, one at a time: the ideas in plain words with figures, worked examples written the way the board marks them, every formula to know cold, practice labs with fresh numbers, board-style questions with the working, and this chapter’s questions in the last three CBSE sample papers.</p>
       <div class="oc-btns">
         {% for c in chapters if c.live %}{% if loop.first %}<a class="oc-btn or" href="{{ url_for('main.maths10_chapter', slug=c.slug) }}">{{ c.icon }} Start Chapter {{ c.n }}: {{ c.title }}</a>{% endif %}{% endfor %}
+        {% if aw_ready('maths10') %}<a class="oc-btn" href="{{ url_for('main.answer_writing', studio='maths10') }}">✍️ Answer writing</a>{% endif %}
         <a class="oc-btn" href="{{ url_for('main.maths11_studio') }}">📐 Next year: Maths Studio (Class 11)</a>
         <a class="oc-btn" href="{{ url_for('main.science10_studio') }}">🔬 Science Studio (Class 10)</a>
       </div>

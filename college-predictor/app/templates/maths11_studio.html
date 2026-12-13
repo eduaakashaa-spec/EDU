@@ -19,6 +19,7 @@
       </div>
       <div class="oc-btns">
         <a class="oc-btn or" href="{{ url_for('main.maths11_chapter', slug=chapters[0].slug) }}">{{ chapters[0].icon }} Start Chapter 1: {{ chapters[0].title }}</a>
+        {% if aw_ready('maths11') %}<a class="oc-btn" href="{{ url_for('main.answer_writing', studio='maths11') }}">✍️ Answer writing</a>{% endif %}
         <a class="oc-btn" href="#m11-algebra">🔢 Jump to Algebra</a>
         <a class="oc-btn" href="{{ url_for('main.maths12_studio') }}">∫ Maths Studio (Class 12)</a>
       </div>

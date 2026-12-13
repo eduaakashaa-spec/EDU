@@ -13,6 +13,7 @@
       <p>One chapter at a time: the ideas in plain words, every format and rule with when to use it, worked entries step by step, practice labs that check your debits and credits, and how much each unit counts in the Class 11 paper.</p>
       <div class="oc-btns">
         {% for c in chapters if c.live %}{% if loop.first %}<a class="oc-btn or" href="{{ url_for('main.accountancy11_chapter', slug=c.slug) }}">{{ c.icon }} Start Chapter {{ c.n }}: {{ c.title }}</a>{% endif %}{% endfor %}
+        {% if aw_ready('accountancy11') %}<a class="oc-btn" href="{{ url_for('main.answer_writing', studio='accountancy11') }}">✍️ Answer writing</a>{% endif %}
         <a class="oc-btn" href="{{ url_for('main.commerce_explorer') }}">💼 Commerce Career Explorer</a>
       </div>
     </header>

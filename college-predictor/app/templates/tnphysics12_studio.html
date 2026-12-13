@@ -13,6 +13,7 @@
       <p>All 11 units of the Tamil Nadu Class 12 Physics textbook: the ideas in plain words with labelled diagrams, every derivation step by step the way the paper is marked, worked numericals, the formulas to know cold, practice labs with fresh numbers, one-mark and written questions with model answers, and how each unit is asked in the 70-mark theory paper.</p>
       <div class="oc-btns">
         {% for c in chapters if c.live %}{% if loop.first %}<a class="oc-btn or" href="{{ url_for('main.tnphysics12_chapter', slug=c.slug) }}">{{ c.icon }} Start Unit {{ c.n }}: {{ c.title }}</a>{% endif %}{% endfor %}
+        {% if aw_ready('tnphysics12') %}<a class="oc-btn" href="{{ url_for('main.answer_writing', studio='tnphysics12') }}">✍️ Answer writing</a>{% endif %}
         {% if tamil %}<a class="oc-btn" href="{{ url_for('main.tnphysics12_studio', lang='ta') }}" lang="ta" hreflang="ta">அ தமிழில் படிக்க</a>{% endif %}
         <a class="oc-btn" href="{{ url_for('main.physics_studio') }}">🧲 Physics Studio (Class 12, CBSE book)</a>
         <a class="oc-btn" href="{{ url_for('main.jee_studio') }}">📝 JEE Main Studio</a>

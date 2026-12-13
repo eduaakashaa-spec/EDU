@@ -23,6 +23,7 @@
       <p>தமிழ்நாடு 12ஆம் வகுப்பு இயற்பியல் பாடநூலின் 11 அலகுகளும்: பெயரிடப்பட்ட படங்களுடன் எளிய சொற்களில் கருத்துகள், தேர்வில் மதிப்பெண் வழங்கப்படும் முறையில் ஒவ்வொரு வருவித்தலும் படிப்படியாக, தீர்க்கப்பட்ட கணக்குகள், மனப்பாடமாகத் தெரிய வேண்டிய சூத்திரங்கள், புதிய எண்களுடன் பயிற்சி ஆய்வகங்கள், மாதிரி விடைகளுடன் ஒரு மதிப்பெண் மற்றும் எழுத்து வினாக்கள், 70 மதிப்பெண் கருத்தியல் தேர்வில் ஒவ்வோர் அலகும் எப்படிக் கேட்கப்படுகிறது என்பது.</p>
       <div class="oc-btns">
         {% for c in chapters if c.live %}{% if loop.first %}<a class="oc-btn or" href="{{ url_for('main.tnphysics12_chapter', slug=c.slug, lang='ta') }}">{{ c.icon }} தொடங்குக: அலகு {{ c.n }}: {{ c.title }}</a>{% endif %}{% endfor %}
+        {% if aw_ready('tnphysics12') %}<a class="oc-btn" href="{{ url_for('main.answer_writing', studio='tnphysics12') }}">✍️ Answer writing (ஆங்கிலத்தில்)</a>{% endif %}
         <a class="oc-btn" href="{{ url_for('main.tnphysics12_studio') }}" lang="en" hreflang="en">Read in English</a>
         <a class="oc-btn" href="{{ url_for('main.physics_studio') }}">🧲 இயற்பியல் ஸ்டுடியோ (12ஆம் வகுப்பு, மத்தியக் கல்வி வாரியப் பாடநூல்) (ஆங்கிலத்தில்)</a>
         <a class="oc-btn" href="{{ url_for('main.jee_studio') }}">📝 JEE Main ஸ்டுடியோ (ஆங்கிலத்தில்)</a>
