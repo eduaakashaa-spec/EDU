@@ -18,21 +18,12 @@
       <div class="pl-kpi"><b>{{ an.pat.P4 }}</b><span>sure-but-wrong answers</span></div>
     </div>
   </section>
-  <div class="pl-note">These mocks are original questions written by EduAakashaA to the CAET 2027 pattern and syllabus published by IIT Delhi – Abu Dhabi. They are practice, not an official paper. The real CAET is a pen-and-paper test on an OMR sheet, so sit a full mock in one go with the timer on and write your working on paper. For the official past papers with their answer keys, see the <a href="{{ C.OFFICIAL_MATERIALS }}" target="_blank" rel="noopener">CAET materials page</a> of IIT Delhi – Abu Dhabi.</div>
+  <div class="pl-note">These mocks are original questions written by EduAakashaA to the CAET 2027 pattern and syllabus published by IIT Delhi – Abu Dhabi. They are practice, not an official paper. Below them are the official CAET papers of 2024, 2025 and 2026, set by IIT Delhi – Abu Dhabi and marked with its official answer keys, from its <a href="{{ C.OFFICIAL_MATERIALS }}" target="_blank" rel="noopener">CAET materials page</a>. The real CAET is a pen-and-paper test on an OMR sheet, so sit a full paper in one go with the timer on and write your working on paper.</div>
 
-  <h2 class="tn-h">Full mocks</h2>
-  <div class="tn-grid">
-    {% for m in tests if m.kind == 'full' %}
-    <a class="tn-t" href="{{ url_for('caet_mock.take', tid=m.id) }}"><span class="tn-s">{% if done.get(m.id) %}{{ done[m.id].score }} / {{ done[m.id].max_score }}{% endif %}</span><b>{{ m.title }}</b><small>{{ m.note }} · {{ m.minutes }} min</small></a>
-    {% endfor %}
+  <div class="pl-card" style="margin-top:16px;padding:0;overflow:hidden;">
+    <iframe src="{{ url_for('caet_mock.app_page', y=start_y, mode=start_mode) }}" title="CAET mock tests" style="width:100%;height:92vh;min-height:640px;border:0;display:block;background:var(--bg,#FBF7EE)" allow="fullscreen"></iframe>
   </div>
-
-  <h2 class="tn-h">One subject at a time</h2>
-  <div class="tn-grid">
-    {% for m in tests if m.kind == 'section' %}
-    <a class="tn-t" href="{{ url_for('caet_mock.take', tid=m.id) }}"><span class="tn-s">{% if done.get(m.id) %}{{ done[m.id].score }} / {{ done[m.id].max_score }}{% endif %}</span><b>{{ m.title }}</b><small>{{ m.note }}</small></a>
-    {% endfor %}
-  </div>
+  <p class="pl-muted" style="margin:8px 0 0;">Rate your confidence on every answer: Guess, Low, Medium or High. Your progress is kept in this browser while you work. A finished test is saved to your account and appears below. <a href="{{ url_for('caet_mock.app_page') }}" target="_blank" rel="noopener">Open full screen ↗</a></p>
 
   <div class="pl-card" style="margin-top:22px"><span class="pl-eyebrow">The 2027 pattern</span><h3>Each subject paper: 20 questions, 80 marks</h3>
     <div class="pl-scroll"><table class="cp"><thead><tr><th>Section</th><th>Questions</th><th>Answer</th><th>Right</th><th>Wrong</th><th>Blank</th></tr></thead><tbody>
@@ -40,7 +31,7 @@
       <tr><td>Section 2</td><td>6</td><td>A single-digit integer, 0 to 9</td><td>+4</td><td>0</td><td>0</td></tr>
       <tr><td>Section 3</td><td>3 paragraphs × 2</td><td>First question: one right option. Second: a number to one decimal place, 0.0 to 9.9</td><td>+4</td><td>0</td><td>0</td></tr>
     </tbody></table></div>
-    <p style="margin:10px 0 0;line-height:1.6">To qualify, IIT Delhi – Abu Dhabi asks for a minimum in each subject and in total. The bar is set after each session, but it is never above <strong>8 of 80</strong> in a subject or <strong>84 of 240</strong> overall, so a score at or above those marks clears it in any session. The 2025 papers on the official page use the older pattern (all of Section 3 was multiple choice with −1).</p>
+    <p style="margin:10px 0 0;line-height:1.6">To qualify, IIT Delhi – Abu Dhabi asks for a minimum in each subject and in total. The bar is set after each session, but it is never above <strong>8 of 80</strong> in a subject or <strong>84 of 240</strong> overall, so a score at or above those marks clears it in any session. The 2025 papers use the older pattern (all of Section 3 was multiple choice with −1), and the 2024 papers were Physics only, with +3 / −0.75 on multiple choice; each is marked here as it was printed.</p>
   </div>
 
   <div class="pl-grid pl-g2" style="margin-top:16px;">
@@ -62,9 +53,9 @@
 
   <div class="pl-card pl-scroll" style="margin-top:16px;"><h3>My test history</h3>
     {% if sm.rows %}<table class="pl-tbl"><thead><tr><th>Date</th><th>Test</th><th>Marks</th><th>Right</th><th>Wrong</th><th>Sure but wrong</th><th></th></tr></thead><tbody>
-    {% for r in sm.rows %}<tr><td>{{ r.finished_at.strftime('%d %b %Y') }}</td><td>{{ r.title }}</td><td>{{ r.score }} / {{ r.max_score }}</td><td>{{ r.right }}</td><td>{{ r.wrong }}</td><td>{{ r.sure_wrong }}</td><td><a href="{{ url_for('caet_mock.report', rid=r.id) }}">Report</a></td></tr>{% endfor %}</tbody></table>
+    {% for r in sm.rows %}<tr><td>{{ r.finished_at.strftime('%d %b %Y') }}</td><td>{{ r.title }}</td><td>{{ '%g'|format(r.score or 0) }} / {{ '%g'|format(r.max_score or 0) }}</td><td>{{ r.right }}</td><td>{{ r.wrong }}</td><td>{{ r.sure_wrong }}</td><td><a href="{{ url_for('caet_mock.report', rid=r.id) }}">Report</a></td></tr>{% endfor %}</tbody></table>
     {% else %}<p class="pl-muted">No saved tests yet. Start one above.</p>{% endif %}
   </div>
-  <p style="font-size:.84rem;color:var(--muted);margin-top:14px">Pattern, marking, qualifying marks and syllabus: CAET 2027 information brochure and syllabus of IIT Delhi – Abu Dhabi. Questions and solutions: EduAakashaA. EduAakashaA is not affiliated with IIT Delhi or IIT Delhi – Abu Dhabi. Official papers and keys: <a href="{{ C.OFFICIAL_MATERIALS }}" target="_blank" rel="noopener">iitdabudhabi.ac.ae/caet-materials</a> · official online mock: <a href="{{ C.OFFICIAL_MOCK }}" target="_blank" rel="noopener">app3.iitd.ac.in/MockTest</a>.</p>
+  <p style="font-size:.84rem;color:var(--muted);margin-top:14px">Pattern, marking, qualifying marks and syllabus: CAET 2027 information brochure and syllabus of IIT Delhi – Abu Dhabi. Mock questions and solutions: EduAakashaA. Previous-year papers and answer keys: IIT Delhi – Abu Dhabi. EduAakashaA is not affiliated with IIT Delhi or IIT Delhi – Abu Dhabi. Official papers and keys: <a href="{{ C.OFFICIAL_MATERIALS }}" target="_blank" rel="noopener">iitdabudhabi.ac.ae/caet-materials</a> · official online mock: <a href="{{ C.OFFICIAL_MOCK }}" target="_blank" rel="noopener">app3.iitd.ac.in/MockTest</a>.</p>
 </div>
 {% endblock %}

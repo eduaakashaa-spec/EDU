@@ -2,7 +2,10 @@
 
 * The question bank is app/data/caet/bank.json: original questions written by EduAakashaA in the CAET 2027 pattern and syllabus (IIT Delhi – Abu Dhabi
   information brochure and syllabus, Annexure I), each with its key and a worked solution. Text uses $...$ for maths (KaTeX in the browser).
-  The official past papers are not copied here: IIT Delhi – Abu Dhabi publishes them, with keys, on its own CAET materials page, which the centre links to.
+* The official previous-year papers are app/data/caet/pyq.json with one picture per question in app/data/caet/pyq/<paper>/<nn>.webp, cut from the
+  question papers and answer keys that IIT Delhi – Abu Dhabi publishes on its CAET materials page (credited and linked in the centre). Each question keeps
+  the marking printed on its paper (2024: +3 / -0.75 on choices, +4 / 0 on integers; 2025: -1 on every choice; 2026: the 2027 pattern below) and its
+  official key; a numerical key with more than one accepted value is a list of ranges in tenths (`ok10`). These papers have keys but no worked solutions.
 * Pattern per subject (Physics, Chemistry, Mathematics; 20 questions and 80 marks each, 60 questions and 240 marks, 3 hours):
     Section 1  8 multiple-choice questions, one right option     +4 / -1 / 0
     Section 2  6 questions with a single-digit integer answer 0-9   +4 /  0 / 0
@@ -43,6 +46,28 @@ OFFICIAL_MATERIALS = 'https://iitdabudhabi.ac.ae/caet-materials'
 OFFICIAL_MOCK = 'https://app3.iitd.ac.in/MockTest/'
 
 _cache = {}
+PYQ_TOPIC = {'mcq': 'Single-correct MCQ', 'int': 'Integer answer', 'pmcq': 'Paragraph MCQ', 'pnum': 'Paragraph numerical'}
+PID_RE = re.compile(r'^C\d{2}-(?:\d|SD)$')
+
+
+def tidy(x):
+    """Marks as shown: 236, 72.75."""
+    x = round(float(x or 0), 2)
+    return int(x) if x == int(x) else x
+
+
+def pos(q):
+    return q.get('pos', MARKS)
+
+
+def neg(q):
+    return q.get('neg', NEG[q['type']])
+
+
+def label(q):
+    sec = {'mcq': 'multiple choice', 'int': 'integer answer 0 to 9', 'pmcq': 'paragraph · multiple choice',
+           'pnum': 'paragraph · numerical answer to one decimal place'}[q['type']]
+    return 'Section %d · %s · +%s / %s' % (q['sec'], sec, tidy(pos(q)), ('−%s' % tidy(neg(q))) if neg(q) else '0')
 
 
 def _load():
@@ -58,8 +83,26 @@ def _load():
         q['subject'] = SUBJ_NAME.get(q['sj'], '')
         if q['type'] == 'pnum':
             q['ans10'] = int(round(q['ans'] * 10))                # tenths, so 6.2 is stored and compared as 62
-    _cache['qs'] = qs
-    _cache['by_id'] = {q['qid']: q for q in qs}
+            q['ok10'] = [[q['ans10'], q['ans10']]]
+    papers, old = [], []
+    try:
+        with open(os.path.join(DATA_DIR, 'pyq.json'), encoding='utf-8') as fh:
+            papers = json.load(fh).get('papers', [])
+    except OSError:
+        pass
+    for p in papers:
+        p['qids'] = []
+        for x in p['qs']:
+            q = {**x, 'qid': '%s-%02d' % (p['id'], x['n']), 'mock': p['id'], 'subject': SUBJ_NAME.get(x['sj'], ''), 'topic': PYQ_TOPIC[x['type']],
+                 'pyq': True, 'qual': p['pattern'] != '2024', 'img': '%s/%02d.webp' % (p['id'], x['n'])}
+            if q['type'] == 'pnum':
+                q['ans10'] = q['ok10'][0][0]
+            p['qids'].append(q['qid'])
+            old.append(q)
+        del p['qs']
+    _cache['pyq'] = papers
+    _cache['qs'] = qs                                             # the EduAakashaA bank
+    _cache['by_id'] = {q['qid']: q for q in qs + old}             # the bank and the official papers
     _cache['paras'] = raw.get('paragraphs', {})
     _cache['mocks'] = raw.get('mocks', [])
 
@@ -94,6 +137,14 @@ def tests():
             if ids:
                 out.append({'id': 'S%d-%s' % (k, sj), 'title': 'CAET Mock %d · %s' % (k, name), 'kind': 'section', 'subject': name, 'qids': ids, 'minutes': SUBJECT_MINUTES,
                             'note': '%d questions · %d marks · %d min' % (len(ids), MARKS * len(ids), SUBJECT_MINUTES)})
+    for p in _cache['pyq']:
+        qs = [by_id()[i] for i in p['qids']]
+        mx = sum(pos(q) for q in qs)
+        out.append({'id': p['id'], 'title': p['title'], 'short': p['short'], 'kind': 'pyq', 'subject': 'Physics' if p['pattern'] == '2024' else '', 'qids': p['qids'],
+                    'minutes': p['minutes'], 'year': p['year'], 'pattern': p['pattern'], 'max': tidy(mx),
+                    'note': 'Official paper · %d questions · %s marks' % (len(qs), tidy(mx))})
+    for t in out:
+        t.setdefault('max', MARKS * len(t['qids']))
     _cache['tests'] = out
     _cache['test_by_id'] = {t['id']: t for t in out}
     return out
@@ -104,16 +155,66 @@ def test(tid):
     return _cache['test_by_id'].get(tid)
 
 
-def paper_for_browser(t):
-    """The questions of a test as the browser sees them: text, options and paragraph, no answers or solutions."""
-    ids, paras = by_id(), paragraphs()
+def app_index():
+    """The paper list for the mock test app (same engine and format as the JEE Main centre): each full mock and its one-hour subject parts."""
     out = []
-    for qid in t['qids']:
+    for t in tests():
+        n = len(t['qids'])
+        out.append({'y': t['id'], 'kind': t['kind'], 'title': t['title'], 'short': t.get('short') or t['title'].replace('CAET ', ''), 'subject': t['subject'], 'n': n,
+                    'mins': t['minutes'], 'max': t['max'], 'ready': True, 'pattern': t.get('pattern', '2027'), 'qual': t.get('pattern') != '2024'})
+    return {'papers': out}
+
+
+def app_paper(t):
+    """One paper in the app's format: sections with their marking (+4 / -1 in Section 1, +4 / 0 in Sections 2 and 3) and the questions, numbered
+    1..n in paper order, each with its key and worked solution (the app marks practice answers as you go and shows the review after a test,
+    like the JEE Main centre). The saved result is marked again on the server from the answers alone."""
+    ids, paras = by_id(), paragraphs()
+    secs, qs, cats = [], [], {}
+    for k, qid in enumerate(t['qids'], start=1):
         q = ids[qid]
+        s = secs[-1] if secs else None
+        if not s or s['subj'] != q['sj'] or s['sec'] != q['sec']:
+            s = {'type': {1: 'MCQ', 2: 'INT', 3: 'PARA'}[q['sec']], 'subj': q['sj'], 'sec': q['sec'], 'lo': k, 'hi': k, 'right': tidy(pos(q)),
+                 'wrong': -tidy(neg(q)), 'partial': False}
+            secs.append(s)
+        s['hi'] = k
+        code = 'T%02d' % (len(cats) + 1) if q['topic'] not in cats.values() else next(c for c, v in cats.items() if v == q['topic'])
+        cats[code] = q['topic']
+        mcq = q['type'] in ('mcq', 'pmcq')
         p = paras.get(q.get('para') or '')
-        out.append({'id': qid, 'sj': q['sj'], 'subject': q['subject'], 'n': q['n'], 'sec': q['sec'], 'type': q['type'], 'label': TYPE_LABEL[q['type']], 'text': q['text'],
-                    'opts': q.get('opts'), 'para': {'label': p['label'], 'text': p['text']} if p else None})
-    return out
+        row = {'n': k, 'qid': qid, 't': 'MCQ' if mcq else 'NAT', 'fmt': {'mcq': 'mcq', 'pmcq': 'mcq', 'int': 'int', 'pnum': 'dec'}[q['type']], 'subj': q['sj'],
+               'cat': code, 'disp': key_shown(q)}
+        if q.get('pyq'):
+            row.update({'img': img_url(q), 'w': q['w'], 'h': q['h']})
+        else:
+            row.update({'stem': q['text'], 'steps': [q['sol']]})
+        if mcq:
+            if q.get('opts'):
+                row['opts'] = q['opts']
+            row['acc'] = {'sets': [LETTERS[q['ans']]]}
+        elif q['type'] == 'pnum':
+            row['acc'] = {'ranges': [[lo / 10, hi / 10] for lo, hi in q['ok10']]}
+        else:
+            row['acc'] = {'ranges': [[q['ans'], q['ans']]]}
+        if p:
+            row['para'] = {'label': p['label'], 'text': p['text']}
+        qs.append(row)
+    return {'year': t['id'], 'title': t['title'], 'mins': t['minutes'], 'max': t['max'], 'sections': secs, 'qs': qs, 'cats': cats}
+
+
+def img_url(q):
+    """Where the browser gets a previous-year question's picture (members only, like the papers themselves)."""
+    from flask import url_for
+    pid, nn = q['img'].split('/')
+    return url_for('caet_mock.img', pid=pid, nn=nn[:2])
+
+
+def img_path(pid, nn):
+    """The file for /caet-mock/img/<pid>/<nn>.webp, or None for anything that is not one of the papers' questions."""
+    if not PID_RE.match(pid or '') or not re.match(r'^\d{2}$', nn or '') or ('%s-%s' % (pid, nn)) not in by_id():
+        return None
+    return os.path.join(DATA_DIR, 'pyq', pid), nn + '.webp'
 
 
 # ---- grading -----------------------------------------------------------------------------------------------------------------------------
@@ -141,7 +242,9 @@ def _choice(q, v):
 def _right(q, ch):
     if ch is None:
         return False
-    return ch == (q['ans10'] if q['type'] == 'pnum' else q['ans'])
+    if q['type'] == 'pnum':
+        return any(lo <= ch <= hi for lo, hi in q['ok10'])
+    return ch == q['ans']
 
 
 def grade(t, d):
@@ -159,7 +262,7 @@ def grade(t, d):
         ch = _choice(q, a.get('a'))
         ok = _right(q, ch)
         cf = a.get('c') if a.get('c') in CONF_LABEL else None
-        mk = MARKS if ok else (-NEG[q['type']] if ch is not None else 0)
+        mk = tidy(pos(q)) if ok else (-tidy(neg(q)) if ch is not None else 0)
         rows.append({'qid': qid, 'sj': q['sj'], 'type': q['type'], 'chosen': ch, 'right': ok, 'marks': mk, 'conf': cf if ch is not None else None,
                      'sec': _num(a.get('sec'), 0, 3600)})
     return rows, None
@@ -168,7 +271,7 @@ def grade(t, d):
 def marks(rows):
     right = sum(1 for r in rows if r['right'])
     wrong = sum(1 for r in rows if r['chosen'] is not None and not r['right'])
-    return sum(r['marks'] for r in rows), right, wrong
+    return tidy(sum(r['marks'] for r in rows)), right, wrong
 
 
 def save_result(user_id, t, d):
@@ -177,7 +280,7 @@ def save_result(user_id, t, d):
         return None, err
     score, right, wrong = marks(rows)
     att = [r for r in rows if r['chosen'] is not None]
-    r = PulseCaetResult(user_id=user_id, mock=t['id'], title=t['title'], score=score, max_score=MARKS * len(rows), right=right, wrong=wrong, blank=len(rows) - len(att),
+    r = PulseCaetResult(user_id=user_id, mock=t['id'], title=t['title'], score=score, max_score=t['max'], right=right, wrong=wrong, blank=len(rows) - len(att),
                         rated=sum(1 for x in att if x['conf']), sure_wrong=sum(1 for x in att if not x['right'] and x['conf'] == 'H'),
                         lucky=sum(1 for x in att if x['right'] and x['conf'] in ('G', 'L')), duration_sec=_num(d.get('seconds'), 0, 20000), timed=bool(d.get('timed')),
                         finished_at=datetime.utcnow(), payload_json=json.dumps(rows, separators=(',', ':')))
@@ -198,7 +301,11 @@ def shown(q, ch):
 
 
 def key_shown(q):
-    return shown(q, q['ans10'] if q['type'] == 'pnum' else q['ans'])
+    """The official key as written on the report: B, 7, 6.2, '2.0, 3.0 or 6.0', '1.1 to 1.2'."""
+    if q['type'] != 'pnum':
+        return shown(q, q['ans'])
+    parts = [shown(q, lo) if lo == hi else '%s to %s' % (shown(q, lo), shown(q, hi)) for lo, hi in q['ok10']]
+    return parts[0] if len(parts) == 1 else ', '.join(parts[:-1]) + ' or ' + parts[-1]
 
 
 # ---- analysis ----------------------------------------------------------------------------------------------------------------------------
@@ -212,11 +319,14 @@ def analyse(results):
     """Subject marks against the qualifying ceilings, section picture, the cost of negative marking, and confidence patterns, over one or more attempts."""
     pat = {'P1': 0, 'P2': 0, 'P3': 0, 'P4': 0}
     conf = {c: {'n': 0, 'right': 0} for c, _ in CONF}
-    subj = {sj: {'n': 0, 'right': 0, 'wrong': 0, 'blank': 0, 'marks': 0, 'qs': 0} for sj, _n in SUBJECTS}
+    subj = {sj: {'n': 0, 'right': 0, 'wrong': 0, 'blank': 0, 'marks': 0, 'qs': 0, 'max': 0, 'qq': 0} for sj, _n in SUBJECTS}
+    minus = {'n': 0, 'right': 0}                                   # answered questions that carry minus marks
+    blank_free = 0                                                 # blank questions with no minus marks
     secs = {s: {'n': 0, 'right': 0, 'wrong': 0, 'blank': 0, 'marks': 0} for s in (1, 2, 3)}
     topics = {}
     ids = by_id()
-    rated = neg = 0
+    rated = 0
+    lost = 0
     for r in results:
         for x in json.loads(r.payload_json or '[]'):
             s = subj.get(x['sj'])
@@ -225,6 +335,9 @@ def analyse(results):
                 continue
             sc = secs[q['sec']]
             s['qs'] += 1
+            if q.get('qual', True):
+                s['max'] += pos(q)
+                s['qq'] += 1
             s['marks'] += x['marks']
             sc['marks'] += x['marks']
             tp = topics.setdefault((x['sj'], q['topic']), {'n': 0, 'right': 0})
@@ -232,9 +345,13 @@ def analyse(results):
             if x['chosen'] is None:
                 s['blank'] += 1
                 sc['blank'] += 1
+                blank_free += 0 if neg(q) else 1
                 continue
             s['n'] += 1
             sc['n'] += 1
+            if neg(q):
+                minus['n'] += 1
+                minus['right'] += 1 if x['right'] else 0
             if x['right']:
                 s['right'] += 1
                 sc['right'] += 1
@@ -242,7 +359,7 @@ def analyse(results):
             else:
                 s['wrong'] += 1
                 sc['wrong'] += 1
-                neg -= min(0, x['marks'])
+                lost -= min(0, x['marks'])
             c = x.get('conf')
             if c:
                 rated += 1
@@ -256,9 +373,12 @@ def analyse(results):
     for sj, name in SUBJECTS:
         s = subj[sj]
         acc = round(100 * s['right'] / s['n']) if s['n'] else None
-        bar = round(QUAL_SUBJECT * s['qs'] / 20) if s['qs'] else None          # 8 marks per 20-question subject paper (scaled when several attempts are added up)
+        # the qualifying ceiling is 10% of the subject's marks (8 of 80); it is shown only when every question counted is in a paper that has one
+        # (the 2024 Physics papers had another pattern), and scales when several attempts are added up
+        bar = round(QUAL_SUBJECT * s['max'] / SUBJECT_MAX) if s['max'] and s['qq'] == s['qs'] else None
+        s['marks'] = tidy(s['marks'])
         srows.append({'sj': sj, 'subject': name, **s, 'acc': acc, 'band': band(acc or 0, s['n']), 'bar': bar,
-                      'clears': s['qs'] > 0 and s['marks'] >= QUAL_SUBJECT * s['qs'] / 20})
+                      'clears': bar is not None and s['marks'] >= QUAL_SUBJECT * s['max'] / SUBJECT_MAX})
     srows = [x for x in srows if x['qs']]
     for v in conf.values():
         v['pct'] = round(100 * v['right'] / v['n']) if v['n'] else None
@@ -267,19 +387,17 @@ def analyse(results):
     blank = sum(s['blank'] for s in subj.values())
     att = right + wrong
     acc = round(100 * right / att) if att else None
-    total = sum(s['marks'] for s in subj.values())
-    nq = sum(s['qs'] for s in subj.values())
+    total = tidy(sum(s['marks'] for s in subj.values()))
+    qmax = sum(s['max'] for s in subj.values())
     notes = []
-    s1 = secs[1]
-    if s1['n']:
-        a1 = round(100 * s1['right'] / s1['n'])
+    if minus['n']:
+        a1 = round(100 * minus['right'] / minus['n'])
         if a1 < BREAK_EVEN:
-            notes.append('In Section 1 (the only section with minus marks) your accuracy was %d%%, below the %d%% break-even: there, attempt only the questions where you can remove at least two options.' % (a1, BREAK_EVEN))
-        elif neg:
-            notes.append('Wrong answers in Section 1 cost you %d marks. Sections 2 and 3 have no minus marks, so never leave a question there blank.' % neg)
-    blank23 = secs[2]['blank'] + secs[3]['blank']
-    if blank23:
-        notes.append('%d questions in Sections 2 and 3 were left blank. Those sections have no negative marking: a reasoned answer can only add marks.' % blank23)
+            notes.append('On the questions with minus marks your accuracy was %d%%, below the %d%% break-even: there, attempt only the questions where you can remove at least two options.' % (a1, BREAK_EVEN))
+        elif lost:
+            notes.append('Wrong answers on questions with minus marks cost you %s marks. Questions without minus marks should never be left blank.' % tidy(lost))
+    if blank_free:
+        notes.append('%d questions without negative marking were left blank. There a reasoned answer can only add marks.' % blank_free)
     if rated < MIN_RATED:
         notes.append('Too few answers carry a confidence rating to read your pattern. Rate every answer in the next test.')
     else:
@@ -289,12 +407,12 @@ def analyse(results):
             notes.append('%d answers were right but rated Guess or Low: the idea is not secure yet.' % pat['P2'])
     weak_topics = sorted(((SUBJ_NAME[sj] + ': ' + t, v) for (sj, t), v in topics.items() if v['right'] < v['n']), key=lambda kv: kv[1]['right'] / kv[1]['n'])
     weak = [r['subject'] for r in sorted((r for r in srows if r['n'] >= 3), key=lambda r: r['acc'] if r['acc'] is not None else 101) if r['band'] == 'Needs reinforcement'][:3]
-    agg_bar = round(QUAL_TOTAL * nq / 60) if nq else None
-    full = nq and all(x['qs'] for x in srows) and len(srows) == len(SUBJECTS)
+    agg_bar = round(QUAL_TOTAL * qmax / TOTAL_MAX) if qmax else None
+    full = qmax and len(srows) == len(SUBJECTS) and all(x['bar'] is not None for x in srows)
     return {'right': right, 'wrong': wrong, 'blank': blank, 'attempted': att, 'acc': acc, 'rated': rated, 'pat': pat, 'conf': conf, 'subjects': srows, 'notes': notes,
-            'weak': weak, 'weak_topics': [k for k, _v in weak_topics[:6]], 'enough': rated >= MIN_RATED, 'marks': total, 'neg': neg,
-            'sections': [{'sec': k, 'name': SEC_NAME[k], **v} for k, v in secs.items() if v['n'] or v['blank']],
-            'agg_bar': agg_bar if full else None, 'agg_clears': bool(full) and total >= QUAL_TOTAL * nq / 60}
+            'weak': weak, 'weak_topics': [k for k, _v in weak_topics[:6]], 'enough': rated >= MIN_RATED, 'marks': total, 'neg': tidy(lost),
+            'sections': [{'sec': k, 'name': SEC_NAME[k], **v, 'marks': tidy(v['marks'])} for k, v in secs.items() if v['n'] or v['blank']],
+            'agg_bar': agg_bar if full else None, 'agg_clears': bool(full) and total >= QUAL_TOTAL * qmax / TOTAL_MAX}
 
 
 def for_user(user_id, limit=None):
@@ -305,7 +423,7 @@ def for_user(user_id, limit=None):
 def summary(user_id):
     rows = for_user(user_id)
     an = analyse(rows)
-    pcts = [round(100 * r.score / r.max_score) for r in rows if r.max_score]
+    pcts = [round(100 * (r.score or 0) / r.max_score) for r in rows if r.max_score]
     return {'attempts': len(rows), 'rows': rows[:10], 'avg_pct': round(sum(pcts) / len(pcts)) if pcts else None, 'best': max(pcts) if pcts else None, 'an': an}
 
 
@@ -318,7 +436,8 @@ def review(result):
         if not q:
             continue
         p = paras.get(q.get('para') or '')
-        out.append({**x, 'subject': q['subject'], 'n': q['n'], 'label': TYPE_LABEL[q['type']], 'topic': q['topic'], 'text': q['text'], 'opts': q.get('opts'),
-                    'ans': q['ans'], 'key': key_shown(q), 'yours': shown(q, x['chosen']), 'sol': q['sol'],
+        out.append({**x, 'subject': q['subject'], 'n': q['n'], 'label': label(q), 'topic': q['topic'], 'text': q.get('text'), 'opts': q.get('opts'),
+                    'ans': q.get('ans'), 'key': key_shown(q), 'yours': shown(q, x['chosen']), 'sol': q.get('sol'),
+                    'img': img_url(q) if q.get('pyq') else None, 'w': q.get('w'), 'h': q.get('h'),
                     'para': {'label': p['label'], 'text': p['text']} if p else None})
     return out

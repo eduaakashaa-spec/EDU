@@ -171,7 +171,7 @@ _CAT = {'mock': FULL, 'set': SET, 'year': YEAR, 'paper': YEAR}
 CENTRES = [
     ('jee', 'engineering', 'JEE Main', 'EduPulse-JEE Mock Test Centre', 'pulse_jee.home', _jee),
     ('bitsat', 'engineering', 'BITSAT', 'EduPulse-BITSAT Mock Test Centre', 'bitsat_mock.home', _qid_centre('bitsat', 'bitsat_mock.take', _YEARLY, whole='Physics, Chemistry, Mathematics, English, Logical Reasoning')),
-    ('caet', 'engineering', 'CAET (IIT Delhi – Abu Dhabi)', 'EduPulse-CAET Mock Test Centre', 'caet_mock.home', _qid_centre('caet', 'caet_mock.take', _YEARLY, whole='Physics, Chemistry, Mathematics')),
+    ('caet', 'engineering', 'CAET (IIT Delhi – Abu Dhabi)', 'EduPulse-CAET Mock Test Centre', 'caet_mock.home', _qid_centre('caet', 'caet_mock.take', dict(_YEARLY, pyq=YEAR), whole='Physics, Chemistry, Mathematics')),
     ('jeep2', 'engineering', 'JEE Paper 2 (B.Arch and B.Planning)', 'EduPulse-JEE Paper 2 Mock Test Centre', 'jeep2_mock.home',
      _qid_centre('jeep2', 'jeep2_mock.take', {'paper': YEAR, 'section': SECTION, 'mix': 'Mixed mock'}, _jeep2_subject)),
     ('neet', 'medical', 'NEET (UG)', 'EduPulse-NEET Mock Test Centre', 'neet_mock.home',

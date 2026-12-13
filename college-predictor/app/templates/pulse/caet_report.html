@@ -16,7 +16,7 @@
     <div><span class="pl-chip">{{ r.finished_at.strftime('%d %b %Y') }}{{ ' · ' ~ (r.duration_sec // 60) ~ ' min' if r.duration_sec }} · +4 · −1 in Section 1 only</span><h1>{{ r.title }}</h1>
       {% if not own %}<p>{{ r.user.name }}'s attempt.</p>{% endif %}</div>
     <div class="pl-kpis">
-      <div class="pl-kpi"><b>{{ r.score }} / {{ r.max_score }}</b><span>marks</span></div>
+      <div class="pl-kpi"><b>{{ '%g'|format(r.score or 0) }} / {{ '%g'|format(r.max_score or 0) }}</b><span>marks</span></div>
       <div class="pl-kpi"><b>{{ r.right }} · {{ r.wrong }} · {{ r.blank }}</b><span>right · wrong · blank</span></div>
       <div class="pl-kpi"><b>{{ an.neg }}</b><span>marks lost to Section 1 minus marks</span></div>
       <div class="pl-kpi"><b>{{ an.pat.P4 }}</b><span>sure but wrong</span></div>
@@ -26,7 +26,7 @@
     <div class="pl-card"><span class="pl-eyebrow">Marks</span><h3>Subject by subject, against the qualifying bar</h3>
       <table class="pl-tbl"><thead><tr><th>Subject</th><th>Right</th><th>Wrong</th><th>Blank</th><th>Marks</th><th>Bar</th></tr></thead><tbody>
       {% for s in an.subjects %}<tr><td>{{ s.subject }}</td><td>{{ s.right }}</td><td>{{ s.wrong }}</td><td>{{ s.blank }}</td><td>{{ s.marks }} / {{ 4 * s.qs }}</td><td><span class="qb {{ 'y' if s.clears else 'n' }}">{{ 'clears ' if s.clears else 'below ' }}{{ s.bar }}</span></td></tr>{% endfor %}
-      {% if an.agg_bar %}<tr><td><strong>Total</strong></td><td>{{ an.right }}</td><td>{{ an.wrong }}</td><td>{{ an.blank }}</td><td><strong>{{ an.marks }} / {{ r.max_score }}</strong></td><td><span class="qb {{ 'y' if an.agg_clears else 'n' }}">{{ 'clears ' if an.agg_clears else 'below ' }}{{ an.agg_bar }}</span></td></tr>{% endif %}
+      {% if an.agg_bar %}<tr><td><strong>Total</strong></td><td>{{ an.right }}</td><td>{{ an.wrong }}</td><td>{{ an.blank }}</td><td><strong>{{ an.marks }} / {{ '%g'|format(r.max_score or 0) }}</strong></td><td><span class="qb {{ 'y' if an.agg_clears else 'n' }}">{{ 'clears ' if an.agg_clears else 'below ' }}{{ an.agg_bar }}</span></td></tr>{% endif %}
       </tbody></table>
       <p class="pl-muted" style="margin:8px 0 0;font-size:.86rem">The bar is the highest the qualifying mark can be: 10% in each subject (8 of 80) and 35% overall (84 of 240). IIT Delhi – Abu Dhabi may set it lower after each session; admission then goes by rank among those who qualify.</p>
       <ul style="margin:8px 0 0;padding-left:18px;line-height:1.65;">{% for n in an.notes %}<li>{{ n }}</li>{% endfor %}</ul>
@@ -40,18 +40,21 @@
       {% if an.weak_topics %}<p style="margin:10px 0 0;">Revise first: <strong>{{ an.weak_topics|join('; ') }}</strong>.</p>{% endif %}
     </div>
   </div>
-  <h2 style="margin:22px 0 8px">Question review with worked solutions</h2>
+  {% set official = review and review[0].img %}
+  <h2 style="margin:22px 0 8px">{{ 'Question review with the official answer key' if official else 'Question review with worked solutions' }}</h2>
   {% for q in review %}
   <div class="rv {{ 'ok' if q.right else 'bl' if q.chosen is none else 'no' }}">
     <small>{{ loop.index }} · {{ q.subject }} · {{ q.label }} · {{ q.topic }}{% if q.conf %} · you rated <span class="pl-pill cf-{{ q.conf }}">{{ CONF_LABEL[q.conf] }}</span>{% endif %}</small>
     {% if q.para %}<div class="ps"><b>{{ q.para.label }}.</b> <span class="mx">{{ q.para.text }}</span></div>{% endif %}
-    <div class="q mx">{{ q.text }}</div>
+    {% if q.img %}<div class="q"><img src="{{ q.img }}" width="{{ q.w }}" height="{{ q.h }}" loading="lazy" style="width:{{ (q.w * 0.7)|int }}px;max-width:100%;height:auto" alt="Question {{ q.n }} as printed in the official CAET paper"></div>
+    {% else %}<div class="q mx">{{ q.text }}</div>{% endif %}
     {% if q.opts %}{% for o in q.opts %}<div class="o {{ 'k' if loop.index0 == q.ans else 'w' if loop.index0 == q.chosen else '' }}"><b>({{ LETTERS[loop.index0] }})</b><span class="mx">{{ o }}</span></div>{% endfor %}{% endif %}
-    <p style="margin:6px 0 0"><strong>Key: {{ q.key }}</strong>{% if q.chosen is none %} · not answered{% elif q.right %} · your answer {{ q.yours }} ✓{% else %} · your answer {{ q.yours }} ✗{% endif %} · {{ '%+d' % q.marks if q.marks else '0' }} marks</p>
-    <div class="sol mx">{{ q.sol }}</div>
+    <p style="margin:6px 0 0"><strong>Key: {{ q.key }}</strong>{% if q.chosen is none %} · not answered{% elif q.right %} · your answer {{ q.yours }} ✓{% else %} · your answer {{ q.yours }} ✗{% endif %} · {{ '%+g' % q.marks if q.marks else '0' }} marks</p>
+    {% if q.sol %}<div class="sol mx">{{ q.sol }}</div>{% endif %}
   </div>
   {% endfor %}
-  <p style="font-size:.84rem;color:var(--muted);margin-top:14px">Questions and solutions: EduAakashaA, in the CAET 2027 pattern. Official past papers and keys: <a href="{{ C.OFFICIAL_MATERIALS }}" target="_blank" rel="noopener">iitdabudhabi.ac.ae/caet-materials</a>.</p>
+  {% if official %}<p style="font-size:.84rem;color:var(--muted);margin-top:14px">Question paper and answer key: {{ r.title }}, IIT Delhi – Abu Dhabi, as published on <a href="{{ C.OFFICIAL_MATERIALS }}" target="_blank" rel="noopener">iitdabudhabi.ac.ae/caet-materials</a>. The official papers come with keys only, so there are no worked solutions here.</p>
+  {% else %}<p style="font-size:.84rem;color:var(--muted);margin-top:14px">Questions and solutions: EduAakashaA, in the CAET 2027 pattern. Official past papers and keys: <a href="{{ C.OFFICIAL_MATERIALS }}" target="_blank" rel="noopener">iitdabudhabi.ac.ae/caet-materials</a>.</p>{% endif %}
 </div>
 <script>
 (function () {

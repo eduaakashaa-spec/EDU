@@ -248,16 +248,16 @@ class PulseBitsatResult(db.Model):
     user = db.relationship('User', foreign_keys=[user_id])
 
 class PulseCaetResult(db.Model):
-    """One finished CAET mock (IIT Delhi – Abu Dhabi). +4 for a right answer; -1 for a wrong answer in Section 1 only; 0 for blank.
+    """One finished CAET mock or official previous-year paper (IIT Delhi – Abu Dhabi), marked as printed on its paper (mocks: +4, -1 in Section 1 only, 0 for blank).
     `payload_json` keeps one row per question: the answer as marked (option 0-3, integer 0-9, or tenths for a one-decimal answer), right or wrong, the marks,
     the confidence rating (G/L/M/H) and the seconds spent."""
     __tablename__ = 'pulse_caet_results'
     id = db.Column(db.Integer, primary_key=True)
     user_id = db.Column(db.Integer, db.ForeignKey('users.id', ondelete='CASCADE'), index=True, nullable=False)
-    mock = db.Column(db.String(16), index=True)                  # F1, S1-PHY ...
+    mock = db.Column(db.String(16), index=True)                  # F1, S1-PHY, C26-1 (an official previous-year paper) ...
     title = db.Column(db.String(120))
-    score = db.Column(db.Integer, default=0)
-    max_score = db.Column(db.Integer, default=0)
+    score = db.Column(db.Float, default=0)                       # the 2024 papers take 0.75 off a wrong choice
+    max_score = db.Column(db.Float, default=0)
     right = db.Column(db.Integer, default=0)
     wrong = db.Column(db.Integer, default=0)
     blank = db.Column(db.Integer, default=0)
