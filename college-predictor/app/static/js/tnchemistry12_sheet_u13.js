@@ -21,7 +21,7 @@
     var s = '';
     function grp(y, aci) {
       var t = T(28, y, aci ? 'CH₃CH' : 'CH₃CH₂', { s: 11, b: 1, c: C.ink });
-      t += F.bond(aci ? 46 : 52, y, 66, y, aci ? 2 : 1, { c: C.ink });
+      t += F.bond(aci ? 50 : 52, y, 66, y, aci ? 2 : 1, { c: C.ink });
       t += F.atom(72, y, 'N', { s: 12, r: 7 }) + T(65, y - 9, '+', { s: 10, b: 1, c: C.navy });
       t += F.bond(77, y - 5, 92, y - 17, aci ? 1 : 2, { c: C.ink }) + F.bond(77, y + 5, 92, y + 17, 1, { c: C.ink });
       t += T(99, y - 20, aci ? 'O⁻' : 'O', { s: 11, b: 1, c: C.bad }) + T(aci ? 101 : 99, y + 20, aci ? 'OH' : 'O⁻', { s: 11, b: 1, c: C.bad });
@@ -55,7 +55,7 @@
       s += T(X, Y[i], t, { s: 11, b: 1, c: i === 3 ? C.ok : i === 2 ? C.or : C.navy });
       if (i < 3) s += F.arrow(X, Y[i] + 8, X, Y[i + 1] - 8, { c: C.mut, h: 5, w: 1.3 }) + T(X + 6, (Y[i] + Y[i + 1]) / 2, '+2[H]', { s: 10, c: C.mut, a: 'start' });
     });
-    s += F.path('M82 44 h6 v30 h-6', { c: C.vio, w: 1.4 }) + T(93, 52, 'alkali: these', { s: 10, c: C.vio, a: 'start' }) + T(93, 65, 'two join: azo', { s: 10, c: C.vio, a: 'start' });
+    s += F.path('M82 44 h6 v30 h-6', { c: C.vio, w: 1.4 }) + T(93, 52, 'alkali: they', { s: 10, c: C.vio, a: 'start' }) + T(93, 65, 'join: azoxy', { s: 10, c: C.vio, a: 'start' });
     s += T(93, 86, 'neutral stops', { s: 10, b: 1, c: C.or, a: 'start' });
     s += T(93, 112, 'acid: to the end', { s: 10, b: 1, c: C.ok, a: 'start' });
     return F.svg(172, 122, s, 'nitrobenzene is reduced in steps; the medium decides where it stops');

@@ -117,7 +117,7 @@
         ex: ['2Zn + O₂ → 2ZnO: 1 mol gas → none; the line rises.', 'C + O₂ → CO₂: 1 → 1; almost flat.', '2C + O₂ → 2CO: 1 → 2; the line falls, so carbon gets better as it gets hotter.'] },
       { icon: 'target', col: 'ok', title: 'Find the crossing temperature', fig: crossing,
         how: 'A reduction becomes feasible where the reducing agent’s line drops below the metal’s line. Given $\\Delta H^{\\circ}$ and $\\Delta S^{\\circ}$ instead of a diagram, the crossing is at $T = \\frac{\\Delta H^{\\circ}}{\\Delta S^{\\circ}}$. Change kJ to J first.',
-        ex: ['ZnO + C → Zn + CO: ΔH° = +370 kJ mol⁻¹, ΔS° = +309 J K⁻¹ mol⁻¹', '$T = \\frac{370\\,000}{309} = 1197\\,\\text{K}$', 'So coke reduces ZnO above about 1200 K, just as the diagram shows.'] },
+        ex: ['ZnO(s) + C(s) → Zn(g) + CO(g): ΔH° = +370 kJ mol⁻¹, ΔS° = +309 J K⁻¹ mol⁻¹', '$T = \\frac{370\\,000}{309} = 1197\\,\\text{K}$', 'So coke reduces ZnO above about 1200 K, just as the diagram shows.'] },
       { icon: 'swap', col: 'teal', title: 'Flux: opposites make slag', fig: flux,
         how: 'The flux is always the chemical opposite of the gangue, so that the two combine to a fusible slag. Acidic gangue (SiO₂) takes a basic flux (CaO from limestone); basic gangue (FeO) takes an acidic flux (SiO₂).',
         ex: ['Iron: CaCO₃ → CaO + CO₂, then CaO + SiO₂ → CaSiO₃.', 'Copper: FeO + SiO₂ → FeSiO₃.', 'The slag is lighter and floats on the molten metal.'] },

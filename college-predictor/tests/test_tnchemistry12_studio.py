@@ -1,5 +1,5 @@
 """Members pages /tn-chemistry-studio-12 (Tamil Nadu Class 12 Chemistry, +2): access control, the hub, each unit page with its +2 paper data
-and matching chapters in the other chemistry studios, the unit data files (checked by tools/tnchemistry12/check_chapter.js), the tile and the
+and matching chapters in the other chemistry studios, the unit data files (checked by tools/tnchemistry12/check_chapter.js), the quick sheets and tips pages (tools/tnchemistry12/check_sheet.js), the tile and the
 menu link. Run from college-predictor/:  python tests/test_tnchemistry12_studio.py"""
 import json
 import os
@@ -70,6 +70,9 @@ with app.app_context():
     assert '/tn-chemistry-studio-12' in mem.get('/chemistry-studio').get_data(as_text=True)   # the CBSE hub points to this one
 assert os.path.exists(os.path.join(ROOT, 'app', 'static', 'img', 'studio', 'tnchemistry12-studio-banner.webp'))
 for c in live:
+    for kind in ('sheet', 'tips'):
+        sj = open(os.path.join(ROOT, 'app', 'static', 'js', 'tnchemistry12_%s_%s.js' % (kind, c['id'])), encoding='utf-8').read()
+        assert "id: '%s'" % c['id'] in sj and not re.search(r'(?i)\bdubai\b|\+971|—|\bCBSE\b|\bNCERT\b|\bSSLC\b|\bJEE\b|<script', sj), (kind, c['id'])
     js = open(os.path.join(ROOT, 'app', 'static', 'js', 'tnchemistry12_%s.js' % c['id']), encoding='utf-8').read()
     assert "id: '%s'" % c['id'] in js and not re.search(r'(?i)\bdubai\b|\+971|—|\bCBSE\b|\bNCERT\b|\bSSLC\b', js), c['id']
     with app.app_context():
@@ -78,6 +81,8 @@ for c in live:
         pg = r.get_data(as_text=True)
         assert ('tnchemistry12_%s.js' % c['id']) in pg and 'tnchemistry12_core.js' in pg, c['id']
         assert 'data-tab="papers"' in pg and 'Connected chapters' in pg, c['id']
+        assert 'data-tab="info"' in pg and 'data-tab="tips"' in pg and 'tnchemistry12_figs.js' in pg, c['id']
+        assert ('tnchemistry12_sheet_%s.js' % c['id']) in pg and ('tnchemistry12_tips_%s.js' % c['id']) in pg, c['id']
         an = json.loads(re.search(r'<script id="oc-ana" type="application/json">(.*?)</script>', pg, re.S).group(1))
         assert an['chapter'] == c['id'] and an['unit_n'] == c['unit_n'] and an['paper']['total'] == 70 and an['session'] == '2026-27', c['id']
         assert an['links']['hub'] == '/tn-chemistry-studio-12' and len(an['links']['chapters']) == 15 and len(an['units']) == 15, c['id']
@@ -94,6 +99,8 @@ with app.app_context():
     assert '/tn-chemistry-studio-12' in anon.get('/').get_data(as_text=True)
 if shutil.which('node'):
     r = subprocess.run(['node', os.path.join(ROOT, 'tools', 'tnchemistry12', 'check_chapter.js')], capture_output=True, text=True)
+    assert r.returncode == 0, r.stdout + r.stderr
+    r = subprocess.run(['node', os.path.join(ROOT, 'tools', 'tnchemistry12', 'check_sheet.js')], capture_output=True, text=True)
     assert r.returncode == 0, r.stdout + r.stderr
 else:
     print('node not found: unit data checks skipped')

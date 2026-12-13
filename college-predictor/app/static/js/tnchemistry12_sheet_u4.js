@@ -28,7 +28,7 @@
     var s = T(70, 8, '3d', { s: 10.5, b: 1, c: C.mut }) + T(132, 8, '4s', { s: 10.5, b: 1, c: C.mut });
     s += row(16, 'Cr', [1, 1, 1, 1, 1], 1, '3d⁵4s¹, not 3d⁴4s²');
     s += row(64, 'Cu', [2, 2, 2, 2, 2], 1, '3d¹⁰4s¹, not 3d⁹4s²');
-    s += T(80, 116, 'half-filled and full d: extra stable', { s: 10.5, b: 1, c: C.or });
+    s += T(80, 116, 'd⁵ and d¹⁰: extra stable', { s: 10.5, b: 1, c: C.or });
     return F.svg(160, 124, s, 'orbital boxes for chromium and copper: one 4s electron moves into 3d to give a half-filled d subshell in chromium and a full one in copper');
   })();
 
@@ -43,7 +43,7 @@
       s += F.dot(X(i), Y(R[i][1]), i === 0 || i === 9 ? C.or : C.navy, 3) + T(X(i), 112, R[i][0], { s: 10, c: C.ink });
     }
     s += T(X(0) + 6, Y(164) - 8, '164', { s: 10, a: 'start', c: C.mut }) + T(X(3), Y(129) + 11, '129', { s: 10, c: C.mut });
-    s += T(X(7), Y(125) + 11, '125', { s: 10, c: C.mut }) + T(X(9), Y(137) - 10, '137', { s: 10, c: C.mut });
+    s += T(X(6.5), Y(125) - 10, '125', { s: 10, c: C.mut }) + T(X(9), Y(137) - 10, '137', { s: 10, c: C.mut });
     s += T(166, 10, 'metallic radius / pm', { s: 10, a: 'end', c: C.mut });
     s += T(93, 125, 'down, flat, then up a little', { s: 10.5, b: 1, c: C.navy });
     return F.svg(170, 132, s, 'metallic radii of the 3d series in picometres: they fall from scandium to chromium, stay nearly flat from iron to nickel and rise a little at copper and zinc');
@@ -51,7 +51,7 @@
 
   // 3. ionisation enthalpy sums: Ni against Pt
   var ie = (function () {
-    var k = 80 / 11182, s = '', B = [[16, 2490, 'Ni', 1], [42, 2655, 'Pt', 0], [96, 11182, 'Ni', 0], [126, 9605, 'Pt', 1]];
+    var k = 80 / 11182, s = '', B = [[16, 2490, 'Ni', 1], [46, 2655, 'Pt', 0], [96, 11182, 'Ni', 0], [126, 9605, 'Pt', 1]];
     s += F.line(8, 102, 156, 102, { c: C.mut, w: 1.2 });
     B.forEach(function (b) {
       var h = b[1] * k, win = b[3];
@@ -59,8 +59,8 @@
       s += T(b[0] + 11, 102 - h - 7, String(b[1]), { s: 10, b: 1, c: win ? C.or : C.navy }) + T(b[0] + 11, 112, b[2], { s: 10.5, b: 1, c: C.navy });
     });
     s += T(4, 10, 'kJ mol⁻¹', { s: 10, a: 'start', c: C.mut });
-    s += T(4, 34, 'orange: lower sum,', { s: 10, a: 'start', c: C.or }) + T(4, 47, 'more stable', { s: 10, a: 'start', c: C.or });
-    s += T(38, 125, 'IE₁ + IE₂', { s: 10, c: C.mut }) + T(122, 125, 'IE₁ to IE₄', { s: 10, c: C.mut });
+    s += T(4, 34, 'orange: smaller', { s: 10, a: 'start', c: C.or }) + T(4, 47, 'sum, more stable', { s: 10, a: 'start', c: C.or });
+    s += T(40, 125, 'IE₁ + IE₂', { s: 10, c: C.mut }) + T(122, 125, 'IE₁ to IE₄', { s: 10, c: C.mut });
     return F.svg(160, 132, s, 'energy to form the ions: nickel 2490 and platinum 2655 kilojoules per mole for the plus 2 state, so nickel(II) is more stable; nickel 11182 and platinum 9605 for the plus 4 state, so platinum(IV) is more stable');
   })();
 
@@ -124,7 +124,7 @@
     s += down(41, 22, 35) + T(50, 29, 'Na₂CO₃, air, 1000 °C', { s: 10, a: 'start', c: C.mut });
     s += bx(6, Y[1], 70, 18, ['Na₂CrO₄'], { fill: '#fff4cc', c: C.amber, tc: C.amber }) + T(82, Y[1] + 9, 'yellow', { s: 10, a: 'start', c: C.amber, b: 1 });
     s += down(41, 54, 67) + T(50, 61, 'conc. H₂SO₄', { s: 10, a: 'start', c: C.mut });
-    s += bx(6, Y[2], 70, 18, ['Na₂Cr₂O₇']) + T(82, Y[2] + 9, 'Na₂SO₄ removed', { s: 10, a: 'start', c: C.mut });
+    s += bx(6, Y[2], 70, 18, ['Na₂Cr₂O₇']) + T(82, Y[2] + 9, 'Na₂SO₄ out', { s: 10, a: 'start', c: C.mut });
     s += down(41, 86, 99) + T(50, 93, '+ KCl, cool', { s: 10, a: 'start', c: C.mut });
     s += bx(6, Y[3], 70, 18, ['K₂Cr₂O₇'], { fill: C.or2, c: C.or, tc: C.or }) + T(82, Y[3] + 9, 'orange red', { s: 10, a: 'start', c: C.or, b: 1 });
     return F.svg(160, 124, s, 'potassium dichromate from chromite: roast with sodium carbonate in air to sodium chromate, acidify to sodium dichromate, then add potassium chloride');
@@ -153,8 +153,8 @@
     s += bx(8, Y[1], 74, 20, ['K₂MnO₄'], { fill: C.ok2, c: C.ok, tc: C.ok }) + T(88, Y[1] + 10, 'green', { s: 10, a: 'start', b: 1, c: C.ok });
     s += down(45, 68, 89) + T(52, 78.5, 'Cl₂, O₃ or anode', { s: 10, a: 'start', c: C.mut });
     s += bx(8, Y[2], 74, 20, ['KMnO₄'], { fill: '#efe9fc', c: C.vio, tc: C.vio }) + T(88, Y[2] + 10, 'purple', { s: 10, a: 'start', b: 1, c: C.vio });
-    Y.forEach(function (y, i) { s += F.circ(146, y + 10, 9, { fill: C.or2, c: C.or, w: 1 }) + T(146, y + 10.5, OX[i], { s: 10, b: 1, c: C.or }); });
-    s += T(146, 124, 'Mn', { s: 10, c: C.or });
+    Y.forEach(function (y, i) { s += F.circ(149, y + 10, 8.5, { fill: C.or2, c: C.or, w: 1 }) + T(149, y + 10.5, OX[i], { s: 10, b: 1, c: C.or }); });
+    s += T(149, 124, 'Mn', { s: 10, c: C.or });
     return F.svg(160, 130, s, 'potassium permanganate from pyrolusite: fuse manganese dioxide with potassium hydroxide in air to green potassium manganate, then oxidise it to purple permanganate; manganese goes from plus 4 to plus 6 to plus 7');
   })();
 
@@ -178,7 +178,7 @@
     s += '<polyline points="' + LN.map(function (v, k) { return X(k).toFixed(1) + ',' + Y(v).toFixed(1); }).join(' ') + '" fill="none" stroke="' + C.bad + '" stroke-width="1.8"/>';
     LN.forEach(function (v, k) { s += F.dot(X(k), Y(v), C.bad, 2.6); });
     s += T(X(0), 114, 'La', { s: 10, b: 1 }) + T(X(7), 114, 'Gd', { s: 10, b: 1 }) + T(X(14), 114, 'Lu', { s: 10, b: 1 });
-    s += T(X(0) + 6, Y(103) - 8, '103 pm', { s: 10, a: 'start', c: C.mut }) + T(X(14), Y(86.1) - 10, '86 pm', { s: 10, a: 'end', c: C.mut });
+    s += T(X(0) + 6, Y(103) - 8, '103 pm', { s: 10, a: 'start', c: C.mut }) + T(156, 72, '86 pm', { s: 10, a: 'end', c: C.mut });
     s += T(156, 12, 'Ln³⁺ radius', { s: 10, a: 'end', c: C.mut });
     s += T(80, 127, 'Z rises, radius falls steadily', { s: 10.5, b: 1, c: C.navy });
     return F.svg(160, 132, s, 'lanthanoid contraction: the radius of the Ln3+ ion falls steadily from 103 picometres for lanthanum to 86 picometres for lutetium');
@@ -187,7 +187,7 @@
   // 13. oxidation states: lanthanoids against actinoids
   var lnan = (function () {
     var s = '', o;
-    function X(v) { return 46 + (v - 2) * 22; }
+    function X(v) { return 44 + (v - 2) * 21; }
     for (o = 2; o <= 7; o++) s += T(X(o), 12, '+' + o, { s: 10, c: C.mut });
     function row(y, nm, list) {
       var r = F.line(X(2), y, X(7), y, { c: C.f2, w: 1 }) + T(16, y, nm, { s: 11, b: 1, c: C.navy });

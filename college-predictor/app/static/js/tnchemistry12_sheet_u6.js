@@ -91,7 +91,7 @@
     s += F.arrow(80 - 58 * c, 70 - 58 * sn, 80, 70, { c: C.or, h: 6 }) + F.arrow(80, 70, 80 + 50 * c, 70 - 50 * sn, { c: C.or, h: 6 });
     s += F.arrow(80 - 84 * c, 96 - 84 * sn, 80, 96, { c: C.vio, h: 6 }) + F.arrow(80, 96, 80 + 70 * c, 96 - 70 * sn, { c: C.vio, h: 6 });
     s += F.path('M64 70 A16 16 0 0 1 66.1 62', { c: C.ink, w: 1.1 }) + T(58, 64, 'θ', { s: 11, b: 1, it: 1 });
-    s += F.arrow(150, 73, 150, 93, { c: C.ink, both: 1, h: 4, w: 1.1 }) + T(144, 83, 'd', { s: 11.5, b: 1, it: 1, a: 'end' });
+    s += F.arrow(156, 73, 156, 93, { c: C.ink, both: 1, h: 4, w: 1.1 }) + T(152, 83, 'd', { s: 11.5, b: 1, it: 1, a: 'end' });
     s += T(80, 116, 'nλ = 2d sin θ', { s: 12, b: 1, c: C.navy });
     return F.svg(160, 124, s, 'X-rays reflected from two parallel planes a distance d apart at the glancing angle theta');
   })();

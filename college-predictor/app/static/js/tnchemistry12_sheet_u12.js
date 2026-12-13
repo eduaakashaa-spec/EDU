@@ -42,7 +42,7 @@
   var etard = (function () {
     var s = F.ring(32, 70, 19, { arom: 1, len: 10, s: 11.5, subs: { 0: 'CH₃' } }) + F.ring(126, 70, 19, { arom: 1, len: 10, s: 11.5, subs: { 0: 'CHO' } });
     s += F.arrow(58, 70, 100, 70, { c: C.or }) + T(79, 60, 'CrO₂Cl₂', { s: 10, b: 1, c: C.or }) + T(79, 82, 'then H₂O', { s: 10, c: C.or });
-    s += T(32, 104, 'toluene', { s: 10.5, c: C.mut }) + T(126, 104, 'benzaldehyde', { s: 10.5, b: 1, c: C.navy });
+    s += T(32, 104, 'toluene', { s: 10.5, c: C.mut }) + T(122, 104, 'benzaldehyde', { s: 10.5, b: 1, c: C.navy });
     s += T(80, 122, 'Etard: stops at CHO', { s: 10.5, b: 1, c: C.ink });
     return F.svg(160, 128, s, 'Etard reaction: toluene and chromyl chloride, then water, give benzaldehyde');
   })();
@@ -79,7 +79,7 @@
     s += T(106, 40, 'NH₂NH₂, then', { s: 10, a: 'start', c: C.blue }) + T(106, 54, 'KOH, heat', { s: 10, a: 'start', c: C.blue }) + T(106, 72, 'Wolff-Kishner', { s: 10, b: 1, a: 'start', c: C.blue });
     s += T(34, 90, 'acid', { s: 10, c: C.mut }) + T(136, 90, 'base', { s: 10, c: C.mut });
     s += T(85, 122, 'C=O becomes CH₂', { s: 10.5, c: C.ink });
-    return F.svg(170, 128, s, 'Clemmensen reduction in acid and Wolff-Kishner reduction in base both turn C=O into CH2');
+    return F.svg(184, 128, '<g transform="translate(7 0)">' + s + '</g>', 'Clemmensen reduction in acid and Wolff-Kishner reduction in base both turn C=O into CH2');
   })();
 
   // 7. aldol or Cannizzaro: count the alpha hydrogens

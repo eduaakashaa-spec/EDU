@@ -149,8 +149,8 @@
     }
     s += F.line(6, base, 154, base, { c: C.mut, w: 1 });
     s += grp(10, BE, 250, 'X–X bond') + grp(88, EA, 360, 'e⁻ affinity');
-    s += T(80, 10, 'Cl tops both; F is low', { s: 10.5, b: 1, c: C.navy });
-    return F.svg(160, 128, s, 'bar charts of the halogen bond enthalpy and electron affinity: chlorine is highest in both, fluorine lower than expected');
+    s += T(80, 10, 'Cl tops both, not F', { s: 10.5, b: 1, c: C.navy });
+    return F.svg(160, 128, s, 'bar charts of the halogen bond enthalpy and electron affinity: chlorine is highest in both, fluorine lower than chlorine');
   })();
 
   // 11. hydrogen halides: bond enthalpy falls, acid strength rises (book values)

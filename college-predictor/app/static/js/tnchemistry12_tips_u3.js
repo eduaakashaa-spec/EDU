@@ -166,7 +166,7 @@
         how: 'For a halogen or xenon fluoride, take the bonds away from the valence electrons of the central atom and halve: that is the number of lone pairs. Bond pairs + lone pairs give the hybridisation; the shape names only where the atoms are.',
         ex: ['BrF₅: (7 − 5) ÷ 2 = 1 lone pair; 6 pairs: sp³d², square pyramidal', 'ClF₃: (7 − 3) ÷ 2 = 2 lone pairs; 5 pairs: sp³d, T-shaped', 'XeF₂: (8 − 2) ÷ 2 = 3 lone pairs; 5 pairs: sp³d, linear'] },
       { icon: 'flask', col: 'navy', title: 'Nitric acid: more dilute, deeper reduction', fig: ladder,
-        how: 'Nitric acid never gives hydrogen with metals. Concentrated acid takes nitrogen only to +4; the more dilute the acid and the more active the metal, the further nitrogen is pulled down the ladder.',
+        how: 'Nitric acid gives no hydrogen with metals (at most a trace with Mg or Mn and very dilute acid): it oxidises it. Concentrated acid takes nitrogen only to +4; the more dilute the acid and the more active the metal, the further nitrogen is pulled down the ladder.',
         ex: ['Cu + conc. HNO₃: N +5 → +4, brown NO₂', 'Cu + dilute HNO₃: N +5 → +2, colourless NO', 'Zn + dilute: N₂O (+1); Mg + very dilute: NH₄NO₃ (−3)'] },
       { icon: 'scale', col: 'teal', title: 'Balance by counting electrons', fig: books,
         how: 'Find the electrons lost and gained from the change in oxidation number and make them equal. Then add the atoms that are not reduced (the nitrate in the salt), and finish with H and O.',

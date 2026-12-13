@@ -98,10 +98,10 @@
     return s + F.atom(cx, cy, 'Pt', { s: 11.5, r: 9 });
   }
   var cistr = (function () {
-    var s = sq(38, 56, ['Cl', 'NH₃', 'NH₃', 'Cl']) + sq(124, 56, ['NH₃', 'Cl', 'NH₃', 'Cl']);
-    s += F.line(84, 14, 84, 100, { c: C.f2, w: 1, dash: 1 });
-    s += T(38, 110, 'cis', { s: 11.5, b: 1, c: C.navy }) + T(38, 123, 'cisplatin', { s: 10, c: C.mut }) + T(124, 110, 'trans', { s: 11.5, b: 1, c: C.navy });
-    return F.svg(160, 130, s, 'cis and trans isomers of diamminedichloridoplatinum(II)');
+    var s = sq(36, 56, ['Cl', 'NH₃', 'NH₃', 'Cl']) + sq(132, 56, ['NH₃', 'Cl', 'NH₃', 'Cl']);
+    s += F.line(90, 14, 90, 100, { c: C.f2, w: 1, dash: 1 });
+    s += T(36, 110, 'cis', { s: 11.5, b: 1, c: C.navy }) + T(36, 123, 'cisplatin', { s: 10, c: C.mut }) + T(132, 110, 'trans', { s: 11.5, b: 1, c: C.navy });
+    return F.svg(170, 130, s, 'cis and trans isomers of diamminedichloridoplatinum(II)');
   })();
 
   // 6. optical isomers of [Co(en)3]3+: an octahedron and its mirror image

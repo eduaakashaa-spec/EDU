@@ -31,7 +31,7 @@
   var isotherm = (function () {
     var s = F.line(100, 100, 100, 38, { c: C.mut, w: 1, dash: 1 });
     s += F.curve([[30, 100], [44, 78], [60, 58], [80, 45], [100, 39], [124, 37], [150, 37]], { c: C.navy, w: 2 });
-    s += T(104, 92, 'Pₛ', { s: 11, b: 1, c: C.or, a: 'start' }) + T(56, 88, 'x/m ∝ p', { s: 10, b: 1, c: C.navy, a: 'start' });
+    s += T(104, 92, 'Pₛ', { s: 11, b: 1, c: C.or, a: 'start' }) + T(50, 88, 'x/m = kp', { s: 10, b: 1, c: C.navy, a: 'start' });
     s += T(150, 26, 'surface full', { s: 10, b: 1, c: C.navy, a: 'end' });
     return F.axes({ w: 160, h: 126, ox: 30, oy: 100, x: 'pressure p', y: 'x/m', extra: s, label: 'adsorption isotherm: x by m rises in proportion to p at low pressure and levels off at the saturation pressure' });
   })();
@@ -71,7 +71,7 @@
     s += F.arrow(68, 72, 90, 72, { c: C.ink, eq: 1, h: 6 });
     s += enz(98, 56) + sub(126, 56) + T(126, 84, 'ES', { s: 12, b: 1, c: C.navy });
     s += T(80, 14, 'lock and key', { s: 10.5, b: 1, c: C.mut });
-    s += T(80, 112, 'E + S ⇌ ES → P + E', { s: 11, b: 1, c: C.navy });
+    s += T(58, 112, 'E + S', { s: 11, b: 1, c: C.navy, a: 'end' }) + F.arrow(63, 112, 79, 112, { c: C.navy, eq: 1, h: 5 }) + T(84, 112, 'ES → P + E', { s: 11, b: 1, c: C.navy, a: 'start' });
     return F.svg(160, 120, s, 'lock and key model: the substrate fits the active site of the enzyme to form the enzyme-substrate complex');
   })();
 

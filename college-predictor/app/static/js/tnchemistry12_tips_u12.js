@@ -87,14 +87,14 @@
 
   // tip 5: pKa of the chloroethanoic acids
   var pka = (function () {
-    var R = [['CH₃COOH', 4.76], ['ClCH₂COOH', 2.86], ['Cl₂CHCOOH', 1.3], ['Cl₃CCOOH', 0.64]], s = '', k = 13;
+    var R = [['CH₃COOH', 4.76], ['ClCH₂COOH', 2.87], ['Cl₂CHCOOH', 1.3], ['Cl₃CCOOH', 0.64]], s = '', k = 13;
     R.forEach(function (r, i) {
       var y = 14 + i * 20, w = r[1] * k;
       s += T(66, y, r[0], { s: 10, b: 1, c: C.navy, a: 'end' }) + F.rect(70, y - 6, w, 12, { fill: i === 3 ? C.or : C.or2, c: C.or, w: 1, r: 2 });
       s += T(74 + w, y, (i === 2 ? 'about ' : '') + r[1].toFixed(i === 2 ? 1 : 2), { s: 10, c: C.ink, a: 'start' });
     });
     s += T(80, 98, 'pKa: smaller means stronger', { s: 10, c: C.mut }) + T(80, 114, 'each Cl adds pull (−I)', { s: 10.5, b: 1, c: C.navy });
-    return F.svg(160, 120, s, 'pKa falls from ethanoic acid 4.76 to chloroethanoic 2.86, dichloroethanoic about 1.3 and trichloroethanoic 0.64');
+    return F.svg(160, 120, s, 'pKa falls from ethanoic acid 4.76 to chloroethanoic 2.87, dichloroethanoic about 1.3 and trichloroethanoic 0.64');
   })();
 
   // tip 6: which test for which compound

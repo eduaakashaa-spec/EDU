@@ -23,7 +23,7 @@
       s += T(X, Y[i], t, { s: 11, b: 1, c: i === 3 ? C.ok : i === 2 ? C.or : C.navy });
       if (i < 3) s += F.arrow(X, Y[i] + 8, X, Y[i + 1] - 8, { c: C.mut, h: 5, w: 1.3 }) + T(X + 6, (Y[i] + Y[i + 1]) / 2, '+2[H]', { s: 10, c: C.mut, a: 'start' });
     });
-    s += F.path('M82 44 h6 v30 h-6', { c: C.vio, w: 1.4 }) + T(93, 52, 'alkali: these', { s: 10, c: C.vio, a: 'start' }) + T(93, 65, 'two join: azo', { s: 10, c: C.vio, a: 'start' });
+    s += F.path('M82 44 h6 v30 h-6', { c: C.vio, w: 1.4 }) + T(93, 52, 'alkali: they', { s: 10, c: C.vio, a: 'start' }) + T(93, 65, 'join: azoxy', { s: 10, c: C.vio, a: 'start' });
     s += T(93, 86, 'neutral stops', { s: 10, b: 1, c: C.or, a: 'start' });
     s += T(93, 112, 'acid: to the end', { s: 10, b: 1, c: C.ok, a: 'start' });
     return F.svg(172, 122, s, 'nitrobenzene is reduced in steps; the medium decides where it stops');
@@ -148,7 +148,7 @@
     tips: [
       { icon: 'search', col: 'navy', title: 'Count the H atoms on nitrogen', how: 'Every amine test depends on how many H atoms sit on N. Two (1°): carbylamine, mustard oil, and a Hinsberg sulphonamide that dissolves in KOH. One (2°): a yellow nitrosamine and an insoluble sulphonamide. None (3°): none of these.', fig: hcount,
         ex: ['C₂H₇N gives no foul smell with CHCl₃ and alc. KOH, but a yellow oil with HNO₂', 'So it is not ethylamine (1°); it is the 2° amine (CH₃)₂NH', '(CH₃)₂NH + HNO₂ → (CH₃)₂N–N=O + H₂O'] },
-      { icon: 'plus', col: 'ok', title: 'Count the carbons at every step', how: 'Only two steps change the length of the chain. KCN adds one carbon (then reduce or hydrolyse the nitrile); the Hoffmann bromamide reaction removes one. Every other step keeps the count, so use it to check each letter.', fig: ccount,
+      { icon: 'plus', col: 'ok', title: 'Count the carbons at every step', how: 'Only two kinds of step change the carbon count. A cyanide adds one carbon (KCN on R–X, or CuCN on a diazonium salt; then reduce or hydrolyse the nitrile); the Hoffmann bromamide reaction removes one. Every other step keeps the count, so use it to check each letter.', fig: ccount,
         ex: ['CH₃CH₂Br + KCN → CH₃CH₂CN (A, three C) + KBr', 'A + 4[H] (Na, C₂H₅OH) → CH₃CH₂CH₂NH₂ (B, propan-1-amine)', 'CH₃CH₂CONH₂ + Br₂ + 4KOH → CH₃CH₂NH₂ + K₂CO₃ + 2KBr + 2H₂O (two C)'] },
       { icon: 'layers', col: 'or', title: 'Reduction: the medium sets the stop', how: 'Nitrobenzene gains hydrogen in steps: nitrosobenzene, N-phenylhydroxylamine, aniline. Acid takes it all the way, a neutral medium stops at the hydroxylamine, and in alkali the intermediates join two rings through nitrogen.', fig: redn,
         ex: ['Sn/HCl, then NaOH: C₆H₅NH₂', 'Zn dust and aqueous NH₄Cl: C₆H₅NHOH', 'Zn/NaOH in methanol: C₆H₅N=NC₆H₅; excess Zn/NaOH: C₆H₅NH–NHC₆H₅'] },

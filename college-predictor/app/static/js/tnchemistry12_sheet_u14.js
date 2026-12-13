@@ -171,7 +171,7 @@
     var s = '', Y = [22, 56, 90], k, j;
     Y.forEach(function (y, i) {
       s += T(22, y, i === 1 ? 'CH' : 'CH₂', { s: 11, b: 1, c: C.navy }) + F.line(34, y, 42, y, { c: C.ink, w: 1.5 }) + T(48, y, 'O', { s: 11, b: 1, c: C.bad }) + F.line(54, y, 62, y, { c: C.ink, w: 1.5 });
-      s += F.atom(68, y, 'C', { s: 11, r: 5.5 }) + F.bond(68, y - 6, 68, y - 15, 2, { c: C.ink }) + T(76, y - 15, 'O', { s: 10, b: 1, c: C.bad, a: 'start' });
+      s += F.atom(68, y, 'C', { s: 11, r: 5.5 }) + F.bond(70, y - 6, 76, y - 13, 2, { c: C.ink }) + T(80, y - 16, 'O', { s: 10, b: 1, c: C.bad });
       var d = 'M74 ' + y; for (j = 0; j < 6; j++) d += ' L' + (84 + j * 12) + ' ' + (y + (j % 2 ? 0 : 7)); s += F.path(d, { c: C.or, w: 1.8 });
     });
     s += F.line(22, 29, 22, 49, { c: C.ink, w: 1.5 }) + F.line(22, 63, 22, 83, { c: C.ink, w: 1.5 });

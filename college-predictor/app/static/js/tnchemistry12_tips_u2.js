@@ -151,12 +151,14 @@
   var ortho = strip(tet(tri(60, 42, 26, -90), [0, 0, 0]), '0 shared', 'orthosilicate: one SiO4 tetrahedron that shares no oxygen');
   var pyro = strip(tet(tri(36, 42, 22, 0), [1, 0, 0]) + tet(tri(80, 42, 22, 180), [1, 0, 0]), '1 shared', 'pyrosilicate: two tetrahedra sharing one corner oxygen');
   var cyc = (function () {
-    var c = [60, 40], r = 16, A = [-90, 30, 150], P = A.map(function (a) { return [c[0] + r * Math.cos(a * Math.PI / 180), c[1] + r * Math.sin(a * Math.PI / 180)]; }), s = '', k;
-    for (k = 0; k < 3; k++) {
-      var p = P[k], q = P[(k + 1) % 3], am = (A[k] + 60) * Math.PI / 180, d = r * 0.5 + r * Math.sqrt(3) * Math.sqrt(3) / 2;
-      s += tet([p, q, [c[0] + d * Math.cos(am), c[1] + d * Math.sin(am)]], [1, 1, 0]);
+    // six tetrahedra round a ring (Si₆O₁₈, as in beryl): the shared O sit on a hexagon, the unshared corner of each points outward
+    var c = [60, 40], R = 18, V = [], s = '', k;
+    for (k = 0; k < 6; k++) V.push([c[0] + R * Math.cos(k * Math.PI / 3), c[1] + R * Math.sin(k * Math.PI / 3)]);
+    for (k = 0; k < 6; k++) {
+      var p = V[k], q = V[(k + 1) % 6], am = (k * 60 + 30) * Math.PI / 180, d = R * Math.sqrt(3);
+      s += tet([p, q, [c[0] + d * Math.cos(am), c[1] + d * Math.sin(am)]], [1, 1, 0], 2.4);
     }
-    return strip(s, '2 shared', 'cyclic silicate: three tetrahedra in a ring, each sharing two corners');
+    return strip(s, '2 shared', 'cyclic silicate as in beryl: six tetrahedra in a ring, each sharing two corners');
   })();
   var chain = (function () {
     var s = '', k, a = 24, h = a * Math.sqrt(3) / 2, x0 = 12, y = 44;
@@ -215,7 +217,7 @@
     types: { title: 'Silicates by the corners each tetrahedron shares', items: [
       { name: 'Ortho', note: '[SiO₄]⁴⁻, olivine', fig: ortho },
       { name: 'Pyro', note: '[Si₂O₇]⁶⁻, thortveitite', fig: pyro },
-      { name: 'Cyclic', note: '(SiO₃)ₙ²ⁿ⁻, beryl', fig: cyc },
+      { name: 'Cyclic', note: '[Si₆O₁₈]¹²⁻ ring, beryl', fig: cyc },
       { name: 'Chain', note: '(SiO₃)ₙ²ⁿ⁻, spodumene', fig: chain },
       { name: 'Sheet', note: '(Si₂O₅)ₙ²ⁿ⁻, talc, mica', fig: sheet }
     ] },
