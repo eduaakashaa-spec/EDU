@@ -181,12 +181,12 @@
     return tab(2, 2, [74, 34, 30, 30, 30, 36], 15, [[who, 'Net', 'CGST', 'SGST', 'IGST', 'Total']].concat(rows), { al: ['l', 'r', 'r', 'r', 'r', 'r'], s: 8, tot: [rows.length] });
   }
   function figPurBook() {
-    return F.svg(236, 80, gbook([['Meena Traders', '27,000', '1,620', '1,620', '', '30,240'], ['Kapoor Textiles', '29,000', '', '', '3,480', '32,480'], ['Ravi Bros', '10,000', '900', '900', '', '11,800'], [{ t: 'Total', b: 1 }, '66,000', '2,520', '2,520', '3,480', '74,520']], 'Supplier'),
-      'purchases book of Arjun Stores for June 2026: Meena Traders net 27,000 with CGST and SGST 1,620 each, total 30,240; Kapoor Textiles of Delhi net 29,000 with IGST 3,480, total 32,480; Ravi Bros net 10,000 with CGST and SGST 900 each, total 11,800; book total 74,520 rupees');
+    return F.svg(236, 80, gbook([['Meena Traders', '27,000', '675', '675', '', '28,350'], ['Kapoor Textiles', '29,000', '', '', '1,450', '30,450'], ['Ravi Bros', '10,000', '900', '900', '', '11,800'], [{ t: 'Total', b: 1 }, '66,000', '1,575', '1,575', '1,450', '70,600']], 'Supplier'),
+      'purchases book of Arjun Stores for June 2026: Meena Traders net 27,000 with CGST and SGST 675 each, total 28,350; Kapoor Textiles of Delhi net 29,000 with IGST 1,450, total 30,450; Ravi Bros net 10,000 with CGST and SGST 900 each, total 11,800; book total 70,600 rupees');
   }
   function figSalesBook() {
-    return F.svg(236, 80, gbook([['Kavita Traders', '24,300', '1,458', '1,458', '', '27,216'], ['Joseph and Sons', '22,000', '', '', '2,640', '24,640'], ['Nisha Boutique', '9,500', '855', '855', '', '11,210'], [{ t: 'Total', b: 1 }, '55,800', '2,313', '2,313', '2,640', '63,066']], 'Customer'),
-      'sales book of Arjun Stores for June 2026: Kavita Traders net 24,300 with CGST and SGST 1,458 each, total 27,216; Joseph and Sons of Bengaluru net 22,000 with IGST 2,640, total 24,640; Nisha Boutique net 9,500 with CGST and SGST 855 each, total 11,210; book total 63,066 rupees');
+    return F.svg(236, 80, gbook([['Kavita Traders', '24,480', '612', '612', '', '25,704'], ['Joseph and Sons', '22,000', '', '', '1,100', '23,100'], ['Nisha Boutique', '9,500', '855', '855', '', '11,210'], [{ t: 'Total', b: 1 }, '55,980', '1,467', '1,467', '1,100', '60,014']], 'Customer'),
+      'sales book of Arjun Stores for June 2026: Kavita Traders net 24,480 with CGST and SGST 612 each, total 25,704; Joseph and Sons of Bengaluru net 22,000 with IGST 1,100, total 23,100; Nisha Boutique net 9,500 with CGST and SGST 855 each, total 11,210; book total 60,014 rupees');
   }
   // invoice working as a waterfall, to scale
   function figInvoice() {
@@ -211,10 +211,10 @@
   // returns: debit note out, credit note in
   function figReturns() {
     var s = box(4, 8, 64, 20, 'Arjun Stores', { s: 8.5 }) + box(152, 8, 70, 20, 'Meena Traders', { s: 8.5 }) + F.arrow(69, 18, 151, 18, { c: C.or, w: 1.4, h: 4.5 });
-    s += N(110, 12, '5 shirts back', { s: 7.5, c: C.mut }) + N(110, 38, 'debit note DN/07: ₹3,024', { s: 8, b: 1, c: C.ink }) + N(110, 49, 'Purchases return book', { s: 8, c: C.or, b: 1 });
+    s += N(110, 12, '6 shirts back', { s: 7.5, c: C.mut }) + N(110, 38, 'debit note DN/07: ₹3,402', { s: 8, b: 1, c: C.ink }) + N(110, 49, 'Purchases return book', { s: 8, c: C.or, b: 1 });
     s += box(4, 64, 64, 20, 'Arjun Stores', { s: 8.5 }) + box(152, 64, 70, 20, 'Kavita Traders', { s: 8.5 }) + F.arrow(151, 74, 69, 74, { c: C.ok, w: 1.4, h: 4.5 });
-    s += N(110, 68, '5 shirts back', { s: 7.5, c: C.mut }) + N(110, 94, 'credit note CN/03: ₹4,536', { s: 8, b: 1, c: C.ink }) + N(110, 105, 'Sales return book', { s: 8, c: C.ok, b: 1 });
-    return F.svg(226, 112, s, 'returns: Arjun Stores sends 5 shirts back to Meena Traders with debit note DN/07 for 3,024 rupees, recorded in the purchases return book; Kavita Traders sends 5 shirts back and gets credit note CN/03 for 4,536 rupees, recorded in the sales return book');
+    s += N(110, 68, '5 shirts back', { s: 7.5, c: C.mut }) + N(110, 94, 'credit note CN/03: ₹3,780', { s: 8, b: 1, c: C.ink }) + N(110, 105, 'Sales return book', { s: 8, c: C.ok, b: 1 });
+    return F.svg(226, 112, s, 'returns: Arjun Stores sends 6 shirts back to Meena Traders with debit note DN/07 for 3,402 rupees, recorded in the purchases return book; Kavita Traders sends 5 shirts back and gets credit note CN/03 for 3,780 rupees, recorded in the sales return book');
   }
   // journal proper: asset on credit and goods withdrawn
   function figJProper() {
@@ -225,16 +225,16 @@
   // posting the purchases book: suppliers daily, totals monthly
   function figPostPB() {
     var s = box(86, 40, 64, 40, ['Purchases', 'book', 'June'], { s: 8.5, fill: C.or2, c: C.or, tc: C.ink });
-    [['Purchases', '66,000'], ['Input CGST', '2,520'], ['Input SGST', '2,520'], ['Input IGST', '3,480']].forEach(function (q, i) { var y = 6 + i * 26; s += box(4, y, 66, 22, [q[0], q[1]], { s: 8, fill: C.ok2, c: C.ok, tc: C.ink, ls: 9.5, b: 0 }) + F.arrow(86, 60, 71, y + 11, { c: C.ok, w: 1, h: 3.5 }); });
-    [['Meena Traders', '30,240'], ['Kapoor Textiles', '32,480'], ['Ravi Bros', '11,800']].forEach(function (q, i) { var y = 12 + i * 32; s += box(166, y, 68, 22, [q[0], q[1]], { s: 8, fill: '#ffffff', c: C.or, tc: C.ink, ls: 9.5, b: 0 }) + F.arrow(150, 60, 165, y + 11, { c: C.or, w: 1, h: 3.5 }); });
-    s += N(37, 114, 'Dr: totals', { s: 8, b: 1, c: DR }) + N(200, 114, 'Cr: each name', { s: 8, b: 1, c: CR }) + N(118, 96, 'Dr 74,520', { s: 8, c: C.ink }) + N(118, 107, '= Cr 74,520', { s: 8, c: C.ink });
-    return F.svg(238, 120, s, 'posting the purchases book: Purchases 66,000, input CGST 2,520, input SGST 2,520 and input IGST 3,480 rupees are debited with monthly totals; Meena Traders 30,240, Kapoor Textiles 32,480 and Ravi Bros 11,800 are credited one by one; both sides total 74,520 rupees');
+    [['Purchases', '66,000'], ['Input CGST', '1,575'], ['Input SGST', '1,575'], ['Input IGST', '1,450']].forEach(function (q, i) { var y = 6 + i * 26; s += box(4, y, 66, 22, [q[0], q[1]], { s: 8, fill: C.ok2, c: C.ok, tc: C.ink, ls: 9.5, b: 0 }) + F.arrow(86, 60, 71, y + 11, { c: C.ok, w: 1, h: 3.5 }); });
+    [['Meena Traders', '28,350'], ['Kapoor Textiles', '30,450'], ['Ravi Bros', '11,800']].forEach(function (q, i) { var y = 12 + i * 32; s += box(166, y, 68, 22, [q[0], q[1]], { s: 8, fill: '#ffffff', c: C.or, tc: C.ink, ls: 9.5, b: 0 }) + F.arrow(150, 60, 165, y + 11, { c: C.or, w: 1, h: 3.5 }); });
+    s += N(37, 114, 'Dr: totals', { s: 8, b: 1, c: DR }) + N(200, 114, 'Cr: each name', { s: 8, b: 1, c: CR }) + N(118, 96, 'Dr 70,600', { s: 8, c: C.ink }) + N(118, 107, '= Cr 70,600', { s: 8, c: C.ink });
+    return F.svg(238, 120, s, 'posting the purchases book: Purchases 66,000, input CGST 1,575, input SGST 1,575 and input IGST 1,450 rupees are debited with monthly totals; Meena Traders 28,350, Kapoor Textiles 30,450 and Ravi Bros 11,800 are credited one by one; both sides total 70,600 rupees');
   }
   // two ledger accounts after posting
   function figLedger() {
-    var s = tacc(2, 2, 232, 'Meena Traders A/c', [['To Purchases Return', '3,024'], ['To Balance c/d', '27,216']], [['By Purchases', '30,240']], { tot: ['30,240', '30,240'], bdcr: ['By Balance b/d', '27,216'], s: 8 });
-    s += tacc(2, 78, 232, 'Input CGST A/c', [['To Purchases Book', '2,520']], [['By Pur. Return Book', '162'], ['By Balance c/d', '2,358']], { tot: ['2,520', '2,520'], bd: ['To Balance b/d', '2,358'], s: 8 });
-    return F.svg(236, 152, s, 'ledger after posting: Meena Traders account credited 30,240 and debited 3,024 rupees, credit balance 27,216; Input CGST account debited 2,520 and credited 162, debit balance 2,358 rupees');
+    var s = tacc(2, 2, 232, 'Meena Traders A/c', [['To Purchases Return', '3,402'], ['To Balance c/d', '24,948']], [['By Purchases', '28,350']], { tot: ['28,350', '28,350'], bdcr: ['By Balance b/d', '24,948'], s: 8 });
+    s += tacc(2, 78, 232, 'Input CGST A/c', [['To Purchases Book', '1,575']], [['By Pur. Return Book', '81'], ['By Balance c/d', '1,494']], { tot: ['1,575', '1,575'], bd: ['To Balance b/d', '1,494'], s: 8 });
+    return F.svg(236, 152, s, 'ledger after posting: Meena Traders account credited 28,350 and debited 3,402 rupees, credit balance 24,948; Input CGST account debited 1,575 and credited 81, debit balance 1,494 rupees');
   }
   // the hub: one journal split into special books, all feeding the ledger
   function figHub() {
@@ -270,21 +270,21 @@
             pts: ['One column for each common head of expense', 'Only column totals are posted: each expense Dr, Petty Cash A/c Cr'] }
         ] },
         { name: 'Purchases, sales and returns books', panels: [
-          { name: 'Purchases book', given: 'Arjun Stores, Chennai, June; example GST rates', fig: figPurBook(), f: ['Net = Gross − Trade discount (+ freight in the invoice)', 'Total = Net + GST'],
+          { name: 'Purchases book', given: 'Arjun Stores, Chennai, June; GST at 5% or 18%', fig: figPurBook(), f: ['Net = Gross − Trade discount (+ freight in the invoice)', 'Total = Net + GST'],
             pts: ['Credit purchases of goods only, from the supplier’s invoice', 'Cash purchases: cash book; assets on credit: journal proper'] },
           { name: 'GST on the invoice', given: 'example rate 18%', fig: figInvoice(), f: ['Same state: CGST = SGST = Net × rate ÷ 2', 'Another state: IGST = Net × rate'],
             pts: ['Discount off, freight on, then tax', 'Freight paid separately to a transporter is carriage inwards in the cash book'] },
           { name: 'Sales book', fig: figSalesBook(), f: ['Customer Dr with the total; Sales A/c and Output GST Cr'],
             pts: ['Credit sales of goods only, from copies of invoices issued', 'Output GST is a liability; input GST is an asset'] },
           { name: 'Returns books', fig: figReturns(), f: ['Return value = quantity × rate − same trade discount, plus GST at the same rate'],
-            pts: ['Purchases return (outwards): debit note; sales return (inwards): credit note', 'Purchases return book total ₹3,024; sales return book total ₹6,778'] }
+            pts: ['Purchases return (outwards): debit note; sales return (inwards): credit note', 'Purchases return book total ₹3,402; sales return book total ₹6,022'] }
         ] },
         { name: 'Journal proper and posting', panels: [
           { name: 'Journal proper', fig: figJProper(),
             pts: ['Assets bought or sold on credit, goods withdrawn (at cost), bad debts, depreciation', 'Opening, closing, adjustment and rectification entries'] },
           { name: 'Posting a subsidiary book', fig: figPostPB(), f: ['Names daily, totals monthly'],
             pts: ['Purchases book: suppliers Cr; Purchases and Input GST Dr', 'Sales book: customers Dr; Sales and Output GST Cr', 'Returns books post the other way round'] },
-          { name: 'The ledger after posting', fig: figLedger(), f: ['Meena Traders: 30,240 − 3,024 = ₹27,216 Cr', 'Input CGST: 2,520 − 162 = ₹2,358 Dr'],
+          { name: 'The ledger after posting', fig: figLedger(), f: ['Meena Traders: 28,350 − 3,402 = ₹24,948 Cr', 'Input CGST: 1,575 − 81 = ₹1,494 Dr'],
             pts: ['A book total is posted as “To Sundries as per Purchases Book”', 'Contra entries in the cash book are never posted'] }
         ] }
       ],
@@ -313,13 +313,13 @@
         { icon: 'layers', col: 'vio', title: 'Post column totals, not lines', how: 'Each analysis column total is debited to its expense account; Petty Cash A/c is credited with the total spent.', fig: figPettyCols(),
           ex: ['Postage 550 + stationery 1,050 + conveyance 700 + cartage 420 + refreshments 360 + sundry 350', 'Total 3,430: one credit to Petty Cash A/c'] },
         { icon: 'coin', col: 'amber', title: 'Discount off, freight on, then tax', how: 'Take trade discount off the list price, add freight charged in the invoice, then work out GST on that taxable value.', fig: figInvoice(),
-          ex: ['Kapoor Textiles: 30,000 − 1,500 + 500 = 29,000', 'IGST 12% = 3,480; invoice ₹32,480'] },
+          ex: ['Kapoor Textiles: 30,000 − 1,500 + 500 = 29,000', 'IGST 5% = 1,450; invoice ₹30,450'] },
         { icon: 'split', col: 'navy', title: 'Same state splits, other state integrates', how: 'Within a state charge CGST and SGST at half the rate each. Across states charge IGST at the full rate. The total is the same.', fig: figSplit(),
           ex: ['Taxable 37,000 at 18%: CGST 3,330 + SGST 3,330', 'Another state: IGST 6,660; invoice ₹43,660 either way'] },
         { icon: 'book', col: 'or', title: 'A return reverses the tax too', how: 'Value a return at the original rate less the same trade discount, and reverse the GST at the original rate.', fig: figReturns(),
-          ex: ['5 shirts @ ₹600 less 10% = 2,700; CGST 162 + SGST 162', 'Debit note to Meena Traders ₹3,024'] },
+          ex: ['6 shirts @ ₹600 less 10% = 3,240; CGST 81 + SGST 81', 'Debit note to Meena Traders ₹3,402'] },
         { icon: 'check', col: 'ok', title: 'Names daily, totals monthly', how: 'Post each supplier or customer at once from the book. Post the column totals to Purchases or Sales and the GST accounts at the month end.', fig: figPostPB(),
-          ex: ['Suppliers credited 30,240 + 32,480 + 11,800 = 74,520', 'Debits 66,000 + 2,520 + 2,520 + 3,480 = 74,520'] }
+          ex: ['Suppliers credited 28,350 + 30,450 + 11,800 = 70,600', 'Debits 66,000 + 1,575 + 1,575 + 1,450 = 70,600'] }
       ],
       types: { title: 'Common question types', items: [
         { name: 'Name the book', note: 'Match each transaction', fig: figWhich() },
@@ -347,7 +347,7 @@
       ],
       links: [[0, 1, 'add a bank column'], [2, 1, 'reimbursed from'], [3, 5, 'reversed by purchases returns'], [4, 5, 'reversed by sales returns'], [3, 7, 'totals posted monthly'], [6, 7, 'posted like any journal entry']],
       flow: { title: 'How to record a transaction', steps: ['Ask: cash or cheque, goods on credit, or neither?', 'Pick the book', 'Work out net amount and GST if goods', 'Enter it in the book', 'Post names at once and totals at the month end'] },
-      numbers: [['₹17,600', 'cash balance, 30 April'], ['₹27,700', 'bank balance, 31 May'], ['₹3,430', 'petty cash reimbursed'], ['₹74,520', 'purchases book total, June'], ['₹63,066', 'sales book total, June'], ['₹6,778', 'sales return book total']],
+      numbers: [['₹17,600', 'cash balance, 30 April'], ['₹27,700', 'bank balance, 31 May'], ['₹3,430', 'petty cash reimbursed'], ['₹70,600', 'purchases book total, June'], ['₹60,014', 'sales book total, June'], ['₹6,022', 'sales return book total']],
       connect: { before: ['Chapter 3: journal, ledger and GST entries'], after: ['Chapter 5: bank reconciliation statement', 'Chapter 6: trial balance'] }
     }
   };

@@ -3,7 +3,7 @@
    Syllabus (CBSE 2025-26, Class XI Accountancy 055, Unit 2 Accounting Process, 44 of 80 marks): special purpose books: cash book (simple,
    with bank column, petty cash book), purchases book, sales book, purchases return book, sales return book, journal proper; including trade
    discount, freight and cartage expenses for simple GST calculation; ledger posting from subsidiary books and balancing.
-   GST rates are examples only (5%, 12%, 18%): intra-state CGST + SGST, inter-state IGST. Names, firms and figures are made up. Apostrophes use ’. */
+   GST rates follow GST 2.0 (5% and 18% from 22 Sept 2025): intra-state CGST + SGST, inter-state IGST. Names, firms and figures are made up. Apostrophes use ’. */
 (function () {
   'use strict';
   var $ = function (s, r) { return (r || document).querySelector(s); };
@@ -67,16 +67,16 @@
   /* ------------------------------------------------------------------ practice data: Arjun Stores, Chennai (Tamil Nadu) */
   function gstOf(b) { var c = b.type === 'intra' ? r2(b.net * b.rate / 200) : 0, i = b.type === 'inter' ? r2(b.net * b.rate / 100) : 0; return { c: c, s: c, i: i, tot: r2(b.net + 2 * c + i) }; }
   var PB = [
-    { dt: 'Jun 3', name: 'Meena Traders, Chennai (same state)', inv: 'MT/221', det: ['50 shirts @ ₹600 = ₹30,000', 'Less trade discount 10% = ₹3,000'], net: 27000, rate: 12, type: 'intra' },
-    { dt: 'Jun 15', name: 'Kapoor Textiles, Delhi (other state)', inv: 'KT/087', det: ['20 jackets @ ₹1,500 = ₹30,000', 'Less trade discount 5% = ₹1,500', 'Add freight and cartage charged in the invoice ₹500'], net: 29000, rate: 12, type: 'inter' },
+    { dt: 'Jun 3', name: 'Meena Traders, Chennai (same state)', inv: 'MT/221', det: ['50 shirts @ ₹600 = ₹30,000', 'Less trade discount 10% = ₹3,000'], net: 27000, rate: 5, type: 'intra' },
+    { dt: 'Jun 15', name: 'Kapoor Textiles, Delhi (other state)', inv: 'KT/087', det: ['20 jackets @ ₹1,500 = ₹30,000', 'Less trade discount 5% = ₹1,500', 'Add freight and cartage charged in the invoice ₹500'], net: 29000, rate: 5, type: 'inter' },
     { dt: 'Jun 24', name: 'Ravi Bros, Chennai (same state)', inv: 'RB/310', det: ['40 caps @ ₹250 = ₹10,000'], net: 10000, rate: 18, type: 'intra' }];
   var SB = [
-    { dt: 'Jun 6', name: 'Kavita Traders, Madurai (same state)', inv: 'AS/101', det: ['30 shirts @ ₹900 = ₹27,000', 'Less trade discount 10% = ₹2,700'], net: 24300, rate: 12, type: 'intra' },
-    { dt: 'Jun 18', name: 'Joseph & Sons, Bengaluru (other state)', inv: 'AS/102', det: ['10 jackets @ ₹2,200 = ₹22,000'], net: 22000, rate: 12, type: 'inter' },
+    { dt: 'Jun 6', name: 'Kavita Traders, Madurai (same state)', inv: 'AS/101', det: ['34 shirts @ ₹800 = ₹27,200', 'Less trade discount 10% = ₹2,720'], net: 24480, rate: 5, type: 'intra' },
+    { dt: 'Jun 18', name: 'Joseph & Sons, Bengaluru (other state)', inv: 'AS/102', det: ['10 jackets @ ₹2,200 = ₹22,000'], net: 22000, rate: 5, type: 'inter' },
     { dt: 'Jun 27', name: 'Nisha Boutique, Coimbatore (same state)', inv: 'AS/103', det: ['25 caps @ ₹400 = ₹10,000', 'Less trade discount 5% = ₹500'], net: 9500, rate: 18, type: 'intra' }];
-  var PRB = [{ dt: 'Jun 20', name: 'Meena Traders', inv: 'Debit note DN/07', det: ['5 defective shirts @ ₹600 = ₹3,000', 'Less trade discount 10% = ₹300'], net: 2700, rate: 12, type: 'intra' }];
+  var PRB = [{ dt: 'Jun 20', name: 'Meena Traders', inv: 'Debit note DN/07', det: ['6 defective shirts @ ₹600 = ₹3,600', 'Less trade discount 10% = ₹360'], net: 3240, rate: 5, type: 'intra' }];
   var SRB = [
-    { dt: 'Jun 29', name: 'Kavita Traders', inv: 'Credit note CN/03', det: ['5 shirts @ ₹900 = ₹4,500', 'Less trade discount 10% = ₹450'], net: 4050, rate: 12, type: 'intra' },
+    { dt: 'Jun 29', name: 'Kavita Traders', inv: 'Credit note CN/03', det: ['5 shirts @ ₹800 = ₹4,000', 'Less trade discount 10% = ₹400'], net: 3600, rate: 5, type: 'intra' },
     { dt: 'Jun 30', name: 'Nisha Boutique', inv: 'Credit note CN/04', det: ['5 caps @ ₹400 = ₹2,000', 'Less trade discount 5% = ₹100'], net: 1900, rate: 18, type: 'intra' }];
   function totals(B) { return B.reduce(function (t, b) { var g = gstOf(b); t.net += b.net; t.c += g.c; t.s += g.s; t.i += g.i; t.tot += g.tot; return t; }, { net: 0, c: 0, s: 0, i: 0, tot: 0 }); }
   function bookTable(B, who, ref) {
@@ -202,7 +202,7 @@
         ['IGST = Net × rate', 'supplier in another state'],
         ['Invoice total = Net + GST', 'credited to the supplier’s account'],
         ['Columns', 'Date · Name of supplier and details · Invoice no. · L.F. · Net amount · CGST · SGST · IGST · Total']],
-      ex: [['Record in the purchases book of Arjun Stores, Chennai (June 2026, GST rates are examples): Jun 3 from Meena Traders, Chennai, 50 shirts @ ₹600, trade discount 10%, GST 12%; Jun 15 from Kapoor Textiles, Delhi, 20 jackets @ ₹1,500, trade discount 5%, freight in the invoice ₹500, GST 12%; Jun 24 from Ravi Bros, Chennai, 40 caps @ ₹250, GST 18%.', 'Meena: 30,000 − 3,000 = 27,000; CGST 6% = 1,620 and SGST 6% = 1,620; total 30,240. Kapoor (other state): 30,000 − 1,500 + 500 = 29,000; IGST 12% = 3,480; total 32,480. Ravi: 10,000; CGST 9% = 900, SGST 900; total 11,800. Book total ₹74,520 = 66,000 + 2,520 + 2,520 + 3,480.', bookTable(PB, 'Name of supplier and details', 'Invoice no.')]],
+      ex: [['Record in the purchases book of Arjun Stores, Chennai (June 2026, GST rates are examples): Jun 3 from Meena Traders, Chennai, 50 shirts @ ₹600, trade discount 10%, GST 5%; Jun 15 from Kapoor Textiles, Delhi, 20 jackets @ ₹1,500, trade discount 5%, freight in the invoice ₹500, GST 5%; Jun 24 from Ravi Bros, Chennai, 40 caps @ ₹250, GST 18%.', 'Meena: 30,000 − 3,000 = 27,000; CGST 2.5% = 675 and SGST 2.5% = 675; total 28,350. Kapoor (other state): 30,000 − 1,500 + 500 = 29,000; IGST 5% = 1,450; total 30,450. Ravi: 10,000; CGST 9% = 900, SGST 900; total 11,800. Book total ₹70,600 = 66,000 + 1,575 + 1,575 + 1,450.', bookTable(PB, 'Name of supplier and details', 'Invoice no.')]],
       rules: [['Only credit purchases of goods', 'A cash purchase goes to the cash book; a credit purchase of furniture or machinery goes to the journal proper.'],
         ['Take trade discount off before GST', 'Cash discount (for prompt payment) is not known at the time of the invoice and is not deducted here.'],
         ['Same state: CGST + SGST; other state: IGST', 'The rate is the same in total; only the split differs.']],
@@ -217,7 +217,7 @@
         ['Output IGST = Net × rate', 'customer in another state'],
         ['Invoice total = Net + GST', 'debited to the customer'],
         ['Posting', 'customers debited individually; Sales A/c and Output GST accounts credited with the column totals']],
-      ex: [['Record in the sales book of Arjun Stores, Chennai (June 2026): Jun 6 to Kavita Traders, Madurai, 30 shirts @ ₹900, trade discount 10%, GST 12%; Jun 18 to Joseph & Sons, Bengaluru, 10 jackets @ ₹2,200, GST 12%; Jun 27 to Nisha Boutique, Coimbatore, 25 caps @ ₹400, trade discount 5%, GST 18%.', 'Kavita: 27,000 − 2,700 = 24,300; CGST 1,458 + SGST 1,458; total 27,216. Joseph & Sons (Karnataka): 22,000; IGST 2,640; total 24,640. Nisha: 10,000 − 500 = 9,500; CGST 855 + SGST 855; total 11,210. Book total ₹63,066 = 55,800 + 2,313 + 2,313 + 2,640.', bookTable(SB, 'Name of customer and details', 'Invoice no.')]],
+      ex: [['Record in the sales book of Arjun Stores, Chennai (June 2026): Jun 6 to Kavita Traders, Madurai, 34 shirts @ ₹800, trade discount 10%, GST 5%; Jun 18 to Joseph & Sons, Bengaluru, 10 jackets @ ₹2,200, GST 5%; Jun 27 to Nisha Boutique, Coimbatore, 25 caps @ ₹400, trade discount 5%, GST 18%.', 'Kavita: 27,200 − 2,720 = 24,480; CGST 612 + SGST 612; total 25,704. Joseph & Sons (Karnataka): 22,000; IGST 1,100; total 23,100. Nisha: 10,000 − 500 = 9,500; CGST 855 + SGST 855; total 11,210. Book total ₹60,014 = 55,980 + 1,467 + 1,467 + 1,100.', bookTable(SB, 'Name of customer and details', 'Invoice no.')]],
       rules: [['Only credit sales of goods', 'Sale of an old asset on credit goes to the journal proper; cash sales to the cash book.'],
         ['Output GST is a liability, input GST is an asset', 'At the end of the month input tax is set off against output tax, and only the difference is paid to the government.'],
         ['Freight paid by the seller on goods sent out is carriage outwards', 'It is an expense paid through the cash book, not part of the sales book.']],
@@ -232,7 +232,7 @@
         ['Posting purchases returns', 'supplier debited individually; Purchases Return A/c and Input GST accounts credited with totals'],
         ['Posting sales returns', 'customer credited individually; Sales Return A/c and Output GST accounts debited with totals'],
         ['Value of return', 'quantity × original rate − the same trade discount; GST at the original rate']],
-      ex: [['Record: Jun 20 Arjun Stores returned 5 defective shirts to Meena Traders (bought @ ₹600 less 10%, GST 12%). Jun 29 Kavita Traders returned 5 shirts (sold @ ₹900 less 10%, GST 12%). Jun 30 Nisha Boutique returned 5 caps (sold @ ₹400 less 5%, GST 18%).', 'Purchases return: 3,000 − 300 = 2,700; CGST 162 + SGST 162; total 3,024. Sales returns: Kavita 4,500 − 450 = 4,050, tax 243 + 243, total 4,536; Nisha 2,000 − 100 = 1,900, tax 171 + 171, total 2,242. Sales return book total ₹6,778.',
+      ex: [['Record: Jun 20 Arjun Stores returned 6 defective shirts to Meena Traders (bought @ ₹600 less 10%, GST 5%). Jun 29 Kavita Traders returned 5 shirts (sold @ ₹800 less 10%, GST 5%). Jun 30 Nisha Boutique returned 5 caps (sold @ ₹400 less 5%, GST 18%).', 'Purchases return: 3,600 − 360 = 3,240; CGST 81 + SGST 81; total 3,402. Sales returns: Kavita 4,000 − 400 = 3,600, tax 90 + 90, total 3,780; Nisha 2,000 − 100 = 1,900, tax 171 + 171, total 2,242. Sales return book total ₹6,022.',
         '<p class="oc-small" style="margin:4px 0"><b>Purchases return book</b></p>' + bookTable(PRB, 'Name of supplier and details', 'Debit note') + '<p class="oc-small" style="margin:10px 0 4px"><b>Sales return book</b></p>' + bookTable(SRB, 'Name of customer and details', 'Credit note')]],
       rules: [['Only returns of goods bought or sold on credit', 'Goods returned out of a cash purchase for a cash refund are recorded in the cash book.'],
         ['Use the same trade discount and GST rate as the original invoice', 'A return reverses part of the original transaction; it does not create a new price.'],
@@ -243,8 +243,8 @@
       ask: '3 to 4-mark practical; MCQ on the document for a return; often combined with the purchases or sales book.', sim: 'post' },
     { id: 'gst', icon: '🧮', name: 'Simple GST in the books: CGST, SGST and IGST',
       idea: 'GST is a tax on supply of goods and services, collected at each stage. Within one state (intra-state supply) two taxes of equal rate are charged: CGST for the Centre and SGST for the State (UTGST in a Union Territory). Between states (inter-state supply) one tax, IGST, is charged at the full rate. A business keeps separate accounts: Input CGST, Input SGST and Input IGST for tax paid on purchases (assets: credit it can claim) and Output CGST, Output SGST and Output IGST for tax collected on sales (liabilities). GST is calculated on the transaction value after trade discount, including incidental charges such as freight and packing that the supplier puts in the invoice.',
-      f: [['Intra-state supply', 'CGST = SGST = rate ÷ 2 (12% → 6% + 6%; 18% → 9% + 9%)'],
-        ['Inter-state supply', 'IGST = full rate (12% or 18%)'],
+      f: [['Intra-state supply', 'CGST = SGST = rate ÷ 2 (5% → 2.5% + 2.5%; 18% → 9% + 9%)'],
+        ['Inter-state supply', 'IGST = full rate (5% or 18%)'],
         ['Taxable value', 'price after trade discount + freight or packing charged in the invoice'],
         ['Input GST accounts', 'debited on purchases; credited on purchases returns'],
         ['Output GST accounts', 'credited on sales; debited on sales returns'],
@@ -286,10 +286,10 @@
         ['Sales return book', 'each customer credited · Sales Return A/c and Output GST accounts debited with totals'],
         ['Cash book', 'receipts side items posted to the credit side of the accounts named; payments side items to the debit side; contra entries not posted'],
         ['Petty cash book', 'column totals debited to expense accounts; Petty Cash A/c credited']],
-      ex: [['Post the purchases book and purchases return book of Arjun Stores for June 2026 to Meena Traders A/c, Purchases A/c and Input CGST A/c.', 'Meena Traders: credited 30,240 (Jun 3), debited 3,024 (Jun 20), balance ₹27,216 Cr. Purchases: debited with the book total 66,000. Input CGST: debited 2,520 from the purchases book, credited 162 from the returns book, balance ₹2,358 Dr.',
-        tacc('Meena Traders A/c', [['Jun 20', 'To Purchases Return A/c', 'PRB 1', 3024]], [['Jun 3', 'By Purchases A/c', 'PB 1', 30240]], { bal: true, end: 'Jun 30', next: 'Jul 1' }) +
+      ex: [['Post the purchases book and purchases return book of Arjun Stores for June 2026 to Meena Traders A/c, Purchases A/c and Input CGST A/c.', 'Meena Traders: credited 28,350 (Jun 3), debited 3,402 (Jun 20), balance ₹24,948 Cr. Purchases: debited with the book total 66,000. Input CGST: debited 1,575 from the purchases book, credited 81 from the returns book, balance ₹1,494 Dr.',
+        tacc('Meena Traders A/c', [['Jun 20', 'To Purchases Return A/c', 'PRB 1', 3402]], [['Jun 3', 'By Purchases A/c', 'PB 1', 28350]], { bal: true, end: 'Jun 30', next: 'Jul 1' }) +
         tacc('Purchases A/c', [['Jun 30', 'To Sundries as per Purchases Book', 'PB 1', 66000]], [], { bal: true, end: 'Jun 30', next: 'Jul 1' }) +
-        tacc('Input CGST A/c', [['Jun 30', 'To Sundries as per Purchases Book', 'PB 1', 2520]], [['Jun 30', 'By Sundries as per Purchases Return Book', 'PRB 1', 162]], { bal: true, end: 'Jun 30', next: 'Jul 1' })]],
+        tacc('Input CGST A/c', [['Jun 30', 'To Sundries as per Purchases Book', 'PB 1', 1575]], [['Jun 30', 'By Sundries as per Purchases Return Book', 'PRB 1', 81]], { bal: true, end: 'Jun 30', next: 'Jul 1' })]],
       rules: [['Personal accounts daily, totals monthly', 'This is why subsidiary books save posting time.'],
         ['The side in the ledger follows the nature of the book', 'Purchases book: supplier on the credit side. Sales book: customer on the debit side. Returns books: the reverse.'],
         ['Contra entries in the cash book are never posted', 'Both accounts (cash and bank) are already in the cash book.']],
@@ -300,7 +300,7 @@
   ];
 
   /* ------------------------------------------------------------------ labs */
-  var S = { wq: 0, wb: '', sc1: 22000, sc2: 6000, sp: '', bo: 40000, bp: 25000, bt: 1, bw: '', pi: 5000, p1: 550, p2: 1050, p3: 700, p4: 420, p5: 360, pq: '', gb: 'purchases', gs: 'intra', gr: 12, gq: 50, gp: 600, gd: 10, gf: 0, gx: '', pa: 0, ps: '' };
+  var S = { wq: 0, wb: '', sc1: 22000, sc2: 6000, sp: '', bo: 40000, bp: 25000, bt: 1, bw: '', pi: 5000, p1: 550, p2: 1050, p3: 700, p4: 420, p5: 360, pq: '', gb: 'purchases', gs: 'intra', gr: 5, gq: 50, gp: 600, gd: 10, gf: 0, gx: '', pa: 0, ps: '' };
   var state = { tab: 'start', topic: 'books', sim: 'which' };
   function pills(name, items, cur, cls) { return items.map(function (x) { return '<button type="button" class="oc-pill ' + (cls || '') + '" data-pill="' + name + '" data-v="' + x[0] + '" aria-pressed="' + (String(x[0]) === String(cur)) + '">' + x[1] + '</button>'; }).join(''); }
   var MONEY = { sc1: 1, sc2: 1, bo: 1, bp: 1, pi: 1, p1: 1, p2: 1, p3: 1, p4: 1, p5: 1, gp: 1, gf: 1 };
@@ -409,7 +409,7 @@
     html: function () {
       return '<div class="oc-ctl"><label>Book</label>' + pills('gb', [['purchases', 'Purchases book'], ['sales', 'Sales book']], S.gb, 'or') + '</div>' +
         '<div class="oc-ctl"><label>Other party is in</label>' + pills('gs', [['intra', 'the same state (CGST + SGST)'], ['inter', 'another state (IGST)']], S.gs) + '</div>' +
-        '<div class="oc-ctl"><label>GST rate (example)</label>' + pills('gr', [[5, '5%'], [12, '12%'], [18, '18%']], S.gr) + '</div>' +
+        '<div class="oc-ctl"><label>GST rate (example)</label>' + pills('gr', [[5, '5%'], [18, '18%']], S.gr) + '</div>' +
         slider('gq', 'quantity', 1, 100, 1, ' units') + slider('gp', 'list price per unit (₹)', 100, 5000, 50) + slider('gd', 'trade discount', 0, 25, 1, '%') + slider('gf', 'freight and cartage charged in the supplier’s invoice (purchases only, ₹)', 0, 2000, 50) +
         '<div class="oc-ctl"><label>Quick check: GST is charged on…</label>' + pills('gx', [['list', 'the list price'], ['net', 'the price after trade discount (plus freight in the invoice)'], ['gross', 'the price including cash discount']], S.gx) + '</div>' +
         '<div class="oc-out" id="o-gs"></div>' + MADEUP;
@@ -432,7 +432,7 @@
   /* 6 · posting subsidiary books to the ledger */
   var PT = totals(PB), PRT = totals(PRB);
   var PA = [
-    { a: 'Meena Traders', q: 'From the purchases book, is Meena Traders debited or credited?', s: 'cr', dr: [['Jun 20', 'To Purchases Return A/c', 'PRB 1', 3024]], cr: [['Jun 3', 'By Purchases A/c', 'PB 1', gstOf(PB[0]).tot]], w: 'A supplier is credited with the invoice total (the business owes him). The return on Jun 20, from the purchases return book, is debited.' },
+    { a: 'Meena Traders', q: 'From the purchases book, is Meena Traders debited or credited?', s: 'cr', dr: [['Jun 20', 'To Purchases Return A/c', 'PRB 1', gstOf(PRB[0]).tot]], cr: [['Jun 3', 'By Purchases A/c', 'PB 1', gstOf(PB[0]).tot]], w: 'A supplier is credited with the invoice total (the business owes him). The return on Jun 20, from the purchases return book, is debited.' },
     { a: 'Kapoor Textiles', q: 'From the purchases book, is Kapoor Textiles debited or credited?', s: 'cr', dr: [], cr: [['Jun 15', 'By Purchases A/c', 'PB 1', gstOf(PB[1]).tot]], w: 'Credited with the invoice total including IGST.' },
     { a: 'Ravi Bros', q: 'From the purchases book, is Ravi Bros debited or credited?', s: 'cr', dr: [], cr: [['Jun 24', 'By Purchases A/c', 'PB 1', gstOf(PB[2]).tot]], w: 'Credited with the invoice total including CGST and SGST.' },
     { a: 'Purchases', q: 'Is the purchases book total posted to the debit or credit of Purchases A/c?', s: 'dr', dr: [['Jun 30', 'To Sundries as per Purchases Book', 'PB 1', PT.net]], cr: [], w: 'Purchases (an expense) is debited with the net total only, without GST, once at the month end.' },
