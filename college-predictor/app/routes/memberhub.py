@@ -4,7 +4,7 @@ from flask_login import current_user, login_required
 
 from app.extensions import db
 from app.models import MemberFavourite, StudentProfile
-from app.services import member_hub
+from app.services import member_hub, mock_tests as mt
 
 memberhub_bp = Blueprint('memberhub', __name__)
 
@@ -52,6 +52,17 @@ def home():
                            fav_count=sum(1 for c in categories for t in c['tiles'] if t['fav']),
                            has_photo=bool(sp and sp.photo_size),
                            complete=bool(sp and sp.student_name and sp.grade and sp.target_exams))
+
+
+@memberhub_bp.route('/member-home/mock-tests')
+@login_required
+def mock_tests():
+    """Every mock test, previous-year paper and practice set in one list, grouped by exam. Locks follow each test centre's Member Home tile."""
+    if current_user.is_mentor:
+        return redirect(url_for('alumni.mentor_dashboard'))
+    groups = mt.build(current_user)
+    return render_template('members/mock_tests.html', groups=groups, categories=member_hub.build(current_user),
+                           free=mt.free_samples(), mock_total=sum(g['count'] for g in groups))
 
 
 @memberhub_bp.route('/member-home/favourite', methods=['POST'])

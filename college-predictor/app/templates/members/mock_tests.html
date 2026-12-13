@@ -1,0 +1,141 @@
+{% extends "base.html" %}
+{% from "members/_md_icons.html" import icon %}
+{% block title %}Mock tests — EduAakashaA{% endblock %}
+{% block premium_notice %}{% endblock %}
+
+{% block head %}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/member_home.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/mock_tests.css') }}">
+{% endblock %}
+
+{% block content %}
+{% set n_exams = groups|sum(attribute='centres', start=[])|length %}
+{% set n_open = groups|sum(attribute='open') %}
+{% set LIMIT = 8 %}
+<div class="md" id="md-top" data-no-rail>
+
+  <!-- ============ Sidebar ============ -->
+  {% set side_active = 'mock_tests' %}{% include "members/_side.html" %}
+
+  <!-- ============ Main ============ -->
+  <div class="md-main">
+
+    <section class="md-welcome mt-head" aria-labelledby="mt-h">
+      <div class="md-welcome-body">
+        <h1 id="mt-h">Mock tests</h1>
+        <p>Every mock test, previous year paper and practice set on the portal, in one list. {{ mock_total }} tests across {{ n_exams }} exams.</p>
+        <div class="md-chips-row">
+          {% if current_user.is_admin %}<span class="md-chip md-chip-plan">Admin</span>
+          {% elif current_user.is_premium %}<span class="md-chip md-chip-plan">Premium member</span>
+          {% else %}<span class="md-chip">Free plan</span>{% endif %}
+          <span class="md-chip">{{ n_open }} of {{ mock_total }} open to you</span>
+        </div>
+      </div>
+      <div class="md-welcome-actions">
+        {% if n_open < mock_total %}<a class="md-btn md-btn-pri" href="{{ url_for('main.members_registration') }}">Unlock all with membership</a>{% endif %}
+        <a class="md-btn" href="{{ url_for('memberhub.home') }}">{{ icon('dashboard', 16) }} Member Home</a>
+      </div>
+    </section>
+
+    <!-- search + filters -->
+    <div class="md-filters" id="mt-results">
+      <label class="md-search" for="mt-q">
+        <span class="md-search-ic">{{ icon('search', 18) }}</span>
+        <span class="md-sr">Search mock tests</span>
+        <input id="mt-q" type="search" placeholder="Search by exam, paper, year or subject" autocomplete="off" aria-controls="mt-results">
+        <kbd aria-hidden="true">/</kbd>
+      </label>
+      <div class="md-chiprow mt-chips" role="group" aria-label="Filter by exam family">
+        <button type="button" class="md-fchip on" data-group="all" aria-pressed="true">All <span>{{ mock_total }}</span></button>
+        {% for g in groups %}<button type="button" class="md-fchip" data-group="{{ g.key }}" aria-pressed="false">{{ g.title }} <span>{{ g.count }}</span></button>{% endfor %}
+      </div>
+      <div class="md-typerow" role="group" aria-label="Filter by type of test">
+        <button type="button" class="md-tchip on" data-kind="all" aria-pressed="true">All types</button>
+        <button type="button" class="md-tchip" data-kind="full" aria-pressed="false">Full mocks</button>
+        <button type="button" class="md-tchip" data-kind="year" aria-pressed="false">Previous year papers</button>
+        <button type="button" class="md-tchip" data-kind="part" aria-pressed="false">Section and practice sets</button>
+        <button type="button" class="md-tchip" data-kind="open" aria-pressed="false">Available to me</button>
+      </div>
+      <p class="md-count" id="mt-count" aria-live="polite">Showing {{ mock_total }} tests</p>
+    </div>
+
+    {% for g in groups %}
+    <section class="md-cat mt-group" id="g-{{ g.key }}" data-group="{{ g.key }}" aria-labelledby="h-{{ g.key }}">
+      <header class="md-cat-head">
+        <span class="md-cat-ic">{{ icon('clipboard', 18) }}</span>
+        <div><h2 id="h-{{ g.key }}">{{ g.title }}</h2><p>{{ g.blurb }}</p></div>
+        <span class="md-cat-count">{{ g.count }} tests</span>
+      </header>
+
+      {% for c in g.centres %}
+      <article class="mt-centre{{ ' is-locked' if c.locked }}" id="c-{{ c.key }}" data-centre="{{ c.key }}" aria-labelledby="ch-{{ c.key }}">
+        <header class="mt-centre-head">
+          <div class="mt-centre-t">
+            <h3 id="ch-{{ c.key }}">{{ c.exam }}</h3>
+            <p>{% for k in c.kinds %}{% set n = c.tests|selectattr('kind', 'equalto', k)|list|length %}{{ n }} {{ k|lower }}{{ 's' if n != 1 and not k.endswith('s') }}{{ ', ' if not loop.last }}{% endfor %}</p>
+          </div>
+          <div class="md-badges">
+            {% if c.locked %}<b class="md-b md-b-lock" title="Unlock with membership">{{ icon('lock', 12) }} Members</b>
+            {% elif c.access == 'premium' %}<b class="md-b md-b-mem">Members</b>
+            {% else %}<b class="md-b">Free</b>{% endif %}
+          </div>
+          <a class="mt-centre-link" href="{{ c.home_url }}">{{ 'Unlock' if c.locked else 'Open test centre' }} {{ icon('arrow', 14) }}</a>
+        </header>
+        {% if c.key in ('jee', 'uceed') and not c.locked %}<p class="mt-note">These papers open in the test centre, where you choose the paper and timed or practice mode.</p>{% endif %}
+        {% if c.key == 'explorer' %}<p class="mt-note">Explorer asks for your grade first and sets the questions for Grades 7 to 8 or 9 to 10.</p>{% endif %}
+        <ul class="mt-list">
+          {% for t in c.tests %}
+          {% set kclass = 'full' if t.kind in ('Full mock', 'Mixed mock') else ('year' if t.kind in ('Previous year paper', 'Official sample') else 'part') %}
+          <li class="mt-row{{ ' md-extra' if loop.index > LIMIT }}{{ ' is-locked' if t.locked }}" data-kind="{{ kclass }}" data-locked="{{ '1' if t.locked else '0' }}" data-text="{{ (t.title ~ ' ' ~ t.kind ~ ' ' ~ t.subject ~ ' ' ~ c.exam ~ ' ' ~ g.title)|lower }}">
+            <a href="{{ t.url }}">
+              <span class="mt-row-main">
+                <span class="mt-row-t">{{ t.title }}</span>
+                <span class="mt-row-m"><b class="mt-kind mt-kind-{{ kclass }}">{{ t.kind }}</b>{% if t.subject %}<span>{{ t.subject }}</span>{% endif %}</span>
+              </span>
+              <span class="mt-row-n">{% if t.questions %}{{ t.questions }} questions{% endif %}{% if t.questions and t.minutes %} · {% endif %}{% if t.minutes %}{{ t.minutes }} min{% endif %}{% if not t.questions and not t.minutes %}You choose{% endif %}</span>
+              <span class="mt-row-go">{% if t.locked %}{{ icon('lock', 14) }}<span class="md-sr"> Members only, unlock with membership</span>{% else %}Start {{ icon('arrow', 14) }}{% endif %}</span>
+            </a>
+          </li>
+          {% endfor %}
+        </ul>
+        {% if c.tests|length > LIMIT %}<button type="button" class="mt-more" data-more aria-expanded="false">Show all {{ c.tests|length }}</button>{% endif %}
+      </article>
+      {% endfor %}
+    </section>
+    {% endfor %}
+
+    {% if free %}
+    <section class="md-cat mt-group mt-free" id="g-free" data-group="free" aria-labelledby="h-free">
+      <header class="md-cat-head">
+        <span class="md-cat-ic">{{ icon('star', 18) }}</span>
+        <div><h2 id="h-free">Free sample tests</h2><p>Ten-question samples anyone can try, one for each exam. Good for a first look before a full mock.</p></div>
+        <span class="md-cat-count">{{ free|length }} samples</span>
+      </header>
+      <ul class="mt-list mt-list-free">
+        {% for t in free %}
+        <li class="mt-row" data-kind="part" data-locked="0" data-text="{{ (t.title ~ ' ' ~ t.subject ~ ' free sample')|lower }}">
+          <a href="{{ url_for(t.endpoint, **t.args) }}">
+            <span class="mt-row-main"><span class="mt-row-t">{{ t.title }}</span><span class="mt-row-m"><b class="mt-kind">Free sample</b><span>{{ t.subject }}</span></span></span>
+            <span class="mt-row-n">{{ t.questions }} questions · {{ t.minutes }} min</span>
+            <span class="mt-row-go">Start {{ icon('arrow', 14) }}</span>
+          </a>
+        </li>
+        {% endfor %}
+      </ul>
+    </section>
+    {% endif %}
+
+    <div class="md-state md-empty" id="mt-empty" hidden>
+      <div class="md-empty-ic">{{ icon('search', 28) }}</div>
+      <h2>No tests match</h2>
+      <p>Try another word, such as an exam name or a year, or clear the filters.</p>
+      <button type="button" class="md-btn md-btn-pri" id="mt-clear">Clear search and filters</button>
+    </div>
+    <noscript><p class="md-hint">Search and filters need JavaScript. Every test is listed above.</p></noscript>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}<script src="{{ url_for('static', filename='js/mock_tests.js') }}" defer></script>{% endblock %}

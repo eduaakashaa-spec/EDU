@@ -16,21 +16,7 @@
 <div class="md" id="md-top" data-no-rail>
 
   <!-- ============ Sidebar ============ -->
-  <aside class="md-side" id="md-side" aria-label="Dashboard navigation">
-    <button type="button" class="md-collapse" id="md-collapse" aria-label="Collapse navigation" aria-expanded="true" aria-controls="md-nav">{{ icon('chevron-left', 18) }}</button>
-    <nav id="md-nav">
-      <ul class="md-nav-list">
-        <li><a class="md-nav on" href="#md-results" data-cat="all" aria-current="page" title="Dashboard">{{ icon('dashboard', 20) }}<span class="md-nav-t">Dashboard</span></a></li>
-        {% for cat in categories %}
-        <li><a class="md-nav" href="#cat-{{ cat.key }}" data-cat="{{ cat.key }}" title="{{ cat.title }}">{{ icon(cat.ic, 20) }}<span class="md-nav-t">{{ cat.title }}</span><span class="md-nav-n" aria-label="{{ cat.open }} of {{ cat.tiles|length }} open">{{ cat.open }}</span></a></li>
-        {% endfor %}
-      </ul>
-      <ul class="md-nav-list md-nav-foot">
-        <li><a class="md-nav" href="#details" data-open-details title="Student details">{{ icon('user', 20) }}<span class="md-nav-t">Student details</span></a></li>
-        <li><a class="md-nav" href="{{ url_for('main.contact_alias') }}" title="Contact the team">{{ icon('mail', 20) }}<span class="md-nav-t">Contact the team</span></a></li>
-      </ul>
-    </nav>
-  </aside>
+  {% set side_active = 'home' %}{% include "members/_side.html" %}
 
   <!-- ============ Main ============ -->
   <div class="md-main">
@@ -84,6 +70,7 @@
       </div>
       <div class="md-welcome-actions">
         {% if not current_user.is_premium and not current_user.is_admin %}<a class="md-btn md-btn-pri" href="{{ url_for('main.members_registration') }}">Upgrade to premium</a>{% endif %}
+        <a class="md-btn" href="{{ url_for('memberhub.mock_tests') }}">{{ icon('clipboard', 16) }} Mock tests</a>
         <a class="md-btn" href="#details" data-open-details>{{ icon('edit', 16) }} Edit details &amp; photo</a>
       </div>
     </section>
