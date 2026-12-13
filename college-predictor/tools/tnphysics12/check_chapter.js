@@ -10,7 +10,7 @@
 const MINI_UNITS = ['u11'];   // the short Recent Developments unit needs no derivation or 5-mark question
 const fs = require('fs'), path = require('path'), vm = require('vm');
 const JS = path.join(__dirname, '..', '..', 'app', 'static', 'js');
-const ids = process.argv.slice(2).length ? process.argv.slice(2) : Array.from({ length: 11 }, (_, i) => 'u' + (i + 1)).filter(id => fs.existsSync(path.join(JS, 'tnphysics12_' + id + '.js')));
+const ids = process.argv.slice(2).length ? process.argv.slice(2) : Array.from({ length: 11 }, (_, i) => 'u' + (i + 1)).flatMap(id => [id, id + '_ta']).filter(id => fs.existsSync(path.join(JS, 'tnphysics12_' + id + '.js')));   // u1 to u11 and their Tamil copies u1_ta to u11_ta
 const BANNED = [['—', 'em dash'], ['Dubai', 'Dubai'], ['+971', '+971'], ['CBSE', 'CBSE'], ['NCERT', 'NCERT'], ['SSLC', 'SSLC'], ['undefined', 'the word undefined'], ['Rs.', 'Rs. (use ₹)']];
 let katex = null;
 try { katex = require(process.env.KATEX || 'katex'); } catch (e) { try { katex = require(path.join(__dirname, '..', 'maths10', 'node_modules', 'katex')); } catch (e2) { katex = null; } }
@@ -43,9 +43,9 @@ for (const id of ids) {
   let D;
   try { const src = fs.readFileSync(file, 'utf8'); for (const [b, n] of BANNED) if (src.includes(b)) E('contains ' + n); const lone = src.replace(/\\\\/g, '').match(/\\[a-tv-zA-Z]/); if (lone) E('single backslash before a letter in the source (' + lone[0] + '): write TeX commands with a doubled backslash'); const ctx = { window: {} }; vm.runInNewContext(src, ctx, { filename: file }); D = ctx.window.TP12; } catch (e) { E('does not load: ' + e.message); }
   if (D) {
-    const MINI = MINI_UNITS.includes(id);
+    const MINI = MINI_UNITS.includes(id.replace(/_ta$/, ''));
     const req = (c, m) => { if (!c) E(m); };
-    req(D.id === id, 'id is ' + D.id + ', expected ' + id);
+    req(D.id === id.replace(/_ta$/, ''), 'id is ' + D.id + ', expected ' + id.replace(/_ta$/, ''));   // a Tamil copy keeps its unit's id
     req(typeof D.lead === 'string' && D.lead.length > 80, 'lead missing or short');
     req(Array.isArray(D.path) && D.path.length >= 4 && D.path.every(p => p.length === 2), 'path needs 4+ [title, text] steps');
     req(Array.isArray(D.cold) && D.cold.length === 6 && D.cold.every(p => p.length === 2), 'cold needs exactly 6 [result, what it says]');

@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{# Tamil version of tnphysics12_studio.html (?lang=ta): same structure, text in Tamil, chapters and exam text from data/tnphysics12_ta.py #}
+{% block title %}இயற்பியல் ஸ்டுடியோ (TN 12ஆம் வகுப்பு): தமிழ்நாடு மாநிலப் பாடத்திட்ட +2 இயற்பியல், அலகு வாரியாக · EduAakashaA{% endblock %}
+{% block meta_description %}<meta name="description" content="தமிழ்நாடு 12ஆம் வகுப்புக்கான (மாநிலப் பாடத்திட்டம் மற்றும் மெட்ரிகுலேஷன், +2 மேல்நிலை) இயற்பியல் ஸ்டுடியோ, தமிழில்: பாடநூலின் 11 அலகுகளும், தலைப்புகள், பெயரிடப்பட்ட படங்கள், படிப்படியான வருவித்தல்கள், தீர்க்கப்பட்ட கணக்குகள், உங்கள் விடையைச் சரிபார்க்கும் பயிற்சி ஆய்வகங்கள், மாதிரி விடைகளுடன் பொதுத்தேர்வு பாணி 1, 2, 3, 5 மதிப்பெண் வினாக்கள், ஒவ்வோர் அலகும் தேர்வில் எப்படிக் கேட்கப்படுகிறது என்பது. உறுப்பினர்களுக்கு மட்டும்.">{% endblock %}
+{% block premium_notice %}{% endblock %}
+{% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='css/organic_guide.css') }}"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@400;500;600;700&family=Noto+Serif+Tamil:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+.oc[lang=ta]{font-family:'Plus Jakarta Sans','Noto Sans Tamil',sans-serif;line-height:1.75}
+.oc[lang=ta] h1,.oc[lang=ta] h2,.oc[lang=ta] h3,.oc[lang=ta] h4,.oc[lang=ta] .oc-sec,.oc[lang=ta] .oc-sub{font-family:'Fraunces','Noto Serif Tamil',serif;letter-spacing:0;line-height:1.35}
+.oc[lang=ta] .oc-hero h1{line-height:1.3}
+.oc[lang=ta] .oc-eyebrow,.oc[lang=ta] .oc-chip,.oc[lang=ta] .oc-tbl th,.oc[lang=ta] .oc-face small,.oc[lang=ta] .oc-ctl label,.oc[lang=ta] .oc-tag,.oc[lang=ta] .oc-mono,.oc[lang=ta] .oc-bar b{font-family:'JetBrains Mono','Noto Sans Tamil',monospace;letter-spacing:0;text-transform:none;line-height:1.5}
+.oc[lang=ta] .oc-chbtn,.oc[lang=ta] .oc-pill{font-family:'Plus Jakarta Sans','Noto Sans Tamil',sans-serif}
+.oc[lang=ta] .oc-kpi b,.oc[lang=ta] .oc-big,.oc[lang=ta] .oc-hook b{font-family:'Fraunces','Noto Serif Tamil',serif}
+.oc[lang=ta] .oc-btn{line-height:1.5}
+</style>{% endblock %}
+{% block content %}
+<div class="oc" lang="ta" data-no-rail>
+  <div class="oc-wrap">
+    <img class="oc-banner" src="{{ url_for('static', filename='img/studio/tnphysics12-studio-banner.webp') }}" width="1800" height="450" alt="EduAakashaA இயற்பியல் ஸ்டுடியோ பதாகை, தமிழ்நாடு 12ஆம் வகுப்பு" decoding="async">
+    <header class="oc-hero">
+      <div class="oc-eyebrow">உறுப்பினர்கள் · தமிழ்நாடு மாநிலப் பாடத்திட்டம் மற்றும் மெட்ரிகுலேஷன் · 12ஆம் வகுப்பு (+2) · இயற்பியல் · தமிழில்</div>
+      <h1>+2 இயற்பியல், ஒரு நேரத்தில் ஓர் <em>அலகு</em>.</h1>
+      <p>தமிழ்நாடு 12ஆம் வகுப்பு இயற்பியல் பாடநூலின் 11 அலகுகளும்: பெயரிடப்பட்ட படங்களுடன் எளிய சொற்களில் கருத்துகள், தேர்வில் மதிப்பெண் வழங்கப்படும் முறையில் ஒவ்வொரு வருவித்தலும் படிப்படியாக, தீர்க்கப்பட்ட கணக்குகள், மனப்பாடமாகத் தெரிய வேண்டிய சூத்திரங்கள், புதிய எண்களுடன் பயிற்சி ஆய்வகங்கள், மாதிரி விடைகளுடன் ஒரு மதிப்பெண் மற்றும் எழுத்து வினாக்கள், 70 மதிப்பெண் கருத்தியல் தேர்வில் ஒவ்வோர் அலகும் எப்படிக் கேட்கப்படுகிறது என்பது.</p>
+      <div class="oc-btns">
+        {% for c in chapters if c.live %}{% if loop.first %}<a class="oc-btn or" href="{{ url_for('main.tnphysics12_chapter', slug=c.slug, lang='ta') }}">{{ c.icon }} தொடங்குக: அலகு {{ c.n }}: {{ c.title }}</a>{% endif %}{% endfor %}
+        <a class="oc-btn" href="{{ url_for('main.tnphysics12_studio') }}" lang="en" hreflang="en">Read in English</a>
+        <a class="oc-btn" href="{{ url_for('main.physics_studio') }}">🧲 இயற்பியல் ஸ்டுடியோ (12ஆம் வகுப்பு, மத்தியக் கல்வி வாரியப் பாடநூல்) (ஆங்கிலத்தில்)</a>
+        <a class="oc-btn" href="{{ url_for('main.jee_studio') }}">📝 JEE Main ஸ்டுடியோ (ஆங்கிலத்தில்)</a>
+      </div>
+    </header>
+    <main class="oc-main">
+      {% set ready = chapters|selectattr('live')|list|length %}
+      <p class="oc-lead">{% if ready == chapters|length %}{{ ready }} அலகுகளும் தமிழில் தயாராக உள்ளன.{% else %}{{ chapters|length }} அலகுகளில் {{ ready }} அலகுகள் தமிழில் தயாராக உள்ளன. மற்றவை அதே வடிவில் உருவாக்கப்பட்டு வருகின்றன; அவை இப்போது ஆங்கிலத்தில் உள்ளன.{% endif %} +2 இயற்பியல் தேர்வு {{ paper.total }} மதிப்பெண்களுக்கான கருத்தியல் தேர்வு (நேரம் {{ paper.time }}); அதனுடன் செய்முறைத் தேர்வுக்கு {{ paper.practical }} மதிப்பெண்களும் அக மதிப்பீட்டுக்கு {{ paper.internal }} மதிப்பெண்களும் உண்டு. தமிழ்நாடு மெட்ரிகுலேஷன் பள்ளிகளும் மேல்நிலையில் இதே மாநிலப் பாடத்திட்டத்தைப் பின்பற்றி, இதே +2 தேர்வை எழுதுகின்றன.</p>
+      {% for g in ['தொகுதி 1', 'தொகுதி 2'] %}
+      {% set gs = chapters|selectattr('group', 'equalto', g)|list %}
+      <h2 class="oc-sec">{{ g }}: அலகுகள் {{ gs[0].n }} முதல் {{ gs[-1].n }} வரை</h2>
+      <div class="oc-grid oc-g3">
+        {% for c in gs %}
+          {% if c.live %}
+          <a class="oc-card oc-tool oc-feature" href="{{ url_for('main.tnphysics12_chapter', slug=c.slug, lang='ta') }}"><span class="oc-ico or">{{ c.icon }}</span><span class="oc-chip or">அலகு {{ c.n }} · தயார்</span><h3>{{ c.title }}</h3><p>{{ c.desc }}</p><span class="oc-go">திற →</span></a>
+          {% else %}
+          <div class="oc-card oc-tool" style="opacity:.7"><span class="oc-ico">{{ c.icon }}</span><span class="oc-chip">அலகு {{ c.n }} · தமிழில் விரைவில்</span><h3>{{ c.title }}</h3><p>{{ c.desc }}</p></div>
+          {% endif %}
+        {% endfor %}
+      </div>
+      {% endfor %}
+      <h3 class="oc-sub">+2 இயற்பியல் கருத்தியல் தேர்வு</h3>
+      <div class="oc-scroll"><table class="oc-tbl"><tr><th>பகுதி</th><th>வினாக்கள்</th><th>நீங்கள் விடை எழுதுவது</th><th>மதிப்பெண்கள்</th></tr>
+        {% for r in paper.parts %}<tr><td><b>பகுதி {{ r.part }}</b></td><td>{{ r.q }}</td><td>{{ r.attempt }}</td><td><b>{{ r.marks }}</b> (ஒவ்வொன்றுக்கும் {{ r.each }})</td></tr>{% endfor %}
+        <tr><td><b>செய்முறை</b></td><td>பள்ளியில், பிப்ரவரியில்</td><td>சோதனைகள் மற்றும் பதிவேடு</td><td><b>{{ paper.practical }}</b></td></tr>
+        <tr><td><b>அக மதிப்பீடு</b></td><td>ஆண்டு முழுவதும்</td><td>உங்கள் பள்ளி வழங்கும் மதிப்பீடு</td><td><b>{{ paper.internal }}</b></td></tr>
+      </table></div>
+      <div class="oc-note"><b>அலகு வாரியான மதிப்பெண்கள் இல்லை:</b> {{ paper.no_weight }}</div>
+      <div class="oc-note"><b>தேர்ச்சி:</b> {{ paper.pass_text }}</div>
+      <div class="oc-note"><b>2027 தேர்வு:</b> {{ board.text }} <span class="oc-small">ஆதாரம்: {{ board.source }}</span></div>
+      <div class="oc-note"><b>பாடத்திட்டம்:</b> {{ syllabus.text }}</div>
+      <h3 class="oc-sub">எங்கள் மற்ற இயற்பியல் ஸ்டுடியோக்களுடன் இது எப்படிப் பொருந்துகிறது</h3>
+      <div class="oc-grid oc-g2">
+        <a class="oc-card oc-tool" href="{{ url_for('main.physics_studio') }}"><span class="oc-ico">🧲</span><h3>இயற்பியல் ஸ்டுடியோ (12ஆம் வகுப்பு)</h3><p>மத்தியக் கல்வி வாரியப் பாடநூலை 14 அத்தியாயங்களில் பின்பற்றுகிறது. இயற்பியல் பெரும்பாலும் ஒன்றுதான், வரிசை மட்டும் வேறு: இங்குள்ள ஒவ்வோர் அலகுப் பக்கமும் அங்குள்ள பொருத்தமான அத்தியாயங்களுக்கு இணைப்பு தருகிறது. ஓர் அலகு உறுதியான பிறகு கடினமான கணக்குகளுக்கு அதைப் பயன்படுத்துங்கள். அந்தப் பக்கங்கள் ஆங்கிலத்தில் உள்ளன.</p><span class="oc-go">திற (ஆங்கிலத்தில்) →</span></a>
+        <a class="oc-card oc-tool" href="{{ url_for('main.jee_studio') }}"><span class="oc-ico">📝</span><h3>JEE Main ஸ்டுடியோ</h3><p>முந்தைய JEE Main இயற்பியல் வினாக்கள் அத்தியாய வாரியாக. நீங்கள் JEE-க்கும் தயாராகிறீர்கள் என்றால், பொருத்தமான அத்தியாயங்களில் எத்தனை வினாக்கள் உள்ளன என்பதை இங்குள்ள ஒவ்வோர் அலகுப் பக்கமும் காட்டுகிறது. அந்தப் பக்கங்கள் ஆங்கிலத்தில் உள்ளன.</p><span class="oc-go">திற (ஆங்கிலத்தில்) →</span></a>
+      </div>
+      <p class="oc-note">இது இந்த ஸ்டுடியோவின் தமிழ்ப் பதிப்பு. 2026-27-க்கான தற்போதைய பாடநூலான தமிழ்நாடு 12ஆம் வகுப்பு இயற்பியல் பாடநூலின் (சமச்சீர் கல்வி, தமிழ் வழி, தொகுதிகள் 1 மற்றும் 2, அலகுகள் 1 முதல் 11) சொற்களுடன் ஒத்துப்போகும்படி எழுதப்பட்டது. AI உதவியுடன் உருவாக்கப்பட்டது: கலைச்சொற்களையும் உள்ளடக்கத்தையும் உங்கள் இயற்பியல் ஆசிரியரிடம் தற்போதைய பாடநூலுடன் ஒப்பிட்டுச் சரிபார்த்துக் கொள்ளுங்கள்.</p>
+    </main>
+  </div>
+</div>
+{% endblock %}
