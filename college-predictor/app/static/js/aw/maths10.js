@@ -42,7 +42,7 @@
     studio: 'maths10',
     pattern: {
       paper: 'Mathematics Standard (041) theory paper', total: 80, time: '3 hours',
-      extra: 'The other 20 marks are internal assessment. This page is written for the Standard paper; Mathematics Basic (241) is a separate, easier paper with its own sample paper',
+      extra: 'The other 20 marks are internal assessment. This page is written for the Standard paper. CBSE’s 2026-27 curriculum says the Basic and Standard scheme will be discontinued from 2026-27, but students of Class X in 2026-27, who sit the board exam in 2027, continue under the existing scheme: they may still opt for Mathematics Basic (241), an easier paper with its own 2026-27 sample paper',
       rows: [
         ['A', '1 to 20', '18 multiple-choice and 2 assertion-reason questions', 1, 20],
         ['B', '21 to 25', 'Very short answers', 2, 10],
@@ -50,13 +50,13 @@
         ['D', '32 to 35', 'Long answers', 5, 20],
         ['E', '36 to 38', 'Case-based questions, in parts of 1 + 1 + 2', 4, 12]
       ],
-      choice: 'All 38 questions are compulsory and there is no overall choice. There is an internal choice in two questions each of Sections B, C and D, and in part (iii) of each case-based question. Calculators are not allowed; take π = 22/7 unless stated. The sample paper states that there is no change in the question paper design for 2026-27. Under CBSE’s scheme of two board examinations for Class X, every student must sit the first exam, and a student who has passed may take the second to improve in up to three subjects, Mathematics among them; CBSE’s notification on it says nothing that changes the paper.',
-      source: 'CBSE Sample Question Paper 2026-27, Mathematics Standard (041), Class X, and its marking scheme, on cbseacademic.nic.in, read on 13 December 2026. The note on the second exam is from CBSE’s notification of 14 February 2026 on two board examinations for Class X, on cbse.gov.in, read on 13 December 2026.',
+      choice: 'All 38 questions are compulsory and there is no overall choice. There is an internal choice in two questions each of Sections B, C and D, and in part (iii) of each case-based question. Calculators are not allowed; take π = 22/7 unless stated. The sample paper states that there is no change in the question paper design for 2026-27. Under CBSE’s scheme of two board examinations for Class X, as its notification of 14 February 2026 sets out, every student must sit the first exam, and a student who has passed may take the second to improve in up to three of Science, Mathematics, Social Science and the languages. The notification says nothing about the design of the paper.',
+      source: 'CBSE Sample Question Paper 2026-27, Mathematics Standard (041), Class X, and its marking scheme, on cbseacademic.nic.in, read on 13 December 2026. The note on Basic and Standard is from CBSE’s Secondary Curriculum 2026-27 (initial pages) and its Mathematics Basic (241) sample paper for 2026-27, also on cbseacademic.nic.in, read on 13 December 2026. The note on the second exam is from CBSE’s notification of 14 February 2026 on two board examinations for Class X, on cbse.gov.in, read on 13 December 2026.',
       marking: [
-        'The board’s marking scheme writes ½ or 1 mark beside each step of the working, and the steps add up to the question’s marks. A bare final answer earns only the last step.',
+        'The board’s marking scheme splits each answer into steps, mostly worth ½ or 1 mark, that add up to the question’s marks. A bare final answer can earn only the marks for the answer itself.',
         'Section A has no part marks: the option is right or it is not.',
-        'In the 2026-27 scheme, the 5-mark quadratic word problem gives ½ to the first equation, 1 to the quadratic, 1 to factorising and ½ to rejecting the root that does not fit, and the rest to the final answer.',
-        'In the 5-mark theorem proof, the figure, given, to prove and construction together carry 1 mark; the steps of the proof carry the rest.',
+        'In the 2026-27 sample paper’s 5-mark word problem that leads to a quadratic (Q32), the marks are spread in ½ and 1 mark steps over the equation, the quadratic, its roots, rejecting the root that does not fit (with the reason written out) and the final answers.',
+        'In the sample paper’s 5-mark proof (Q33), the correct figure, given, to prove and construction together carry 1 mark; the steps of the proof carry the rest.',
         'Each case-based question in Section E is marked part by part, 1 + 1 + 2, so the 1-mark parts are worth writing even if part (iii) is hard.'
       ]
     },
@@ -240,7 +240,7 @@
             '1200(x + 5) − 1200x = 20x(x + 5)',
             { t: '6000 = 20x<sup>2</sup> + 100x, x<sup>2</sup> + 5x − 300 = 0', m: 1, k: 'ok' },
             { t: 'x<sup>2</sup> + 20x − 15x − 300 = 0, (x + 20)(x − 15) = 0', m: 1, k: 'ok' },
-            { t: 'x = 15 or x = −20', k: 'no', n: 'reject −20 and say why' },
+            { t: 'x = 15 or x = −20', n: 'reject −20 and say why' },
             { box: '15 copies', m: 0.5, k: 'half', n: 'cost of each copy?' }
           ] },
           excellent: { score: 5, why: 'The variable defined in words, the reduced price written before the equation, every line of the algebra, the negative root rejected with a reason, both answers boxed, and a check against the question.', lines: [
@@ -326,9 +326,9 @@
           ['(iii) Mode = 40 + (10/16) × 20 = 52.5 minutes', 1]
         ],
         sheets: {
-          poor: { score: 1, why: 'Part (i) is right. The median class was picked as the class in the middle of the table, with no N/2 and no cumulative frequency, so it earns nothing even though it is the right class. The mode was taken as the class mark, 50, instead of using the formula.', lines: [
+          poor: { score: 1, why: 'Part (i) is right. For (ii) the class with the most students was taken again, which is the modal class. With no N/2 and no cumulative frequency it earns nothing, even though here it happens to be the right class. The mode was taken as the class mark, 50, instead of using the formula.', lines: [
             { t: 'Q.38 (i) Modal class = 40-60 (highest f = 18)', m: 1, k: 'ok' },
-            { t: '(ii) Median class = 40-60, the middle class', k: 'no', n: 'find N/2 and use cf' },
+            { t: '(ii) Median class = 40-60, it has the most students', k: 'no', n: 'that is the modal class: use N/2 and cf' },
             { t: '(iii) Mode = class mark of the modal class', k: 'no', n: 'use the mode formula' },
             '= (40 + 60)/2 = 50 minutes'
           ] },
@@ -360,12 +360,12 @@
         },
         gap: {
           concept: 'The mode formula uses the frequencies of the modal class and of the classes just before and after it, never the cumulative frequencies; the median class comes from N/2 and the cumulative frequency. Poor took the class mark as the mode; Medium put cumulative frequencies into the mode formula.',
-          question: 'The three parts are marked one by one: (i) and (ii) are 1 mark each, and (iii) is 2. Every part was attempted, as it should be. Good then lost the last mark to one division, which a glance at the answer (41.25 is very near the bottom of 40-60) could have questioned.'
+          question: 'The three parts are marked one by one: (i) and (ii) are 1 mark each, and (iii) is 2. Every part was attempted, as it should be. Good then lost the last mark to one division. A glance would have caught it: the class after the modal class has more students (12) than the class before (8), so the mode must lie above the middle of 40-60, and 41.25 does not.'
         }
       }
     ],
     tips: [
-      { t: 'Draw the figure first', d: 'In heights and distances, draw the horizontal line at the eye, measure each angle of depression down from it, and mark the alternate angles. The figure carries marks of its own, and most wrong answers start with a wrong figure.' },
+      { t: 'Draw the figure first', d: 'In heights and distances, draw the horizontal line at the eye, measure each angle of depression down from it, and mark the alternate angles. The figure usually carries a mark of its own, and most wrong answers start with a wrong figure.' },
       { t: 'Set out a theorem proof in parts', d: 'Figure, given, to prove and construction together carry a mark. Then write each statement with its reason in brackets: (radii), (tangent ⟂ radius), (common), (RHS), (CPCT).' },
       { t: 'Prove an identity from one side', d: 'Start with the LHS and work until it becomes the RHS, one step per line. Checking it with θ = 30° or 60° proves nothing and earns nothing.' },
       { t: 'In word problems, write the variable in words', d: '“Let the number of copies be x”, then each quantity in terms of x, then the equation. Reject a root that does not fit, and say why.' },
@@ -384,7 +384,7 @@
       { m: 'Taking x = 0 for a point on the x-axis.', fix: 'On the x-axis, y = 0; on the y-axis, x = 0.' },
       { m: 'Subtracting the wrong way in a word problem, which leads to a quadratic with no real roots.', fix: 'Decide which quantity is bigger before you write the equation. A negative discriminant in a word problem means the equation is set up wrong.' },
       { m: 'Using cumulative frequencies in the mode formula.', fix: 'f<sub>0</sub> and f<sub>2</sub> are the frequencies of the classes just before and after the modal class.' },
-      { m: 'Choosing the median class as the middle row of the table.', fix: 'Find N/2, write the cumulative frequency column, and take the first class whose cf is greater than N/2.' }
+      { m: 'Choosing the median class as the class with the highest frequency, or as the middle row of the table.', fix: 'Find N/2, write the cumulative frequency column, and take the first class whose cf is greater than N/2.' }
     ],
     careless: [
       { m: 'Multiplying a fraction wrongly: 6 × 7/2 written as 42.', fix: 'Cancel first: 6 × 7/2 = 3 × 7 = 21.' },

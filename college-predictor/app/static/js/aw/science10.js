@@ -40,7 +40,7 @@
       ln('M90 70 V50 M86 56 L90 50 L94 56') + ln('M270 70 V110 M266 104 L270 110 L274 104') +
       ln('M90 50 H150 L280 115', 1.5) + ln('M90 50 L280 113.3', 1.5) +
       (arrows ? head(122, 50, 0) + head(232, 91, 26.6) + head(122, 60.7, 18.4) + head(222, 94, 18.4) : '') +
-      (labels ? ln('M70 67 V73 M110 67 V73 M190 67 V73 M230 67 V73', 1.5) + tx(60, 86, '2F₁', 11) + tx(104, 86, 'F₁', 11) + tx(159, 98, 'O', 11) +
+      (labels ? ln('M70 67 V73 M110 67 V73 M190 67 V73 M230 67 V73', 1.5) + tx(60, 86, '2F₁', 11) + tx(104, 86, 'F₁', 11) + tx(133, 86, 'O', 11) +
         tx(184, 62, 'F₂', 11) + tx(220, 62, '2F₂', 11) + tx(78, 44, 'A', 11) + tx(78, 80, 'B', 11) + tx(252, 122, 'A′', 11) + tx(276, 66, 'B′', 11) : '') + '</svg>';
   }
   var A = 'Section A · Biology', B = 'Section B · Chemistry', C = 'Section C · Physics';
@@ -53,7 +53,7 @@
       rows: [
         ['A · Biology', '1 to 9', '7 multiple-choice and 2 assertion-reason questions', 1, 9],
         ['A · Biology', '10 to 12', 'Short answers', 2, 6],
-        ['A · Biology', '13 and 14', 'Short answers', 3, 6],
+        ['A · Biology', '13 and 14', 'Short answers (14 is set on a case)', 3, 6],
         ['A · Biology', '15', 'Question on a situation: parts A and B, then C or D', 4, 4],
         ['A · Biology', '16', 'Long answer', 5, 5],
         ['B · Chemistry', '17 to 24', '7 multiple-choice and 1 assertion-reason question', 1, 8],
@@ -63,7 +63,7 @@
         ['B · Chemistry', '29', 'Long answer', 5, 5],
         ['C · Physics', '30 to 32', '2 multiple-choice and 1 assertion-reason question', 1, 3],
         ['C · Physics', '33 and 34', 'Short answers', 2, 4],
-        ['C · Physics', '35 to 37', 'Short answers', 3, 9],
+        ['C · Physics', '35 to 37', 'Short answers (35 and 37 are numericals)', 3, 9],
         ['C · Physics', '38', 'Question on a situation: parts A and B, then C or D', 4, 4],
         ['C · Physics', '39', 'Long answer', 5, 5]
       ],
@@ -71,9 +71,9 @@
       source: 'CBSE Sample Question Paper 2026-27, Science (086), Class X, and its marking scheme, on cbseacademic.nic.in, read on 13 December 2026. The 20 marks of internal assessment are from CBSE’s Class X Science curriculum for 2026-27.',
       marking: [
         'In the 2026-27 marking scheme most value points are worth a whole mark. Half marks appear in only a few answers, for example ½ + ½ for two functions of bile, or for a compound’s name and its formula.',
-        'A chemical equation is written balanced, with its condition or catalyst (conc. H<sub>2</sub>SO<sub>4</sub>, Ni), and in the 5-mark chemistry question each balanced equation is worth a whole mark.',
-        'A numerical is marked step by step. In the scheme’s lens numerical, one mark goes to each result: the object distance and type of lens, the image distance with its sign, and the focal length with its sign. In the circuit numerical, 2 marks go to the total current and 1 to the potential difference.',
-        'In the 5-mark physics question, the ray diagram is worth 2 of the 5 marks.',
+        'The scheme’s equations carry their condition or catalyst on the arrow (conc. H<sub>2</sub>SO<sub>4</sub>, Ni); write every equation balanced, with its condition. In option A of the 5-mark chemistry question, each of the two equations is worth a whole mark.',
+        'A numerical is marked step by step. In the scheme’s lens numerical, one mark goes to each result: the object distance and type of lens, the image distance with its sign, and the focal length with its sign. In the circuit numerical, 2 marks go to the equivalent resistance and total current, and 1 to the potential difference.',
+        'In the 5-mark physics question, on the eye or on dispersion, the ray diagram is worth 2 of the 5 marks in either option.',
         'A “give reasons” part earns its mark only with the cause: the scheme’s answers name it, such as ions that conduct electricity, or insoluble calcium carbonate that turns lime water milky.',
         'Each 4-mark question opens with a situation. Parts A and B carry a mark each, and the last 2 marks are a choice between C and D.'
       ]
@@ -118,8 +118,10 @@
             { t: 'curve outwards, and the stomatal pore opens.', m: 0.5, k: 'ok' },
             'Closing: the guard cells lose water; they shrink,',
             { t: 'straighten, and the pore closes.', m: 0.5, k: 'ok' },
-            { t: 'Functions: (i) exchange of gases: CO<sub>2</sub> in for photosynthesis, O<sub>2</sub> out', m: 0.5, k: 'ok' },
-            { t: '(ii) transpiration: water lost as vapour, which pulls water up from the roots', m: 0.5, k: 'ok' }
+            'Functions: (i) exchange of gases:',
+            { t: 'CO<sub>2</sub> in for photosynthesis, O<sub>2</sub> out;', m: 0.5, k: 'ok' },
+            '(ii) transpiration: water lost as vapour,',
+            { t: 'which pulls water up from the roots.', m: 0.5, k: 'ok' }
           ] }
         },
         gap: {
@@ -297,7 +299,8 @@
             { box: '(b) I = V/R = 12 V/6 Ω = 2 A', m: 0.5, k: 'ok' },
             { t: '(c) V<sub>4</sub> = IR = 2 A × 4 Ω', m: 0.5, k: 'ok' },
             { box: 'V<sub>4</sub> = 8 V', m: 0.5, k: 'ok' },
-            'Check: p.d. across the pair = 2 A × 2 Ω = 4 V; 8 + 4 = 12 V ✓'
+            'Check: p.d. across the pair = 2 A × 2 Ω = 4 V;',
+            '8 V + 4 V = 12 V ✓'
           ] }
         },
         gap: {
@@ -316,22 +319,22 @@
           ['(c) Image formed beyond 2F<sub>2</sub>, real and inverted, with F and 2F marked on both sides', 1]
         ],
         sheets: {
-          poor: { score: 0.5, why: 'Used the mirror formula without signs. The number 60 comes out, but by a wrong method, so it earns nothing. The half mark is for the nature of the image, recalled from the table of cases, which even contradicts the line above it. No ray diagram.', lines: [
+          poor: { score: 0, why: 'Used the mirror formula without signs. The number 60 comes out, but by a wrong method, so it earns nothing. The nature, recalled from the table of cases, contradicts the “erect” written just above it, and two contradicting answers earn nothing. No ray diagram.', lines: [
             'Ans 39 u = 30, f = 20',
             '1/v + 1/u = 1/f',
             { t: '1/v = 1/20 − 1/30 = 1/60, v = 60 cm', k: 'no', n: 'mirror formula, no signs' },
             { t: 'm = v/u = 60/30 = 2, image 8 cm, erect', k: 'no', n: 'm = −2: inverted' },
             'Object between F and 2F, so image is real,',
-            { t: 'inverted and enlarged, beyond 2F.', m: 0.5, k: 'half', n: 'right, but say it from your numbers' },
+            { t: 'inverted and enlarged, beyond 2F.', k: 'no', n: 'contradicts “erect” above' },
             { gap: true }
           ] },
-          medium: { score: 2, why: 'The sign convention and the formula are right, but in substituting, 1/u = 1/(−30) was written as +1/30, so v = 12 cm. The ray diagram has no arrows. It also puts the image beyond 2F<sub>2</sub>, which should have warned the student that 12 cm was wrong.', lines: [
+          medium: { score: 2.5, why: 'The sign convention and the formula are right, but in substituting, 1/u = 1/(−30) was written as +1/30, so v = 12 cm. The ray diagram is right but has no arrows on the rays, which costs half a mark. It also puts the image beyond 2F<sub>2</sub>, which should have warned the student that 12 cm was wrong.', lines: [
             'Ans 39 u = −30 cm, f = +20 cm',
             { t: '1/v − 1/u = 1/f', m: 1, k: 'ok' },
             { t: '1/v = 1/f + 1/u = 1/20 + 1/30 = 5/60', k: 'no', n: '1/u = 1/(−30): subtract' },
             { t: 'v = 12 cm', k: 'no' },
             { t: 'm = v/u = 12/(−30) = −0.4, h′ = −1.6 cm', k: 'no', n: 'follows from the wrong v' },
-            { fig: rays(false, true), m: 1, k: 'half', n: 'no arrows on the rays' }
+            { fig: rays(false, true), m: 1.5, k: 'half', n: 'no arrows on the rays' }
           ] },
           good: { score: 4, why: 'The whole calculation is right, signs and units included. The ray diagram is correct and has arrows, but F₁, 2F₁, F₂, 2F₂ and O are not marked, so the examiner cannot see that the image lies beyond 2F₂.', lines: [
             'Ans 39 u = −30 cm, f = +20 cm, h = 4 cm',
@@ -343,9 +346,11 @@
             { fig: rays(true, false), m: 1, k: 'half', n: 'mark F₁, 2F₁, F₂, 2F₂ and O' }
           ] },
           excellent: { score: 5, why: 'Data with signs, the lens formula, the substitution with brackets round the negative value, each result boxed with its unit, the nature read from the signs, and a ray diagram that agrees with the numbers.', lines: [
-            'Ans 39 Given: h = +4 cm, u = −30 cm, f = +20 cm (convex)',
+            'Ans 39 Given: h = +4 cm, u = −30 cm,',
+            'f = +20 cm (convex lens)',
             { t: 'Lens formula: 1/v − 1/u = 1/f', m: 1, k: 'ok' },
-            '1/v = 1/f + 1/u = 1/20 + 1/(−30) = (3 − 2)/60 = 1/60',
+            '1/v = 1/f + 1/u = 1/20 + 1/(−30)',
+            '= (3 − 2)/60 = 1/60',
             { box: 'v = +60 cm: 60 cm behind the lens', m: 1, k: 'ok' },
             'm = v/u = (+60)/(−30) = −2',
             'h′ = m × h = −2 × 4 cm = −8 cm',
