@@ -202,7 +202,7 @@
   };
 
   /* optics bench: mirror formula 1/v + 1/u = 1/f (m = −v/u), lens formula 1/v − 1/u = 1/f (m = v/u), New Cartesian sign convention */
-  var OPT = { cmirror: ['குழி ஆடி', 'mirror', -1], vmirror: ['குவி ஆடி', 'mirror', 1], vlens: ['குவி லென்சு', 'lens', 1], clens: ['குழி லென்சு', 'lens', -1] };
+  var OPT = { cmirror: ['குழி ஆடி', 'mirror', -1], vmirror: ['குவி ஆடி', 'mirror', 1], vlens: ['குவி லென்ஸ்', 'lens', 1], clens: ['குழி லென்ஸ்', 'lens', -1] };
 
   /* ------------------------------------------------------------------ graph helper for custom labs */
   function plot(c, o) {
@@ -257,7 +257,7 @@
   };
 
   /* optics bench: mirror formula 1/v + 1/u = 1/f (m = −v/u), lens formula 1/v − 1/u = 1/f (m = v/u), New Cartesian sign convention */
-  var OPT = { cmirror: ['குழி ஆடி', 'mirror', -1], vmirror: ['குவி ஆடி', 'mirror', 1], vlens: ['குவி லென்சு', 'lens', 1], clens: ['குழி லென்சு', 'lens', -1] };
+  var OPT = { cmirror: ['குழி ஆடி', 'mirror', -1], vmirror: ['குவி ஆடி', 'mirror', 1], vlens: ['குவி லென்ஸ்', 'lens', 1], clens: ['குழி லென்ஸ்', 'lens', -1] };
   function optSolve(mode, ucm, fabs) {
     var o = OPT[mode], f = o[2] * fabs, u = -Math.abs(ucm), inv = o[1] === 'mirror' ? 1 / f - 1 / u : 1 / f + 1 / u;
     var v = Math.abs(inv) < 1e-9 ? Infinity : 1 / inv, m = !isFinite(v) ? Infinity : (o[1] === 'mirror' ? -v / u : v / u);
@@ -268,15 +268,15 @@
     var a = Math.abs(r.u), F = fabs, C = 2 * fabs, at = function (x, y) { return Math.abs(x - y) < 0.01; };
     if (r.kind === 'mirror' && r.f < 0) return at(a, F) ? 'F-இல்' : a < F ? 'P-க்கும் F-க்கும் இடையே' : at(a, C) ? 'C-இல்' : a < C ? 'F-க்கும் C-க்கும் இடையே' : 'C-க்கு அப்பால்';
     if (r.kind === 'lens' && r.f > 0) return at(a, F) ? 'F₁-இல்' : a < F ? 'F₁-க்கும் O-க்கும் இடையே' : at(a, C) ? '2F₁-இல்' : a < C ? 'F₁-க்கும் 2F₁-க்கும் இடையே' : '2F₁-க்கு அப்பால்';
-    return '' + (r.kind === 'mirror' ? 'ஆடியின் முன்' : 'லென்சின் முன்');
+    return '' + (r.kind === 'mirror' ? 'ஆடியின் முன்' : 'லென்ஸின் முன்');
   }
   KIND.optics = {
     html: function (l, S) {
       return '<div class="oc-ctl"><label>தேர்ந்தெடு</label>' + (l.modes || Object.keys(OPT)).map(function (m) { return '<button type="button" class="oc-pill" data-act="mode:' + m + '" aria-pressed="' + (S.mode === m) + '">' + OPT[m][0] + '</button>'; }).join('') + '</div>' +
         '<label class="oc-mono" style="font-size:12px;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin:6px 0">பொருள் தொலைவு |u| <input type="range" data-k="u" min="4" max="60" step="1" value="' + Math.abs(S.u) + '" style="flex:1;max-width:320px;min-width:140px"><b data-show="u">' + Math.abs(S.u) + '</b> cm</label>' +
-        '<label class="oc-mono" style="font-size:12px;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin:6px 0">குவியத் தொலைவு |f| <input type="range" data-k="f" min="5" max="25" step="1" value="' + S.f + '" style="flex:1;max-width:320px;min-width:140px"><b data-show="f">' + S.f + '</b> cm</label>' +
+        '<label class="oc-mono" style="font-size:12px;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin:6px 0">குவியத்தூரம் |f| <input type="range" data-k="f" min="5" max="25" step="1" value="' + S.f + '" style="flex:1;max-width:320px;min-width:140px"><b data-show="f">' + S.f + '</b> cm</label>' +
         '<canvas id="optcv" style="width:100%;height:300px;background:#fff;border:1px solid var(--line);border-radius:14px;display:block"></canvas><div id="optout" class="oc-out"></div>' +
-        '<p class="oc-small" style="margin-top:6px">புதிய கார்டீசியன் குறியீட்டு மரபு (New Cartesian sign convention): தொலைவுகள் ஆடிமையம் (ஆடி) அல்லது ஒளியியல் மையத்திலிருந்து (லென்சு) அளக்கப்படுகின்றன; படுகதிரின் திசை நேர்க்குறி, எனவே இங்கே பொருள் தொலைவு u எப்போதும் எதிர்க்குறி. தொடர் கோடுகள் உண்மையான கதிர்கள்; புள்ளிக் கோடுகள், மாயப் பிம்பம் தோன்றும் இடத்தைக் காட்டும் நீட்சிகள்.</p>';
+        '<p class="oc-small" style="margin-top:6px">புதிய கார்டீசியன் குறியீட்டு மரபு (New Cartesian sign convention): தொலைவுகள் ஆடிமுனை (ஆடி) அல்லது ஒளியியல் மையத்திலிருந்து (லென்ஸ்) அளக்கப்படுகின்றன; படுகதிரின் திசை நேர்க்குறி, எனவே இங்கே பொருள் தொலைவு u எப்போதும் எதிர்க்குறி. தொடர் கோடுகள் உண்மையான கதிர்கள்; புள்ளிக் கோடுகள், மாயப் பிம்பம் தோன்றும் இடத்தைக் காட்டும் நீட்சிகள்.</p>';
     },
     update: function (l, S) {
       var c = $('#optcv'), out = $('#optout'); if (!c || !out) return;
@@ -287,7 +287,7 @@
         var size = Math.abs(Math.abs(m) - 1) < 0.005 ? 'அதே அளவு' : Math.abs(m) > 1 ? 'பெரிதாக்கப்பட்டது' : 'சிறிதாக்கப்பட்டது';
         out.innerHTML = '<div class="oc-eq">' + (r.kind === 'mirror' ? '1/v + 1/u = 1/f' : '1/v − 1/u = 1/f') + ' &nbsp;·&nbsp; u = ' + num(r.u, 1) + ' cm, f = ' + num(r.f, 1) + ' cm → v = ' + num(r.v, 2) + ' cm, m = ' + num(m, 2) + (r.kind === 'lens' ? ' &nbsp;·&nbsp; P = 1/f(in m) = ' + num(100 / r.f, 2) + ' D' : '') + '</div>' +
           '<p style="margin-top:6px;color:var(--ink)">பொருள்: ' + optWhere(r, S.f) + '. பிம்பம்: <b>' + (r.real ? 'மெய்யானது, தலைகீழானது' : 'மாயமானது, நேரானது') + ', ' + size + '</b>, ' +
-          (r.kind === 'mirror' ? (r.v < 0 ? 'ஆடியின் முன்' : 'ஆடியின் பின்') : (r.v > 0 ? 'லென்சின் மறுபக்கம்' : 'பொருள் உள்ள அதே பக்கம்')) + ', ' + (r.kind === 'mirror' ? 'P' : 'O') + '-இலிருந்து ' + num(Math.abs(r.v), 1) + ' cm தொலைவில்.</p>';
+          (r.kind === 'mirror' ? (r.v < 0 ? 'ஆடியின் முன்' : 'ஆடியின் பின்') : (r.v > 0 ? 'லென்ஸின் மறுபக்கம்' : 'பொருள் உள்ள அதே பக்கம்')) + ', ' + (r.kind === 'mirror' ? 'P' : 'O') + '-இலிருந்து ' + num(Math.abs(r.v), 1) + ' cm தொலைவில்.</p>';
       }
       out.innerHTML += '<p class="oc-small">' + (r.kind === 'mirror' ? 'பச்சைக் கதிர்: முதன்மை அச்சுக்கு இணையாகச் சென்று F வழியே எதிரொளிக்கிறது (அல்லது F-இலிருந்து வருவது போல் தோன்றுகிறது). ஊதாக் கதிர்: ஆடிமையத்தை நோக்கிச் சென்று சம கோணத்தில் எதிரொளிக்கிறது.' : 'பச்சைக் கதிர்: முதன்மை அச்சுக்கு இணையாகச் சென்று F₂ வழியே விலகுகிறது (அல்லது F₁-இலிருந்து வருவது போல் தோன்றுகிறது). ஊதாக் கதிர்: ஒளியியல் மையம் வழியே விலகாமல் நேராகச் செல்கிறது.') + '</p>';
       var g = c.getContext && c.getContext('2d'); if (!g) return;
