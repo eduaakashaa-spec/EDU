@@ -24,23 +24,23 @@
   window.AW = {
     studio: 'chemistry',
     pattern: {
-      paper: 'Chemistry theory paper', total: 70, time: '3 hours', extra: 'The other 30 marks are the practical exam and internal assessment',
+      paper: 'Chemistry theory paper', total: 70, time: '3 hours', extra: 'The other 30 marks are the practical exam: volumetric analysis, salt analysis, a content-based experiment, project work, and class record and viva',
       rows: [
         ['A', '1 to 16', '12 multiple-choice and 4 assertion-reason questions', 1, 16],
         ['B', '17 to 21', 'Very short answers', 2, 10],
         ['C', '22 to 28', 'Short answers', 3, 21],
-        ['D', '29 and 30', 'Case-based questions, three parts each', 4, 8],
+        ['D', '29 and 30', 'Case-based questions, three parts each (1 + 1 + 2)', 4, 8],
         ['E', '31 to 33', 'Long answers', 5, 15]
       ],
       choice: 'All 33 questions are compulsory. There is an internal choice in one question of Section B, one of Section C, the last part of each case-based question and all three questions of Section E. A separate question is set for visually impaired candidates in place of a question with a figure. Log tables and calculators are not allowed.',
-      source: 'CBSE Sample Question Paper 2026-27, Chemistry (Theory), Class XII, and its marking scheme, on cbseacademic.nic.in, read on 13 December 2026.',
+      source: 'CBSE Sample Question Paper 2026-27, Chemistry (Theory), Class XII, its marking scheme, and the CBSE Chemistry curriculum 2026-27, on cbseacademic.nic.in, read on 13 December 2026.',
       marking: [
-        'In a numerical, the formula, each step of the working and the answer carry half a mark or a mark each. The board’s scheme gives the last mark only for the correct answer with the correct unit.',
-        'In a name reaction or a conversion, the reagent or condition and the product are separate value points, usually ½ + ½, and a conversion is marked step by step.',
-        'In a mechanism, each step, with its intermediate and its charges, is a value point. The overall equation on its own does not show the mechanism.',
-        'In coordination chemistry, each sub-point (name, d-electron configuration, splitting or hybridisation, magnetic nature) is marked on its own, often ½ + ½.',
-        'A distinguishing test earns its marks only when it gives the reagent and what each of the two compounds does.',
-        'A 5-mark question is marked part by part, so a part you can do is worth writing even if another part is hard.'
+        'In a numerical, the 2026-27 scheme spreads the marks over the working in halves, and it credits the answer as “correct answer and correct unit” (Q23), so a missing unit can cost the last half mark.',
+        'Naming a reaction and giving its reagent are marked ½ + ½ (Q24 of the 2026-27 scheme), and each two-step conversion carries 1 mark (Q26), so write the reagent over every arrow.',
+        'The 2026-27 sample paper has no mechanism question. General advice if one is set: write every step with its intermediate and its charges, because the overall equation on its own does not show the mechanism.',
+        'Coordination parts are marked in halves (Q32 of the 2026-27 scheme), so write each step: oxidation state, d-electron configuration, splitting or hybridisation, then the magnetic result.',
+        'A distinguishing test needs the reagent and the observation, as in the scheme’s Hinsberg answer (Q1). General advice: say what the other compound does too, so there is no doubt.',
+        'Section E is marked part by part (3 × 1 + 2 in Q31, 5 × 1 in Q32 of the 2026-27 paper), so a part you can do is worth writing even if another part is hard.'
       ]
     },
     questions: [
@@ -49,35 +49,36 @@
         q: 'A first order reaction is 75% complete in 60 minutes. Calculate its half-life. (Given: log 2 = 0.301, log 3 = 0.477, log 4 = 0.602)',
         scheme: [
           ['Integrated rate equation: k = (2.303/t) log ([R]<sub>0</sub>/[R])', 0.5],
-          ['75% complete, so [R] = 25% of [R]<sub>0</sub> and [R]<sub>0</sub>/[R] = 4', 0.5],
-          ['k = (2.303/60) × 0.602 = 0.0231 min<sup>−1</sup>', 0.5],
-          ['t<sub>1/2</sub> = 0.693/k = 0.693/0.0231 = 30 min (also accepted: 75% complete is two half-lives, so t<sub>1/2</sub> = 60/2 = 30 min, with that reason)', 0.5]
+          ['75% complete leaves 25%, so [R]<sub>0</sub>/[R] = 4 and k = (2.303/60) × 0.602 = 0.0231 min<sup>−1</sup>', 0.5],
+          ['For first order, t<sub>1/2</sub> = 0.693/k', 0.5],
+          ['t<sub>1/2</sub> = 0.693/0.0231 = 30 min, with the unit (another correct method earns full marks: 75% complete is two half-lives, as t<sub>1/2</sub> does not depend on concentration, so t<sub>1/2</sub> = 60/2 = 30 min)', 0.5]
         ],
         sheets: {
           poor: { score: 0, why: 'Halved the 60 minutes because “half-life” sounds like half the time. The number happens to match, but the reason ignores the 75% completely, so it earns nothing: marks go to the method, not the number.', lines: [
             'Q.18 Half-life is half of the time taken.',
             { t: 't<sub>1/2</sub> = 60/2 = 30 min', k: 'no', n: 'right number, wrong reason' }
           ] },
-          medium: { score: 1, why: 'Knew the rate equation, but put in the amount that had reacted (75) where the amount left (25) belongs. Half a mark for the correct last step on the wrong k. A half-life longer than the 60 minutes the reaction took to go 75% should have rung a bell.', lines: [
+          medium: { score: 1, why: 'Knew the rate equation, but put in the amount that had reacted (75) where the amount left (25) belongs. Half a mark for t<sub>1/2</sub> = 0.693/k, used correctly on the wrong k. A half-life longer than the 60 minutes the reaction took to go 75% should have rung a bell.', lines: [
             { t: 'Ans 18 k = (2.303/t) log ([R]<sub>0</sub>/[R])', m: 0.5, k: 'ok' },
             { t: '[R] = 75, so k = (2.303/60) log (100/75)', k: 'no', n: '75% reacted: 25% is left' },
             'log (4/3) = 0.602 − 0.477 = 0.125',
             { t: 'k = 2.303 × 0.125/60 = 0.0048 min<sup>−1</sup>', k: 'no' },
-            { t: 't<sub>1/2</sub> = 0.693/0.0048 ≈ 144 min', m: 0.5, k: 'half', n: 'method mark only' }
+            { t: 't<sub>1/2</sub> = 0.693/k = 0.693/0.0048 ≈ 144 min', m: 0.5, k: 'half', n: '½ for 0.693/k; answer wrong' }
           ] },
           good: { score: 1.5, why: 'All the chemistry is right. In the last line minutes became seconds, so the answer is out by a factor of 60 and the last half mark is lost.', lines: [
-            'Ans 18 k = (2.303/t) log ([R]<sub>0</sub>/[R])',
-            { t: '75% done, [R] = 25: [R]<sub>0</sub>/[R] = 100/25 = 4', m: 1, k: 'ok' },
+            { t: 'Ans 18 k = (2.303/t) log ([R]<sub>0</sub>/[R])', m: 0.5, k: 'ok' },
+            '75% done, [R] = 25: [R]<sub>0</sub>/[R] = 100/25 = 4',
             { t: 'k = (2.303/60) × 0.602 = 0.0231 min<sup>−1</sup>', m: 0.5, k: 'ok' },
-            't<sub>1/2</sub> = 0.693/k = 0.693/0.0231',
+            { t: 't<sub>1/2</sub> = 0.693/k = 0.693/0.0231', m: 0.5, k: 'ok' },
             { t: 't<sub>1/2</sub> = 30 s', k: 'care', n: 'k is per minute: 30 min' }
           ] },
           excellent: { score: 2, why: 'The equation, what is left, k with its unit and the half-life, each on its own line, then a quick check by counting half-lives.', lines: [
             'Ans 18 First order; 75% complete in t = 60 min',
             { t: 'k = (2.303/t) log ([R]<sub>0</sub>/[R])', m: 0.5, k: 'ok' },
-            { t: '25% is left, so [R]<sub>0</sub>/[R] = 100/25 = 4', m: 0.5, k: 'ok' },
+            '25% is left, so [R]<sub>0</sub>/[R] = 100/25 = 4',
             { t: 'k = (2.303/60) × 0.602 = 0.0231 min<sup>−1</sup>', m: 0.5, k: 'ok' },
-            { box: 't<sub>1/2</sub> = 0.693/k = 0.693/0.0231 = 30 min', m: 0.5, k: 'ok' },
+            { t: 'First order: t<sub>1/2</sub> = 0.693/k', m: 0.5, k: 'ok' },
+            { box: 't<sub>1/2</sub> = 0.693/0.0231 = 30 min', m: 0.5, k: 'ok' },
             'Check: 100% → 50% → 25% is two half-lives = 60 min ✓'
           ] }
         },
@@ -92,8 +93,8 @@
         scheme: [
           ['(a) Iodoform test: warm each with I<sub>2</sub> and NaOH', 0.5],
           ['Ethanal gives a yellow precipitate of iodoform (CHI<sub>3</sub>); propanal does not', 0.5],
-          ['(b) Carbylamine test: heat each with CHCl<sub>3</sub> and alcoholic KOH (Hinsberg’s test is also accepted)', 0.5],
-          ['Aniline, a primary amine, gives a foul-smelling isocyanide; N-methylaniline, a secondary amine, does not', 0.5]
+          ['(b) Carbylamine test: heat each with CHCl<sub>3</sub> and alcoholic KOH (or Hinsberg’s test with benzenesulphonyl chloride)', 0.5],
+          ['Aniline, a primary amine, gives a foul-smelling isocyanide; N-methylaniline, a secondary amine, does not (by Hinsberg’s test: aniline’s sulphonamide dissolves in alkali, N-methylaniline’s does not)', 0.5]
         ],
         sheets: {
           poor: { score: 0, why: 'Chose a test for aldehydes when both compounds are aldehydes, so both would give a silver mirror. In (b) a property is stated, not a test: no reagent and no observation.', lines: [
@@ -226,7 +227,7 @@
         q: 'Write the chemical equation for each of the following: (a) aldol condensation of ethanal, (b) Cannizzaro reaction of methanal, (c) Hell-Volhard-Zelinsky reaction of ethanoic acid.',
         scheme: [
           ['(a) Reagent: dilute NaOH', 0.5],
-          ['(a) 2CH<sub>3</sub>CHO → CH<sub>3</sub>CH(OH)CH<sub>2</sub>CHO (3-hydroxybutanal), which on heating gives CH<sub>3</sub>CH=CHCHO (but-2-enal)', 0.5],
+          ['(a) 2CH<sub>3</sub>CHO → CH<sub>3</sub>CH(OH)CH<sub>2</sub>CHO (3-hydroxybutanal); writing on to CH<sub>3</sub>CH=CHCHO (but-2-enal), formed on heating, is also accepted', 0.5],
           ['(b) Reagent: concentrated KOH (or NaOH)', 0.5],
           ['(b) 2HCHO → CH<sub>3</sub>OH + HCOOK (methanol and potassium methanoate)', 0.5],
           ['(c) Reagents: (i) Cl<sub>2</sub>/red phosphorus, (ii) H<sub>2</sub>O', 0.5],
@@ -319,7 +320,7 @@
     ],
     tips: [
       { t: 'Reagent on the arrow', d: 'In a name reaction or conversion, the reagent and conditions (dilute or concentrated, temperature, pressure) carry their own half mark. A bare arrow loses it even when the product is right.' },
-      { t: 'Count the carbons', d: 'After each organic equation, count the carbons on both sides and balance the small molecules (H<sub>2</sub>O, HCl). A product one carbon short is the commonest slip in name reactions.' },
+      { t: 'Count the carbons', d: 'After each organic equation, count the carbons on both sides and balance the small molecules (H<sub>2</sub>O, HCl). A product one carbon short is an easy slip to make and to miss.' },
       { t: 'Given, formula, substitution, answer', d: 'Write a numerical in these four lines. Each line is where a half mark sits, and the method marks survive an arithmetic slip.' },
       { t: 'Cell reaction before Nernst', d: 'n and the powers in Q come from the balanced cell reaction. Write the anode, cathode and overall reactions first, then E°<sub>cell</sub> = E°<sub>cathode</sub> − E°<sub>anode</sub>.' },
       { t: 'Show the d-electron count', d: 'For a complex, write the oxidation state, the d<sup>n</sup> configuration, then the t<sub>2g</sub> and e<sub>g</sub> filling (or hybridisation), then the magnetic result. Each is a value point.' },

@@ -17,19 +17,19 @@
     '<path d="M206 40 H184 M190 35 l-7 5 l7 5" fill="none" stroke="' + INK + '" stroke-width="2"/><text x="176" y="32" font-size="11" fill="' + INK + '">E−</text></svg>';
   function phasor(labels) {
     return '<svg viewBox="0 0 230 150" role="img" aria-label="Phasor diagram of a series LCR circuit: I and V_R along the x axis, V_L up, V_C down and longer, V_C minus V_L down, and the resultant v_m behind I by angle phi">' +
-      '<path d="M40 70 H170 M163 65 l8 5 l-8 5" fill="none" stroke="' + INK + '" stroke-width="2"/><text x="174" y="74" font-size="12" fill="' + INK + '">V<tspan font-size="9" dy="3">R</tspan><tspan dy="-3">, I</tspan></text>' +
+      '<path d="M40 70 H150 M143 65 l8 5 l-8 5" fill="none" stroke="' + INK + '" stroke-width="2"/><text x="156" y="74" font-size="12" fill="' + INK + '">V<tspan font-size="9" dy="3">R</tspan><tspan dy="-3">, I</tspan></text>' +
       '<path d="M40 70 V30 M35 37 l5 -8 l5 8" fill="none" stroke="' + INK + '" stroke-width="2"/><text x="46" y="34" font-size="12" fill="' + INK + '">V<tspan font-size="9" dy="3">L</tspan></text>' +
       '<path d="M40 70 V140 M35 133 l5 8 l5 -8" fill="none" stroke="' + INK + '" stroke-width="2"/><text x="46" y="142" font-size="12" fill="' + INK + '">V<tspan font-size="9" dy="3">C</tspan></text>' +
-      (labels ? '<path d="M40 70 L150 110" stroke="' + INK + '" stroke-width="2.5"/><text x="150" y="124" font-size="12" fill="' + INK + '">v<tspan font-size="9" dy="3">m</tspan></text>' +
-        '<path d="M150 70 V110" stroke="' + INK + '" stroke-width="1" stroke-dasharray="4 3"/><text x="156" y="96" font-size="10" fill="' + INK + '">V<tspan font-size="8" dy="3">C</tspan><tspan dy="-3">−V</tspan><tspan font-size="8" dy="3">L</tspan></text>' +
-        '<path d="M82 70 A42 42 0 0 1 79 84" fill="none" stroke="' + INK + '" stroke-width="1.5"/><text x="86" y="86" font-size="12" fill="' + INK + '">φ</text>' : '') + '</svg>';
+      (labels ? '<path d="M40 70 L150 100" stroke="' + INK + '" stroke-width="2.5"/><path d="M140 102.5 L150 100 L142.6 92.8" fill="none" stroke="' + INK + '" stroke-width="2.5"/><text x="112" y="116" font-size="12" fill="' + INK + '">v<tspan font-size="9" dy="3">m</tspan></text>' +
+        '<path d="M150 70 V100" stroke="' + INK + '" stroke-width="1" stroke-dasharray="4 3"/><text x="156" y="90" font-size="10" fill="' + INK + '">V<tspan font-size="8" dy="3">C</tspan><tspan dy="-3">−V</tspan><tspan font-size="8" dy="3">L</tspan></text>' +
+        '<path d="M100 70 A60 60 0 0 1 97.9 85.8" fill="none" stroke="' + INK + '" stroke-width="1.5"/><text x="103" y="82" font-size="11" fill="' + INK + '">φ</text>' : '') + '</svg>';
   }
   var B = 'Section B', C = 'Section C';
 
   window.AW = {
     studio: 'physics',
     pattern: {
-      paper: 'Physics theory paper', total: 70, time: '3 hours', extra: 'The other 30 marks are the practical exam and internal assessment',
+      paper: 'Physics theory paper', total: 70, time: '3 hours', extra: 'The other 30 of the 100 marks are for the practical exam',
       rows: [
         ['A', '1 to 16', '12 multiple-choice and 4 assertion-reason questions', 1, 16],
         ['B', '17 to 21', 'Short answers', 2, 10],
@@ -40,11 +40,11 @@
       choice: 'All 33 questions are compulsory and there is no overall choice. There is an internal choice in two questions of Section B, one of Section C and all three of Section E. Calculators are not allowed.',
       source: 'CBSE Sample Question Paper 2026-27, Physics (Theory), Class XII, and its marking scheme, on cbseacademic.nic.in, read on 13 December 2026.',
       marking: [
-        'In a numerical, the marks go to the formula, the substitution and the answer with its unit, often half a mark each, as in the board’s marking schemes.',
-        'In a derivation, the diagram and each step carry marks. A final result written from memory earns only the last half mark or mark.',
-        'A 5-mark question is marked part by part, for example 2 + 2 + 1, so a part you can do is worth writing even if another part is hard.',
-        'In a “give a reason” or “distinguish” question, a point earns its mark only when it gives the cause or compares both sides.',
-        'A missing or wrong unit on a final answer is one of the commonest ways to lose half a mark.'
+        'In a numerical the board’s scheme splits the marks into steps, often half a mark each (the 2-mark Q19 is four halves), so the formula and the substitution can earn marks even if the final number slips.',
+        'In a derivation the marks are spread over the steps (Snell’s law from Huygens’ principle, Q26, is 1 + 1 for the derivation and 1 for the prediction), so a result written without its steps cannot collect them.',
+        'A 5-mark question is marked part by part, 2 + 2 + 1 in all three Section E questions, so a part you can do is worth writing even if another part is hard.',
+        'The scheme’s answer to a “why” question is the physical cause, so a bare yes or no is not what it marks.',
+        'The scheme writes final answers with their unit (7.71 MeV per nucleon in Q24), so write yours the same way.'
       ]
     },
     questions: [
@@ -60,7 +60,7 @@
           poor: { score: 0.5, why: 'Wrote Faraday’s law in place of Lenz’s law, and thought copper being non-magnetic decides the answer. The half mark is only for the word “opposes”.', lines: [
             'Q.18 (a) Lenz law: e = −dφ/dt',
             { t: 'the induced emf opposes', m: 0.5, k: 'half', n: 'only “opposes”: what does it oppose?' },
-            '(b) Yes, it falls freely with g',
+            { t: '(b) Yes, it falls freely with g', k: 'no' },
             { t: 'because copper is not magnetic.', k: 'no', n: 'the induced current, not magnetism of copper' }
           ] },
           medium: { score: 1, why: 'Knows the answer is “less than g”, but the statement of the law is cut short and the reason is the wrong one.', lines: [
@@ -104,9 +104,9 @@
         ],
         sheets: {
           poor: { score: 0.5, why: 'Ignored the hc = 1240 eV nm given in the question, used SI values with λ still in nm, and never subtracted the work function.', lines: [
-            { t: 'Q.19 K = hc/λ', m: 0.5, k: 'half', n: 'formula for E only' },
+            { t: 'Q.19 E = hc/λ', m: 0.5, k: 'ok' },
             { t: '= 6.63×10<sup>−34</sup>×3×10<sup>8</sup>/400', k: 'no', n: 'λ in nm, not m' },
-            { t: 'K = 4.97×10<sup>−28</sup> J', k: 'no', n: 'work function not used' }
+            { t: 'K = E = 4.97×10<sup>−28</sup> J', k: 'no', n: 'K = E − φ₀: work function not used' }
           ] },
           medium: { score: 1, why: 'Found the photon energy correctly, then added the work function. The work function is the energy used up in leaving the metal, so it is subtracted.', lines: [
             'Ans 19 E = hc/λ',
@@ -174,7 +174,7 @@
           ] }
         },
         gap: {
-          concept: 'Series and parallel are mirror images for capacitors: in series the charge is shared equally (the same Q on each) and the capacitances combine like resistors in parallel. Medium knew the formula but not why it works, so (b) went wrong.',
+          concept: 'Series and parallel are mirror images for capacitors: in series each capacitor carries the same charge Q (it is not split between them) and the capacitances combine like resistors in parallel. Medium knew the formula but not why it works, so (b) went wrong.',
           question: 'The question has three parts worth a mark each, and asks for the charge on each capacitor. Excellent answers exactly that, with a sentence saying why.'
         }
       },
@@ -193,17 +193,18 @@
             { t: 'For short dipole E = 2kp/r<sup>3</sup>', m: 0.5, k: 'half' }
           ] },
           medium: { score: 1.5, why: 'The two fields are right, but there is no diagram, and the algebra stops before writing the result in terms of p. The short-dipole case is missing.', lines: [
-            'Ans 25 Field due to +q: E<sub>+</sub> = kq/(r − a)<sup>2</sup> towards P',
+            'Ans 25 Field due to +q: E<sub>+</sub> = kq/(r − a)<sup>2</sup> away from +q',
             { t: 'Field due to −q: E<sub>−</sub> = kq/(r + a)<sup>2</sup> towards −q', m: 1, k: 'ok' },
             'E = E<sub>+</sub> − E<sub>−</sub> = kq[(r + a)<sup>2</sup> − (r − a)<sup>2</sup>]/(r<sup>2</sup> − a<sup>2</sup>)<sup>2</sup>',
-            { t: 'E = kq·4ar/(r<sup>2</sup> − a<sup>2</sup>)<sup>2</sup>', m: 0.5, k: 'half', n: 'write with p = q × 2a' },
-            { t: 'no diagram, no short dipole', k: 'no' }
+            { t: 'E = kq·4ar/(r<sup>2</sup> − a<sup>2</sup>)<sup>2</sup>', m: 0.5, k: 'half', n: 'in terms of p = 2qa? short dipole?' },
+            { gap: true }
           ] },
           good: { score: 2.5, why: 'A complete derivation with a labelled diagram. In the last line r<sup>3</sup> became r<sup>2</sup>, a copying slip that costs the short-dipole half mark.', lines: [
             { fig: dip, m: 0.5, k: 'ok' },
             'E<sub>+</sub> = kq/(r − a)<sup>2</sup> along BP',
             { t: 'E<sub>−</sub> = kq/(r + a)<sup>2</sup> along PA', m: 1, k: 'ok' },
-            'E = kq[1/(r − a)<sup>2</sup> − 1/(r + a)<sup>2</sup>] = kq·4ar/(r<sup>2</sup> − a<sup>2</sup>)<sup>2</sup>',
+            'E = kq[1/(r − a)<sup>2</sup> − 1/(r + a)<sup>2</sup>]',
+            '= kq·4ar/(r<sup>2</sup> − a<sup>2</sup>)<sup>2</sup>',
             { t: 'E = 2kpr/(r<sup>2</sup> − a<sup>2</sup>)<sup>2</sup>, p = 2qa', m: 1, k: 'ok' },
             { t: 'Short dipole: E = 2kp/r<sup>2</sup>', k: 'care', n: 'r³, not r²' }
           ] },
@@ -234,10 +235,10 @@
             { t: 'Q.20 Interference: bright and dark bands.', k: 'no', n: 'both patterns have bands' },
             { t: 'Diffraction: bending of light around corners.', k: 'no', n: 'a definition, not a difference' }
           ] },
-          medium: { score: 1, why: 'The first difference is complete. The second is vague: “more fringes” is not a property of the pattern that the board accepts.', lines: [
+          medium: { score: 1, why: 'The first difference is complete. The second is vague: “brighter” compares the patterns as a whole, not how the intensity changes from fringe to fringe in each.', lines: [
             'Ans 20 (i) In interference all fringes have equal width,',
             { t: 'in diffraction central max is twice as wide.', m: 1, k: 'ok' },
-            { t: '(ii) Interference has more fringes.', k: 'no', n: 'vague; compare intensity' }
+            { t: '(ii) Interference fringes are brighter.', k: 'no', n: 'vague: how does intensity vary in each?' }
           ] },
           good: { score: 1.5, why: 'The second point describes only diffraction, so the examiner cannot give the full mark for a difference. Say what each pattern does.', lines: [
             'Ans 20 (i) Interference: fringes of equal width.',
@@ -253,7 +254,7 @@
           ] }
         },
         gap: {
-          concept: 'Both patterns come from superposition: interference of waves from two coherent slits, diffraction of wavelets from one wide slit. Knowing that is what lets Excellent predict how the widths and intensities differ.',
+          concept: 'Both patterns come from superposition: interference of waves from two coherent slits, diffraction of wavelets from different points of one slit. Knowing that is what lets Excellent predict how the widths and intensities differ.',
           question: '“Difference between” wants both sides of each point. Good wrote only the diffraction half of point (ii), and Poor answered “what is”, not “how do they differ”.'
         }
       },
@@ -269,13 +270,13 @@
         ],
         sheets: {
           poor: { score: 1, why: 'Part (a) has no diagram and a remembered impedance formula that is wrong. The one mark comes from part (b), where the resonance formula was known.', lines: [
-            { t: 'Q.33 (a) Z = √(R<sup>2</sup> + X<sub>L</sub><sup>2</sup> + X<sub>C</sub><sup>2</sup>)', k: 'no', n: 'X_L and X_C oppose: subtract' },
+            { t: 'Q.33 (a) Z = √(R<sup>2</sup> + X<sub>L</sub><sup>2</sup> + X<sub>C</sub><sup>2</sup>)', k: 'no', n: 'X<sub>L</sub> and X<sub>C</sub> oppose: subtract' },
             { t: '(b) ω<sub>0</sub> = 1/√LC = 1/√(0.1 × 10<sup>−5</sup>) = 1000 rad/s', m: 1, k: 'ok' },
-            { t: 'I = V/Z = 220/(10 + 100 + 100)', k: 'no', n: 'at resonance Z = R' },
-            { t: 'I ≈ 1.05 A', k: 'no' }
+            { t: 'I = V/Z = 220/√(10<sup>2</sup> + 100<sup>2</sup> + 100<sup>2</sup>)', k: 'no', n: 'at resonance Z = R' },
+            { t: 'I ≈ 1.55 A', k: 'no' }
           ] },
-          medium: { score: 2.5, why: 'The diagram has no labels or right angles, and the impedance is stated, not obtained. In (b) the formula for f<sub>0</sub> was written and called ω<sub>0</sub>.', lines: [
-            { fig: phasor(false), m: 0.5, k: 'half', n: 'label 90°, show v_m' },
+          medium: { score: 2.5, why: 'The diagram shows the three voltages but not the resultant v<sub>m</sub> or φ, and Z and tan φ are stated, not obtained. In (b) the formula for f<sub>0</sub> was written and called ω<sub>0</sub>.', lines: [
+            { fig: phasor(false), m: 0.5, k: 'half', n: 'show v<sub>m</sub> and φ' },
             { t: 'Z = √[R<sup>2</sup> + (X<sub>C</sub> − X<sub>L</sub>)<sup>2</sup>]', m: 0.5, k: 'half', n: 'obtain it from the diagram' },
             { t: 'tan φ = (X<sub>C</sub> − X<sub>L</sub>)/R', m: 0.5, k: 'half', n: 'from the diagram?' },
             { t: '(b) ω<sub>0</sub> = 1/2π√LC = 159', k: 'care', n: 'that is f₀ in Hz' },
@@ -285,14 +286,16 @@
             { fig: phasor(true), m: 1, k: 'ok' },
             'From the right triangle: v<sub>m</sub><sup>2</sup> = V<sub>R</sub><sup>2</sup> + (V<sub>C</sub> − V<sub>L</sub>)<sup>2</sup>',
             '= (i<sub>m</sub>R)<sup>2</sup> + (i<sub>m</sub>X<sub>C</sub> − i<sub>m</sub>X<sub>L</sub>)<sup>2</sup>',
-            { t: 'Z = v<sub>m</sub>/i<sub>m</sub> = √[R<sup>2</sup> + (X<sub>C</sub> − X<sub>L</sub>)<sup>2</sup>]', m: 1, k: 'ok' },
-            { t: 'phase angle not written', k: 'no', n: 'the question asked for φ' },
+            { t: 'Z = v<sub>m</sub>/i<sub>m</sub> = √[R<sup>2</sup> + (X<sub>C</sub> − X<sub>L</sub>)<sup>2</sup>]', m: 1, k: 'ok', n: 'and φ? it was asked' },
+            { gap: true },
             { t: '(b) ω<sub>0</sub> = 1/√LC = 1/√(10<sup>−6</sup>) = 1000 rad/s', m: 1, k: 'ok' },
             { t: 'At resonance Z = R, I = 220/10 = 22 A', m: 1, k: 'ok' }
           ] },
           excellent: { score: 5, why: 'Labelled diagram, each relation read off it, both results of (a) boxed, and (b) with the resonance condition stated before the numbers. Each value point stands on its own line.', lines: [
             { fig: phasor(true), m: 1, k: 'ok' },
-            'V<sub>R</sub> = i<sub>m</sub>R along I; V<sub>L</sub> = i<sub>m</sub>X<sub>L</sub> ahead by 90°; V<sub>C</sub> = i<sub>m</sub>X<sub>C</sub> behind by 90°',
+            'V<sub>R</sub> = i<sub>m</sub>R, in phase with I',
+            'V<sub>L</sub> = i<sub>m</sub>X<sub>L</sub>, ahead of I by 90°',
+            'V<sub>C</sub> = i<sub>m</sub>X<sub>C</sub>, behind I by 90°',
             'Right triangle: v<sub>m</sub><sup>2</sup> = V<sub>R</sub><sup>2</sup> + (V<sub>C</sub> − V<sub>L</sub>)<sup>2</sup>',
             { box: 'Z = v<sub>m</sub>/i<sub>m</sub> = √[R<sup>2</sup> + (X<sub>C</sub> − X<sub>L</sub>)<sup>2</sup>]', m: 1, k: 'ok' },
             { box: 'tan φ = (V<sub>C</sub> − V<sub>L</sub>)/V<sub>R</sub> = (X<sub>C</sub> − X<sub>L</sub>)/R', m: 1, k: 'ok' },
@@ -308,10 +311,10 @@
       }
     ],
     tips: [
-      { t: 'Read the question twice, then underline', d: 'Underline the command word (derive, state, distinguish, calculate) and every “and”. Each “and” is usually a separate value point.' },
-      { t: 'Given, formula, substitution, answer', d: 'Write a numerical in these four lines. Each line is where a half mark sits, and an examiner can give method marks even when the arithmetic slips.' },
+      { t: 'Read the question twice, then underline', d: 'Underline the command word (derive, state, distinguish, calculate) and every “and”. Each “and” is often a separate value point.' },
+      { t: 'Given, formula, substitution, answer', d: 'Write a numerical in these four lines. Each line can carry a step mark, so method marks survive an arithmetic slip.' },
       { t: 'Units on every line', d: 'Carry units through the substitution, not only at the end. It catches nm-versus-m and µ-versus-unit slips before they cost marks.' },
-      { t: 'Draw first in a derivation', d: 'A labelled diagram earns marks on its own and fixes the symbols you will use. Label every distance, angle and direction you use later.' },
+      { t: 'Draw first in a derivation', d: 'A labelled diagram often carries a mark of its own and fixes the symbols you will use. Label every distance, angle and direction you use later.' },
       { t: 'Box the final answer', d: 'One boxed answer per part, with its unit and, for vectors, its direction. The examiner should never search for it.' },
       { t: 'Number parts exactly as asked', d: 'Write (a), (b), (c) as in the paper. Each part is marked on its own, so a part you can do is still worth its marks.' },
       { t: 'Distinguish in two columns', d: 'For “difference between”, write a two-column table. Each row must say what both things do.' },
@@ -345,7 +348,7 @@
         'Answer: boxed, with unit and direction.',
         'Check: every part answered, every unit written.'
       ],
-      time: [['Section A · 16 × 1 mark', '20 min'], ['Section B · 5 × 2 marks', '20 min'], ['Section C · 7 × 3 marks', '45 min'], ['Section D · 2 case-based × 4', '20 min'], ['Section E · 3 × 5 marks', '60 min'], ['Final check', '15 min']],
+      time: [['Section A · 16 × 1 mark', '20 min'], ['Section B · 5 × 2 marks', '20 min'], ['Section C · 7 × 3 marks', '50 min'], ['Section D · 2 case-based × 4', '20 min'], ['Section E · 3 × 5 marks', '55 min'], ['Final check', '15 min']],
       length: [['1 mark', 'the option, or one line'], ['2 marks', 'two points or a short numerical, 4 to 5 lines'], ['3 marks', 'a short derivation or numerical, 6 to 8 lines with a figure'], ['5 marks', 'part by part, about a page with a diagram']],
       verbs: [['State', 'the law or definition in exact words'], ['Derive', 'every step from the law to the result'], ['Explain', 'the cause, in a sentence or two'], ['Distinguish', 'both sides of each point'], ['Calculate', 'formula, substitution, answer with unit'], ['Draw', 'a labelled diagram, arrows and angles marked'], ['Give a reason', 'the physics that causes it, not yes or no'], ['Write the expression', 'the formula with its symbols named']],
       slips: ['Prefixes lost: µ, n, k', 'No unit on the final answer', 'A power or sign miscopied between lines', 'A part of the question left out', 'ω written for f'],
