@@ -3,7 +3,7 @@
    Syllabus (CBSE 2025-26, Class XI Accountancy 055, Unit 1 Theoretical Framework, 12 marks of 80 with Chapter 1): fundamental accounting
    assumptions and GAAP, the basic accounting concepts (business entity, money measurement, going concern, accounting period, cost, dual aspect,
    revenue recognition, matching, full disclosure, consistency, conservatism, materiality, objectivity), system of accounting, cash and accrual basis,
-   Accounting Standards and Ind AS and their applicability, and GST: characteristics and advantages. GST rates are examples, as in NCERT.
+   Accounting Standards and Ind AS and their applicability, and GST: characteristics and advantages. GST rates follow GST 2.0 (5% and 18% from 22 Sept 2025, 40% on luxury and sin goods); the NCERT book shows older example rates.
    Journal entries appear only as a "looking ahead" to Chapters 3 and 4. Names and figures are made up for practice. Apostrophes use ’. */
 (function () {
   'use strict';
@@ -217,7 +217,7 @@
       board: 'Objectives, advantages and limitations of Accounting Standards (3 or 4 marks); applicability of AS and Ind AS (MCQ); expand IFRS, ASB, ICAI.', lab: 'concept' },
 
     { id: 'gst', icon: '🧮', name: 'Goods and Services Tax (GST): characteristics and advantages',
-      idea: 'GST is a single, destination-based tax on the supply of goods and services, introduced in India on 1 July 2017 under the Constitution (One Hundred and First Amendment) Act, 2016. It replaced many indirect taxes of the Centre and States, such as central excise, service tax, VAT, central sales tax, entry tax and octroi. India has a dual GST: on a supply within a state (intra-state) the Centre levies CGST and the state levies SGST (UTGST in a Union Territory without a legislature), in equal halves; on a supply from one state to another (inter-state) the Centre levies IGST and shares it with the consuming state. Tax paid on purchases (input tax) is set off against tax collected on sales (output tax): the input tax credit. Rates are decided by the GST Council; every registered person has a 15-character GSTIN, and returns are filed online. The rates used in this chapter (5%, 12%, 18%, 28%) are examples as in NCERT: actual rates are revised by the GST Council (from 22 September 2025 most goods moved to two main rates, 5% and 18%).',
+      idea: 'GST is a single, destination-based tax on the supply of goods and services, introduced in India on 1 July 2017 under the Constitution (One Hundred and First Amendment) Act, 2016. It replaced many indirect taxes of the Centre and States, such as central excise, service tax, VAT, central sales tax, entry tax and octroi. India has a dual GST: on a supply within a state (intra-state) the Centre levies CGST and the state levies SGST (UTGST in a Union Territory without a legislature), in equal halves; on a supply from one state to another (inter-state) the Centre levies IGST and shares it with the consuming state. Tax paid on purchases (input tax) is set off against tax collected on sales (output tax): the input tax credit. Rates are decided by the GST Council; every registered person has a 15-character GSTIN, and returns are filed online. Current rates (GST 2.0, from 22 September 2025): two main slabs, 5% and 18%, and a special 40% rate on luxury and sin goods; the old 12% and 28% slabs were removed. The NCERT book still shows 12% and 28% in its examples: in an exam, use the rate the question gives.',
       f: [['Intra-state supply', 'CGST + SGST (or UTGST), each half of the rate: 18% = 9% + 9%'],
         ['Inter-state supply', 'IGST at the full rate: 18%'],
         ['GST = Taxable value × rate', 'taxable value is after trade discount'],
@@ -385,9 +385,9 @@
   var SELLER = 'Meena Traders, Pune (Maharashtra)';
   SIM.gstinv = {
     html: function () {
-      return '<p class="oc-small" style="margin:0 0 8px">' + SELLER + ' sells goods on credit (all names made up). GST rates are examples.</p>' +
+      return '<p class="oc-small" style="margin:0 0 8px">' + SELLER + ' sells goods on credit (all names made up). Rates shown are the current GST slabs (from 22 September 2025).</p>' +
         slider('gq', 'Quantity', 1, 100, 1) + slider('gp', 'List price', 100, 5000, 100) + slider('gt', 'Trade discount', 0, 20, 1) +
-        '<div class="oc-ctl"><label>GST rate (example)</label>' + pills('gr', [[5, '5%'], [12, '12%'], [18, '18%'], [28, '28%']], S.gr, 'or') + '</div>' +
+        '<div class="oc-ctl"><label>GST rate</label>' + pills('gr', [[5, '5%'], [18, '18%'], [40, '40%']], S.gr, 'or') + '</div>' +
         '<div class="oc-ctl"><label>Buyer</label>' + pills('gs', [['intra', 'Arjun Stores, Nagpur (Maharashtra): same state'], ['inter', 'Kavya Mart, Indore (Madhya Pradesh): other state']], S.gs) + '</div>' +
         '<div class="oc-ctl"><label>Show the entry in the books of</label>' + pills('gv', [['seller', 'the seller'], ['buyer', 'the buyer']], S.gv) + '</div><div class="oc-out" id="o-gi"></div>';
     },
@@ -411,7 +411,7 @@
     html: function () {
       return '<p class="oc-small" style="margin:0 0 8px">One product passes from a manufacturer to a wholesaler, a retailer and a consumer (made up). Compare GST, where each stage claims input tax credit, with a teaching model of the old cascading system, where the same rate was charged at each stage with no credit.</p>' +
         slider('iv', 'Manufacturer’s sale value', 10000, 200000, 10000) + slider('iw', 'Value added by the wholesaler', 0, 100000, 5000) + slider('ir', 'Value added by the retailer', 0, 100000, 5000) +
-        '<div class="oc-ctl"><label>Tax rate (example)</label>' + pills('ix', [[5, '5%'], [12, '12%'], [18, '18%']], S.ix, 'or') + '</div><div class="oc-out" id="o-it"></div>';
+        '<div class="oc-ctl"><label>Tax rate (example)</label>' + pills('ix', [[5, '5%'], [18, '18%']], S.ix, 'or') + '</div><div class="oc-out" id="o-it"></div>';
     },
     update: function () {
       var o = $('#o-it'); if (!o) return;
@@ -452,7 +452,8 @@
     ['Basis companies must follow', 'Accrual basis, with double entry (Companies Act, 2013).'],
     ['Who follows Ind AS?', 'Listed companies and unlisted companies with net worth of ₹250 crore or more, and their group companies.'],
     ['Same state sale at 18% GST (example)', 'CGST 9% + SGST 9%. Other state: IGST 18%.'],
-    ['Main advantage of GST', 'Input tax credit removes cascading (tax on tax); one common national market.']
+    ['Main advantage of GST', 'Input tax credit removes cascading (tax on tax); one common national market.'],
+    ['Current GST rates (from 22 Sept 2025)', '5% and 18%; 40% on luxury and sin goods. The 12% and 28% slabs were removed.']
   ];
 
   /* ------------------------------------------------------------------ tabs */
@@ -494,7 +495,7 @@
       '<div style="height:12px"></div>' + tb(['Basis', 'Double entry system', 'Single entry system'], [['Records', 'both aspects of every transaction', 'mainly cash and personal accounts'], ['Trial balance', 'can be prepared', 'cannot be prepared'], ['Profit and position', 'accurate profit and loss account and balance sheet', 'profit only estimated (statement of affairs, Chapter 10)'], ['Accepted by law', 'yes, required for companies', 'not for companies'], ['Cost', 'costlier, needs trained staff', 'cheap and simple']]) +
       '<div style="height:12px"></div>' + tb(['Basis', 'Accounting Standards (AS)', 'Indian Accounting Standards (Ind AS)'], [['Based on', 'Indian practice; framed by ICAI’s Accounting Standards Board', 'converged with IFRS'], ['Notified for companies by', 'Ministry of Corporate Affairs (Companies (Accounting Standards) Rules)', 'Ministry of Corporate Affairs (Companies (Indian Accounting Standards) Rules, 2015)'], ['Applies to', 'companies below the Ind AS limits; non-company entities (AS of the ICAI)', 'listed companies, unlisted companies with net worth ₹250 crore or more, and their group companies'], ['Example', 'AS 2 Valuation of Inventories', 'Ind AS 2 Inventories']]) +
       '<h3 class="oc-sub">Accounting Standards: objectives, advantages and limitations</h3>' + tb(['Objectives', 'Advantages', 'Limitations'], [['uniform accounting practices', 'reduce confusing alternative methods', 'can be rigid'], ['comparability between firms and years', 'help users compare and decide', 'cannot cover every situation'], ['reliability and credibility', 'add credibility to statements', 'work within the law, which overrides them'], ['less scope for manipulation', 'make auditing and supervision easier', 'choice still remains in some standards']]) +
-      '<h3 class="oc-sub">GST at a glance (rates are examples)</h3>' + tb(['Type', 'When', 'Levied by', 'Example at 18%'], [['CGST', 'intra-state supply', 'Central Government', '9%'], ['SGST', 'intra-state supply', 'State Government', '9%'], ['UTGST', 'supply within a Union Territory without a legislature', 'Union Territory (with CGST)', '9%'], ['IGST', 'inter-state supply and imports', 'Central Government (shared with the consuming state)', '18%']]) +
+      '<h3 class="oc-sub">GST at a glance</h3><p class="oc-small" style="margin:0 0 8px">Current rates (GST 2.0, from 22 September 2025): two main slabs, 5% and 18%, and a special 40% rate on luxury and sin goods; the old 12% and 28% slabs were removed. The NCERT book still shows 12% and 28% in its examples: in an exam, use the rate the question gives.</p>' + tb(['Type', 'When', 'Levied by', 'Example at 18%'], [['CGST', 'intra-state supply', 'Central Government', '9%'], ['SGST', 'intra-state supply', 'State Government', '9%'], ['UTGST', 'supply within a Union Territory without a legislature', 'Union Territory (with CGST)', '9%'], ['IGST', 'inter-state supply and imports', 'Central Government (shared with the consuming state)', '18%']]) +
       '<div style="height:12px"></div>' + tb(['Characteristics of GST', 'Advantages of GST'], [['destination based: tax goes to the consuming state', 'removes cascading through input tax credit'], ['dual: Centre and states tax the same supply', 'one common national market'], ['multi-stage, on value added', 'simpler, online registration and returns'], ['one tax for goods and services, replacing many', 'less tax evasion: credit needs matching invoices'], ['rates set by the GST Council; GSTIN of 15 characters', 'lower cost for business, better competitiveness']]) +
       '<div class="oc-btns" style="margin-top:14px"><button type="button" class="oc-btn ghost" onclick="window.print()">🖨️ Print this sheet</button></div>';
   }

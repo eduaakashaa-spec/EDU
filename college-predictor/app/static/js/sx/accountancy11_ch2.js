@@ -173,7 +173,7 @@
           { name: 'Accounting Standards and Ind AS', fig: figStd(), f: ['AS 1 policies · AS 2 inventories · AS 9 revenue · AS 10 property, plant and equipment'],
             pts: ['AS are issued by the ICAI; for companies they are notified by the Central Government', 'Ind AS are converged with IFRS and apply to listed and larger companies', 'Standards bring uniformity and help comparison'] },
           { name: 'GST: CGST, SGST and IGST', fig: figGST(), f: ['Same state: CGST + SGST, each half the rate', 'Another state: IGST at the full rate'],
-            pts: ['GST is charged on the value after trade discount', 'GSTIN: a 15-character number with the state code and the PAN'] },
+            pts: ['GST is charged on the value after trade discount', 'GSTIN: a 15-character number with the state code and the PAN', 'Current rates from 22 Sept 2025: 5% and 18%, and 40% on luxury and sin goods; 12% and 28% were removed. In an exam, use the rate the question gives'] },
           { name: 'GST: input tax credit', fig: figITC(), f: ['GST paid = Output tax − Input tax credit'],
             pts: ['Characteristics: destination based, dual, one tax on goods and services, input tax credit, online compliance', 'Advantages: no tax on tax, one national market, less evasion, simpler returns'] }
         ] }
