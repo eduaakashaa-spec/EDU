@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% block title %}{{ r.title }} report | EduPulse-CAET{% endblock %}
+{% block premium_notice %}{% endblock %}
+{% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='css/pulse.css') }}">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css"><script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<style>.rv{border:1px solid var(--hairline,#E8DFC8);border-radius:12px;padding:12px 14px;margin:8px 0;background:var(--paper,#FFFDF7)}.rv.ok{border-left:5px solid #1F8B5C}.rv.no{border-left:5px solid #C23A3A}.rv.bl{border-left:5px solid #E89A1C}.rv small{color:var(--muted,#5A6278)}
+.rv .q{margin:6px 0;line-height:1.6}.rv .ps{background:#F4F6FB;border-radius:8px;padding:8px 10px;margin:6px 0;font-size:.94rem;line-height:1.55}
+.rv .o{margin:5px 0;padding:4px 8px;border-radius:8px;border:1.5px solid transparent;display:flex;gap:8px;align-items:baseline}.rv .o b{min-width:1.6em}.rv .o.k{border-color:#1F8B5C;background:#EAF6EF}.rv .o.w{border-color:#C23A3A;background:#FBE9E7}
+.rv .sol{margin-top:8px;font-size:.93rem;background:#F4F6FB;border-radius:8px;padding:8px 10px;line-height:1.6}
+.qb{font:700 .78rem 'JetBrains Mono',monospace;padding:2px 8px;border-radius:999px}.qb.y{background:#DDF1E6;color:#1F8B5C}.qb.n{background:#FBE9E7;color:#C23A3A}
+:root[data-theme="dark"] .rv .sol,:root[data-theme="dark"] .rv .ps{background:#1d2230}:root[data-theme="dark"] .rv .o.k{background:#12301f}:root[data-theme="dark"] .rv .o.w{background:#3a1a1a}</style>{% endblock %}
+{% block content %}
+<div class="pl">
+  <div class="pl-crumb">{% if own %}<a href="{{ url_for('caet_mock.home') }}">EduPulse-CAET</a>{% else %}<a href="{{ url_for('pulse.mentor_student', uid=r.user_id) }}">{{ r.user.name }}</a>{% endif %} › {{ r.title }} report</div>
+  <section class="pl-hero">
+    <div><span class="pl-chip">{{ r.finished_at.strftime('%d %b %Y') }}{{ ' · ' ~ (r.duration_sec // 60) ~ ' min' if r.duration_sec }} · +4 · −1 in Section 1 only</span><h1>{{ r.title }}</h1>
+      {% if not own %}<p>{{ r.user.name }}'s attempt.</p>{% endif %}</div>
+    <div class="pl-kpis">
+      <div class="pl-kpi"><b>{{ r.score }} / {{ r.max_score }}</b><span>marks</span></div>
+      <div class="pl-kpi"><b>{{ r.right }} · {{ r.wrong }} · {{ r.blank }}</b><span>right · wrong · blank</span></div>
+      <div class="pl-kpi"><b>{{ an.neg }}</b><span>marks lost to Section 1 minus marks</span></div>
+      <div class="pl-kpi"><b>{{ an.pat.P4 }}</b><span>sure but wrong</span></div>
+    </div>
+  </section>
+  <div class="pl-grid pl-g2">
+    <div class="pl-card"><span class="pl-eyebrow">Marks</span><h3>Subject by subject, against the qualifying bar</h3>
+      <table class="pl-tbl"><thead><tr><th>Subject</th><th>Right</th><th>Wrong</th><th>Blank</th><th>Marks</th><th>Bar</th></tr></thead><tbody>
+      {% for s in an.subjects %}<tr><td>{{ s.subject }}</td><td>{{ s.right }}</td><td>{{ s.wrong }}</td><td>{{ s.blank }}</td><td>{{ s.marks }} / {{ 4 * s.qs }}</td><td><span class="qb {{ 'y' if s.clears else 'n' }}">{{ 'clears ' if s.clears else 'below ' }}{{ s.bar }}</span></td></tr>{% endfor %}
+      {% if an.agg_bar %}<tr><td><strong>Total</strong></td><td>{{ an.right }}</td><td>{{ an.wrong }}</td><td>{{ an.blank }}</td><td><strong>{{ an.marks }} / {{ r.max_score }}</strong></td><td><span class="qb {{ 'y' if an.agg_clears else 'n' }}">{{ 'clears ' if an.agg_clears else 'below ' }}{{ an.agg_bar }}</span></td></tr>{% endif %}
+      </tbody></table>
+      <p class="pl-muted" style="margin:8px 0 0;font-size:.86rem">The bar is the highest the qualifying mark can be: 10% in each subject (8 of 80) and 35% overall (84 of 240). IIT Delhi – Abu Dhabi may set it lower after each session; admission then goes by rank among those who qualify.</p>
+      <ul style="margin:8px 0 0;padding-left:18px;line-height:1.65;">{% for n in an.notes %}<li>{{ n }}</li>{% endfor %}</ul>
+    </div>
+    <div class="pl-card"><span class="pl-eyebrow">Sections and confidence</span><h3>Where the marks came from</h3>
+      <table class="pl-tbl"><thead><tr><th>Section</th><th>Right</th><th>Wrong</th><th>Blank</th><th>Marks</th></tr></thead><tbody>
+      {% for s in an.sections %}<tr><td>{{ s.name }}</td><td>{{ s.right }}</td><td>{{ s.wrong }}</td><td>{{ s.blank }}</td><td>{{ s.marks }}</td></tr>{% endfor %}</tbody></table>
+      {% if an.rated %}<table class="pl-tbl" style="margin-top:10px"><thead><tr><th>You said</th><th>Answers</th><th>Right</th><th>Accuracy</th></tr></thead><tbody>
+      {% for c, label in [('H','High'),('M','Medium'),('L','Low'),('G','Guess')] %}{% set x = an.conf[c] %}<tr><td><span class="pl-pill cf-{{ c }}">{{ label }}</span></td><td>{{ x.n }}</td><td>{{ x.right }}</td><td>{{ x.pct ~ '%' if x.pct is not none else '—' }}</td></tr>{% endfor %}</tbody></table>
+      {% else %}<p class="pl-muted">No confidence ratings were given in this test.</p>{% endif %}
+      {% if an.weak_topics %}<p style="margin:10px 0 0;">Revise first: <strong>{{ an.weak_topics|join('; ') }}</strong>.</p>{% endif %}
+    </div>
+  </div>
+  <h2 style="margin:22px 0 8px">Question review with worked solutions</h2>
+  {% for q in review %}
+  <div class="rv {{ 'ok' if q.right else 'bl' if q.chosen is none else 'no' }}">
+    <small>{{ loop.index }} · {{ q.subject }} · {{ q.label }} · {{ q.topic }}{% if q.conf %} · you rated <span class="pl-pill cf-{{ q.conf }}">{{ CONF_LABEL[q.conf] }}</span>{% endif %}</small>
+    {% if q.para %}<div class="ps"><b>{{ q.para.label }}.</b> <span class="mx">{{ q.para.text }}</span></div>{% endif %}
+    <div class="q mx">{{ q.text }}</div>
+    {% if q.opts %}{% for o in q.opts %}<div class="o {{ 'k' if loop.index0 == q.ans else 'w' if loop.index0 == q.chosen else '' }}"><b>({{ LETTERS[loop.index0] }})</b><span class="mx">{{ o }}</span></div>{% endfor %}{% endif %}
+    <p style="margin:6px 0 0"><strong>Key: {{ q.key }}</strong>{% if q.chosen is none %} · not answered{% elif q.right %} · your answer {{ q.yours }} ✓{% else %} · your answer {{ q.yours }} ✗{% endif %} · {{ '%+d' % q.marks if q.marks else '0' }} marks</p>
+    <div class="sol mx">{{ q.sol }}</div>
+  </div>
+  {% endfor %}
+  <p style="font-size:.84rem;color:var(--muted);margin-top:14px">Questions and solutions: EduAakashaA, in the CAET 2027 pattern. Official past papers and keys: <a href="{{ C.OFFICIAL_MATERIALS }}" target="_blank" rel="noopener">iitdabudhabi.ac.ae/caet-materials</a>.</p>
+</div>
+<script>
+(function () {
+  function run() {
+    if (!window.katex) return;
+    document.querySelectorAll('.mx').forEach(function (n) {
+      var t = n.textContent; if (t.indexOf('$') < 0) return; n.textContent = '';
+      t.split(/(\$[^$]+\$)/).forEach(function (p) {
+        if (p.length > 1 && p[0] === '$' && p[p.length - 1] === '$') { var s = document.createElement('span'); try { katex.render(p.slice(1, -1), s, {throwOnError: false}); } catch (e) { s.textContent = p; } n.appendChild(s); }
+        else if (p) n.appendChild(document.createTextNode(p));
+      });
+    });
+  }
+  if (document.readyState === 'complete') run(); else window.addEventListener('load', run);
+})();
+</script>
+{% endblock %}

@@ -26,7 +26,7 @@ _DATA = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 # exam families, in the order the tabs show them
 GROUPS = [
-    ('engineering', 'Engineering', 'JEE Main, BITSAT and JEE Paper 2 (B.Arch and B.Planning).'),
+    ('engineering', 'Engineering', 'JEE Main, BITSAT, CAET (IIT Delhi – Abu Dhabi) and JEE Paper 2 (B.Arch and B.Planning).'),
     ('medical', 'NEET and science', 'NEET and the IISER Aptitude Test.'),
     ('design', 'Design', 'UCEED, NID DAT and NIFT GAT.'),
     ('school', 'School and Olympiad', 'Tamil Nadu Class 10, Olympiads, Explorer for Grades 7 to 10 and Class 7 test builders.'),
@@ -75,7 +75,7 @@ def _uceed():
 
 
 def _qid_centre(service, endpoint, kinds, subject_of=None, whole=''):
-    """IAT, BITSAT, JEE Paper 2 and NID: tests() gives {id, title, kind, qids, minutes, ...}; each test has its own start page.
+    """IAT, BITSAT, CAET, JEE Paper 2 and NID: tests() gives {id, title, kind, qids, minutes, ...}; each test has its own start page.
     `whole` names the subjects of a test that covers the whole paper (it has no subject of its own)."""
     def read():
         import importlib
@@ -171,6 +171,7 @@ _CAT = {'mock': FULL, 'set': SET, 'year': YEAR, 'paper': YEAR}
 CENTRES = [
     ('jee', 'engineering', 'JEE Main', 'EduPulse-JEE Mock Test Centre', 'pulse_jee.home', _jee),
     ('bitsat', 'engineering', 'BITSAT', 'EduPulse-BITSAT Mock Test Centre', 'bitsat_mock.home', _qid_centre('bitsat', 'bitsat_mock.take', _YEARLY, whole='Physics, Chemistry, Mathematics, English, Logical Reasoning')),
+    ('caet', 'engineering', 'CAET (IIT Delhi – Abu Dhabi)', 'EduPulse-CAET Mock Test Centre', 'caet_mock.home', _qid_centre('caet', 'caet_mock.take', _YEARLY, whole='Physics, Chemistry, Mathematics')),
     ('jeep2', 'engineering', 'JEE Paper 2 (B.Arch and B.Planning)', 'EduPulse-JEE Paper 2 Mock Test Centre', 'jeep2_mock.home',
      _qid_centre('jeep2', 'jeep2_mock.take', {'paper': YEAR, 'section': SECTION, 'mix': 'Mixed mock'}, _jeep2_subject)),
     ('neet', 'medical', 'NEET (UG)', 'EduPulse-NEET Mock Test Centre', 'neet_mock.home',

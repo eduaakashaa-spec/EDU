@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% block title %}EduPulse-CAET Mock Test Centre | EduAakashaA{% endblock %}
+{% block premium_notice %}{% endblock %}
+{% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='css/pulse.css') }}">
+<style>.tn-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}.tn-t{display:block;text-decoration:none;color:inherit;background:var(--paper,#FFFDF7);border:1px solid var(--hairline,#E8DFC8);border-radius:12px;padding:12px 14px;position:relative}.tn-t:hover{border-color:var(--navy,#0E3A8A)}.tn-t b{display:block;font-family:'Fraunces',Georgia,serif}.tn-t small{color:var(--muted,#5A6278)}.tn-s{position:absolute;right:12px;top:10px;font:700 .8rem 'JetBrains Mono',monospace;color:#1F8B5C}.tn-h{margin:22px 0 8px;font-family:'Fraunces',Georgia,serif}
+.cp{width:100%;border-collapse:collapse;font-size:.9rem}.cp th,.cp td{border-bottom:1px solid var(--hairline,#E8DFC8);padding:7px 8px;text-align:left;vertical-align:top}.cp th{font:600 .7rem 'JetBrains Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--muted,#5A6278)}</style>{% endblock %}
+{% block content %}
+{% set an = sm.an %}
+<div class="pl">
+  <div class="pl-crumb"><a href="{{ url_for('memberhub.home') }}">Member Home</a> › EduPulse-CAET</div>
+  <section class="pl-hero">
+    <div><span class="pl-chip">CAET · IIT Delhi – Abu Dhabi · 60 questions · 240 marks · 3 hours</span><h1>EduPulse-CAET Mock Test Centre</h1>
+      <p>Full mocks for CAET, the entrance test for the B.Tech programmes at IIT Delhi – Abu Dhabi, set in the 2027 pattern: Physics, Chemistry and Mathematics, three sections each, with integer and one-decimal answers as on the OMR sheet. Sit a whole mock in 3 hours or one subject in an hour. Rate your confidence on every answer; the report shows your marks against the qualifying bar, the cost of Section 1&rsquo;s minus marks, and a worked solution for every question.</p></div>
+    <div class="pl-kpis">
+      <div class="pl-kpi"><b>{{ sm.attempts }}</b><span>tests saved</span></div>
+      <div class="pl-kpi"><b>{{ sm.avg_pct ~ '%' if sm.avg_pct is not none else '—' }}</b><span>average of the maximum</span></div>
+      <div class="pl-kpi"><b>{{ sm.best ~ '%' if sm.best is not none else '—' }}</b><span>best</span></div>
+      <div class="pl-kpi"><b>{{ an.pat.P4 }}</b><span>sure-but-wrong answers</span></div>
+    </div>
+  </section>
+  <div class="pl-note">These mocks are original questions written by EduAakashaA to the CAET 2027 pattern and syllabus published by IIT Delhi – Abu Dhabi. They are practice, not an official paper. The real CAET is a pen-and-paper test on an OMR sheet, so sit a full mock in one go with the timer on and write your working on paper. For the official past papers with their answer keys, see the <a href="{{ C.OFFICIAL_MATERIALS }}" target="_blank" rel="noopener">CAET materials page</a> of IIT Delhi – Abu Dhabi.</div>
+
+  <h2 class="tn-h">Full mocks</h2>
+  <div class="tn-grid">
+    {% for m in tests if m.kind == 'full' %}
+    <a class="tn-t" href="{{ url_for('caet_mock.take', tid=m.id) }}"><span class="tn-s">{% if done.get(m.id) %}{{ done[m.id].score }} / {{ done[m.id].max_score }}{% endif %}</span><b>{{ m.title }}</b><small>{{ m.note }} · {{ m.minutes }} min</small></a>
+    {% endfor %}
+  </div>
+
+  <h2 class="tn-h">One subject at a time</h2>
+  <div class="tn-grid">
+    {% for m in tests if m.kind == 'section' %}
+    <a class="tn-t" href="{{ url_for('caet_mock.take', tid=m.id) }}"><span class="tn-s">{% if done.get(m.id) %}{{ done[m.id].score }} / {{ done[m.id].max_score }}{% endif %}</span><b>{{ m.title }}</b><small>{{ m.note }}</small></a>
+    {% endfor %}
+  </div>
+
+  <div class="pl-card" style="margin-top:22px"><span class="pl-eyebrow">The 2027 pattern</span><h3>Each subject paper: 20 questions, 80 marks</h3>
+    <div class="pl-scroll"><table class="cp"><thead><tr><th>Section</th><th>Questions</th><th>Answer</th><th>Right</th><th>Wrong</th><th>Blank</th></tr></thead><tbody>
+      <tr><td>Section 1</td><td>8</td><td>One right option out of four</td><td>+4</td><td>−1</td><td>0</td></tr>
+      <tr><td>Section 2</td><td>6</td><td>A single-digit integer, 0 to 9</td><td>+4</td><td>0</td><td>0</td></tr>
+      <tr><td>Section 3</td><td>3 paragraphs × 2</td><td>First question: one right option. Second: a number to one decimal place, 0.0 to 9.9</td><td>+4</td><td>0</td><td>0</td></tr>
+    </tbody></table></div>
+    <p style="margin:10px 0 0;line-height:1.6">To qualify, IIT Delhi – Abu Dhabi asks for a minimum in each subject and in total. The bar is set after each session, but it is never above <strong>8 of 80</strong> in a subject or <strong>84 of 240</strong> overall, so a score at or above those marks clears it in any session. The 2025 papers on the official page use the older pattern (all of Section 3 was multiple choice with −1).</p>
+  </div>
+
+  <div class="pl-grid pl-g2" style="margin-top:16px;">
+    <div class="pl-card"><span class="pl-eyebrow">Confidence</span><h3>How sure were you, and were you right?</h3>
+      {% if an.rated %}
+      <table class="pl-tbl"><thead><tr><th>You said</th><th>Answers</th><th>Right</th><th>Accuracy</th></tr></thead><tbody>
+      {% for c, label in CONF %}{% set x = an.conf[c] %}<tr><td><span class="pl-pill cf-{{ c }}">{{ label }}</span></td><td>{{ x.n }}</td><td>{{ x.right }}</td><td>{{ x.pct ~ '%' if x.pct is not none else '—' }}</td></tr>{% endfor %}
+      </tbody></table>
+      <ul style="margin:8px 0 0;padding-left:18px;line-height:1.65;">{% for n in an.notes %}<li>{{ n }}</li>{% endfor %}</ul>
+      {% else %}<p class="pl-muted">Finish a test and rate your answers (Guess, Low, Medium, High). Your confidence picture appears here.</p>{% endif %}
+    </div>
+    <div class="pl-card"><span class="pl-eyebrow">Subjects and topics</span><h3>Where to reinforce first</h3>
+      {% if an.attempted %}<table class="pl-tbl"><thead><tr><th>Subject</th><th>Right</th><th>Wrong</th><th>Marks</th></tr></thead><tbody>
+      {% for s in an.subjects %}<tr><td>{{ s.subject }}</td><td>{{ s.right }}</td><td>{{ s.wrong }}</td><td>{{ s.marks }}</td></tr>{% endfor %}</tbody></table>
+      {% if an.weak_topics %}<p style="margin:10px 0 0;">Topics with a miss: <strong>{{ an.weak_topics|join('; ') }}</strong>.</p>{% endif %}
+      {% else %}<p class="pl-muted">Nothing yet.</p>{% endif %}
+    </div>
+  </div>
+
+  <div class="pl-card pl-scroll" style="margin-top:16px;"><h3>My test history</h3>
+    {% if sm.rows %}<table class="pl-tbl"><thead><tr><th>Date</th><th>Test</th><th>Marks</th><th>Right</th><th>Wrong</th><th>Sure but wrong</th><th></th></tr></thead><tbody>
+    {% for r in sm.rows %}<tr><td>{{ r.finished_at.strftime('%d %b %Y') }}</td><td>{{ r.title }}</td><td>{{ r.score }} / {{ r.max_score }}</td><td>{{ r.right }}</td><td>{{ r.wrong }}</td><td>{{ r.sure_wrong }}</td><td><a href="{{ url_for('caet_mock.report', rid=r.id) }}">Report</a></td></tr>{% endfor %}</tbody></table>
+    {% else %}<p class="pl-muted">No saved tests yet. Start one above.</p>{% endif %}
+  </div>
+  <p style="font-size:.84rem;color:var(--muted);margin-top:14px">Pattern, marking, qualifying marks and syllabus: CAET 2027 information brochure and syllabus of IIT Delhi – Abu Dhabi. Questions and solutions: EduAakashaA. EduAakashaA is not affiliated with IIT Delhi or IIT Delhi – Abu Dhabi. Official papers and keys: <a href="{{ C.OFFICIAL_MATERIALS }}" target="_blank" rel="noopener">iitdabudhabi.ac.ae/caet-materials</a> · official online mock: <a href="{{ C.OFFICIAL_MOCK }}" target="_blank" rel="noopener">app3.iitd.ac.in/MockTest</a>.</p>
+</div>
+{% endblock %}

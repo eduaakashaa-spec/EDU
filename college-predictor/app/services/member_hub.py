@@ -124,6 +124,7 @@ CATEGORIES = [
      'blurb': 'Routes, exams and guides for studying engineering in the Gulf.',
      'tiles': [
          {'title': 'CAET · IIT Delhi – Abu Dhabi guide', 'desc': 'Eligibility checker, deadlines, pattern, practice paper, fees, seats, cut-offs and checklist.', 'icon': '🏛️', 'endpoint': 'main.gulf_caet_guide', 'access': 'premium'},
+         {'title': 'EduPulse-CAET Mock Test Centre', 'desc': 'CAET mocks for IIT Delhi – Abu Dhabi in the 2027 pattern: 60 questions, 3 hours, integer and one-decimal answers, a worked solution for every question and your marks against the qualifying bar.', 'icon': '🧮', 'endpoint': 'caet_mock.home', 'access': 'premium'},
          {'title': 'IIT Delhi – Abu Dhabi mentoring', 'desc': 'Ready-made add-on programme: route check, CAET preparation, documents and decision.', 'icon': '🧑‍🏫', 'endpoint': 'mentorship.addons', 'anchor': 'iitd-ad', 'access': 'free'},
          {'title': 'DASA 2026 Analytics', 'desc': 'Round-wise closing-rank analytics for the DASA / CIWG route.', 'icon': '📈', 'endpoint': 'main.dasa_2026_analytics', 'access': 'premium'},
          {'title': 'NITs for DASA and NRI families', 'desc': 'The NIT Admissions Atlas: all 31 NITs on a map of India with DASA 2026 CIWG and non-CIWG closing ranks, JoSAA 2026 ranks, fees, hostel, NIRF and placements, with an NRI checklist.', 'icon': '🧭', 'endpoint': 'main.nit_atlas', 'access': 'premium'},
