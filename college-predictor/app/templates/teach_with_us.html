@@ -1,0 +1,343 @@
+{% extends "base.html" %}
+{% block title %}Teach Online with EduAakashaA: Tutors for Grade 6 to 12, JEE, UCEED and NRI 1-to-1 Coaching{% endblock %}
+{% block meta_description %}<meta name="description" content="Join EduAakashaA as an online tutor. Teach Grade 6 to 12, JEE, UCEED and other entrance exams, and give exclusive one-to-one coaching to NRI students. All sessions are online.">{% endblock %}
+{% set register_url = url_for('main.join_our_team', ref='tutor-page') + '#register' %}
+{% block head %}
+<style>
+  .tw{--navy:#0E3A8A;--navy-deep:#0A2560;--navy-ink:#071A44;--orange:#FF6B0A;--orange-soft:#FF8A3D;--cream:#FBF7EE;--cream-2:#F5EFDF;--paper:#FFFDF7;--ink:#0E1B3D;--muted:#5A6278;--hairline:#E8DFC8;--green:#1F8B5C;
+      --shadow-1:0 1px 2px rgba(14,27,61,.05),0 4px 12px rgba(14,27,61,.04);--shadow-2:0 10px 30px rgba(14,27,61,.10),0 2px 6px rgba(14,27,61,.06);--radius:18px;--radius-sm:10px;--max:1240px;
+      position:relative;background:var(--cream);color:var(--ink);font-family:'Plus Jakarta Sans',system-ui,sans-serif;line-height:1.6;overflow:hidden}
+  .tw::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.35;mix-blend-mode:multiply;background-image:radial-gradient(rgba(14,27,61,.09) 1px,transparent 1px);background-size:3px 3px}
+  .tw *{box-sizing:border-box}
+  .tw .wrap{position:relative;max-width:var(--max);margin:0 auto;padding:0 28px}
+  .tw h1,.tw h2,.tw h3,.tw h4{font-family:'Fraunces',Georgia,serif;color:var(--navy-ink);letter-spacing:-.025em;margin:0}
+  .tw h1{font-size:clamp(40px,7vw,96px);font-weight:700;letter-spacing:-.035em;line-height:1.02}
+  .tw h2{font-size:clamp(32px,4.5vw,60px);font-weight:600;line-height:1.08}
+  .tw h3{font-size:1.35rem;font-weight:600;line-height:1.25}
+  .tw em{font-family:'Fraunces',Georgia,serif;font-style:italic;font-weight:500;color:var(--orange)}
+  .tw .eyebrow{display:inline-flex;align-items:center;gap:10px;font:500 12px 'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.2em;color:var(--navy);background:var(--paper);border:1px solid var(--hairline);border-radius:999px;padding:7px 14px}
+  .tw .eyebrow::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--orange);box-shadow:0 0 0 3px rgba(255,107,10,.15)}
+  .tw .highlight{position:relative;z-index:0;white-space:nowrap}
+  .tw .highlight::after{content:"";position:absolute;left:-2px;right:-2px;bottom:.08em;height:14px;background:var(--orange);opacity:.22;transform:skew(-6deg);z-index:-1}
+  .tw .btn-primary,.tw .btn-ghost{display:inline-flex;align-items:center;gap:10px;border-radius:999px;padding:16px 28px;font:700 1rem 'Plus Jakarta Sans',sans-serif;text-decoration:none;transition:background .2s,color .2s,transform .2s,box-shadow .2s;border:1.5px solid transparent}
+  .tw .btn-primary{background:var(--navy);color:#fff}
+  .tw .btn-primary:hover,.tw .btn-primary:focus-visible{background:var(--orange);transform:translateY(-2px);box-shadow:var(--shadow-2)}
+  .tw .btn-primary .arrow{transition:transform .2s}.tw .btn-primary:hover .arrow{transform:translateX(4px)}
+  .tw .btn-ghost{background:transparent;color:var(--navy-ink);border-color:var(--navy-ink)}
+  .tw .btn-ghost:hover,.tw .btn-ghost:focus-visible{background:var(--navy-ink);color:#fff}
+  .tw a:focus-visible{outline:none;box-shadow:0 0 0 4px rgba(14,58,138,.18)}
+  .tw .mono{font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.2em;font-size:12px;color:var(--muted)}
+  .tw section{padding:90px 0;position:relative}
+  .tw .head{max-width:780px;margin-bottom:44px}.tw .head h2{margin:18px 0 14px}.tw .head p{color:var(--muted);font-size:1.08rem;margin:0}
+
+  /* hero */
+  .tw .hero{padding:72px 0 40px}
+  .tw .hero-grid{display:grid;grid-template-columns:1.25fr .85fr;gap:56px;align-items:center}
+  .tw .hero h1{margin:22px 0 22px}
+  .tw .hero-sub{font-size:1.15rem;color:var(--muted);max-width:620px;margin:0 0 30px}
+  .tw .ctas{display:flex;flex-wrap:wrap;gap:14px}
+  .tw .online-note{display:flex;align-items:center;gap:10px;margin-top:22px;font-size:.95rem;color:var(--ink)}
+  .tw .online-note svg{flex:none}
+  .tw .card{position:relative;background:var(--paper);border:1px solid var(--hairline);border-radius:var(--radius);box-shadow:var(--shadow-2);overflow:hidden}
+  .tw .hero-card{padding:30px 28px}
+  .tw .hero-card::before{content:"";position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,107,10,.15),transparent 50%);pointer-events:none}
+  .tw .hero-card h3{margin:10px 0 18px;font-size:1.5rem}
+  .tw .roles{list-style:none;margin:0;padding:0;position:relative}
+  .tw .roles li{display:flex;justify-content:space-between;gap:14px;padding:13px 0;border-top:1px solid var(--hairline);font-weight:600}
+  .tw .roles li span:last-child{font:500 12px 'JetBrains Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);text-align:right}
+  .tw .roles li.nri{color:var(--orange)}
+
+  /* banner */
+  .tw .banner{display:block;border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow-2);line-height:0;border:1px solid var(--hairline)}
+  .tw .banner img{width:100%;height:auto;display:block}
+
+  /* stats */
+  .tw .stats{display:grid;grid-template-columns:repeat(4,1fr);margin-top:44px;border-top:1px solid var(--hairline);border-bottom:1px solid var(--hairline)}
+  .tw .stat{padding:26px 22px}.tw .stat+.stat{border-left:1px solid var(--hairline)}
+  .tw .stat b{display:block;font:600 clamp(32px,3.6vw,44px)/1.05 'Fraunces',serif;color:var(--navy-ink);letter-spacing:-.025em}
+  .tw .stat b span{color:var(--orange)}
+  .tw .stat .mono{display:block;margin-top:8px;font-size:11px}
+
+  /* services grid */
+  .tw .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--hairline);border:1px solid var(--hairline);border-radius:var(--radius);overflow:hidden}
+  .tw .svc{position:relative;background:var(--paper);padding:30px 26px 32px;transition:background .2s}
+  .tw .svc:hover{background:#fff}
+  .tw .svc .num{position:absolute;top:22px;right:24px;font:500 12px 'JetBrains Mono',monospace;color:var(--muted);letter-spacing:.1em}
+  .tw .ico{width:44px;height:44px;border-radius:12px;background:var(--cream-2);display:grid;place-items:center;margin-bottom:18px}
+  .tw .ico svg{width:22px;height:22px;stroke:var(--navy);stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round}
+  .tw .svc h3{margin-bottom:8px}.tw .svc p{margin:0;color:var(--muted);font-size:.97rem}
+  .tw .svc.accent h3{color:var(--orange)}
+
+  /* dark NRI section */
+  .tw .dark{background:linear-gradient(135deg,var(--navy) 0%,var(--navy-deep) 100%);color:#E6ECF8;overflow:hidden}
+  .tw .dark::before{display:none}
+  .tw .dark::after{content:"";position:absolute;right:-120px;top:-120px;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(255,107,10,.18) 0%,transparent 65%)}
+  .tw .dark .glow2{position:absolute;left:-160px;bottom:-200px;width:460px;height:460px;border-radius:50%;background:radial-gradient(circle,rgba(255,107,10,.10) 0%,transparent 65%)}
+  .tw .dark h2{color:#fff}.tw .dark .head p{color:#C9D3EA}
+  .tw .dark .eyebrow{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.18);color:#fff}
+  .tw .nri-grid{display:grid;grid-template-columns:1.2fr .9fr;gap:48px;align-items:start;position:relative;z-index:1}
+  .tw .ticks{list-style:none;margin:0;padding:0}
+  .tw .ticks li{position:relative;padding:14px 0 14px 34px;border-top:1px solid rgba(255,255,255,.14)}
+  .tw .ticks li::before{content:"";position:absolute;left:4px;top:22px;width:12px;height:7px;border-left:2px solid var(--orange-soft);border-bottom:2px solid var(--orange-soft);transform:rotate(-45deg)}
+  .tw .ticks b{color:#fff}
+  .tw .glass{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);border-radius:var(--radius);padding:28px}
+  .tw .glass .mono{color:#AFC0E4}
+  .tw .glass h3{color:#fff;margin:10px 0 14px}
+  .tw .glass p{margin:0 0 10px;color:#C9D3EA}
+
+  /* online only + requirements */
+  .tw .split{display:grid;grid-template-columns:1.3fr 1fr;gap:36px}
+  .tw .panel{padding:32px 30px}
+  .tw .panel h3{margin:12px 0 16px;font-size:1.6rem}
+  .tw .plain{margin:0;padding-left:20px}.tw .plain li{margin:8px 0}
+  .tw .badge-online{display:inline-flex;align-items:center;gap:8px;font:600 12px 'JetBrains Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--green);background:rgba(31,139,92,.08);border:1px solid rgba(31,139,92,.25);border-radius:999px;padding:6px 12px}
+
+  /* steps */
+  .tw .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;counter-reset:s}
+  .tw .step{padding:26px 22px}
+  .tw .step .mono{color:var(--orange)}
+  .tw .step h3{margin:10px 0 8px;font-size:1.15rem}.tw .step p{margin:0;color:var(--muted);font-size:.95rem}
+
+  /* faq */
+  .tw .faq{max-width:900px;display:grid;gap:14px}
+  .tw .q{background:var(--paper);border:1px solid var(--hairline);border-radius:var(--radius);box-shadow:var(--shadow-1)}
+  .tw .q button{all:unset;box-sizing:border-box;width:100%;display:flex;gap:18px;justify-content:space-between;align-items:center;padding:22px 24px;cursor:pointer}
+  .tw .q button:focus-visible{box-shadow:0 0 0 4px rgba(14,58,138,.12);border-radius:var(--radius)}
+  .tw .q .qn{display:block;font:500 11px 'JetBrains Mono',monospace;letter-spacing:.2em;color:var(--orange);margin-bottom:6px}
+  .tw .q .qt{font:600 1.12rem 'Fraunces',serif;color:var(--navy-ink)}
+  .tw .q .tg{flex:none;width:32px;height:32px;border-radius:50%;border:1px solid var(--hairline);display:grid;place-items:center;transition:transform .35s,background .35s,color .35s;color:var(--navy);font-size:20px;line-height:1}
+  .tw .q.open .tg{transform:rotate(45deg);background:var(--orange);color:#fff;border-color:var(--orange)}
+  .tw .q .a{max-height:0;overflow:hidden;transition:max-height .4s ease}
+  .tw .q.open .a{max-height:600px}
+  .tw .q .a p{margin:0;padding:0 24px 22px;color:var(--muted)}
+
+  /* closing CTA + contact */
+  .tw .cta-band{padding:54px 48px;display:grid;grid-template-columns:1.3fr auto;gap:30px;align-items:center}
+  .tw .cta-band h2{font-size:clamp(28px,3.6vw,46px);color:#fff}
+  .tw .cta-band p{color:#C9D3EA;margin:12px 0 0}
+  .tw .cta-band .btn-primary{background:var(--orange)}.tw .cta-band .btn-primary:hover{background:#fff;color:var(--navy-ink)}
+  .tw .contact{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;border-top:1px solid var(--hairline);margin-top:56px}
+  .tw .contact div{padding:24px 20px 0 0}.tw .contact a{color:var(--navy);text-decoration:none;font-weight:600}.tw .contact a:hover{color:var(--orange)}
+  .tw .contact .brand{font:700 1.4rem 'Fraunces',serif;color:var(--navy-ink)}.tw .contact .brand span{color:var(--orange)}
+  .tw .contact p{margin:6px 0 0;color:var(--muted);font-size:.92rem}
+
+  /* reveal */
+  .tw .reveal{opacity:0;transform:translateY(20px);transition:opacity .7s ease,transform .7s ease}
+  .tw .reveal.visible{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){.tw .reveal{opacity:1;transform:none;transition:none}}
+
+  @media (max-width:920px){
+    .tw .hero-grid,.tw .nri-grid,.tw .split,.tw .cta-band{grid-template-columns:1fr}
+    .tw .grid{grid-template-columns:1fr 1fr}.tw .steps{grid-template-columns:1fr 1fr}
+    .tw .contact{grid-template-columns:1fr 1fr}
+  }
+  @media (max-width:720px){.tw section{padding:64px 0}.tw .stats{grid-template-columns:1fr 1fr}.tw .stat:nth-child(3){border-left:0}.tw .stat:nth-child(n+3){border-top:1px solid var(--hairline)}}
+  @media (max-width:560px){.tw .wrap{padding:0 18px}.tw .grid,.tw .steps,.tw .contact{grid-template-columns:1fr}.tw .highlight{white-space:normal}.tw .cta-band{padding:36px 24px}.tw .btn-primary,.tw .btn-ghost{width:100%;justify-content:center}}
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="tw">
+
+  <!-- Hero -->
+  <header class="hero">
+    <div class="wrap hero-grid">
+      <div class="reveal">
+        <span class="eyebrow">We are hiring · Online tutors</span>
+        <h1>Teach with Edu<span style="color:var(--orange)">Aakashaa</span>, <span class="highlight">from anywhere</span></h1>
+        <p class="hero-sub">We are inviting tutors for Grade 6 to 12, for JEE, UCEED and other entrance exams, and for <em>exclusive one-to-one coaching</em> of NRI students. Every session is online.</p>
+        <div class="ctas">
+          <a class="btn-primary" href="{{ register_url }}">Register your interest <span class="arrow">&rarr;</span></a>
+          <a class="btn-ghost" href="#roles">See what we need</a>
+        </div>
+        <p class="online-note">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1F8B5C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>
+          Online sessions only. There are no face-to-face classes.
+        </p>
+      </div>
+      <aside class="card hero-card reveal" aria-label="Who we are looking for">
+        <span class="mono">Open to tutors for</span>
+        <h3>Where you could teach</h3>
+        <ul class="roles">
+          <li><span>School subjects</span><span>Grade 6 to 10</span></li>
+          <li><span>Senior secondary</span><span>Grade 11 and 12</span></li>
+          <li><span>JEE coaching</span><span>Main · Advanced</span></li>
+          <li><span>UCEED</span><span>Design entrance</span></li>
+          <li><span>Other exams</span><span>Entrance tests</span></li>
+          <li class="nri"><span>NRI students</span><span>1-to-1 only</span></li>
+        </ul>
+      </aside>
+    </div>
+  </header>
+
+  <!-- Canva banner -->
+  <div class="wrap reveal">
+    <a class="banner" href="{{ register_url }}" aria-label="Register your interest to teach with EduAakashaa">
+      <img src="{{ url_for('static', filename='img/teach/tutor-banner.webp') }}" width="1600" height="900" decoding="async"
+           alt="Teach with EduAakashaa. Online tutors wanted for Grade 6 to 12, JEE, UCEED and other entrance exams, with exclusive one-to-one coaching for NRI students. All sessions online.">
+    </a>
+    <div class="stats" role="list">
+      <div class="stat" role="listitem"><b>6<span>–</span>12</b><span class="mono">Grades we coach</span></div>
+      <div class="stat" role="listitem"><b>1<span>:</span>1</b><span class="mono">NRI coaching</span></div>
+      <div class="stat" role="listitem"><b>100<span>%</span></b><span class="mono">Online sessions</span></div>
+      <div class="stat" role="listitem"><b>2<span>+</span></b><span class="mono">Regions: India and the Gulf</span></div>
+    </div>
+  </div>
+
+  <!-- Roles -->
+  <section id="roles">
+    <div class="wrap">
+      <div class="head reveal">
+        <span class="eyebrow">Open roles · Who we need</span>
+        <h2>Tutors who make a subject <em>finally make sense</em></h2>
+        <p>Tell us what you teach best. We match tutors to students by grade, board, exam and time zone.</p>
+      </div>
+      <div class="grid reveal">
+        <article class="svc"><span class="num">01</span>
+          <div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V6a2 2 0 0 1 2-2h12v15H6a2 2 0 0 0-2 2z"/><path d="M8 8h6M8 12h6"/></svg></div>
+          <h3>Grade 6 to 10</h3><p>Maths, Science and other school subjects for CBSE, ICSE and state boards. Strong basics, homework help and exam practice.</p></article>
+        <article class="svc"><span class="num">02</span>
+          <div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9l9-5 9 5-9 5-9-5z"/><path d="M7 11v5c3 2 7 2 10 0v-5"/></svg></div>
+          <h3>Grade 11 and 12</h3><p>Physics, Chemistry, Maths and Biology at board level, building the depth students need for entrance exams.</p></article>
+        <article class="svc"><span class="num">03</span>
+          <div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M3 12h18"/><circle cx="12" cy="12" r="8"/></svg></div>
+          <h3>JEE coaching</h3><p>Concept teaching, problem solving and mock-test review for JEE Main and Advanced in Physics, Chemistry or Maths.</p></article>
+        <article class="svc"><span class="num">04</span>
+          <div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19l7-7 2 2-7 7-2-2z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><circle cx="11" cy="11" r="2"/></svg></div>
+          <h3>UCEED and design</h3><p>Visualisation, observation, drawing and design reasoning for UCEED and similar design entrance tests.</p></article>
+        <article class="svc"><span class="num">05</span>
+          <div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 11h8M8 15h5"/></svg></div>
+          <h3>Other entrance exams</h3><p>Coaching for other competitive and entrance exams students take after Grade 12. Tell us which ones you cover.</p></article>
+        <article class="svc accent"><span class="num">06</span>
+          <div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></div>
+          <h3>NRI 1-to-1</h3><p>Exclusive one-to-one coaching for Indian students living abroad, at times that suit their country and school calendar.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- NRI dark section -->
+  <section class="dark">
+    <div class="glow2" aria-hidden="true"></div>
+    <div class="wrap">
+      <div class="head reveal">
+        <span class="eyebrow">NRI students · One-to-one</span>
+        <h2>Exclusive coaching for students <em>far from home</em></h2>
+        <p>Many of our families live in the Gulf and other countries. Their children want an Indian curriculum and Indian entrance exams, taught one student at a time.</p>
+      </div>
+      <div class="nri-grid">
+        <ul class="ticks reveal">
+          <li><b>One tutor, one student.</b> NRI coaching is always one-to-one, never a group class.</li>
+          <li><b>Their time zone.</b> Sessions fit the student's local evenings and weekends, which may differ from India's.</li>
+          <li><b>Their goals.</b> School board exams, JEE, UCEED and the admission routes NRI families use.</li>
+          <li><b>Your schedule.</b> You choose the slots you can offer; we match students to them.</li>
+        </ul>
+        <div class="glass reveal">
+          <span class="mono">Good to know</span>
+          <h3>Teaching NRI students online</h3>
+          <p>Students may follow CBSE or another Indian board while living abroad, so patience with a different school routine helps.</p>
+          <p>Clear English and a reliable internet connection matter more than a fancy setup.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Online only + what you need -->
+  <section>
+    <div class="wrap split">
+      <div class="card panel reveal">
+        <span class="badge-online">Online only</span>
+        <h3>All coaching happens online</h3>
+        <p style="color:var(--muted);margin:0 0 14px">There are no face-to-face classes and no travel. You teach from home, over video, with a shared screen or digital whiteboard.</p>
+        <ul class="plain">
+          <li>A laptop or desktop with a webcam and headset</li>
+          <li>A stable internet connection and a quiet space</li>
+          <li>A pen tablet or whiteboard app is helpful for maths and science</li>
+        </ul>
+      </div>
+      <div class="card panel reveal">
+        <span class="mono">What we ask about</span>
+        <h3>Your profile</h3>
+        <ul class="plain">
+          <li>Subjects, grades and exams you teach</li>
+          <li>Highest qualification and teaching experience</li>
+          <li>Days and hours you are free (IST)</li>
+          <li>Your city, and LinkedIn if you have one</li>
+        </ul>
+        <p style="margin:16px 0 0"><a class="btn-primary" href="{{ register_url }}">Register your interest <span class="arrow">&rarr;</span></a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- How it works -->
+  <section style="padding-top:20px">
+    <div class="wrap">
+      <div class="head reveal">
+        <span class="eyebrow">How it works · Four steps</span>
+        <h2>From form to first class</h2>
+      </div>
+      <div class="steps">
+        <div class="card step reveal"><span class="mono">Step 01</span><h3>Register your interest</h3><p>Fill in the short form. It takes about two minutes.</p></div>
+        <div class="card step reveal"><span class="mono">Step 02</span><h3>We read your profile</h3><p>Our team reviews your subjects, experience and availability.</p></div>
+        <div class="card step reveal"><span class="mono">Step 03</span><h3>We talk</h3><p>We contact you by email or phone to discuss students, timings and fees.</p></div>
+        <div class="card step reveal"><span class="mono">Step 04</span><h3>Start teaching</h3><p>We match you with students and you teach online from your schedule.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section style="padding-top:20px">
+    <div class="wrap">
+      <div class="head reveal">
+        <span class="eyebrow">Questions · From tutors</span>
+        <h2>Before you apply</h2>
+      </div>
+      <div class="faq">
+        <div class="q reveal"><button type="button" aria-expanded="false"><span><span class="qn">Q·01 · Format</span><span class="qt">Are any classes held in person?</span></span><span class="tg" aria-hidden="true">+</span></button>
+          <div class="a"><p>No. Every session is online. We do not run face-to-face classes, so you can teach from anywhere.</p></div></div>
+        <div class="q reveal"><button type="button" aria-expanded="false"><span><span class="qn">Q·02 · Students</span><span class="qt">Who will I teach?</span></span><span class="tg" aria-hidden="true">+</span></button>
+          <div class="a"><p>Students from Grade 6 to 12, students preparing for JEE, UCEED and other entrance exams, and NRI students who want one-to-one coaching.</p></div></div>
+        <div class="q reveal"><button type="button" aria-expanded="false"><span><span class="qn">Q·03 · NRI</span><span class="qt">What does exclusive 1-to-1 coaching for NRI students mean?</span></span><span class="tg" aria-hidden="true">+</span></button>
+          <div class="a"><p>NRI students are taught one at a time, never in a group, at times that suit the country they live in.</p></div></div>
+        <div class="q reveal"><button type="button" aria-expanded="false"><span><span class="qn">Q·04 · Time</span><span class="qt">Can I teach part time, evenings or weekends?</span></span><span class="tg" aria-hidden="true">+</span></button>
+          <div class="a"><p>Yes. Tell us the days and hours you can offer in the form, and we match students to those slots.</p></div></div>
+        <div class="q reveal"><button type="button" aria-expanded="false"><span><span class="qn">Q·05 · Fees</span><span class="qt">How are fees decided?</span></span><span class="tg" aria-hidden="true">+</span></button>
+          <div class="a"><p>We talk about fees with you directly after we read your profile, based on the subject, level and hours.</p></div></div>
+        <div class="q reveal"><button type="button" aria-expanded="false"><span><span class="qn">Q·06 · Next</span><span class="qt">What happens after I register?</span></span><span class="tg" aria-hidden="true">+</span></button>
+          <div class="a"><p>Your details reach our team at info@eduaakashaa.com. We read them and contact you on the email or phone you gave.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Closing CTA + contact -->
+  <section style="padding-top:10px">
+    <div class="wrap">
+      <div class="card dark cta-band reveal" style="border:0">
+        <div style="position:relative;z-index:1">
+          <h2>Ready to teach <em>online</em> with us?</h2>
+          <p>Register your interest in two minutes. Our team reads every request.</p>
+        </div>
+        <div style="position:relative;z-index:1"><a class="btn-primary" href="{{ register_url }}">Register your interest <span class="arrow">&rarr;</span></a></div>
+      </div>
+      <div class="contact">
+        <div><div class="brand">Edu<span>Aakashaa</span></div><p>Guiding students towards the right future</p></div>
+        <div><span class="mono">Phone · WhatsApp</span><p><a href="tel:+918015722706">+91-80157 22706</a></p></div>
+        <div><span class="mono">Email</span><p><a href="mailto:info@eduaakashaa.com">info@eduaakashaa.com</a></p></div>
+        <div><span class="mono">Web · Office</span><p><a href="https://www.eduaakashaa.com">www.eduaakashaa.com</a><br>Coimbatore, Tamil Nadu</p></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script>
+(function(){
+  var els=document.querySelectorAll('.tw .reveal');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target);}});},{threshold:.12});
+    els.forEach(function(el){io.observe(el);});
+  } else { els.forEach(function(el){el.classList.add('visible');}); }
+  document.querySelectorAll('.tw .q button').forEach(function(b){
+    b.addEventListener('click',function(){var q=b.parentElement,open=q.classList.toggle('open');b.setAttribute('aria-expanded',open?'true':'false');});
+  });
+})();
+</script>
+{% endblock %}

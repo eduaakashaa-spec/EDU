@@ -370,9 +370,16 @@ def join_our_team():
     return render_reference_page('join-our-team.html', 'join_our_team.html', sent=request.args.get('sent') == '1', error=None, form={})
 
 
+@main_bp.route('/teach-with-us')
+def teach_with_us():
+    """Tutor invitation landing page: Grade 6 to 12, JEE, UCEED and other exams, 1-to-1 NRI coaching, online only.
+    Its buttons open the Register your interest form on /join-our-team (ref=tutor-page)."""
+    return render_template('teach_with_us.html')
+
+
 @main_bp.route('/join-our-team/interest', methods=['POST'])
 def join_interest():
-    """Public form on /join-our-team: a tutor or mentor registers their interest. Saved as a lead (source 'join-team') for the admin Leads inbox; nothing is sent to the person."""
+    """Public form on /join-our-team: a tutor or mentor registers their interest. Saved as a lead (source 'join-team') for the admin Leads inbox and forwarded to info@; nothing is sent to the person."""
     import json as _json
     import re as _re
     from app.models import PageLead
@@ -397,7 +404,31 @@ def join_interest():
     payload['ref'] = pick('ref', 40)
     db.session.add(PageLead(source='join-team', name=name, email=email, phone=phone, payload_json=_json.dumps(payload, ensure_ascii=False)))
     db.session.commit()
+    try:
+        _forward_join_request(name, email, phone, payload)
+    except Exception:                                                      # the lead is saved; never fail the form over email
+        import logging
+        logging.getLogger(__name__).exception('Join our Team: forward to info@ failed for %s', email)
     return redirect(url_for('main.join_our_team', sent=1) + '#register')
+
+
+JOIN_FORWARD_TO = 'info@eduaakashaa.com'
+
+
+def _forward_join_request(name, email, phone, payload):
+    """Forward each Register your interest request to the team inbox (info@). One email per request, best effort:
+    the lead is already saved in Leads, so a mail failure (for example the daily email limit) never loses it.
+    Reply-To is the person, so the team can answer straight from the inbox."""
+    from flask import current_app
+    from app.services.mailer import send_async
+    to = (current_app.config.get('JOIN_FORWARD_EMAIL') or JOIN_FORWARD_TO).strip()
+    labels = (('role', 'Role'), ('focus', 'Subjects / exams'), ('qualification', 'Qualification'), ('experience', 'Experience'),
+              ('availability', 'Availability (IST)'), ('city', 'City'), ('linkedin', 'LinkedIn'), ('ref', 'Came from'), ('message', 'About them'))
+    lines = [f'{name} registered interest in teaching with EduAakashaA.', '', f'  Email : {email}', f'  Phone : {phone}']
+    lines += [f'  {lab:<17}: {payload.get(k) or "-"}' for k, lab in labels]
+    lines += ['', 'Saved in Admin > Leads (source join-team). Reply to this email to write to them.']
+    role = payload.get('role') or 'Tutor'
+    send_async(to, f'New {role.lower()} request: {name}', '\n'.join(lines), reply_to=email)
 
 
 # Gated portals – require login to view content
