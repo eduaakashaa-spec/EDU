@@ -29,13 +29,13 @@
   // Q35: structure of a neuron, as four students drew it. lv 0 rough, 1 no myelin sheath, 2 full with six labels, 3 full with eight labels.
   function neuron(lv) {
     var full = lv >= 2, labels = [
-      ['dendrites', 2, 12, 'M30 15 L24 29'], ['cyton', 86, 34, 'M88 36 L74 56'], ['nucleus', 30, 136, 'M50 127 L58 76'],
+      ['dendrites', 2, 12, 'M30 15 L24 29'], ['cyton', 86, 34, 'M88 36 L74 56'], ['nucleus', 30, 136, 'M64 127 L60 77'],
       ['axon', 196, 108, 'M206 99 L240 72'], ['myelin sheath', 92, 46, 'M116 49 L108 63'], ['node of Ranvier', 172, 30, 'M190 33 L161 63'],
-      ['Nissl’s granules', 92, 132, 'M100 122 L72 84'], ['axon terminal', 240, 114, 'M274 104 L272 90']
+      ['Nissl’s granules', 92, 132, 'M100 122 L72 84'], ['synaptic knob', 240, 114, 'M274 104 L272 90']
     ];
     var show = lv === 0 ? [] : lv === 1 ? [0, 1, 2, 3] : lv === 2 ? [0, 1, 2, 3, 4, 5] : [0, 1, 2, 3, 4, 5, 6, 7];
     return '<svg viewBox="0 0 320 140" role="img" aria-label="Neuron drawn by the student: a cyton with branched dendrites and a long axon' +
-      (full ? ' covered by a myelin sheath in segments, with gaps (nodes of Ranvier), ending in branched axon terminals with knobs' :
+      (full ? ' covered by a myelin sheath in segments, with gaps (nodes of Ranvier), ending in fine branches with synaptic knobs' :
         lv === 1 ? ' with no myelin sheath drawn, ending in branched terminals' : ' drawn as a plain line, with no nucleus, myelin sheath or terminals') +
       '. Labels: ' + (lv === 0 ? 'cell body, axon' : show.map(function (i) { return labels[i][0]; }).join(', ')) + '">' +
       '<circle cx="60" cy="70" r="20" fill="none" stroke="' + INK + '" stroke-width="2"/>' +
@@ -63,13 +63,13 @@
         ['IV', '33 to 35', 'Long answers: Q33 Physics, Q34 Chemistry, Q35 Biology, each an either-or choice', 7, 21]
       ],
       choice: 'Part I: all 12. Parts II and III: any seven of ten, and the compulsory question (Q22 in Part II, Q32 in Part III) must be one of your seven. Part IV: all three questions, choosing one of the two options in each; an option is often split into (i), (ii) and (iii). The paper’s own instructions: write and underline in blue or black ink, draw diagrams in pencil, and in Part IV draw diagrams wherever necessary.',
-      source: 'All read on 13 December 2026. The four parts, the question numbers, the compulsory Q22 and Q32, the either-or Part IV with Q33 Physics, Q34 Chemistry and Q35 Biology, and the printed instructions on ink, pencil and diagrams from the 2023 SSLC Science paper (75 marks, 3 hours), a copy on docs.aglasem.com. The same design in EduAakashaA’s exam notes for this studio (from pw.live, careers360.com and writebyhand.co.in) and on getmyuni.com, Tamil Nadu 10th Science Exam Pattern (updated 1 September 2025). The 10 am to 1.15 pm timing with 15 minutes to read, the 25 practical marks, and the advice on labelled diagrams and units from careers360.com’s live report on the March 2026 Science paper. The Directorate of Government Examinations’ own pages on dge.tn.gov.in could not be opened from here, and we found no published valuation scheme, so the marks on the sheets below are illustrative.',
+      source: 'Every source below was read on 13 December 2026. The four parts, the question numbers, the compulsory Q22 and Q32, the either-or Part IV (its Q33, Q34 and Q35 are Physics, Chemistry and Biology questions), the option code in Part I and the printed instructions on ink, pencil and diagrams: the 2023 SSLC Science paper (75 marks, 3 hours), a copy on docs.aglasem.com. The same design in EduAakashaA’s exam notes for this studio (from pw.live, careers360.com and writebyhand.co.in), and the same marks per part (12, 14, 28, 21, with 7 of 10 in Parts II and III) on getmyuni.com, Tamil Nadu 10th Science Exam Pattern (updated 1 September 2025). The 10 am to 1.15 pm timing on 30 March 2026, with writing from 10.15 am after time to read and check particulars, the 25 practical marks, and the warning about missing units and poorly labelled diagrams: careers360.com’s live report on the 2026 Science paper. Terms and values on this page (6.023 × 10<sup>23</sup>, R<sub>P</sub>, tetrarch, cyton, synaptic knob, the lens formula and sign convention): copies of the Samacheer Kalvi Class 10 Science textbook on brainkart.com. The Directorate of Government Examinations’ own pages on dge.tn.gov.in could not be opened from here, and we found no published valuation scheme, so the marks on the sheets below are illustrative.',
       marking: [
-        'We found no published valuation scheme for SSLC Science. The schemes on this page split each answer into value points, the way board schemes usually do, so write each point where the examiner can see it.',
-        'In a problem, write the given data, the formula, the substitution and the answer with its unit on separate lines. The 2026 paper report warns that a missing unit can cost marks.',
-        'The paper asks for diagrams in pencil and, in Part IV, “wherever necessary”. The same report says poorly labelled diagrams lose marks, so label every part you name in the answer.',
+        'We found no published valuation scheme for SSLC Science. The schemes on this page split each answer into value points, as step marking usually works, so write each point where the examiner can see it.',
+        'In a problem, write the given data, the formula, the substitution and the answer with its unit on separate lines. Careers360’s report on the 2026 paper lists missing units in numericals among the ways students lose marks.',
+        'The paper asks for diagrams in pencil and, in Part IV, “wherever necessary”. The same report lists poorly labelled diagrams too, so label every part you name in the answer.',
         'A chemical equation should be balanced, with correct formulas, and the type of reaction named when the question asks for it.',
-        'Questions come from the Samacheer Kalvi textbook, so definitions and terms are safest in the book’s words: tetrarch, cyton, Nissl’s granules, R<sub>P</sub>, 6.023 × 10<sup>23</sup>.'
+        'The paper is set on the Samacheer Kalvi textbook, so definitions, terms and values are safest in the book’s words: tetrarch, cyton, Nissl’s granules, R<sub>P</sub>, 6.023 × 10<sup>23</sup>.'
       ]
     },
     questions: [
@@ -96,24 +96,24 @@
             { t: 'No. of atoms = 2/6.023 × 10<sup>23</sup>', k: 'no', n: 'multiply by N<sub>A</sub>, not divide' },
             { t: '= 3.32 × 10<sup>−24</sup> atoms', k: 'no', n: 'less than one atom?' }
           ] },
-          good: { score: 1.5, why: 'Every step is right until the last line, where 12.046 × 10<sup>23</sup> was rewritten as 1.2046 × 10<sup>23</sup>. Moving the decimal point one place left must raise the power by one.', lines: [
+          good: { score: 1.5, why: 'Every step is right until the last line, where 12.046 × 10<sup>23</sup> was rewritten as 1.2046 × 10<sup>23</sup>. Moving the decimal point one place left must raise the power by one. Stopping at 12.046 × 10<sup>23</sup>, as the book’s own solved problems often do, would have been safe.', lines: [
             'Ans 14) Given: mass = 46 g, atomic mass of Na = 23',
             { t: 'No. of moles = mass/atomic mass = 46/23 = 2', m: 1, k: 'ok' },
             { t: 'No. of atoms = moles × 6.023 × 10<sup>23</sup>', m: 0.5, k: 'ok' },
             '= 2 × 6.023 × 10<sup>23</sup>',
             { box: '= 1.2046 × 10<sup>23</sup> atoms', k: 'care', n: '10<sup>24</sup>: the power slipped' }
           ] },
-          excellent: { score: 2, why: 'Data, formula, substitution and answer for each part, with the textbook value of the Avogadro number and both answers boxed with their units.', lines: [
+          excellent: { score: 2, why: 'Data, formula, substitution and answer for each part, with the textbook value of the Avogadro number and both answers boxed: 2 moles and the number of atoms.', lines: [
             'Ans 14) Given: mass of Na = 46 g, atomic mass = 23',
             { t: 'No. of moles = mass/atomic mass = 46/23', m: 0.5, k: 'ok' },
-            { box: 'No. of moles = 2', m: 0.5, k: 'ok' },
+            { box: '= 2 moles', m: 0.5, k: 'ok' },
             { t: 'No. of atoms = no. of moles × 6.023 × 10<sup>23</sup>', m: 0.5, k: 'ok' },
             '= 2 × 6.023 × 10<sup>23</sup> = 12.046 × 10<sup>23</sup>',
             { box: '= 1.2046 × 10<sup>24</sup> atoms', m: 0.5, k: 'ok' }
           ] }
         },
         gap: {
-          concept: 'One mole of any element is its atomic mass in grams and holds 6.023 × 10<sup>23</sup> atoms. So moles = mass/atomic mass, and atoms = moles × 6.023 × 10<sup>23</sup>. Poor inverted the first relation and Medium the second; a sense of size (46 g of a metal holds a huge number of atoms) catches both.',
+          concept: 'One mole of any element is its atomic mass in grams and holds 6.023 × 10<sup>23</sup> atoms. So moles = mass/atomic mass, and atoms = moles × 6.023 × 10<sup>23</sup>. Poor inverted the first relation and Medium the second; a sense of size (46 g of a metal holds a huge number of atoms) catches both. The book prints 6.023 × 10<sup>23</sup>; the modern value is 6.022 × 10<sup>23</sup>. Use the book’s value here.',
           question: 'The question asks for two things, moles and atoms, so it carries two answers. A 2-mark problem is four half-mark steps here, which is why even Poor’s second line earned something.'
         }
       },
@@ -121,14 +121,14 @@
         ch: 'Unit 12 · Plant Anatomy and Plant Physiology', sec: P2, marks: 2, kind: 'Differences',
         q: 'Write any two differences between a dicot root and a monocot root.',
         scheme: [
-          ['First difference, stated for both roots: xylem groups few, usually four (tetrarch), in a dicot root; many (polyarch) in a monocot root', 1],
-          ['Second difference, stated for both roots: pith absent or very small in a dicot root, large and well developed in a monocot root (or secondary growth present in a dicot root, absent in a monocot root)', 1]
+          ['First difference, stated for both roots: xylem tetrarch (four groups) in a dicot root, polyarch (many groups) in a monocot root', 1],
+          ['Second difference, stated for both roots: pith absent in an old dicot root (present only when young), present in a monocot root; or conjunctive tissue parenchyma in a dicot root, sclerenchyma in a monocot root; or secondary growth present in a dicot root, absent in a monocot root', 1]
         ],
         sheets: {
-          poor: { score: 0.5, why: 'Wrote about seeds and leaves, not roots, and gave one vague point about the dicot root alone. A difference needs both roots and a named feature.', lines: [
+          poor: { score: 0.5, why: 'Wrote about seeds and leaves, not roots. The one root fact (four xylem groups) is right but given for the dicot root alone, so it earns half. A difference names a feature and states it for both roots.', lines: [
             { t: '15) Dicot has two cotyledons, monocot has one.', k: 'no', n: 'that is the seed, not the root' },
             { t: 'Monocot leaves have parallel venation.', k: 'no', n: 'not the root' },
-            { t: 'Dicot root has less xylem.', m: 0.5, k: 'half', n: 'how many? and the monocot root?' }
+            { t: 'Dicot root has 4 xylem groups.', m: 0.5, k: 'half', n: 'and the monocot root?' }
           ] },
           medium: { score: 1, why: 'One correct difference in the book’s terms. The second one belongs to the stem: scattered vascular bundles are a feature of the monocot stem, not the root.', lines: [
             'Ans 15) Dicot root | Monocot root',
@@ -138,17 +138,17 @@
           good: { score: 1.5, why: 'Two real differences laid out well, but the first is vague. “Fewer” and “more” do not tell the examiner how many; tetrarch and polyarch do.', lines: [
             'Ans 15) Character | Dicot root | Monocot root',
             { t: '1. Xylem groups | fewer | more', m: 0.5, k: 'half', n: 'name them: tetrarch, polyarch' },
-            { t: '2. Pith | absent or small | large, well developed', m: 1, k: 'ok' }
+            { t: '2. Pith | absent in old root | present', m: 1, k: 'ok' }
           ] },
           excellent: { score: 2, why: 'A three-column table: the feature, then the dicot root and the monocot root side by side, in the textbook’s terms. A third difference is added in case one is not accepted.', lines: [
             'Ans 15) Character | Dicot root | Monocot root',
-            { t: '1. Xylem | usually tetrarch (4) | polyarch (many)', m: 1, k: 'ok' },
-            { t: '2. Pith | absent or very small | large, well developed', m: 1, k: 'ok' },
-            '3. Secondary growth | present | absent'
+            { t: '1. Xylem | tetrarch (4 groups) | polyarch (many)', m: 1, k: 'ok' },
+            { t: '2. Pith | absent in an old root | present, stores starch', m: 1, k: 'ok' },
+            '3. Conjunctive tissue | parenchyma | sclerenchyma'
           ] }
         },
         gap: {
-          concept: 'Root, stem and leaf of dicots and monocots each have their own table in the book. Medium borrowed a stem feature; Poor answered about the whole plant. Learn the root table as root facts: xylem number, pith, secondary growth.',
+          concept: 'Root, stem and leaf of dicots and monocots each have their own table in the book. Medium borrowed a stem feature; Poor answered about the whole plant. Learn the root table as root facts: xylem groups, pith, conjunctive tissue.',
           question: '“Differences between X and Y” wants each point to name the feature and state it for both. A table with a Character column does that automatically, and one extra row is cheap insurance.'
         }
       },
@@ -263,7 +263,7 @@
         ch: 'Unit 4 · Electricity', sec: P4, marks: 7, kind: 'Derivation',
         q: '(i) Obtain an expression for the effective resistance R<sub>P</sub> of three resistors R<sub>1</sub>, R<sub>2</sub> and R<sub>3</sub> connected in parallel. Draw the circuit diagram. (ii) Resistors of 2 Ω, 3 Ω and 6 Ω are connected in parallel across a 6 V battery. Find the effective resistance and the current drawn from the battery.',
         scheme: [
-          ['(i) Circuit diagram: R<sub>1</sub>, R<sub>2</sub>, R<sub>3</sub> in parallel with a battery, key and ammeter, currents I, I<sub>1</sub>, I<sub>2</sub>, I<sub>3</sub> marked', 1],
+          ['(i) Circuit diagram: R<sub>1</sub>, R<sub>2</sub>, R<sub>3</sub> in parallel across a battery, with a key and ammeter in the main line, and the currents I, I<sub>1</sub>, I<sub>2</sub>, I<sub>3</sub> marked', 1],
           ['The same potential difference V is across each resistor; the current divides: I = I<sub>1</sub> + I<sub>2</sub> + I<sub>3</sub>', 1],
           ['Ohm’s law: I<sub>1</sub> = V/R<sub>1</sub>, I<sub>2</sub> = V/R<sub>2</sub>, I<sub>3</sub> = V/R<sub>3</sub>, and for the combination I = V/R<sub>P</sub>', 1],
           ['V/R<sub>P</sub> = V/R<sub>1</sub> + V/R<sub>2</sub> + V/R<sub>3</sub>, so 1/R<sub>P</sub> = 1/R<sub>1</sub> + 1/R<sub>2</sub> + 1/R<sub>3</sub>', 1],
@@ -272,21 +272,21 @@
           ['I = V/R<sub>P</sub> = 6/1 = 6 A', 1]
         ],
         sheets: {
-          poor: { score: 1.5, why: 'No diagram, and the series formula used for a parallel circuit, so both the result of (i) and R<sub>P</sub> in (ii) are wrong. The three half marks are for the equal voltage, Ohm’s law and the formula I = V/R<sub>P</sub>.', lines: [
+          poor: { score: 1, why: 'No diagram, and the series formula used for a parallel circuit, so both the result of (i) and R<sub>P</sub> in (ii) are wrong. The two half marks are for the equal voltage and the step I = V/R<sub>P</sub>. “V = IR” alone, not applied to any resistor, earns nothing.', lines: [
             { t: '33 (a) (i) In parallel, the voltage is the same.', m: 0.5, k: 'half', n: 'and I = I<sub>1</sub> + I<sub>2</sub> + I<sub>3</sub>?' },
-            { t: 'By Ohm’s law V = IR.', m: 0.5, k: 'half', n: 'apply it to each resistor' },
+            { t: 'By Ohm’s law V = IR.', n: 'not applied to each resistor: no mark' },
             { t: 'So R<sub>P</sub> = R<sub>1</sub> + R<sub>2</sub> + R<sub>3</sub>', k: 'no', n: 'that is series' },
             { t: '(ii) R<sub>P</sub> = 2 + 3 + 6 = 11 Ω', k: 'no' },
             { t: 'I = V/R<sub>P</sub> = 6/11 = 0.55 A', m: 0.5, k: 'half', n: 'method right, R<sub>P</sub> wrong' }
           ] },
-          medium: { score: 2.5, why: 'Started well, then wrote R<sub>P</sub> where 1/R<sub>P</sub> belongs. In (ii) the sum 1/2 + 1/3 + 1/6 happens to be 1, so R<sub>P</sub> = 1 Ω and I = 6 A look right, but they come from a wrong formula and earn nothing beyond the formula I = V/R<sub>P</sub>.', lines: [
+          medium: { score: 2.5, why: 'Started well, then wrote R<sub>P</sub> = 1/R<sub>1</sub> + 1/R<sub>2</sub> + 1/R<sub>3</sub>: ohms on the left, 1/ohm on the right. In (ii) the sum happens to be exactly 1, and 1/1 = 1, so 1 Ω and 6 A look right by luck. For two 4 Ω resistors the same formula gives 0.5 Ω, not 2 Ω. A right number from a wrong formula earns nothing; only the step I = V/R<sub>P</sub> earns half a mark.', lines: [
             { fig: circuit(false, false), m: 0.5, k: 'half', n: 'no key, ammeter or currents' },
             '33 (a) (i) Same V across R<sub>1</sub>, R<sub>2</sub> and R<sub>3</sub>.',
             { t: 'Current divides: I = I<sub>1</sub> + I<sub>2</sub> + I<sub>3</sub>', m: 1, k: 'ok' },
             { t: 'I<sub>1</sub> = V/R<sub>1</sub>, I<sub>2</sub> = V/R<sub>2</sub>, I<sub>3</sub> = V/R<sub>3</sub>', m: 0.5, k: 'half', n: 'and I = V/R<sub>P</sub>?' },
             { t: 'So R<sub>P</sub> = 1/R<sub>1</sub> + 1/R<sub>2</sub> + 1/R<sub>3</sub>', k: 'no', n: 'it is 1/R<sub>P</sub>' },
-            { t: '(ii) R<sub>P</sub> = 1/2 + 1/3 + 1/6 = 1 Ω', k: 'no', n: 'right by luck: wrong formula' },
-            { t: 'I = V/R<sub>P</sub> = 6/1 = 6 A', m: 0.5, k: 'half', n: 'R<sub>P</sub> came from a wrong formula' }
+            { t: '(ii) R<sub>P</sub> = 1/2 + 1/3 + 1/6 = 1 Ω', k: 'no', n: '1 only because the sum is 1: no mark' },
+            { t: 'I = V/R<sub>P</sub> = 6/1 = 6 A', m: 0.5, k: 'half', n: '½ for I = V/R<sub>P</sub>; 6 A not credited' }
           ] },
           good: { score: 6, why: 'A correct derivation and a correct problem. The diagram does not mark the currents the derivation uses, and the final current was written in volts: two small leaks, half a mark each.', lines: [
             { fig: circuit(true, false), m: 0.5, k: 'half', n: 'mark I, I<sub>1</sub>, I<sub>2</sub>, I<sub>3</sub>' },
@@ -323,12 +323,12 @@
         ch: 'Unit 15 · Nervous System', sec: P4, marks: 7, kind: 'Diagram',
         q: '(i) Draw the structure of a neuron and label any four parts. (ii) Describe the cyton, the dendrites and the axon. (iii) What is a synapse?',
         scheme: [
-          ['(i) Neuron drawn: cyton with nucleus, branched dendrites, an axon with myelin sheath in segments, axon terminals', 1],
-          ['Any four correct labels (dendrites, cyton, nucleus, Nissl’s granules, axon, myelin sheath, node of Ranvier, axon terminal), ½ each', 2],
+          ['(i) Neuron drawn: cyton with nucleus, branched dendrites, an axon with myelin sheath in segments, fine branches ending in synaptic knobs', 1],
+          ['Any four correct labels (dendrites, cyton, nucleus, Nissl’s granules, axon, myelin sheath, node of Ranvier, synaptic knob), ½ each', 2],
           ['(ii) Cyton: the cell body, with a central nucleus and cytoplasm containing Nissl’s granules', 1],
           ['Dendrites: short branched fibres from the cyton that carry impulses towards the cyton', 1],
-          ['Axon: a single long fibre covered by the myelin sheath, with gaps called nodes of Ranvier, ending in axon terminals; it carries impulses away from the cyton', 1],
-          ['(iii) Synapse: the junction between the axon terminal of one neuron and the dendrite of the next, across which the impulse passes', 1]
+          ['Axon: a single long fibre covered by the myelin sheath, with gaps called nodes of Ranvier, ending in fine branches with synaptic knobs; it carries impulses away from the cyton', 1],
+          ['(iii) Synapse: the junction between the synaptic knob of the axon of one neuron and the dendrite of the next, across which the impulse passes', 1]
         ],
         sheets: {
           poor: { score: 2, why: 'A rough diagram with two correct labels, and the three parts listed but not described. A synapse joins two neurons; the joint of a nerve and a muscle is a different junction.', lines: [
@@ -341,7 +341,7 @@
             { t: '35 (a) (ii) Cyton: the cell body with a nucleus.', m: 0.5, k: 'half', n: 'Nissl’s granules?' },
             'Dendrites: short branches of the cyton; they',
             { t: 'carry impulses towards the cyton.', m: 1, k: 'ok' },
-            { t: 'Axon: a long fibre; carries impulses away.', m: 0.5, k: 'half', n: 'myelin sheath, nodes, terminals?' },
+            { t: 'Axon: a long fibre; carries impulses away.', m: 0.5, k: 'half', n: 'myelin sheath, nodes, synaptic knobs?' },
             { t: '(iii) Synapse: gap between a neuron and a muscle.', k: 'no', n: 'between two neurons' }
           ] },
           good: { score: 6, why: 'A full diagram with six labels and a full description of the cyton and axon. The direction in the dendrites line was reversed in a hurry (the axon line shows the student knew it), and the synapse is not described in terms of the parts that meet.', lines: [
@@ -351,9 +351,9 @@
             'Dendrites: short branched fibres of the cyton;',
             { t: 'they carry impulses away from the cyton.', m: 0.5, k: 'care', n: 'towards the cyton' },
             'Axon: one long fibre covered by myelin sheath,',
-            'with gaps called nodes of Ranvier; ends in axon',
-            { t: 'terminals; carries impulses away from the cyton.', m: 1, k: 'ok' },
-            { t: '(iii) Synapse: the junction between two neurons.', m: 0.5, k: 'half', n: 'axon terminal and dendrite' }
+            'with gaps called nodes of Ranvier; ends in synaptic',
+            { t: 'knobs; carries impulses away from the cyton.', m: 1, k: 'ok' },
+            { t: '(iii) Synapse: the junction between two neurons.', m: 0.5, k: 'half', n: 'which parts meet?' }
           ] },
           excellent: { score: 7, why: 'The diagram is drawn first, in pencil, with eight labels; each part is described with what it contains and which way it carries the impulse; the synapse names the two parts that meet.', lines: [
             { fig: neuron(3), m: 3, k: 'ok' },
@@ -362,24 +362,26 @@
             'Dendrites: short, branched fibres from the cyton;',
             { t: 'they carry impulses towards the cyton.', m: 1, k: 'ok' },
             'Axon: a single long fibre covered by the myelin',
-            'sheath, with gaps called nodes of Ranvier; it ends',
-            { t: 'in axon terminals and carries impulses away.', m: 1, k: 'ok' },
-            'Path: dendrite → cyton → axon → axon terminal',
-            '(iii) Synapse: the junction between the axon terminal',
-            { t: 'of one neuron and the dendrite of the next neuron.', m: 1, k: 'ok' }
+            'sheath, with gaps called nodes of Ranvier; it ends in',
+            'fine branches with synaptic knobs, and it carries',
+            { t: 'impulses away from the cyton.', m: 1, k: 'ok' },
+            'Path: dendrite → cyton → axon → synaptic knob',
+            '(iii) Synapse: the junction between the synaptic knob',
+            'of the axon of one neuron and the dendrite of the',
+            { t: 'next neuron.', m: 1, k: 'ok' }
           ] }
         },
         gap: {
-          concept: 'A neuron carries the impulse one way: in through the dendrites, through the cyton, out along the axon to its terminals, and across the synapse to the next neuron’s dendrites. Knowing that path gives the right direction for each part and the right definition of a synapse; Poor and Medium had neither.',
+          concept: 'A neuron carries the impulse one way: in through the dendrites, through the cyton, out along the axon to its synaptic knobs, and across the synapse to the next neuron’s dendrites. Knowing that path gives the right direction for each part and the right definition of a synapse; Poor and Medium had neither.',
           question: 'This option has three sub-parts: a diagram, three descriptions and a definition. The diagram alone carries 3 of the 7 marks, so it is drawn first and labelled with the same words used in (ii).'
         }
       }
     ],
     tips: [
-      { t: 'Use the 15 minutes to choose', d: 'Read the whole paper before writing. Tick your seven in Part II and your seven in Part III, and decide the option you will write for each of Q33, Q34 and Q35.' },
+      { t: 'Use the reading time to choose', d: 'Read the whole paper before writing. Tick your seven in Part II and your seven in Part III, and decide the option you will write for each of Q33, Q34 and Q35.' },
       { t: 'Count the compulsory question in your seven', d: 'Q22 in Part II and Q32 in Part III are compulsory. Tick them first; then choose six more in each part.' },
       { t: 'Choose each Part IV option by its sub-parts', d: 'Q33 is Physics, Q34 Chemistry and Q35 Biology. Read every sub-part of both options and pick the one where you can write every step, equation and diagram.' },
-      { t: 'Problems in four lines', d: 'Given data with units and signs, the formula, the substitution, and the answer boxed with its unit (cm, Ω, A, mol). The formula alone can earn marks.' },
+      { t: 'Problems in four lines', d: 'Given data with units and signs, the formula, the substitution, and the answer boxed with its unit (cm, Ω, A, mol). A correct formula written out is a step the examiner can credit.' },
       { t: 'Diagrams in pencil, labels in the book’s words', d: 'The paper asks for pencil diagrams. Use straight label lines, and the same names you use in the answer: cyton, Nissl’s granules, node of Ranvier.' },
       { t: 'Balance every equation', d: 'Write correct formulas first (H<sub>2</sub>, O<sub>2</sub>, CuSO<sub>4</sub>), then balance, then count the atoms on both sides once.' },
       { t: 'Differences as a table', d: 'A Character column, then the two things compared, one row per difference. Write one row more than asked for.' },
@@ -392,21 +394,21 @@
       { m: 'Writing the series formula, or R<sub>P</sub> instead of 1/R<sub>P</sub>, for resistors in parallel.', fix: '1/R<sub>P</sub> = 1/R<sub>1</sub> + 1/R<sub>2</sub> + 1/R<sub>3</sub>. Take the reciprocal at the end; R<sub>P</sub> is less than the smallest resistance.' },
       { m: 'Dividing by the Avogadro number to find the number of atoms.', fix: 'Atoms = moles × 6.023 × 10<sup>23</sup>. Moles = mass/atomic mass, not the other way up.' },
       { m: 'Naming the type of reaction from memory.', fix: 'Read it off the equation: one into two is decomposition, one element swapping in is single displacement, two compounds swapping ions is double displacement.' },
-      { m: 'Giving a stem feature as a root difference.', fix: 'Scattered vascular bundles belong to the monocot stem. For roots: xylem tetrarch or polyarch, pith small or large, secondary growth present or absent.' },
-      { m: 'Calling a synapse the junction of a nerve and a muscle.', fix: 'A synapse joins the axon terminal of one neuron to the dendrite of the next neuron.' }
+      { m: 'Giving a stem feature as a root difference.', fix: 'Scattered vascular bundles belong to the monocot stem. For roots: xylem tetrarch or polyarch, pith absent (old dicot root) or present, conjunctive tissue parenchyma or sclerenchyma.' },
+      { m: 'Calling a synapse the junction of a nerve and a muscle.', fix: 'A synapse joins the synaptic knob of one neuron’s axon to the dendrite of the next neuron.' }
     ],
     careless: [
       { m: 'Losing a power of ten: 12.046 × 10<sup>23</sup> rewritten as 1.2046 × 10<sup>23</sup>.', fix: 'When the decimal point moves one place left, the power goes up by one: 1.2046 × 10<sup>24</sup>.' },
       { m: 'A final answer with no unit, or the wrong one: v = 30, I = 6 V.', fix: 'Box every answer with its unit: v = +30 cm, I = 6 A.' },
       { m: 'An equation left unbalanced: H<sub>2</sub> + O<sub>2</sub> → H<sub>2</sub>O.', fix: 'Count each element on both sides: 2H<sub>2</sub> + O<sub>2</sub> → 2H<sub>2</sub>O.' },
-      { m: 'Writing a direction backwards: dendrites carry impulses “away from” the cyton.', fix: 'Say the path once before writing: dendrite → cyton → axon → terminal.' },
+      { m: 'Writing a direction backwards: dendrites carry impulses “away from” the cyton.', fix: 'Say the path once before writing: dendrite → cyton → axon → synaptic knob.' },
       { m: 'Mixing the two options of an either-or: (a)(i) with (b)(ii).', fix: 'Write the option letter in every answer number, such as 35 (a) (ii), and keep to one option.' },
-      { m: 'Leaving out the compulsory question.', fix: 'Tick Q22 and Q32 on the question paper during the reading time and answer them first.' }
+      { m: 'Leaving out the compulsory question.', fix: 'Tick Q22 and Q32 on the question paper during the reading time, and count them in your seven.' }
     ],
     info: {
       title: 'How a full-mark SSLC Science answer is built',
       anatomy: [
-        'Choose: in the 15 minutes, your seven in Part II, seven in Part III, and one option each for Q33, Q34, Q35.',
+        'Choose: in the reading time, your seven in Part II, seven in Part III, and one option each for Q33, Q34, Q35.',
         'Number: 33 (a) (ii), exactly as in the paper.',
         'Draw: the diagram first, in pencil, labelled in the book’s words.',
         'Problem: given with signs and units, formula, substitution, answer boxed with its unit.',

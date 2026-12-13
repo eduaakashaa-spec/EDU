@@ -27,13 +27,13 @@
       curve = '<path d="M' + pts.join(' L') + '" fill="none" stroke="' + INK + '" stroke-width="1.6"/>';
     } else {
       for (var x = -3; x <= 4.001; x += 0.25) pts.push(gx(x).toFixed(1) + ' ' + gy(x * x - x - 6).toFixed(1));
-      curve = '<path d="M' + pts.join(' L') + '" fill="none" stroke="' + INK + '" stroke-width="1.8"/>' + tx(138, 186, 'y = x² − x − 6', 9);
+      curve = '<path d="M' + pts.join(' L') + '" fill="none" stroke="' + INK + '" stroke-width="1.8"/>' + tx(159, 80, 'y = x² − x − 6', 9);
     }
     var full = kind === 'full';
     var line = full ? '<path d="M' + gx(-4) + ' ' + gy(-2) + ' L' + gx(5) + ' ' + gy(7) + '" stroke="' + INK + '" stroke-width="1.5" stroke-dasharray="5 3"/>' +
       tx(gx(5) + 3, gy(7) + 8, 'y = x + 2', 9) +
       '<circle cx="' + gx(-2) + '" cy="' + gy(0) + '" r="2.8" fill="' + INK + '"/><circle cx="' + gx(4) + '" cy="' + gy(6) + '" r="2.8" fill="' + INK + '"/>' +
-      tx(60, 113, '(−2, 0)', 9) + tx(124, 24, '(4, 6)', 9) + tx(2, 10, 'Scale: x-axis 1 cm = 1 unit, y-axis 1 cm = 1 unit', 9) : '';
+      tx(60, 113, '(−2, 0)', 9) + tx(124, 24, '(4, 6)', 9) + tx(2, 10, 'Scale: 1 cm = 1 unit on both axes', 9) : '';
     return '<svg viewBox="0 0 230 196" role="img" aria-label="' +
       (kind === 'poor' ? 'Points from a wrong table of values, joined with straight lines, with no scale written; the shape is not a parabola' :
         'Graph of y = x squared minus x minus 6: a parabola through (−3, 6), (−2, 0), (0, −6), (3, 0) and (4, 6), lowest just below −6 at x = ½' +
@@ -51,17 +51,17 @@
         ['I', '1 to 14', 'Multiple choice: answer all; write the option code and the answer', 1, 14],
         ['II', '15 to 28', 'Short answers: answer any 10 of 14, and Q28 is compulsory', 2, 20],
         ['III', '29 to 42', 'Long answers: answer any 10 of 14, and Q42 is compulsory', 5, 50],
-        ['IV', '43 and 44', 'Q43 a construction and Q44 a graph, each with an either-or choice, (a) or (b)', 8, 16]
+        ['IV', '43 and 44', 'Q43 a construction and Q44 a graph, each with an either-or (OR) choice', 8, 16]
       ],
-      choice: 'Part I: all 14. Parts II and III: any ten of fourteen, and the compulsory question (Q28, Q42) must be one of the ten. Part IV: both questions, choosing (a) or (b) in each: Q43 is a geometrical construction and Q44 a graph. The paper’s own instruction: use blue or black ink to write and underline, and a pencil to draw diagrams.',
-      source: 'All read on 13 December 2026. The four parts, question numbers, compulsory questions (Q28, Q42), the either-or construction (Q43) and graph (Q44) questions and the printed instructions from the March 2025 SSLC Mathematics paper, a copy on docs.aglasem.com. The 10 minutes of reading and 5 of verification before the 3 hours (10 am to 1.15 pm) from collegedekho.com’s live report on the paper of 25 March 2026; the remark that correct steps alone can earn 3 or 4 of 5 marks is from the same collegedekho.com report. careers360.com’s report on the same paper gives the same times and the pass mark of 35. The Directorate of Government Examinations’ own pattern document on dge.tn.gov.in could not be opened from here, and we found no published valuation scheme, so the marks on the sheets below are illustrative.',
+      choice: 'Part I: all 14. Parts II and III: any ten of fourteen; Q28 and Q42 are compulsory, so they must be among your ten. Part IV: both questions, choosing one of the two options in each: Q43 is a geometrical construction and Q44 a graph. The paper’s own instruction: use blue or black ink to write and underline, and a pencil to draw diagrams.',
+      source: 'All read on 13 December 2026. The four parts, question numbers, compulsory questions (Q28, Q42), the either-or construction (Q43) and graph (Q44) questions and the printed instructions: the 2025 SSLC Mathematics paper (March/April 2025), a copy on docs.aglasem.com. The instructions to valuers quoted under “Where the marks are”: the Directorate of Government Examinations’ key answer for SSLC Mathematics (English medium), March/April 2025, as reproduced on educationobserver.com; the copy we could read stops at Part III. The 10 minutes of reading and 5 of verification before the 3 hours (10 am to 1.15 pm): collegedekho.com’s live report on the paper of 25 March 2026; careers360.com’s report on the same paper gives the same times and the pass mark of 35. dge.tn.gov.in could not be opened from here to check the key against the Directorate’s own copy. The marks on the sheets below are illustrative, in the style of that key.',
       marking: [
-        'Answers are valued step by step. A report on the 2026 paper says a student can get 3 or 4 of the 5 marks just for correct steps; this is a report’s advice, not an official rule, but it shows why every step should be written.',
-        'In a problem, the formula, the substitution and the answer with its unit (sq. units, cm, %) are separate steps. Write the formula before the numbers, so the examiner can see the method even if the arithmetic slips.',
-        'A proof is set out as statement, figure, given, to prove, construction and proof, with a reason beside each step. Each part is something the examiner can find and credit.',
-        'We found no published scheme for Q44. As general advice: a table of values, the scale written on the graph sheet, every point plotted, a smooth curve and the solution read from the graph are separate pieces of work, so do every one.',
-        'For Q43, likewise general advice: a rough figure, the accurate construction in pencil with its arcs left visible, and the steps of construction written in words.',
-        'In Part I, write the option code and the answer, as the paper’s instruction says.'
+        'The Directorate’s key answer for the 2025 paper tells valuers: if the solution is correct, award full marks directly; the stage marks are used only when part of the solution is wrong. So when a slip comes, the steps written before it are what still earn marks.',
+        'The same key: if the formula is written correctly and later steps go wrong, the formula still earns its mark. Write the formula before the numbers, and give the answer with its unit (sq. units, cm, %).',
+        'The same key: a different method that reaches the correct answer gets full credit, with the marks shared out suitably. You need not copy the textbook’s route, but the route must be correct.',
+        'General advice: set out a proof as the textbook does, as statement, figure, given, to prove, construction and proof, with a reason beside each step. Each part is something the examiner can find and credit.',
+        'The copy of the key we read has no Part IV, so for Q43 and Q44 this is general advice. A graph: the table of values, the scale written on the sheet, every point plotted, a smooth curve and the solution read from the graph. A construction: a rough figure, the accurate drawing in pencil with its arcs left visible, and the steps of construction.',
+        'In Part I the key gives 1 mark for the correct option code with its answer, and zero if either of them is wrong.'
       ]
     },
     questions: [
@@ -93,8 +93,7 @@
             'Ans 17) f(x) = 3x − 2, g(x) = x<sup>2</sup> + 1',
             { t: 'f ∘ g(x) = f(g(x)) = 3(x<sup>2</sup> + 1) − 2 = 3x<sup>2</sup> + 1', m: 0.5, k: 'ok' },
             { t: 'g ∘ f(x) = g(f(x)) = (3x − 2)<sup>2</sup> + 1', m: 0.5, k: 'ok' },
-            { t: '= 9x<sup>2</sup> − 12x + 4 + 1 = 9x<sup>2</sup> − 12x + 5', m: 0.5, k: 'ok' },
-            { t: 'no comparison written', k: 'no', n: 'answer “Is f ∘ g = g ∘ f?”' }
+            { t: '= 9x<sup>2</sup> − 12x + 4 + 1 = 9x<sup>2</sup> − 12x + 5', m: 0.5, k: 'ok', n: '“Is f ∘ g = g ∘ f?” not answered' }
           ] },
           excellent: { score: 2, why: 'Writes f(g(x)) and g(f(x)) before substituting, expands the square with its middle term, and answers the last question in words, naming the property.', lines: [
             'Ans 17) f(x) = 3x − 2, g(x) = x<sup>2</sup> + 1',
@@ -120,8 +119,9 @@
           ['Area is the numerical value: 32 sq. units', 0.5]
         ],
         sheets: {
-          poor: { score: 0, why: 'Found BC = 8 correctly, then used the y-coordinate of A as the height. The height is the perpendicular distance from A to BC, which is 8, not 5, so the area is wrong and no step of the scheme is reached.', lines: [
-            '22) BC = √((5 − 5)<sup>2</sup> + (−2 − 6)<sup>2</sup>) = 8',
+          poor: { score: 0.5, why: 'Chose another method, ½ × base × height, and found the base BC = 8 correctly, which earns a half mark. Then the y-coordinate of A was taken as the height. The height is the perpendicular distance from A to BC, the line x = 5, which is 8, not 5, so the area is wrong.', lines: [
+            '22) Area = ½ × base × height, base BC',
+            { t: 'BC = √((5 − 5)<sup>2</sup> + (−2 − 6)<sup>2</sup>) = 8', m: 0.5, k: 'half', n: 'right base; now the right height' },
             { t: 'Height = 5 (y of A)', k: 'no', n: 'A is 8 units from the line x = 5' },
             { t: 'Area = ½ × 8 × 5 = 20 sq. units', k: 'no' }
           ] },
@@ -209,12 +209,12 @@
         ch: 'Unit 4 · Geometry', sec: P3, marks: 5, kind: 'Theorem proof',
         q: 'State and prove the Basic Proportionality Theorem (Thales theorem).',
         scheme: [
-          ['Statement: a straight line drawn parallel to one side of a triangle, cutting the other two sides in distinct points, divides those sides in the same ratio', 1],
-          ['Figure, given (in ΔABC, DE ∥ BC, D on AB, E on AC) and to prove (AD/DB = AE/EC)', 1],
-          ['∠ADE = ∠ABC (corresponding angles, DE ∥ BC) and ∠A is common, so ΔADE ~ ΔABC (AA criterion)', 1.5],
-          ['AB/AD = AC/AE (corresponding sides of similar triangles)', 0.5],
-          ['(AD + DB)/AD = (AE + EC)/AE, so 1 + DB/AD = 1 + EC/AE and DB/AD = EC/AE', 0.5],
-          ['Hence AD/DB = AE/EC', 0.5]
+          ['Statement: a straight line drawn parallel to one side of a triangle, intersecting the other two sides, divides the sides in the same ratio', 1],
+          ['Figure, given (in ΔABC, D on AB, E on AC), construction (DE ∥ BC) and to prove (AD/DB = AE/EC)', 1],
+          ['∠ABC = ∠ADE, ∠ACB = ∠AED (corresponding angles, DE ∥ BC), ∠A common, so ΔABC ~ ΔADE (AAA; two pairs of angles, AA, are enough)', 1.5],
+          ['AB/AD = AC/AE (corresponding sides are proportional)', 0.5],
+          ['(AD + DB)/AD = (AE + EC)/AE, so 1 + DB/AD = 1 + EC/AE and DB/AD = EC/AE (cancelling 1)', 0.5],
+          ['AD/DB = AE/EC (taking reciprocals)', 0.5]
         ],
         sheets: {
           poor: { score: 1.5, why: 'Knows the statement and drew the figure, then gave the theorem as the reason for itself and checked one set of numbers. A numerical example shows nothing about every triangle, so the proof earns no marks.', lines: [
@@ -234,33 +234,35 @@
             { t: 'AB/AD = AC/AE', m: 0.5, k: 'ok' },
             { t: '∴ AD/DB = AE/EC. Hence proved.', k: 'no', n: 'how? show the steps' }
           ] },
-          good: { score: 4, why: 'A complete, well-reasoned proof, but the question says “State and prove”, and the statement was never written. That is a full mark lost on the easiest line of the answer.', lines: [
+          good: { score: 4, why: 'A complete, well-reasoned proof by the AA criterion, but the question says “State and prove”, and the statement was never written. That is a full mark lost on the easiest line of the answer.', lines: [
+            { t: 'Ans 35) Given: In ΔABC, DE ∥ BC. To prove: AD/DB = AE/EC', m: 0.5, k: 'ok', n: '“State and prove”: no statement' },
             { fig: bpt, m: 0.5, k: 'ok' },
-            { t: 'Ans 35) Given: In ΔABC, DE ∥ BC. To prove: AD/DB = AE/EC', m: 0.5, k: 'ok' },
             'Proof: ∠ADE = ∠ABC (corresponding angles, DE ∥ BC)',
             { t: '∠A is common. ∴ ΔADE ~ ΔABC (AA)', m: 1.5, k: 'ok' },
             { t: 'AB/AD = AC/AE', m: 0.5, k: 'ok' },
             { t: '(AD + DB)/AD = (AE + EC)/AE, 1 + DB/AD = 1 + EC/AE, DB/AD = EC/AE', m: 0.5, k: 'ok' },
-            { t: '∴ AD/DB = AE/EC. Hence proved.', m: 0.5, k: 'ok' },
-            { t: 'statement not written', k: 'no', n: '“State and prove”: state it first' }
+            { t: '∴ AD/DB = AE/EC (reciprocals). Hence proved.', m: 0.5, k: 'ok' }
           ] },
-          excellent: { score: 5, why: 'Statement, figure, given and to prove are each in place, every step of the proof has its reason in brackets, and the ratio is turned round in clear steps to reach exactly what was to be proved.', lines: [
-            'Ans 35) Statement: If a straight line is drawn parallel to one side of',
-            'a triangle intersecting the other two sides in distinct points,',
-            { t: 'then it divides the two sides in the same ratio.', m: 1, k: 'ok' },
+          excellent: { score: 5, why: 'Follows the textbook’s own proof: statement, figure, given, construction and to prove in place, the three pairs of equal angles each with its reason, similarity, then the ratio split, the 1 cancelled and both sides turned upside down to reach exactly what was to be proved.', lines: [
+            'Ans 35) Statement: A straight line drawn parallel to one side',
+            'of a triangle, intersecting the other two sides,',
+            { t: 'divides the sides in the same ratio.', m: 1, k: 'ok' },
             { fig: bpt, m: 0.5, k: 'ok' },
-            { t: 'Given: In ΔABC, D on AB, E on AC, DE ∥ BC. To prove: AD/DB = AE/EC', m: 0.5, k: 'ok' },
-            'Proof: ∠ADE = ∠ABC (corresponding angles, DE ∥ BC)',
-            '∠DAE = ∠BAC (common angle)',
-            { t: '∴ ΔADE ~ ΔABC (AA criterion)', m: 1.5, k: 'ok' },
+            'Given: In ΔABC, D is on AB and E is on AC.',
+            'To prove: AD/DB = AE/EC',
+            { t: 'Construction: Draw DE ∥ BC.', m: 0.5, k: 'ok' },
+            'Proof: ∠ABC = ∠ADE (corresponding angles, DE ∥ BC)',
+            '∠ACB = ∠AED (corresponding angles, DE ∥ BC)',
+            '∠BAC = ∠DAE (common angle)',
+            { t: '∴ ΔABC ~ ΔADE (AAA similarity)', m: 1.5, k: 'ok' },
             { t: 'AB/AD = AC/AE (corresponding sides are proportional)', m: 0.5, k: 'ok' },
-            '(AD + DB)/AD = (AE + EC)/AE',
-            { t: '1 + DB/AD = 1 + EC/AE, so DB/AD = EC/AE', m: 0.5, k: 'ok' },
-            { box: 'AD/DB = AE/EC. Hence proved.', m: 0.5, k: 'ok' }
+            '(AD + DB)/AD = (AE + EC)/AE (AB = AD + DB, AC = AE + EC)',
+            { t: '1 + DB/AD = 1 + EC/AE, so DB/AD = EC/AE (cancelling 1)', m: 0.5, k: 'ok' },
+            { box: 'AD/DB = AE/EC (taking reciprocals). Hence proved.', m: 0.5, k: 'ok' }
           ] }
         },
         gap: {
-          concept: 'The proof rests on similarity: the parallel line makes equal corresponding angles, so the small triangle is similar to the whole one, and the ratio AB/AD is then split into AD + DB. Poor used the theorem to prove itself; Medium confused similar with congruent. (A proof by areas of triangles on the same base is also correct.)',
+          concept: 'The textbook proves it by similarity: the parallel line makes equal corresponding angles, so ΔABC ~ ΔADE, and the ratio AB/AD is then split into (AD + DB)/AD. Poor used the theorem to prove itself; Medium confused similar with congruent. (Another correct proof, such as one by areas of triangles, also earns the marks.)',
           question: '“State and prove” has two parts, and the statement has its own mark. Good’s proof was the best of the four, yet the missing statement put it a full mark behind.'
         }
       },
@@ -333,7 +335,7 @@
           ['Solution set {−2, 4}: the x-coordinates of the points of intersection', 1]
         ],
         sheets: {
-          poor: { score: 1.5, why: 'Treated −x as −3 at x = −3 instead of +3, so the left half of the table is wrong, then joined the points with a ruler and solved by factorising. “Hence” means the roots must be read from the graph, so the right roots earn nothing here.', lines: [
+          poor: { score: 1.5, why: 'Took −x as −3 at x = −3 instead of +3, and the same at x = −2 and −1, so three values in the table are wrong, then joined the points with a ruler and solved by factorising. “Hence” means the roots must be read from the graph, so the right roots earn nothing here.', lines: [
             '44 (a) x : −3 −2 −1 0 1 2 3 4',
             { t: 'y : 0 −4 −6 −6 −6 −4 0 6', m: 1, k: 'half', n: 'x = −3: 9 + 3 − 6 = 6' },
             { fig: graph('poor'), m: 0.5, k: 'half', n: 'no scale; draw a smooth curve' },
@@ -344,8 +346,7 @@
             '44 (a) y = x<sup>2</sup> − x − 6',
             'x : −3 −2 −1 0 1 2 3 4',
             { t: 'y : 6 0 −4 −6 −6 −4 0 6', m: 2, k: 'ok' },
-            { t: 'no scale written', k: 'no', n: 'write the scale on the graph' },
-            { fig: graph('curve'), m: 2, k: 'ok' },
+            { fig: graph('curve'), m: 2, k: 'ok', n: 'no scale written on the graph' },
             'The curve cuts the x-axis at x = −2 and x = 3.',
             { box: 'Solution set {−2, 3}', k: 'no', n: 'that solves x<sup>2</sup> − x − 6 = 0' }
           ] },
@@ -383,14 +384,14 @@
       }
     ],
     tips: [
-      { t: 'Use the 10 minutes of reading to choose', d: 'Before writing starts you get 10 minutes to read the paper and 5 to check your particulars. Tick your ten questions in Part II and ten in Part III, and decide (a) or (b) for Q43 and Q44.' },
+      { t: 'Use the 10 minutes of reading to choose', d: 'Before writing starts you get 10 minutes to read the paper and 5 to check your particulars. Tick your ten questions in Part II and ten in Part III, and decide which option you will take in Q43 and in Q44.' },
       { t: 'Count the compulsory question in your ten', d: 'Q28 in Part II and Q42 in Part III must be among the ten you answer. Write them first so they cannot be missed when time runs short.' },
       { t: 'Choose Part IV by the steps you can finish', d: 'Q43 and Q44 carry 16 marks. Pick the option whose every step you can do: the construction you have practised, or the graph whose table and line you can find.' },
       { t: 'Formula first, then the numbers', d: 'Write the area formula, σ = √(Σd<sup>2</sup>/n), C.V = (σ/x̄) × 100% or S<sub>n</sub> = a(r<sup>n</sup> − 1)/(r − 1) before you substitute. The examiner can then credit the method even if the arithmetic slips.' },
       { t: 'Set out a proof in its parts', d: 'Statement (if asked), figure, given, to prove, construction, then each step with its reason in brackets: (corresponding angles), (common angle), (AA criterion).' },
       { t: 'A graph has a table, a scale and a reading', d: 'Write the table of values, write the scale on the graph sheet, join the points with a smooth curve in pencil, and write the solution set as x values read from the graph.' },
-      { t: 'Write the option code in Part I', d: 'The paper asks for the option code and the answer, such as (b) 12.5%. Both together leave no doubt about your choice.' },
-      { t: 'Check with a small value', d: 'Put n = 2 into a sum to n terms, x = 1 into f ∘ g, and look that Σd = 0 in a deviation column. Each check takes seconds and catches most slips.' },
+      { t: 'Write the option code and the answer in Part I', d: 'The paper asks for both, such as (b) 12.5%, and the 2025 key gives the mark only when both are right. A wrong code beside a right answer scores zero.' },
+      { t: 'Check with a small value', d: 'Put n = 2 into a sum to n terms, x = 1 into f ∘ g, and check that Σd = 0 in a deviation column. Each check takes seconds and catches most slips.' },
       { t: 'Keep 15 minutes to check', d: 'Count ten answers in Part II and ten in Part III with Q28 and Q42 among them, one option each for Q43 and Q44, question numbers written correctly, and units on every answer.' }
     ],
     common: [
