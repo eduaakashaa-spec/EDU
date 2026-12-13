@@ -82,7 +82,7 @@
       F.plot(function (x) { return 1 / (x * x); }, { x: [1, 3.2], y: [0, 1.05], bx: 78, by: 18, bw: 100, bh: 81 }) + M(78, 110, 'R') + T(50, 88, 'E = 0', { s: 10.5 }) + T(134, 42, '∝ 1/r²', { c: C.or, s: 11 }) });
   // superposition: two forces add as vectors
   var figSup = F.svg(180, 124, Q(30, 108, '+', 10) + Q(150, 108, '+', 10) + Q(90, 54, '+', 9) + F.line(30, 108, 90, 54, { c: C.mut, w: 1, dash: 1 }) + F.line(150, 108, 90, 54, { c: C.mut, w: 1, dash: 1 }) +
-    F.vec(90, 54, 124, 34, 'F₁', { ox: 4 }) + F.vec(90, 54, 56, 34, 'F₂', { ox: -4 }) + F.line(124, 34, 90, 14, { c: C.f3, w: 1, dash: 1 }) + F.line(56, 34, 90, 14, { c: C.f3, w: 1, dash: 1 }) + F.arrow(90, 54, 90, 14, { c: C.navy, w: 2.2 }) + T(97, 10, 'F net', { c: C.navy, a: 'start' }), 'the net force on a charge is the vector sum of the forces from each of the others');
+    F.vec(90, 54, 112, 34, 'F₁', { ox: 4 }) + F.vec(90, 54, 68, 34, 'F₂', { ox: -4 }) + F.line(112, 34, 90, 14, { c: C.f3, w: 1, dash: 1 }) + F.line(68, 34, 90, 14, { c: C.f3, w: 1, dash: 1 }) + F.arrow(90, 54, 90, 14, { c: C.navy, w: 2.2 }) + T(97, 10, 'F net', { c: C.navy, a: 'start' }), 'the net force on a charge is the vector sum of the forces from each of the others');
   // continuous charge: λ, σ, ρ
   var figDens = F.svg(190, 92, F.line(14, 40, 58, 40, { c: C.bad, w: 3 }) + T(36, 62, 'λ = q/L') + T(36, 76, 'C/m', { s: 10, c: C.mut, b: 0 }) +
     F.rect(76, 26, 40, 28, { fill: '#ffe3e3', c: C.bad, w: 1.3 }) + T(96, 62, 'σ = q/A') + T(96, 76, 'C/m²', { s: 10, c: C.mut, b: 0 }) +
