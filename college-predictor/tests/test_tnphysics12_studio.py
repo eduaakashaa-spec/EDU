@@ -82,6 +82,35 @@ for c in live:
         assert an['how']['summary'] and an['how']['parts'], c['id']
         assert bool(an['how']['part4']) == (c['unit_n'] <= 10), c['id']
     assert studio_xref.connected('tp12', c['id'], lambda *a, **k: '/x') is not None
+# Tamil version (?lang=ta): every unit has its Tamil file, pages render in Tamil, links keep lang=ta, the data matches the English shapes
+from app.data import tnphysics12_ta as ta  # noqa: E402
+assert tp12.tamil_ready() and all(tp12.tamil_ready(c['id']) for c in live)
+assert set(ta.HOW) == set(tw.HOW) and set(ta.TITLES) == {c['id'] for c in units} and ta.PAPER['total'] == 70
+assert [p['marks'] for p in ta.PAPER['parts']] == [p['marks'] for p in tw.PAPER['parts']]
+assert all(len(ta.MATCH_WHY.get(k, [])) == len(v) for k, v in tw.MATCH.items())
+with app.app_context():   # own context: flask-login keeps the user in g for the whole context
+    assert anon.get('/tn-physics-studio-12?lang=ta').status_code in (302, 401, 403)
+with app.app_context():
+    assert 'lang=ta' in mem.get('/tn-physics-studio-12').get_data(as_text=True)
+    th = mem.get('/tn-physics-studio-12?lang=ta')
+    assert th.status_code == 200
+    th = th.get_data(as_text=True)
+    assert 'lang="ta"' in th and 'நிலை மின்னியல்' in th and 'Noto+Sans+Tamil' in th and 'lang=ta' in th, th[:300]
+for c in live:
+    js = open(os.path.join(ROOT, 'app', 'static', 'js', 'tnphysics12_%s_ta.js' % c['id']), encoding='utf-8').read()
+    assert "id: '%s'" % c['id'] in js and re.search('[\u0B80-\u0BFF]', js), c['id']
+    assert not re.search(r'(?i)\bdubai\b|\+971|—|\bCBSE\b|\bNCERT\b', js), c['id']
+    with app.app_context():
+        r = mem.get('/tn-physics-studio-12/' + c['slug'] + '?lang=ta')
+        assert r.status_code == 200, c['id']
+        pg = r.get_data(as_text=True)
+        assert ('tnphysics12_%s_ta.js' % c['id']) in pg and 'tnphysics12_core_ta.js' in pg and 'lang="ta"' in pg, c['id']
+        assert ('/tn-physics-studio-12/%s"' % c['slug']) in pg, c['id']   # the "Read in English" link
+        an = json.loads(re.search(r'<script id="oc-ana" type="application/json">(.*?)</script>', pg, re.S).group(1))
+        assert an['chapter'] == c['id'] and an['paper']['total'] == 70, c['id']
+        assert an['links']['hub'].endswith('lang=ta') and all(u.endswith('lang=ta') for u in an['links']['chapters'].values()), c['id']
+        assert len(an['links']['match']) == len(tw.MATCH[c['id']]), c['id']
+        assert 'lang=ta' in mem.get('/tn-physics-studio-12/' + c['slug']).get_data(as_text=True), c['id']   # English page offers Tamil
 with app.app_context():
     home = mem.get('/member-home').get_data(as_text=True)
     assert 'Physics Studio (TN Class 12)' in home and 'Physics Studio (Class 11)' in home
