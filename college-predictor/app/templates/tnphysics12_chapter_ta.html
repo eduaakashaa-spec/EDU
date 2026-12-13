@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{# Tamil version of tnphysics12_chapter.html (?lang=ta): the unit in Tamil from static/js/tnphysics12_<id>_ta.js, drawn by tnphysics12_core_ta.js,
+   with the exam text from data/tnphysics12_ta.py. Same structure, ids and data attributes as the English page. #}
+{% block title %}{{ ch.unit }} · இயற்பியல் ஸ்டுடியோ TN 12ஆம் வகுப்பு · தமிழில் · EduAakashaA{% endblock %}
+{% block meta_description %}<meta name="description" content="தமிழ்நாடு 12ஆம் வகுப்பு (+2) இயற்பியல், {{ ch.unit }}, தமிழில்: பெயரிடப்பட்ட படங்களுடன் தலைப்புகள், படிப்படியான வருவித்தல்கள், தீர்க்கப்பட்ட கணக்குகள், சூத்திரங்கள், பயிற்சி ஆய்வகங்கள், மாதிரி விடைகளுடன் பொதுத்தேர்வு பாணி வினாக்கள், நினைவு அட்டைகள், இந்த அலகு எப்படிக் கேட்கப்படுகிறது, தேர்வு உத்தி. உறுப்பினர்களுக்கு மட்டும்.">{% endblock %}
+{% block premium_notice %}{% endblock %}
+{% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='css/organic_guide.css') }}"><style>#oc .katex,#oc .oc-scroll{position:relative}#oc .oc-pill.ok[aria-pressed="true"]{background:var(--ok);border-color:var(--ok)}#oc .oc-pill[disabled]{cursor:default}#oc figure svg{width:100%;height:auto;background:#fff;border:1px solid var(--line);border-radius:14px}#oc button.oc-card{cursor:pointer}@media print{.oc-tabs,.oc-hero .oc-btns,.oc-banner{display:none}}</style><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css"><script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@400;500;600;700&family=Noto+Serif+Tamil:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+.oc[lang=ta]{font-family:'Plus Jakarta Sans','Noto Sans Tamil',sans-serif;line-height:1.75}
+.oc[lang=ta] h1,.oc[lang=ta] h2,.oc[lang=ta] h3,.oc[lang=ta] h4,.oc[lang=ta] .oc-sec,.oc[lang=ta] .oc-sub{font-family:'Fraunces','Noto Serif Tamil',serif;letter-spacing:0;line-height:1.35}
+.oc[lang=ta] .oc-hero h1{line-height:1.3}
+.oc[lang=ta] .oc-eyebrow,.oc[lang=ta] .oc-chip,.oc[lang=ta] .oc-tbl th,.oc[lang=ta] .oc-face small,.oc[lang=ta] .oc-ctl label,.oc[lang=ta] .oc-tag,.oc[lang=ta] .oc-mono,.oc[lang=ta] .oc-bar b{font-family:'JetBrains Mono','Noto Sans Tamil',monospace;letter-spacing:0;text-transform:none;line-height:1.5}
+.oc[lang=ta] .oc-chbtn,.oc[lang=ta] .oc-pill,.oc[lang=ta] .oc-tab{font-family:'Plus Jakarta Sans','Noto Sans Tamil',sans-serif}
+.oc[lang=ta] .oc-kpi b,.oc[lang=ta] .oc-big,.oc[lang=ta] .oc-hook b,.oc[lang=ta] .oc-face b{font-family:'Fraunces','Noto Serif Tamil',serif!important}
+.oc[lang=ta] .oc-eq{font-family:'JetBrains Mono','Noto Sans Tamil',monospace}
+.oc[lang=ta] .oc-btn{line-height:1.5}
+</style>{% endblock %}
+{% block content %}
+<div class="oc" id="oc" lang="ta" data-no-rail>
+  <div class="oc-wrap">
+    <img class="oc-banner" src="{{ url_for('static', filename='img/studio/tnphysics12-studio-banner.webp') }}" width="1800" height="450" alt="EduAakashaA இயற்பியல் ஸ்டுடியோ பதாகை, தமிழ்நாடு 12ஆம் வகுப்பு" decoding="async">
+    <header class="oc-hero">
+      <div class="oc-eyebrow">இயற்பியல் ஸ்டுடியோ · தமிழ்நாடு 12ஆம் வகுப்பு (+2) · {{ ch.group }} · அலகு {{ ch.n }} · தமிழில்</div>
+      <h1>{{ ch.icon }} {{ ch.title }}: <em>{{ ch.tag }}</em>.</h1>
+      <p>இந்த அலகின் ஒவ்வொரு கருத்தும் பெயரிடப்பட்ட படங்களுடன் எளிய சொற்களில், ஒவ்வொரு வருவித்தலும் படிப்படியாக, தீர்க்கப்பட்ட கணக்குகள், மனப்பாடமாகத் தெரிய வேண்டிய சூத்திரங்கள், உங்கள் விடையைச் சரிபார்க்கும் பயிற்சி ஆய்வகங்கள், மாதிரி விடைகளுடன் பொதுத்தேர்வு பாணி வினாக்கள், 70 மதிப்பெண் கருத்தியல் தேர்வில் இந்த அலகு எப்படிக் கேட்கப்படுகிறது என்பது.</p>
+      <div class="oc-kpis" id="kpis"></div>
+      <div class="oc-btns">
+        <button type="button" class="oc-btn or" data-goto="topics">📚 தலைப்புகளிலிருந்து தொடங்குக</button>
+        <button type="button" class="oc-btn" data-goto="sims">🧪 ஒரு பயிற்சி ஆய்வகம்</button>
+        <button type="button" class="oc-btn" data-goto="quiz">🎯 பயிற்சி</button>
+        <a class="oc-btn" href="{{ url_for('main.tnphysics12_studio', lang='ta') }}">← இயற்பியல் ஸ்டுடியோ (TN 12ஆம் வகுப்பு)</a>
+        <a class="oc-btn" href="{{ url_for('main.tnphysics12_chapter', slug=ch.slug) }}" lang="en" hreflang="en">Read in English</a>
+      </div>
+    </header>
+  </div>
+
+  <div class="oc-tabs"><nav role="tablist" aria-label="அலகின் பகுதிகள்" id="tabs">
+    <button class="oc-tab" role="tab" data-tab="start" aria-selected="true">🧭 இங்கே தொடங்குக</button>
+    <button class="oc-tab" role="tab" data-tab="topics" aria-selected="false">📚 தலைப்புகள்</button>
+    <button class="oc-tab" role="tab" data-tab="formulas" aria-selected="false">📋 சூத்திரங்கள்</button>
+    <button class="oc-tab" role="tab" data-tab="sims" aria-selected="false">🧪 பயிற்சி ஆய்வகங்கள்</button>
+    <button class="oc-tab" role="tab" data-tab="quiz" aria-selected="false">🎯 பயிற்சி</button>
+    <button class="oc-tab" role="tab" data-tab="papers" aria-selected="false">📈 தேர்வில் முக்கியத்துவம்</button>
+    <button class="oc-tab" role="tab" data-tab="cards" aria-selected="false">🃏 நினைவு அட்டைகள்</button>
+    <button class="oc-tab" role="tab" data-tab="exam" aria-selected="false">✍️ தேர்வு உத்தி</button>
+  </nav></div>
+
+  <main class="oc-wrap oc-main">
+    <section class="oc-panel" data-panel="start" id="p-start"></section>
+    <section class="oc-panel" data-panel="topics" id="p-topics" hidden></section>
+    <section class="oc-panel" data-panel="formulas" id="p-formulas" hidden></section>
+    <section class="oc-panel" data-panel="sims" id="p-sims" hidden></section>
+    <section class="oc-panel" data-panel="quiz" id="p-quiz" hidden></section>
+    <section class="oc-panel" data-panel="papers" id="p-papers" hidden></section>
+    <section class="oc-panel" data-panel="cards" id="p-cards" hidden></section>
+    <section class="oc-panel" data-panel="exam" id="p-exam" hidden></section>
+    <div class="oc-btns" style="margin-top:24px">
+      {% if prev %}<a class="oc-btn ghost" href="{{ url_for('main.tnphysics12_chapter', slug=prev.slug, lang='ta') }}">← அலகு {{ prev.n }}: {{ prev.title }}</a>{% endif %}
+      {% if nxt %}<a class="oc-btn ghost" href="{{ url_for('main.tnphysics12_chapter', slug=nxt.slug, lang='ta') }}">அலகு {{ nxt.n }}: {{ nxt.title }} →</a>{% endif %}
+    </div>
+    {% if jee or (xref and (xref.before or xref.related or xref.after)) %}<p class="oc-small" style="margin-top:22px">கீழே உள்ள தொடர்புடைய அத்தியாயங்கள் எங்கள் மற்ற ஸ்டுடியோக்களில் உள்ளன; அவை ஆங்கிலத்தில் திறக்கும்.</p>{% endif %}
+    {% include "_studio_xref.html" %}
+    <p class="oc-foot">இது இந்தப் பக்கத்தின் தமிழ்ப் பதிப்பு: {{ ch.unit }}, தமிழ்நாடு 12ஆம் வகுப்பு இயற்பியல் பாடநூல் (சமச்சீர் கல்வி, தமிழ் வழி, {{ ch.group }}), 2027 +2 தேர்வுக்காக. தமிழ் வழிப் பாடநூலின் கலைச்சொற்களுடன் ஒத்துப்போகும்படி எழுதப்பட்டது. தமிழ்நாடு மெட்ரிகுலேஷன் பள்ளிகளும் இதே பாடத்திட்டத்தைப் பின்பற்றுகின்றன. பயிற்சி ஆய்வகங்களில் உள்ள எண்கள் பயிற்சிக்காக உருவாக்கப்பட்டவை. AI உதவியுடன் உருவாக்கப்பட்டது: கலைச்சொற்களையும் உள்ளடக்கத்தையும் உங்கள் இயற்பியல் ஆசிரியரிடம் தற்போதைய பாடநூலுடன் ஒப்பிட்டுச் சரிபார்த்துக் கொள்ளுங்கள்.</p>
+  </main>
+</div>
+<script id="oc-ana" type="application/json">{{ ana|tojson }}</script>
+<script src="{{ url_for('static', filename='js/oc_scripts.js') }}" defer></script>
+<script src="{{ url_for('static', filename='js/tnphysics12_' ~ ch.id ~ '_ta.js') }}" defer></script>
+<script src="{{ url_for('static', filename='js/tnphysics12_core_ta.js') }}" defer></script>
+{% endblock %}

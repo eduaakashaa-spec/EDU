@@ -2,7 +2,8 @@
 the style of the TN Class 10 studios. Tamil Nadu matriculation schools follow the State Board (Samacheer Kalvi) syllabus at Higher
 Secondary, so one studio serves State Board and matriculation students alike. Each unit is a data file, static/js/tnphysics12_<id>.js
 (u1 to u11), drawn by the shared engine static/js/tnphysics12_core.js on templates/tnphysics12_chapter.html. A unit is live as soon as its
-data file exists. Exam information (the +2 Physics paper design, how each unit is asked, the 2027 exam date, and the matching chapters of
+data file exists. A Tamil version (?lang=ta) uses tnphysics12_<id>_ta.js, tnphysics12_core_ta.js and
+app/data/tnphysics12_ta.py, made with tools/tnphysics12/l10n.js. Exam information (the +2 Physics paper design, how each unit is asked, the 2027 exam date, and the matching chapters of
 the CBSE Class 12 Physics Studio) is in app/data/tnphysics12_weights.py.
 Not to be confused with the Class 12 Physics Studio (services/physics_studio.py, pages at /physics-studio), which follows the CBSE book."""
 import os
@@ -37,6 +38,16 @@ CHAPTERS = [{'n': n, 'slug': s, 'id': 'u%d' % n, 'title': t, 'unit': 'Unit %d: %
              'icon': i, 'tag': tg, 'desc': d} for n, g, s, t, i, tg, d in _C]
 
 
-def current():
-    # units with 'live' checked now, so a unit file added while the server runs shows up without a restart
-    return [dict(c, live=os.path.exists(os.path.join(_JS, 'tnphysics12_%s.js' % c['id']))) for c in CHAPTERS]
+def current(lang='en'):
+    # units with 'live' checked now, so a unit file added while the server runs shows up without a restart. lang='ta' marks a unit live
+    # only when its Tamil file, static/js/tnphysics12_<id>_ta.js, exists too.
+    sfx = '_ta' if lang == 'ta' else ''
+    return [dict(c, live=os.path.exists(os.path.join(_JS, 'tnphysics12_%s%s.js' % (c['id'], sfx)))) for c in CHAPTERS]
+
+
+def tamil_ready(chid=None):
+    # the Tamil version (?lang=ta) needs the Tamil engine, the Tamil page text and, for a unit page, that unit's Tamil file
+    base = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    if not (os.path.exists(os.path.join(_JS, 'tnphysics12_core_ta.js')) and os.path.exists(os.path.join(base, 'data', 'tnphysics12_ta.py'))):
+        return False
+    return os.path.exists(os.path.join(_JS, 'tnphysics12_%s_ta.js' % chid)) if chid else True
