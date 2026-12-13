@@ -140,7 +140,7 @@
 
     sheet: {
       title: 'Magnetism and Magnetic Effects of Electric Current',
-      sub: 'The Earth and bar magnets, magnetic materials, Biot–Savart and Ampère\'s laws, forces on charges and wires, and the galvanometer, on one page.',
+      sub: 'The Earth and bar magnets, magnetic materials, Biot-Savart and Ampère\'s laws, forces on charges and wires, and the galvanometer, on one page.',
       parts: [
         { name: 'Magnets and magnetic materials', panels: [
           { name: 'Earth\'s magnetic field', fig: figEarth(), f: ['$B_H = B_E\\cos I$, $B_V = B_E\\sin I$', '$\\tan I = \\dfrac{B_V}{B_H}$'],
@@ -157,7 +157,7 @@
             pts: ['Retentivity: $B$ left when $H = 0$', 'Coercivity: reverse $H$ needed to make $B$ zero', 'Loop area: energy lost per unit volume per cycle', 'Electromagnets and cores: soft iron (narrow loop); permanent magnets: steel (wide loop)'] }
         ] },
         { name: 'Magnetic effects of current', panels: [
-          { name: 'Biot–Savart law', fig: figBS(), f: ['$dB = \\dfrac{\\mu_0}{4\\pi}\\dfrac{I\\,dl\\sin\\theta}{r^2}$', '$\\mu_0 = 4\\pi \\times 10^{-7}$ H m⁻¹'],
+          { name: 'Biot-Savart law', fig: figBS(), f: ['$dB = \\dfrac{\\mu_0}{4\\pi}\\dfrac{I\\,dl\\sin\\theta}{r^2}$', '$\\mu_0 = 4\\pi \\times 10^{-7}$ H m⁻¹'],
             pts: ['Zero along the wire, largest at $90^\\circ$', 'Right-hand thumb rule for the direction'] },
           { name: 'Straight wire and circular coil', fig: figWireCoil(), f: ['Long wire: $B = \\dfrac{\\mu_0 I}{2\\pi a}$', 'Centre of a coil: $B = \\dfrac{\\mu_0 NI}{2R}$', 'On the axis: $B = \\dfrac{\\mu_0 NIR^2}{2(R^2 + z^2)^{3/2}}$'],
             pts: ['A current loop is a magnetic dipole, $p_m = NIA$'] },
@@ -183,7 +183,7 @@
     tips: {
       title: 'Magnetism and Magnetic Effects of Electric Current',
       tagline: 'Every magnet is moving charge: find the current, find the field, then find the force.',
-      about: { text: 'The unit starts with the <b>Earth and bar magnets</b> as magnetic dipoles and the behaviour of materials. Then <b>currents make fields</b> (Biot–Savart and Ampère), and <b>fields push on moving charges and wires</b> (Lorentz force), which gives the cyclotron and the moving coil galvanometer.', fig: hubFig() },
+      about: { text: 'The unit starts with the <b>Earth and bar magnets</b> as magnetic dipoles and the behaviour of materials. Then <b>currents make fields</b> (Biot-Savart and Ampère), and <b>fields push on moving charges and wires</b> (Lorentz force), which gives the cyclotron and the moving coil galvanometer.', fig: hubFig() },
       example: { text: 'A long straight wire carries $5$ A. At $a = 5$ cm, $B = \\dfrac{\\mu_0 I}{2\\pi a} = \\dfrac{2 \\times 10^{-7} \\times 5}{0.05} = 2 \\times 10^{-5}$ T, in circles round the wire (right-hand thumb rule).', fig: figWireCoil() },
       remember: ['Change cm to m and gauss to tesla ($10^{-4}$) before any numbers', 'Find the direction with a rule: right-hand thumb for B, Fleming\'s left hand for force', 'For a coil, multiply by N; for a solenoid, use turns per metre'],
       tips: [
@@ -206,24 +206,24 @@
       ],
       types: { title: 'How the unit is asked in the +2 paper', items: [
         { name: '1 mark (Part I)', note: 'Unit of $p_m$ or B, direction of the force, sign of $\\chi_m$, cyclotron frequency' },
-        { name: '2 marks (Part II)', note: 'State Biot–Savart or Ampère\'s law, define dip, retentivity or coercivity, Curie\'s law' },
+        { name: '2 marks (Part II)', note: 'State Biot-Savart or Ampère\'s law, define dip, retentivity or coercivity, Curie\'s law' },
         { name: '3 marks (Part III)', note: 'Torque on a magnet, force between parallel wires, ammeter and voltmeter conversion, helical path', fig: figHelix() },
         { name: '5 marks (Part IV)', note: 'Field of a coil on its axis, tangent galvanometer, solenoid and toroid, cyclotron, moving coil galvanometer', fig: figCyclo() }
       ] },
-      checklist: ['Can you derive the axial and equatorial fields of a bar magnet?', 'Can you derive the field on the axis of a circular coil with Biot–Savart\'s law?', 'Can you use Ampère\'s law for a long wire, a solenoid and a toroid?', 'Can you explain the cyclotron with its diagram and its limits?', 'Can you derive the force between two parallel conductors and define the ampere?'],
+      checklist: ['Can you derive the axial and equatorial fields of a bar magnet?', 'Can you derive the field on the axis of a circular coil with Biot-Savart\'s law?', 'Can you use Ampère\'s law for a long wire, a solenoid and a toroid?', 'Can you explain the cyclotron with its diagram and its limits?', 'Can you derive the force between two parallel conductors and define the ampere?'],
       motto: 'Current makes the field, the field moves the current.'
     },
 
     map: {
       title: 'Magnetism and Magnetic Effects of Electric Current',
       theme: 'Moving charges make and feel magnetic fields',
-      big: 'Magnets and the Earth are magnetic dipoles, and materials respond to them as dia, para or ferromagnets. A current makes a magnetic field (Biot–Savart, Ampère), and a magnetic field pushes on moving charges and current-carrying wires (Lorentz force), which drives the cyclotron and the galvanometer.',
+      big: 'Magnets and the Earth are magnetic dipoles, and materials respond to them as dia, para or ferromagnets. A current makes a magnetic field (Biot-Savart, Ampère), and a magnetic field pushes on moving charges and current-carrying wires (Lorentz force), which drives the cyclotron and the galvanometer.',
       hub: { name: 'Current as a magnet', fig: hubFig(), f: ['$dB = \\dfrac{\\mu_0}{4\\pi}\\dfrac{I\\,dl\\sin\\theta}{r^2}$', '$\\vec F = q(\\vec v \\times \\vec B)$'] },
       nodes: [
         { name: 'Earth\'s magnetism', fig: figEarth(), key: '$\\tan I = \\dfrac{B_V}{B_H}$', note: 'Dip, declination and $B_H$.' },
         { name: 'Bar magnet', fig: figBar(), key: '$p_m = q_m \\times 2l$', note: 'Axial field twice the equatorial.' },
         { name: 'Magnetic materials', fig: figHyst(), key: '$\\mu_r = 1 + \\chi_m$', note: 'Dia, para, ferro; hysteresis.' },
-        { name: 'Biot–Savart law', fig: figBS(), key: '$B = \\dfrac{\\mu_0 NI}{2R}$ at a coil centre', note: 'Field of any current element.' },
+        { name: 'Biot-Savart law', fig: figBS(), key: '$B = \\dfrac{\\mu_0 NI}{2R}$ at a coil centre', note: 'Field of any current element.' },
         { name: 'Ampère\'s law', key: '$\\oint \\vec B \\cdot d\\vec l = \\mu_0 I$', note: 'Wire, solenoid and toroid.' },
         { name: 'Lorentz force', fig: figCircle(), key: '$r = \\dfrac{mv}{qB}$', note: 'Circles, helices and the cyclotron.' },
         { name: 'Force on conductors', key: '$F = BIl\\sin\\theta$', note: 'Parallel wires; definition of the ampere.' },
@@ -232,7 +232,7 @@
       links: [[1, 0, 'the Earth behaves like'], [1, 2, 'inside matter gives'], [3, 4, 'symmetric currents give'], [5, 6, 'on all charges in a wire gives'], [6, 7, 'torque on a coil gives']],
       flow: { title: 'How to solve a magnetic force problem', steps: ['Change all values to SI units', 'Find B from the source: wire, coil or solenoid', 'Find the direction with the right-hand thumb rule', 'Use $F = qvB\\sin\\theta$ or $F = BIl\\sin\\theta$', 'Find the force direction with Fleming\'s left-hand rule'] },
       numbers: [['$4\\pi \\times 10^{-7}$ H m⁻¹', '$\\mu_0$, permeability of free space'], ['$10^{-7}$', '$\\mu_0/4\\pi$ in SI'], ['1 G $= 10^{-4}$ T', 'gauss and tesla'], ['$2 \\times 10^{-7}$ N m⁻¹', 'force per metre that defines 1 A'], ['$9.27 \\times 10^{-24}$ A m²', 'Bohr magneton'], ['about 5/6', 'magnetic length over geometrical length']],
-      connect: { before: ['Unit 2: current electricity'], after: ['Unit 4: electromagnetic induction', 'Unit 5: Ampère–Maxwell law'] }
+      connect: { before: ['Unit 2: current electricity'], after: ['Unit 4: electromagnetic induction', 'Unit 5: Ampère-Maxwell law'] }
     }
   };
 })();

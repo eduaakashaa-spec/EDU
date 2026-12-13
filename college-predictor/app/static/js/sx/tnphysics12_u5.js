@@ -54,7 +54,7 @@
     s += cross(44, 92) + cross(56, 92) + ring(50, 92, 16, C.or, 1);
     // Ampere-Maxwell
     s += F.line(150, 74, 150, 110, { c: C.ink, w: 2 }) + F.arrow(150, 100, 150, 78, { c: C.ok, w: 1.6, h: 5 }) + '<ellipse cx="150" cy="92" rx="18" ry="6" fill="none" stroke="' + C.navy + '" stroke-width="1.5"/>';
-    return F.svg(200, 130, s + S(50, 64, '1 Gauss, E') + S(150, 64, '2 Gauss, B: net 0') + S(50, 124, '3 Faraday') + S(150, 124, '4 Ampère–Maxwell') +
+    return F.svg(200, 130, s + S(50, 64, '1 Gauss, E') + S(150, 64, '2 Gauss, B: net 0') + S(50, 124, '3 Faraday') + S(150, 124, '4 Ampère-Maxwell') +
       F.line(100, 6, 100, 124, { c: C.f2, w: 1 }) + F.line(6, 70, 194, 70, { c: C.f2, w: 1 }),
       'the four Maxwell equations as pictures: field lines leave a charge, magnetic lines are closed loops, changing B makes a circulating E, and current makes a circulating B');
   }
@@ -131,9 +131,9 @@
             pts: ['Changing B makes E; changing E makes B', 'Only Faraday\'s law has the minus sign'] },
           { name: 'Displacement current', fig: figCap(0), f: ['$i_d = \\varepsilon_0\\dfrac{d\\Phi_E}{dt}$ (A)', 'Capacitor: $i_d = \\dfrac{\\varepsilon_0 A}{d}\\dfrac{dV}{dt} = C\\dfrac{dV}{dt}$'],
             pts: ['Ampère\'s law $\\oint \\vec B\\cdot d\\vec l = \\mu_0 i_c$ fails across the gap', 'No charge crosses the gap; $i_d$ equals the current in the wires'] },
-          { name: 'Ampère–Maxwell law', f: ['$\\oint \\vec B\\cdot d\\vec l = \\mu_0(i_c + i_d)$', '$= \\mu_0 i_c + \\mu_0\\varepsilon_0\\dfrac{d\\Phi_E}{dt}$'],
+          { name: 'Ampère-Maxwell law', f: ['$\\oint \\vec B\\cdot d\\vec l = \\mu_0(i_c + i_d)$', '$= \\mu_0 i_c + \\mu_0\\varepsilon_0\\dfrac{d\\Phi_E}{dt}$'],
             pts: ['Conduction current and changing electric flux both make B', 'In empty space $i_c = 0$ and only the second term stays', '$\\mu_0\\varepsilon_0 = 1.11 \\times 10^{-17}$ s² m⁻² $= \\dfrac{1}{c^2}$'] },
-          { name: 'Maxwell\'s four equations', fig: figFour(), f: ['$\\oint \\vec E\\cdot d\\vec A = \\dfrac{Q_{encl}}{\\varepsilon_0}$, $\\oint \\vec B\\cdot d\\vec A = 0$', 'Faraday\'s law and the Ampère–Maxwell law'],
+          { name: 'Maxwell\'s four equations', fig: figFour(), f: ['$\\oint \\vec E\\cdot d\\vec A = \\dfrac{Q_{encl}}{\\varepsilon_0}$, $\\oint \\vec B\\cdot d\\vec A = 0$', 'Faraday\'s law and the Ampère-Maxwell law'],
             pts: ['Gauss laws: over a closed surface; the other two: round a closed loop', 'Net magnetic flux 0: no magnetic monopoles'] },
           { name: 'Making EM waves', fig: figAccel(), f: ['LC source: $f = \\dfrac{1}{2\\pi\\sqrt{LC}}$', '$c = f\\lambda$'],
             pts: ['Charge at rest: only E; uniform motion: steady B too, no radiation', 'Accelerated (oscillating) charges radiate'] },
@@ -169,7 +169,7 @@
       tagline: 'A changing field makes the other field: that is the whole wave.',
       about: { text: 'Maxwell added the <b>displacement current</b> to Ampère\'s law. With Faraday\'s law it makes a pair: changing B gives E and changing E gives B, so the fields can travel on their own as an <b>EM wave</b> at $c = 1/\\sqrt{\\mu_0\\varepsilon_0}$. The waves form a <b>spectrum</b> from radio to gamma rays.', fig: figWave(1) },
       example: { text: 'In a microwave oven of $2450$ MHz with the turntable removed, melted spots on the food are $6.0$ cm apart. They are $\\lambda/2$ apart, so $\\lambda = 0.12$ m and $c = f\\lambda = 2450 \\times 10^6 \\times 0.12 = 2.94 \\times 10^8$ m s⁻¹.', fig: figOven() },
-      remember: ['Displacement current is $\\varepsilon_0$ times the rate of change of electric flux, never the flux itself', 'Gauss laws are over closed surfaces; Faraday and Ampère–Maxwell are round closed loops', 'Learn the seven bands in order with one source and one use each'],
+      remember: ['Displacement current is $\\varepsilon_0$ times the rate of change of electric flux, never the flux itself', 'Gauss laws are over closed surfaces; Faraday and Ampère-Maxwell are round closed loops', 'Learn the seven bands in order with one source and one use each'],
       tips: [
         { icon: 'battery', col: 'navy', title: 'Displacement current in a capacitor', how: 'Find $C = \\dfrac{\\varepsilon_0 A}{d}$ in SI units first, then $i_d = C\\dfrac{dV}{dt}$.', fig: figCap(0),
           ex: ['$A = 50$ cm², $d = 2$ mm, $\\dfrac{dV}{dt} = 5 \\times 10^6$ V s⁻¹', '$C = 2.21 \\times 10^{-11}$ F, $i_d = 1.11 \\times 10^{-4}$ A $= 0.111$ mA'] },
@@ -206,15 +206,15 @@
       nodes: [
         { name: 'Faraday\'s law', fig: figPair(), key: '$\\oint \\vec E\\cdot d\\vec l = -\\dfrac{d\\Phi_B}{dt}$', note: 'Changing B makes E.' },
         { name: 'Displacement current', fig: figCap(0), key: '$i_d = \\varepsilon_0\\dfrac{d\\Phi_E}{dt}$', note: 'Current of a changing electric flux.' },
-        { name: 'Ampère–Maxwell law', key: '$\\mu_0 i_c + \\mu_0\\varepsilon_0\\dfrac{d\\Phi_E}{dt}$', note: 'Changing E makes B.' },
-        { name: 'Maxwell\'s equations', fig: figFour(), key: 'Two Gauss laws, Faraday, Ampère–Maxwell', note: 'All of electricity, magnetism and light.' },
+        { name: 'Ampère-Maxwell law', key: '$\\mu_0 i_c + \\mu_0\\varepsilon_0\\dfrac{d\\Phi_E}{dt}$', note: 'Changing E makes B.' },
+        { name: 'Maxwell\'s equations', fig: figFour(), key: 'Two Gauss laws, Faraday, Ampère-Maxwell', note: 'All of electricity, magnetism and light.' },
         { name: 'Production and Hertz', fig: figHertz(), key: 'Accelerated charges radiate', note: 'Hertz found waves that are transverse and travel at c.' },
         { name: 'Properties', key: '$n = \\sqrt{\\varepsilon_r\\mu_r}$, $p = U/c$', note: 'Transverse, in phase, carry energy and momentum.' },
         { name: 'The spectrum', fig: figSpectrum(0), key: '$c = f\\lambda$', note: 'Radio to gamma by rising frequency.' },
         { name: 'Emission and absorption spectra', key: 'Continuous, line, band', note: 'Fraunhofer lines name the Sun\'s elements.' }
       ],
       links: [[1, 2, 'added to Ampère\'s law gives'], [0, 3, 'is one of'], [2, 3, 'is one of'], [3, 4, 'predict the waves that'], [4, 5, 'travel at c with'], [5, 6, 'sorted by frequency give']],
-      flow: { title: 'From Maxwell to a spectrum', steps: ['A charge accelerates', 'Its changing E induces B (Ampère–Maxwell)', 'The changing B induces E (Faraday)', 'The pair travels at $c$ as a transverse wave', 'Its frequency places it in the spectrum'] },
+      flow: { title: 'From Maxwell to a spectrum', steps: ['A charge accelerates', 'Its changing E induces B (Ampère-Maxwell)', 'The changing B induces E (Faraday)', 'The pair travels at $c$ as a transverse wave', 'Its frequency places it in the spectrum'] },
       numbers: [['$3 \\times 10^8$ m s⁻¹', 'speed of EM waves in vacuum'], ['$1.11 \\times 10^{-17}$ s² m⁻²', '$\\mu_0\\varepsilon_0 = 1/c^2$'], ['$4$ to $8 \\times 10^{14}$ Hz', 'visible light'], ['$10^9$ Hz', 'radio waves end, microwaves begin'], ['$2450$ MHz', 'microwave oven, $\\lambda = 12.2$ cm']],
       connect: { before: ['Unit 1: Gauss law', 'Unit 4: Faraday\'s law and LC oscillations'], after: ['Unit 6 and 7: light as rays and waves', 'Unit 8: photons and X-rays', 'Unit 10: radio wave propagation'] }
     }
