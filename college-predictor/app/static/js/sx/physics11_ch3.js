@@ -7,6 +7,8 @@
   function T(x, y, t, o) { return F.lab(x, y, t, Object.assign({ s: 11, c: C.navy, b: 1 }, o || {})); }
   function M(x, y, t, o) { return F.mlab(x, y, t, o); }
   function small(x, y, t, o) { return F.lab(x, y, t, Object.assign({ s: 10, c: C.ink }, o || {})); }
+  /* A_x, R_y in a label become a real subscript x or y (there is no Unicode subscript y) */
+  function subs(lab) { var fs = Math.round(+/font-size="([0-9.]+)"/.exec(lab)[1] * 7) / 10; return lab.replace(/([A-Z])_([xy])/g, '$1<tspan baseline-shift="sub" font-size="' + fs + '">$2</tspan>'); }
   function V(x1, y1, x2, y2, t, c, o) { return F.vec(x1, y1, x2, y2, t, Object.assign({ c: c || C.navy }, o || {})); }
   function deg(a) { return a * Math.PI / 180; }
   // a projectile path with the same scale k (px per m) on both axes, from (ox, oy); returns the path fragment
@@ -54,7 +56,7 @@
     s += F.line(hx, hy, hx, oy, { c: C.f3, w: 1, dash: 1 }) + F.line(hx, hy, ox, hy, { c: C.f3, w: 1, dash: 1 });
     s += V(ox, oy, hx, oy, '', C.or) + V(ox, oy, ox, hy, '', C.or) + V(ox, oy, hx, hy, 'A', C.navy);
     s += M((ox + hx) / 2, oy + 11, 'A cos θ', { s: 11 }) + M(ox - 4, (oy + hy) / 2, 'A sin θ', { s: 11, a: 'end' }) + F.angle(ox, oy, 24, 0, th, 'θ', { c: C.navy });
-    s += T(164, 14, 'A = Aₓ î + Aᵧ ĵ', { s: 10 });
+    s += subs(T(164, 14, 'A = A_x î + A_y ĵ', { s: 10 }));
     return F.svg(210, 116, s, 'a vector A at angle theta to the x axis split into components A cos theta along x and A sin theta along y');
   }
   // adding by components: A = 3i + j, B = i + 2j, R = 4i + 3j (grid to scale)
@@ -64,7 +66,7 @@
     for (i = 0; i <= 3; i++) s += F.line(ox, oy - i * u, ox + 5 * u, oy - i * u, { c: '#e3eaf8', w: 0.8 });
     s += F.line(ox + 4 * u, oy, ox + 4 * u, oy - 3 * u, { c: C.f3, w: 1, dash: 1 });
     s += V(ox, oy, ox + 3 * u, oy - u, 'A', C.navy, { oy: 10 }) + V(ox + 3 * u, oy - u, ox + 4 * u, oy - 3 * u, 'B', C.navy, { ox: 6 }) + V(ox, oy, ox + 4 * u, oy - 3 * u, '', C.or) + F.lab(50, 54, 'R', { s: 12, b: 1, it: 1, c: C.or });
-    s += small(166, 30, 'Rₓ = 3 + 1 = 4', { c: C.ink }) + small(166, 46, 'Rᵧ = 1 + 2 = 3', { c: C.ink }) + T(166, 68, 'R = 5', { s: 11, c: C.or }) + small(166, 84, 'tan α = 3/4', { c: C.ink });
+    s += subs(small(166, 30, 'R_x = 3 + 1 = 4', { c: C.ink })) + subs(small(166, 46, 'R_y = 1 + 2 = 3', { c: C.ink })) + T(166, 68, 'R = 5', { s: 11, c: C.or }) + small(166, 84, 'tan α = 3/4', { c: C.ink });
     return F.svg(210, 106, s, 'adding A equal to 3 i plus j and B equal to i plus 2 j by components gives R equal to 4 i plus 3 j, of size 5');
   }
   // position vectors, displacement and velocity along a curved path (motion to the right)
