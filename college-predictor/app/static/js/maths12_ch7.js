@@ -19,8 +19,8 @@
       ['\\int \\dfrac{1}{x}\\,dx = \\log|x| + C', 'The case $n = -1$ that the power rule cannot do. Keep the modulus sign.'],
       ['\\int e^x\\,dx = e^x + C,\\quad \\int a^x\\,dx = \\dfrac{a^x}{\\log a} + C', 'Exponentials. For $a^x$ you divide by $\\log a$ (in differentiation you multiply).'],
       ['\\int \\sin x\\,dx = -\\cos x + C,\\quad \\int \\cos x\\,dx = \\sin x + C', 'The minus sign sits with the integral of $\\sin x$.'],
-      ['\\int \\sec^2 x\\,dx = \\tan x + C,\\quad \\int \\csc^2 x\\,dx = -\\cot x + C', 'Read from the derivatives of $\\tan x$ and $\\cot x$.'],
-      ['\\int \\sec x\\tan x\\,dx = \\sec x + C,\\quad \\int \\csc x\\cot x\\,dx = -\\csc x + C', 'Read from the derivatives of $\\sec x$ and $\\csc x$. The "co" functions carry the minus.'],
+      ['\\int \\sec^2 x\\,dx = \\tan x + C,\\quad \\int \\operatorname{cosec}^2 x\\,dx = -\\cot x + C', 'Read from the derivatives of $\\tan x$ and $\\cot x$.'],
+      ['\\int \\sec x\\tan x\\,dx = \\sec x + C,\\quad \\int \\operatorname{cosec} x\\cot x\\,dx = -\\operatorname{cosec} x + C', 'Read from the derivatives of $\\sec x$ and $\\operatorname{cosec} x$. The "co" functions carry the minus.'],
       ['\\int [f(x) + g(x)]\\,dx = \\int f(x)\\,dx + \\int g(x)\\,dx,\\quad \\int k f(x)\\,dx = k\\int f(x)\\,dx', 'Integrate term by term and take constants outside. There is no product rule or quotient rule for integrals.']
     ],
     ex: [
@@ -41,7 +41,7 @@
     ],
     hooks: [
       ['Derivative table, read right to left.', 'Every standard integral is a derivative you already know. If you forget one, differentiate your guess.'],
-      ['"Co" carries the minus.', 'The integrals that give $\\cos x$, $\\cot x$ and $\\csc x$ come with a minus sign.']
+      ['"Co" carries the minus.', 'The integrals that give $\\cos x$, $\\cot x$ and $\\operatorname{cosec} x$ come with a minus sign.']
     ],
     mist: ['Leaving out $+\\,C$ in an indefinite integral.', 'Writing $\\int \\dfrac{1}{x}\\,dx = \\dfrac{x^0}{0}$. The power rule fails at $n = -1$ and the answer is $\\log|x| + C$.', 'Integrating a product as the product of the integrals.', 'Writing $\\int \\sin x\\,dx = \\cos x + C$ without the minus sign.'],
     board: 'One-mark MCQs on an antiderivative or on finding $C$ from a condition, and the first line of most longer integrals.',
@@ -57,7 +57,7 @@
       ['\\int f(ax + b)\\,dx = \\dfrac{1}{a}F(ax + b) + C', 'Linear substitution. Divide by the coefficient of $x$. Here $F^{\\prime} = f$.'],
       ['\\int \\tan x\\,dx = \\log|\\sec x| + C,\\quad \\int \\cot x\\,dx = \\log|\\sin x| + C', 'Write $\\tan x = \\dfrac{\\sin x}{\\cos x}$ and put $t = \\cos x$.'],
       ['\\int \\sec x\\,dx = \\log|\\sec x + \\tan x| + C', 'Multiply and divide by $\\sec x + \\tan x$.'],
-      ['\\int \\csc x\\,dx = \\log|\\csc x - \\cot x| + C', 'Multiply and divide by $\\csc x - \\cot x$.'],
+      ['\\int \\operatorname{cosec} x\\,dx = \\log|\\operatorname{cosec} x - \\cot x| + C', 'Multiply and divide by $\\operatorname{cosec} x - \\cot x$.'],
       ['\\sin^2 x = \\dfrac{1 - \\cos 2x}{2},\\quad \\cos^2 x = \\dfrac{1 + \\cos 2x}{2}', 'Use for even powers. For products use $2\\sin A\\cos B = \\sin(A + B) + \\sin(A - B)$.']
     ],
     ex: [
@@ -586,13 +586,13 @@
       ['$\\sin x$', '$-\\cos x$', ''],
       ['$\\cos x$', '$\\sin x$', ''],
       ['$\\sec^2 x$', '$\\tan x$', ''],
-      ['$\\csc^2 x$', '$-\\cot x$', ''],
+      ['$\\operatorname{cosec}^2 x$', '$-\\cot x$', ''],
       ['$\\sec x\\tan x$', '$\\sec x$', ''],
-      ['$\\csc x\\cot x$', '$-\\csc x$', ''],
+      ['$\\operatorname{cosec} x\\cot x$', '$-\\operatorname{cosec} x$', ''],
       ['$\\tan x$', '$\\log|\\sec x|$', 'also $-\\log|\\cos x|$'],
       ['$\\cot x$', '$\\log|\\sin x|$', ''],
       ['$\\sec x$', '$\\log|\\sec x + \\tan x|$', ''],
-      ['$\\csc x$', '$\\log|\\csc x - \\cot x|$', ''],
+      ['$\\operatorname{cosec} x$', '$\\log|\\operatorname{cosec} x - \\cot x|$', ''],
       ['$\\dfrac{1}{\\sqrt{1 - x^2}}$', '$\\sin^{-1} x$', 'also $-\\cos^{-1} x$'],
       ['$\\dfrac{1}{1 + x^2}$', '$\\tan^{-1} x$', 'also $-\\cot^{-1} x$'],
       ['$\\dfrac{1}{x^2 + a^2}$', '$\\dfrac{1}{a}\\tan^{-1}\\dfrac{x}{a}$', 'special form'],
@@ -631,7 +631,7 @@
   var EXAM = {
     lead: 'Integrals rewards recall and recognition: know the table, name the method within ten seconds, and check by differentiating.',
     memory: [
-      'The full table of standard integrals, including $\\int \\tan x\\,dx$, $\\int \\cot x\\,dx$, $\\int \\sec x\\,dx$ and $\\int \\csc x\\,dx$.',
+      'The full table of standard integrals, including $\\int \\tan x\\,dx$, $\\int \\cot x\\,dx$, $\\int \\sec x\\,dx$ and $\\int \\operatorname{cosec} x\\,dx$.',
       'The six special forms with $x^2 \\pm a^2$ and $a^2 - x^2$, and which of them carry a constant in front.',
       'The three results for $\\int \\sqrt{a^2 - x^2}\\,dx$, $\\int \\sqrt{x^2 + a^2}\\,dx$ and $\\int \\sqrt{x^2 - a^2}\\,dx$.',
       'The partial fraction form for distinct linear, repeated linear and quadratic factors.',

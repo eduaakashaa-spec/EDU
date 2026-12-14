@@ -163,7 +163,7 @@
       ['\\dfrac{d}{dx}(xy)=y+x\\dfrac{dy}{dx}', 'Product rule on a mixed term.'],
       ['\\dfrac{d}{dx}\\sin^{-1}x=\\dfrac{1}{\\sqrt{1-x^2}}', 'For $-1<x<1$. $\\dfrac{d}{dx}\\cos^{-1}x$ is the negative of this.'],
       ['\\dfrac{d}{dx}\\tan^{-1}x=\\dfrac{1}{1+x^2}', 'For all real $x$. $\\dfrac{d}{dx}\\cot^{-1}x$ is the negative of this.'],
-      ['\\dfrac{d}{dx}\\sec^{-1}x=\\dfrac{1}{|x|\\sqrt{x^2-1}}', 'For $|x|>1$. $\\dfrac{d}{dx}\\csc^{-1}x$ is the negative of this.'],
+      ['\\dfrac{d}{dx}\\sec^{-1}x=\\dfrac{1}{|x|\\sqrt{x^2-1}}', 'For $|x|>1$. $\\dfrac{d}{dx}\\operatorname{cosec}^{-1}x$ is the negative of this.'],
       ['\\dfrac{dy}{dx}=\\dfrac{1}{dx/dy}', 'When $x$ is given as a function of $y$ and $\\dfrac{dx}{dy}\\ne 0$.']
     ],
     ex: [
@@ -183,7 +183,7 @@
       ['If the “prove that” answer has no $x$, isolate $x$ and find $\\dfrac{dx}{dy}$ first.', 'Then take the reciprocal. Direct implicit differentiation also works but is longer.']
     ],
     hooks: [
-      ['“co” functions carry the minus.', 'The derivatives of $\\cos^{-1}x$, $\\cot^{-1}x$ and $\\csc^{-1}x$ are the negatives of those of $\\sin^{-1}x$, $\\tan^{-1}x$ and $\\sec^{-1}x$.'],
+      ['“co” functions carry the minus.', 'The derivatives of $\\cos^{-1}x$, $\\cot^{-1}x$ and $\\operatorname{cosec}^{-1}x$ are the negatives of those of $\\sin^{-1}x$, $\\tan^{-1}x$ and $\\sec^{-1}x$.'],
       ['$2x$ over $1\\pm x^2$: think $\\tan\\theta$.', '$\\sqrt{1-x^2}$: think $x=\\sin\\theta$. $\\sqrt{1+x^2}$: think $x=\\tan\\theta$.']
     ],
     mist: ['Writing $\\dfrac{d}{dx}(y^2)=2y$ and losing the factor $\\dfrac{dy}{dx}$.', 'Treating $xy$ as a single term and writing its derivative as $\\dfrac{dy}{dx}$ only.', 'Reading $\\sin^{-1}x$ as $\\dfrac{1}{\\sin x}$. It is the inverse function, not the reciprocal.'],
@@ -611,9 +611,9 @@
         ['$\\sin x$', '$\\cos x$', 'all real $x$'],
         ['$\\cos x$', '$-\\sin x$', 'all real $x$'],
         ['$\\tan x$', '$\\sec^2 x$', '$x\\ne (2n+1)\\dfrac{\\pi}{2}$'],
-        ['$\\cot x$', '$-\\csc^2 x$', '$x\\ne n\\pi$'],
+        ['$\\cot x$', '$-\\operatorname{cosec}^2 x$', '$x\\ne n\\pi$'],
         ['$\\sec x$', '$\\sec x\\tan x$', '$x\\ne (2n+1)\\dfrac{\\pi}{2}$'],
-        ['$\\csc x$', '$-\\csc x\\cot x$', '$x\\ne n\\pi$'],
+        ['$\\operatorname{cosec} x$', '$-\\operatorname{cosec} x\\cot x$', '$x\\ne n\\pi$'],
         ['$e^x$', '$e^x$', 'all real $x$'],
         ['$a^x$', '$a^x\\log a$', '$a>0$'],
         ['$\\log x$', '$\\dfrac{1}{x}$', '$x>0$'],
@@ -625,7 +625,7 @@
         ['$\\tan^{-1}x$', '$\\dfrac{1}{1+x^2}$', 'all real $x$'],
         ['$\\cot^{-1}x$', '$-\\dfrac{1}{1+x^2}$', 'all real $x$'],
         ['$\\sec^{-1}x$', '$\\dfrac{1}{|x|\\sqrt{x^2-1}}$', '$|x|>1$'],
-        ['$\\csc^{-1}x$', '$-\\dfrac{1}{|x|\\sqrt{x^2-1}}$', '$|x|>1$']
+        ['$\\operatorname{cosec}^{-1}x$', '$-\\dfrac{1}{|x|\\sqrt{x^2-1}}$', '$|x|>1$']
       ] },
       { title: 'Substitutions that simplify before differentiating', head: ['Expression contains', 'Substitute', 'Because'], rows: [
         ['$\\sqrt{1-x^2}$', '$x=\\sin\\theta$ or $x=\\cos\\theta$', '$1-\\sin^2\\theta=\\cos^2\\theta$'],
