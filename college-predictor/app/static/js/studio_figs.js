@@ -316,14 +316,26 @@
     return path('M' + n(A[0]) + ' ' + n(A[1]) + ' A' + r + ' ' + r + ' 0 ' + (Math.abs(a2 - a1) > 180 ? 1 : 0) + ' 0 ' + n(B[0]) + ' ' + n(B[1]), { c: o.c || C.or, w: 1.3 }) +
       (t ? lab(x + (m[0] - x) * 1.55, y + (m[1] - y) * 1.55, t, { s: o.s || 11.5, it: 1, b: 1, c: o.c || C.or }) : '');
   }
-  // a plot of y = f(x) inside a box: o.x [min,max], o.y [min,max], box (bx,by,bw,bh) in svg units; returns a path fragment
+  // a plot of y = f(x) inside a box: o.x [min,max], o.y [min,max], box (bx,by,bw,bh) in svg units; returns a path fragment.
+  // The curve is clipped at the box edge: where it leaves the y range the pen lifts at the edge (no false plateau along the frame).
   function plot(f, o) {
-    o = o || {}; var X = o.x || [0, 1], Y = o.y || [0, 1], bx = L(o, 'bx', 30), by = L(o, 'by', 10), bw = L(o, 'bw', 130), bh = L(o, 'bh', 96), N = o.n || 80, d = '', pen = false, i;
+    o = o || {}; var X = o.x || [0, 1], Y = o.y || [0, 1], bx = L(o, 'bx', 30), by = L(o, 'by', 10), bw = L(o, 'bw', 130), bh = L(o, 'bh', 96), N = o.n || 80, d = '', pen = false, i, pv = null;
+    function pt(xv, yv) { return n(bx + (xv - X[0]) / (X[1] - X[0]) * bw) + ' ' + n(by + bh - (yv - Y[0]) / (Y[1] - Y[0]) * bh); }
     for (i = 0; i <= N; i++) {
-      var xv = X[0] + (X[1] - X[0]) * i / N, yv = f(xv);
-      if (!isFinite(yv) || yv < Y[0] - (Y[1] - Y[0]) || yv > Y[1] + (Y[1] - Y[0])) { pen = false; continue; }
-      var px = bx + (xv - X[0]) / (X[1] - X[0]) * bw, py = by + bh - (Math.max(Y[0], Math.min(Y[1], yv)) - Y[0]) / (Y[1] - Y[0]) * bh;
-      d += (pen ? ' L' : ' M') + n(px) + ' ' + n(py); pen = true;
+      var xv = X[0] + (X[1] - X[0]) * i / N, yv = f(xv), inY = yv >= Y[0] && yv <= Y[1];
+      if (!isFinite(yv) || yv < Y[0] - (Y[1] - Y[0]) || yv > Y[1] + (Y[1] - Y[0])) { pen = false; pv = null; continue; }
+      if (pv && !(pv.inY && inY)) {
+        // clip the step from the last sample to this one against [Y0, Y1]
+        var ta = 0, tb = 1, dy = yv - pv.y;
+        if (dy !== 0) { var t0 = (Y[0] - pv.y) / dy, t1 = (Y[1] - pv.y) / dy; ta = Math.max(0, Math.min(t0, t1)); tb = Math.min(1, Math.max(t0, t1)); }
+        else if (!inY) tb = -1;
+        if (ta < tb) {
+          if (!pen || ta > 0) d += ' M' + pt(pv.x + (xv - pv.x) * ta, pv.y + dy * ta);
+          d += ' L' + (tb === 1 ? pt(xv, yv) : pt(pv.x + (xv - pv.x) * tb, pv.y + dy * tb));
+        } else if (inY) d += ' M' + pt(xv, yv);
+        pen = inY;
+      } else if (inY) { d += (pen ? ' L' : ' M') + pt(xv, yv); pen = true; }
+      pv = { x: xv, y: yv, inY: inY };
     }
     return d ? path(d.trim(), { c: o.c || C.or, w: o.w || 2, dash: o.dash }) : '';
   }
