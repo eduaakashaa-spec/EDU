@@ -124,12 +124,12 @@
     return F.svg(240, 124, s, 'the Goldilocks or habitable zone round the Sun: a band where liquid water can exist; Earth lies in it, Venus is too close and Mars lies just beyond its cold outer edge');
   }
   function figTree() {
-    var s = '', R = [10, 136], P = [[54, 118, 26, 'fish'], [98, 100, 78, 'amphibians'], [142, 82, 134, 'reptiles'], [186, 64, 182, 'birds'], [186, 64, 228, 'mammals']];
+    var s = '', R = [10, 136], P = [[54, 118, 26, 'fish'], [98, 100, 78, 'amphibians'], [142, 82, 134, 'mammals'], [186, 64, 182, 'birds'], [186, 64, 228, 'reptiles']];
     s += F.line(R[0], R[1], 186, 64, { c: C.navy, w: 2.4 });
     P.forEach(function (p) { s += F.line(p[0], p[1], p[2], 30, { c: C.navy, w: 2 }) + F.dot(p[0], p[1], C.or, 3) + S(p[2], 20, p[3], { b: 1, s: 9.5, c: C.navy }); });
     s += F.dot(R[0], R[1], C.bad, 4) + S(8, 150, 'common ancestor', { a: 'start', c: C.bad, b: 1 }) + S(190, 118, 'each fork: new forms', { s: 9.5, c: C.or });
     s += F.arrow(240, 140, 240, 44, { c: C.mut, w: 1.2, h: 5 }) + S(232, 150, 'time', { s: 9.5, c: C.mut });
-    return F.svg(254, 158, s, 'a tree of descent: fish, amphibians, reptiles, birds and mammals all branch off from a common ancestor over time, birds and mammals last');
+    return F.svg(254, 158, s, 'a tree of descent from a common ancestor over time: fish branch off first, then amphibians; mammals branch off from reptile-like ancestors next, and birds branch off later from within the reptile line');
   }
 
   window.SX = {
