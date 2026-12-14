@@ -2,18 +2,20 @@
    static/js/sx/<studio>_<id>.js and drawn by static/js/studio_extras.js. Built from the TN Class 12 Chemistry and TN Class 10 Maths kits.
    Every wrapped function returns one SVG string; the small helpers return SVG fragments to compose inside FIG.svg(w, h, body, label).
    Colours are in FIG.C. Labels: lab(x, y, text, { c, s, a: 'start'|'middle'|'end', b: bold, it: italic }) in the sans face, and
-   mlab(...) for maths measurements in orange italic serif. Text is plain, so write formulas with Unicode (H₂O, x², θ, √, π); & and < are escaped for you.
+   mlab(...) for maths measurements in orange italic serif (orange text is drawn in the darker C.ort). Text is plain, so write formulas with Unicode (H₂O, x², θ, √, π); & and < are escaped for you.
    Wrapped figures: axes, beaker, cell (galvanic), unitCell, levels, scheme, benzene, and the solids cuboid, cube, cylinder, cone, sphere, hemisphere,
    frustum, hollowCylinder, coneOnHemisphere, capsule, triangle. Fragments: line, lab, mlab, dot, circ, rect, poly, path, ell, arrow, curly, bond,
    atom, ring, curve, beakerFrag, resistor, cellSym, capacitor, spring, wave, lens, block, ground, vec, angle, plot, grid. FIG.uid() gives a fresh id
    for a gradient. FIG.icon(name, col) draws a round tip icon (names in FIG.ICONS, colours in FIG.ICOLS). */
 (function () {
-  var C = { navy: '#0E3A8A', ink: '#14213d', or: '#FF6B0A', mut: '#5b6785', f1: '#eef3fd', f2: '#c9d8f5', f3: '#9fb8e8', paper: '#FFFDF7',
+  var C = { navy: '#0E3A8A', ink: '#14213d', or: '#FF6B0A', ort: '#B04600', mut: '#5b6785', f1: '#eef3fd', f2: '#c9d8f5', f3: '#9fb8e8', paper: '#FFFDF7',
     or2: '#ffe2cc', ok: '#1a8f5a', ok2: '#dff3e8', bad: '#c23a3a', vio: '#6b4fd6', teal: '#0f8a8a', amber: '#d98a00', blue: '#2f6fd6', water: '#d7e9fb' };
   var uid = 0;
   function n(v) { return Math.round(v * 10) / 10; }
   function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'); }
   function L(o, k, d) { return o && o[k] != null ? o[k] : d; }
+  // text colour: orange text is drawn in the darker text-safe orange C.ort (5.5:1 on paper; #FF6B0A is 2.8:1). Fills and strokes keep C.or.
+  function tc(c) { return String(c).toLowerCase() === C.or.toLowerCase() ? C.ort : c; }
   function svg(w, h, body, label) {
     return '<svg viewBox="0 0 ' + w + ' ' + h + '" width="' + w + '" height="' + h + '" role="img" aria-label="' + esc(label || 'figure') + '" xmlns="http://www.w3.org/2000/svg" font-family="Plus Jakarta Sans,Arial,sans-serif">' + body + '</svg>';
   }
@@ -29,7 +31,7 @@
   }
   function lab(x, y, t, o) {
     o = o || {};
-    return '<text x="' + n(x) + '" y="' + n(y) + '" fill="' + (o.c || C.ink) + '" font-size="' + (o.s || 12) + '" font-style="' + (o.it ? 'italic' : 'normal') + '" font-weight="' + (o.b ? 700 : 500) + '"' +
+    return '<text x="' + n(x) + '" y="' + n(y) + '" fill="' + tc(o.c || C.ink) + '" font-size="' + (o.s || 12) + '" font-style="' + (o.it ? 'italic' : 'normal') + '" font-weight="' + (o.b ? 700 : 500) + '"' +
       ' text-anchor="' + (o.a || 'middle') + '" dominant-baseline="middle">' + esc(t) + '</text>';
   }
   function dot(x, y, c, r) { return '<circle cx="' + n(x) + '" cy="' + n(y) + '" r="' + (r || 2.6) + '" fill="' + (c || C.navy) + '"/>'; }
@@ -167,10 +169,10 @@
     return svg(w, h, s, L(o, 'label', 'reaction scheme'));
   }
 
-  // a measurement label in the maths style: orange italic serif (o.plain for upright sans, o.c for another colour)
+  // a measurement label in the maths style: text-safe orange (C.ort) italic serif (o.plain for upright sans, o.c for another colour)
   function mlab(x, y, t, o) {
     o = o || {};
-    return '<text x="' + n(x) + '" y="' + n(y) + '" fill="' + (o.c || C.or) + '" font-size="' + (o.s || 13) + '" font-style="' + (o.plain ? 'normal' : 'italic') + '" font-weight="' + (o.b ? 700 : 600) + '"' +
+    return '<text x="' + n(x) + '" y="' + n(y) + '" fill="' + tc(o.c || C.or) + '" font-size="' + (o.s || 13) + '" font-style="' + (o.plain ? 'normal' : 'italic') + '" font-weight="' + (o.b ? 700 : 600) + '"' +
       ' text-anchor="' + (o.a || 'middle') + '" dominant-baseline="middle" font-family="' + (o.plain ? 'Plus Jakarta Sans,Arial,sans-serif' : 'Georgia,serif') + '">' + esc(t) + '</text>';
   }
   function body(id) { return lin(id, [[0, C.f2], [0.35, C.f1], [0.75, C.f2], [1, C.f3]]); }
@@ -316,14 +318,26 @@
     return path('M' + n(A[0]) + ' ' + n(A[1]) + ' A' + r + ' ' + r + ' 0 ' + (Math.abs(a2 - a1) > 180 ? 1 : 0) + ' 0 ' + n(B[0]) + ' ' + n(B[1]), { c: o.c || C.or, w: 1.3 }) +
       (t ? lab(x + (m[0] - x) * 1.55, y + (m[1] - y) * 1.55, t, { s: o.s || 11.5, it: 1, b: 1, c: o.c || C.or }) : '');
   }
-  // a plot of y = f(x) inside a box: o.x [min,max], o.y [min,max], box (bx,by,bw,bh) in svg units; returns a path fragment
+  // a plot of y = f(x) inside a box: o.x [min,max], o.y [min,max], box (bx,by,bw,bh) in svg units; returns a path fragment.
+  // The curve is clipped at the box edge: where it leaves the y range the pen lifts at the edge (no false plateau along the frame).
   function plot(f, o) {
-    o = o || {}; var X = o.x || [0, 1], Y = o.y || [0, 1], bx = L(o, 'bx', 30), by = L(o, 'by', 10), bw = L(o, 'bw', 130), bh = L(o, 'bh', 96), N = o.n || 80, d = '', pen = false, i;
+    o = o || {}; var X = o.x || [0, 1], Y = o.y || [0, 1], bx = L(o, 'bx', 30), by = L(o, 'by', 10), bw = L(o, 'bw', 130), bh = L(o, 'bh', 96), N = o.n || 80, d = '', pen = false, i, pv = null;
+    function pt(xv, yv) { return n(bx + (xv - X[0]) / (X[1] - X[0]) * bw) + ' ' + n(by + bh - (yv - Y[0]) / (Y[1] - Y[0]) * bh); }
     for (i = 0; i <= N; i++) {
-      var xv = X[0] + (X[1] - X[0]) * i / N, yv = f(xv);
-      if (!isFinite(yv) || yv < Y[0] - (Y[1] - Y[0]) || yv > Y[1] + (Y[1] - Y[0])) { pen = false; continue; }
-      var px = bx + (xv - X[0]) / (X[1] - X[0]) * bw, py = by + bh - (Math.max(Y[0], Math.min(Y[1], yv)) - Y[0]) / (Y[1] - Y[0]) * bh;
-      d += (pen ? ' L' : ' M') + n(px) + ' ' + n(py); pen = true;
+      var xv = X[0] + (X[1] - X[0]) * i / N, yv = f(xv), inY = yv >= Y[0] && yv <= Y[1];
+      if (!isFinite(yv) || yv < Y[0] - (Y[1] - Y[0]) || yv > Y[1] + (Y[1] - Y[0])) { pen = false; pv = null; continue; }
+      if (pv && !(pv.inY && inY)) {
+        // clip the step from the last sample to this one against [Y0, Y1]
+        var ta = 0, tb = 1, dy = yv - pv.y;
+        if (dy !== 0) { var t0 = (Y[0] - pv.y) / dy, t1 = (Y[1] - pv.y) / dy; ta = Math.max(0, Math.min(t0, t1)); tb = Math.min(1, Math.max(t0, t1)); }
+        else if (!inY) tb = -1;
+        if (ta < tb) {
+          if (!pen || ta > 0) d += ' M' + pt(pv.x + (xv - pv.x) * ta, pv.y + dy * ta);
+          d += ' L' + (tb === 1 ? pt(xv, yv) : pt(pv.x + (xv - pv.x) * tb, pv.y + dy * tb));
+        } else if (inY) d += ' M' + pt(xv, yv);
+        pen = inY;
+      } else if (inY) { d += (pen ? ' L' : ' M') + pt(xv, yv); pen = true; }
+      pv = { x: xv, y: yv, inY: inY };
     }
     return d ? path(d.trim(), { c: o.c || C.or, w: o.w || 2, dash: o.dash }) : '';
   }

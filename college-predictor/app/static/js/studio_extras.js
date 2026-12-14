@@ -102,7 +102,7 @@
         '<div class="sxm-nb' + (nd.fig ? '' : ' nofig') + '">' + (nd.fig ? '<div class="sxm-nf">' + nd.fig + '</div>' : '') +
         '<div>' + (nd.key ? '<div class="sxm-key">' + nd.key + '</div>' : '') + (nd.note ? '<p class="sxm-note">' + nd.note + '</p>' : '') + '</div></div></article>';
     }
-    function chip(i) { return '<span class="sxm-' + (arguments[1] || 'a') + ' sxm-node c' + (i % 8) + '" style="all:unset;display:inline-flex;align-items:center;gap:6px;font-weight:700;color:var(--navy)"><i style="font-style:normal;display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--sxc);color:#fff;font-family:JetBrains Mono,monospace;font-size:11px">' + (i + 1) + '</i>' + (N[i] ? N[i].name : '') + '</span>'; }
+    function chip(i) { return '<span class="sxm-' + (arguments[1] || 'a') + ' sxm-node c' + (i % 8) + '" style="all:unset;display:inline-flex;align-items:center;gap:6px;font-weight:700;color:var(--navy)"><i style="font-style:normal;display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--sxc);color:var(--sxt,#fff);font-family:JetBrains Mono,monospace;font-size:11px">' + (i + 1) + '</i>' + (N[i] ? N[i].name : '') + '</span>'; }
     var H = M.hub || {};
     var html = '<div class="sxm"><header class="sxm-top"><div><div class="tsh-eye">' + esc(w.eye) + ' · Infographic · ' + esc(w.subject) + '</div>' +
       '<h2>' + M.title + ' <em>at a glance</em></h2>' + (M.theme ? '<span class="sxm-theme"><b>Concept theme</b>' + M.theme + '</span>' : '') + '</div>' +
