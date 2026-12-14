@@ -229,6 +229,18 @@
     tx(590, 362, 'Add the two digit counts.', 16, NV, 'middle', 1) + tx(590, 386, 'The product has that many digits,', 16, NV, 'middle') + tx(590, 410, 'or one less.', 16, NV, 'middle') +
     rc(30, 446, 740, 56, LG, GR, 12) + tx(400, 481, 'Regroup to make 10, 100 or 1,000:   4 × 739 × 25 = 100 × 739 = 73,900', 17, NV, 'middle', 1));
 
+  var P6 = S(800, 520, 'Friendly multipliers table for 48: times 5, 50 and 500; times 25, 250 and 2,500; times 125, 1,250 and 12,500', BG2,
+    tx(400, 40, 'Friendly multipliers: one number, nine quick products', 22, NV, 'middle', 1) +
+    [['× 5 family', '÷ 2, then add zeros', 24, [[5, 10], [50, 100], [500, 1000]]], ['× 25 family', '÷ 4, then add zeros', 12, [[25, 100], [250, 1000], [2500, 10000]]], ['× 125 family', '÷ 8, then add zeros', 6, [[125, 1000], [1250, 10000], [12500, 100000]]]].map(function (c, i) {
+      var x = 30 + 252 * i, out = rc(x, 62, 236, 360, '#fff', i === 1 ? OR : NV, 14) + tx(x + 118, 92, c[0], 19, i === 1 ? OR : NV, 'middle', 1) + tx(x + 118, 116, '48 ' + c[1], 14.5, NV, 'middle');
+      c[3].forEach(function (r, j) {
+        var y = 132 + 94 * j;
+        out += rc(x + 12, y, 212, 82, j % 2 ? '#fff8ef' : LY, '', 10) + tx(x + 118, y + 32, '48 × ' + fI(r[0]), 18, NV, 'middle', 1) + tx(x + 118, y + 62, c[2] + ' × ' + fI(r[1]) + ' = ' + fI(48 * r[0]), 15, GR, 'middle', 1);
+      });
+      return out;
+    }).join('') +
+    rc(30, 440, 740, 62, LG, GR, 12) + tx(400, 466, 'Each step down a column adds one zero to the multiplier and one zero to the answer.', 15, NV, 'middle', 1) + tx(400, 490, 'From 1,00,000 on, the answer is in lakhs: 48 × 12,500 = 6,00,000 = 6 lakh.', 15, NV, 'middle'));
+
   /* ---------- labs ---------- */
   var PLACES = [[1, '+1'], [10, '+10'], [100, '+100'], [1000, '+1,000'], [10000, '+10,000'], [100000, '+1,00,000'], [1000000, '+10,00,000'], [10000000, '+1,00,00,000']];
   var LAB_BUILD = {
@@ -442,6 +454,93 @@
     init: function (root) { prInit(root, genEst); }
   };
 
+  /* ---------- times-ten ladder: one start number, climbed one place at a time (every value stays within nine digits) ---------- */
+  var RUNGS = [1, 10, 100, 1000, 10000, 100000, 1000000, 10000000], RNAME = ['one', 'ten', 'hundred', 'thousand', 'ten thousand', 'lakh', 'ten lakh', 'crore'];
+  function topRung(n) { var k = 0; while (k < 7 && n * RUNGS[k + 1] <= 999999999) k++; return k; }
+  var LAB_LADDER = {
+    id: 'ladder', icon: '🪜', title: 'Times-ten ladder', desc: 'Pick a number and climb. Each × 10 moves every digit one place to the left and adds a zero. Watch the commas and the name change when you reach lakh and crore.',
+    html: function () {
+      return '<div class="oc-ctl"><label>Start with</label>' + [36, 7, 125, 408].map(function (n) { return '<button type="button" class="s7-btn" data-n="' + n + '">' + n + '</button>'; }).join('') +
+        '<button type="button" class="s7-btn" data-act="rand">🎲 Surprise</button></div>' +
+        '<div class="oc-ctl"><button type="button" class="s7-btn" data-act="up">× 10 ↑ climb</button><button type="button" class="s7-btn" data-act="down">÷ 10 ↓ step down</button><button type="button" class="s7-btn" data-act="all">Show the whole ladder</button></div>' +
+        '<div class="l-stage" style="width:100%;max-width:560px"></div><div class="oc-note l-info"></div><div class="l-ladder" style="overflow-x:auto;margin-top:10px"></div>' +
+        '<p style="margin:18px 0 0;font-weight:700;color:#0E3A8A;font-size:16px">✏️ Now practise</p>' + prHtml('Questions on the ladder and on friendly multipliers like 25 and 125. Count the zeros before you tap.');
+    },
+    init: function (root) {
+      var n = 36, k = 0, all = false;
+      function draw() {
+        var top = topRung(n), v = n * RUNGS[k], ds = ('000000000' + v).slice(-9), lead = 9 - String(v).length, heads = ['TC', 'C', 'TL', 'L', 'TTh', 'Th', 'H', 'T', 'O'], body = '';
+        body += tx(8, 30, 'Place', 13, NV, 'start', 1) + tx(8, 82, 'Digit', 13, NV, 'start', 1);
+        for (var i = 0; i < 9; i++) {
+          var x = 84 + 52 * i, added = i >= 9 - k, blank = i < lead;
+          body += rc(x, 10, 52, 30, i < 2 ? LY : i < 4 ? LS : i < 6 ? LG : LO, '#c9d5ee', 0) + tx(x + 26, 30, heads[i], 13, NV, 'middle', 1) +
+            rc(x, 52, 52, 48, blank ? '#f4f6fb' : added ? '#ffe2cc' : '#fff', added ? OR : NV, 0) + tx(x + 26, 85, blank ? '' : ds.charAt(i), 24, added ? OR : NV, 'middle', 1);
+        }
+        body += tx(280, 130, k === 0 ? 'Start: ' + fI(n) + '. Tap × 10 to climb one place.' : fI(n) + ' × ' + fI(RUNGS[k]) + ': every digit moved ' + k + (k === 1 ? ' place' : ' places') + ' left, and ' + k + (k === 1 ? ' zero fills' : ' zeros fill') + ' the gap', 13.5, k === 0 ? NV : OR, 'middle', 1);
+        root.querySelector('.l-stage').innerHTML = S(560, 150, fI(n) + ' times ' + fI(RUNGS[k]) + ' is ' + fI(v) + ', shown on a place value chart', BG, body);
+        root.querySelector('.l-info').innerHTML = '<b>' + fI(n) + ' × ' + fI(RUNGS[k]) + ' = ' + fI(v) + '</b><br><b>Indian:</b> ' + fI(v) + ' <span class="oc-small">(' + shortName(v, true) + ': ' + words(v, true) + ')</span><br><b>International:</b> ' + fW(v) + ' <span class="oc-small">(' + shortName(v, false) + ')</span>' +
+          (v >= 100000 && v < 1000000 && k > 0 && n * RUNGS[k - 1] < 100000 ? '<br><span class="oc-small" style="color:' + RD + '">You just reached the lakhs. From here the Indian and International commas are different.</span>' : '') +
+          (v >= 10000000 && k > 0 && n * RUNGS[k - 1] < 10000000 ? '<br><span class="oc-small" style="color:' + RD + '">You just reached the crores: 1 crore is 10 million.</span>' : '') +
+          (k === top ? '<br><span class="oc-small">This is the top of the ladder: one more × 10 would need a tenth digit.</span>' : '');
+        var last = all ? top : k, rows = '';
+        for (var j = 0; j <= last; j++) {
+          var w = n * RUNGS[j], here = j === k;
+          rows += '<tr style="' + (here ? 'background:#fff4ea;font-weight:700' : '') + '"><td>' + fI(n) + ' × ' + fI(RUNGS[j]) + ' <span class="oc-small">(× ' + RNAME[j] + ')</span></td><td style="font-family:JetBrains Mono,monospace">' + fI(w) + '</td><td style="font-family:JetBrains Mono,monospace">' + fW(w) + '</td><td>' + shortName(w, true) + '</td></tr>';
+        }
+        if (!all && k < top) rows += '<tr><td>' + fI(n) + ' × ' + fI(RUNGS[k + 1]) + '</td><td colspan="3" class="oc-small">Predict it, then tap × 10.</td></tr>';
+        root.querySelector('.l-ladder').innerHTML = '<table class="oc-tbl" style="min-width:520px"><caption style="position:absolute;left:-9999px">Each rung of the ladder: the multiplication, the answer with Indian and International commas, and its Indian name</caption><thead><tr><th scope="col">Rung</th><th scope="col">Indian commas</th><th scope="col">International commas</th><th scope="col">Name</th></tr></thead><tbody>' + rows + '</tbody></table>';
+        [].forEach.call(root.querySelectorAll('[data-n]'), function (b) { b.classList.toggle('on', +b.dataset.n === n); });
+        root.querySelector('[data-act="up"]').disabled = k >= top;
+        root.querySelector('[data-act="down"]').disabled = k <= 0;
+        root.querySelector('[data-act="all"]').textContent = all ? 'Hide the rungs ahead' : 'Show the whole ladder';
+      }
+      root.addEventListener('click', function (e) {
+        var b = e.target.closest('button'); if (!b || !root.contains(b) || b.closest('.pr-opts')) return;
+        if (b.dataset.n !== undefined) { n = +b.dataset.n; k = 0; }
+        else if (b.dataset.act === 'rand') { do { n = rnd(11, 999); } while (n % 10 === 0); k = 0; }
+        else if (b.dataset.act === 'up') { if (k < topRung(n)) k++; }
+        else if (b.dataset.act === 'down') { if (k > 0) k--; }
+        else if (b.dataset.act === 'all') all = !all;
+        else return;
+        draw();
+      });
+      draw();
+      prInit(root, genLadder);
+    }
+  };
+  function genLadder() {
+    var t = rnd(0, 3), r, n = rnd(2, 99), k, v, s, ind;
+    if (n % 10 === 0) n++;
+    if (t === 0) { /* climb straight to a rung */
+      k = rnd(2, 7); v = n * RUNGS[k];
+      r = opts(fI(v), [fI(v / 10), fI(v * 10), fI(v * 100)]);
+      r.q = 'What is <b>' + n + ' × ' + fI(RUNGS[k]) + '</b>?';
+      r.steps = fI(RUNGS[k]) + ' is 1 followed by ' + k + ' zeros, so write ' + n + ' and add ' + k + ' zeros: ' + fI(v) + '.<br>Read it as ' + shortName(v, true) + ' (International: ' + shortName(v, false) + ').';
+      return r;
+    }
+    if (t === 1) { /* same value, other commas */
+      k = rnd(4, 7); v = n * RUNGS[k]; s = String(v); ind = rnd(0, 1) === 1;
+      r = opts(ind ? fI(v) : fW(v), [ind ? fW(v) : fI(v), pairsRight(s), fromLeft(s, [3, 2]), fromLeft(s, [2])]);
+      if (!r) return genLadder();
+      r.q = '<b>' + n + ' × ' + fI(RUNGS[k]) + '</b> = ' + (ind ? fW(v) + ' in International commas. How is it written with <b>Indian</b> commas?' : fI(v) + ' in Indian commas. How is it written with <b>International</b> commas?');
+      r.steps = 'Start from the right. ' + (ind ? 'Indian: 3 digits, then groups of 2: ' + fI(v) + ' (' + shortName(v, true) + ').' : 'International: groups of 3: ' + fW(v) + ' (' + shortName(v, false) + ').');
+      return r;
+    }
+    if (t === 2) { /* find the multiplier */
+      k = rnd(2, 6); v = n * RUNGS[k];
+      r = opts(fI(RUNGS[k]), [fI(RUNGS[k - 1]), fI(RUNGS[k + 1]), fI(RUNGS[k] * 100)]);
+      r.q = 'Fill the gap: <b>' + n + ' × ? = ' + fI(v) + '</b>';
+      r.steps = fI(v) + ' is ' + n + ' with ' + k + ' zeros added, so the gap is 1 followed by ' + k + ' zeros: ' + fI(RUNGS[k]) + ' (one ' + RNAME[k] + ').';
+      return r;
+    }
+    /* friendly multipliers: 5, 25 or 125, with up to two more zeros */
+    var f = pick([[5, 2, 10], [25, 4, 100], [125, 8, 1000]]), e = rnd(0, 2), z = f[2] * RUNGS[e], mult = f[0] * RUNGS[e], m = f[1] * rnd(3, 30), p = m / f[1] * z;
+    r = opts(fI(p), [fI(p * 10), fI(p / 10), fI(m * z)]);
+    r.q = 'Find <b>' + m + ' × ' + fI(mult) + '</b> the quick way.';
+    r.steps = fI(mult) + ' = ' + fI(z) + ' ÷ ' + f[1] + '.<br>Divide first: ' + m + ' ÷ ' + f[1] + ' = ' + (m / f[1]) + '.<br>Then multiply by ' + fI(z) + ': ' + (m / f[1]) + ' × ' + fI(z) + ' = <b>' + fI(p) + '</b>.';
+    return r;
+  }
+
   var F100_4 = '<span class="s7-frac"><span>100</span><span>4</span></span>';
 
   window.SCI7 = {
@@ -454,7 +553,8 @@
       'Change between Indian names (lakh, crore, arab) and International names (million, billion).',
       'Round up, round down, and find the nearest thousand, lakh or crore.',
       'Estimate a sum or a difference before working it out exactly.',
-      'Multiply quickly by 5, 25 and 125, and predict how many digits a product will have.'
+      'Multiply quickly by 5, 25 and 125, and predict how many digits a product will have.',
+      'Climb the times-ten ladder: multiply by 10, 100, 1,000 and on to a crore, and watch the zeros and commas move.'
     ],
     facts: [
       ['🌾', '1,00,000', 'one lakh = 100 thousands. India once had about a lakh varieties of rice'],
@@ -519,7 +619,7 @@
         ask: ['Without adding fully, is 4,71,300 + 4,38,950 more than 9,00,000 or less?', 'More. Think of 9,00,000 as 4,50,000 + 4,50,000. The first number is 21,300 above 4,50,000 and the second is only 11,050 below it, so the sum is 10,250 above 9,00,000: it is 9,10,250.'] },
       { id: 'product', icon: '✖️', name: 'Patterns in products',
         idea: 'Some multiplications become easy if you spot a friendly pair. Since 5 = 10 ÷ 2, multiplying by 5 is the same as halving and then multiplying by 10. You can also predict how many digits a product will have before multiplying.',
-        points: ['× 5: divide by 2, then × 10. × 25: divide by 4, then × 100. × 125: divide by 8, then × 1,000.', 'Regroup the numbers to make 10, 100 or 1,000: 2 × 5, 4 × 25, 8 × 125.', 'A 2-digit × 2-digit product has 3 or 4 digits: at least 10 × 10 = 100, and less than 100 × 100 = 10,000.', 'In general, add the digit counts of the two numbers: the product has that many digits, or one less.'],
+        points: ['× 5: divide by 2, then × 10. × 25: divide by 4, then × 100. × 125: divide by 8, then × 1,000.', 'Regroup the numbers to make 10, 100 or 1,000: 2 × 5, 4 × 25, 8 × 125.', 'A 2-digit × 2-digit product has 3 or 4 digits: at least 10 × 10 = 100, and less than 100 × 100 = 10,000.', 'In general, add the digit counts of the two numbers: the product has that many digits, or one less.', 'The shortcuts grow with zeros: × 50 is ÷ 2 then × 100, × 250 is ÷ 4 then × 1,000, × 1,250 is ÷ 8 then × 10,000. So 48 × 250 = 12 × 1,000 = 12,000.'],
         ex: [
           ['Find 348 × 25 quickly.', '25 = ' + F100_4 + ', so 348 × 25 = 348 × ' + F100_4 + '.<br>Divide first: 348 ÷ 4 = 87.<br>Then multiply by 100: 87 × 100 = 8,700.<br><b>Answer: 348 × 25 = 8,700.</b>'],
           ['How many digits can the product of a 4-digit number and a 3-digit number have?', 'Smallest such product: 1,000 × 100 = 1,00,000, which has 6 digits.<br>Every such product is less than 10,000 × 1,000 = 1,00,00,000, the smallest 8-digit number.<br>So the product has at most 7 digits.<br>Check the largest: 9,999 × 999 = 99,89,001, which has 7 digits.<br><b>Answer: 6 or 7 digits.</b>']
@@ -541,9 +641,10 @@
       { title: 'Indian and International conversion chart', svg: P2, cap: 'Each row is the same value: Indian name and commas, the number of zeros, International commas and name. Key conversions and comma rules below.' },
       { title: 'Five nearest neighbours', svg: P3, cap: 'One number rounded to the nearest thousand, ten thousand, lakh, ten lakh and crore.' },
       { title: 'Button clicks and place value', svg: P4, cap: 'Many ways to make 3,206. The shortest way uses the digits themselves.' },
-      { title: 'Patterns in products', svg: P5, cap: 'Shortcuts for multiplying by 5, 25 and 125, and how long a product can be.' }
+      { title: 'Patterns in products', svg: P5, cap: 'Shortcuts for multiplying by 5, 25 and 125, and how long a product can be.' },
+      { title: 'Friendly multipliers', svg: P6, cap: 'One number, nine quick products: halve, quarter or eighth it first, then add the zeros.' }
     ],
-    labs: [LAB_BUILD, LAB_NAMES, LAB_ROUND, LAB_EST],
+    labs: [LAB_BUILD, LAB_LADDER, LAB_NAMES, LAB_ROUND, LAB_EST],
     quiz: [
       { q: 'What is the smallest 6-digit number?', o: ['1,00,000', '99,999', '10,00,000', '1,00,001'], a: 0, l: 1, why: '99,999 is the largest 5-digit number, and 99,999 + 1 = 1,00,000 (one lakh).' },
       { q: 'How many thousands make one lakh?', o: ['10', '100', '1,000', '10,000'], a: 1, l: 1, why: '1,00,000 ÷ 1,000 = 100. Pressing +1,000 a hundred times gives one lakh.' },
@@ -580,6 +681,8 @@
       { q: 'The Moon is 3,84,400 km away. A plane flies 800 km every hour without stopping. About how many days would it take to fly that far?', o: ['About 2 days', 'About 200 days', 'About 20 days', 'About 480 days'], a: 2, l: 3, why: 'In one day the plane flies 800 × 24 = 19,200 km. In 20 days it flies 19,200 × 20 = 3,84,000 km, which is almost exactly 3,84,400 km.' }
     ],
     cards: [
+      ['36 × 1,00,000', '36,00,000 (36 lakh): write 36 and add 5 zeros'],
+      ['48 × 250, the quick way', '48 ÷ 4 = 12, then 12 × 1,000 = 12,000'],
       ['Smallest 6-digit number', '1,00,000 (one lakh)'],
       ['1 lakh = ? thousands', '100 thousands'],
       ['1 crore = ? lakhs', '100 lakhs. 1,00,00,000 is 1 followed by seven zeros'],
