@@ -337,7 +337,7 @@
   function renderStart() {
     var ce = ANA && ANA.jee[KEY];
     $('#kpis').innerHTML = [[T.length, 'topics'], [T.reduce(function (a, t) { return a + t.f.length; }, 0), 'formulas'], [SIMS.length, 'simulations'], [ce ? ce.n : '–', 'JEE 2026 questions']].map(function (k) { return '<div class="oc-kpi"><b>' + k[0] + '</b><span>' + k[1] + '</span></div>'; }).join('');
-    $('#p-start').innerHTML = '<h2 class="oc-sec">How to study this chapter</h2><p class="oc-lead">Electromagnetic Induction joins Alternating Current and Electromagnetic Waves in the board’s Units IV and V, which carry ' + (ANA ? ANA.unit : '18') + ' marks together. The chapter rewards one habit: always ask, “what is the flux doing?”. Get the direction from Lenz’s law and the size from the rate of change.</p>' +
+    $('#p-start').innerHTML = '<h2 class="oc-sec">How to study this chapter</h2><p class="oc-lead">Electromagnetic Induction joins Alternating Current in Unit IV, and the board gives Units III and IV together (Chapters 4-7) ' + (ANA ? ANA.unit : '17') + ' marks. The chapter rewards one habit: always ask, “what is the flux doing?”. Get the direction from Lenz’s law and the size from the rate of change.</p>' +
       '<ol class="oc-steps"><li><b>Flux.</b> Φ = BA cos θ and its units. Use the flux lab to see why θ is measured from the normal.</li>' +
       '<li><b>Faraday’s law.</b> The emf is the rate of change of flux linkage. Practise reading slopes of flux–time graphs.</li>' +
       '<li><b>Lenz’s law.</b> The induced current opposes the change. Use the magnet lab and the direction chooser until the direction becomes automatic.</li>' +
@@ -361,7 +361,7 @@
     if (!ANA) { $('#p-papers').innerHTML = '<p class="oc-lead">Past-paper data is not available right now.</p>'; return; }
     var ce = ANA.jee[KEY], L = ANA.links, comp = ANA.papers.map(function (p) { return p.marks; });
     var html = '<h2 class="oc-sec">Past papers: where Chapter 6 marks come from</h2><p class="oc-lead">The official CBSE Physics sample papers 2022-23 to 2024-25, read question by question, and all ' + ANA.shifts + ' shifts of JEE Main 2026.</p><div class="oc-grid oc-g4">' +
-      '<div class="oc-card"><span class="oc-chip ok">CBSE</span><div class="oc-big" style="margin-top:8px">' + ANA.unit + '</div><p>marks for Units IV and V (Chapters 6, 7 and 8 together); CBSE gives one figure</p></div>' +
+      '<div class="oc-card"><span class="oc-chip ok">CBSE</span><div class="oc-big" style="margin-top:8px">' + ANA.unit + '</div><p>marks for Units III and IV together (Chapters 4-7); CBSE gives one figure</p></div>' +
       '<div class="oc-card"><span class="oc-chip ok">CBSE sample papers</span><div class="oc-big" style="margin-top:8px">' + Math.min.apply(null, comp) + '–' + Math.max.apply(null, comp) + '</div><p>marks from Chapter 6 per paper (our planner estimates about ' + ANA.est + '); some questions mix this chapter with Chapter 7 and are tagged to the chapter the part is about</p></div>' +
       (ce ? '<div class="oc-card"><span class="oc-chip vio">JEE Main 2026</span><div class="oc-big" style="margin-top:8px">' + ce.n + '</div><p>Electromagnetic Induction questions of ' + ANA.phys + ' physics questions, in ' + ce.shifts + ' of ' + ANA.shifts + ' shifts (' + esc(ce.tier) + ')</p></div>' : '') +
       (ce ? '<div class="oc-card"><span class="oc-chip vio">Difficulty</span><div class="oc-big" style="margin-top:8px">' + ce.e + '/' + ce.m + '/' + ce.h + '</div><p>easy / medium / hard in JEE 2026; January ' + ce.jan + ', April ' + ce.apr + '</p></div>' : '') + '</div>';
