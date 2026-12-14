@@ -1,7 +1,7 @@
 /* Chemistry Studio (Class 11), Chapter 8 Organic Chemistry: Some Basic Principles and Techniques: Quick sheet, Tips and tricks and Infographic
    (drawn by static/js/studio_extras.js with the figure kit static/js/studio_figs.js; shapes in tools/studio_extras/check.js).
    Scope: the rationalised NCERT Class 11 chapter and CBSE 2025-26 Unit 8, as on the lesson page static/js/chemistry11_ch8.js.
-   Atomic masses: H 1, C 12, N 14, O 16, S 32, Br 80, Ag 108, Ba 137; molar volume 22400 mL at STP.
+   Atomic masses: H 1, C 12, N 14, O 16, S 32, Br 80, Ag 108, Ba 137; molar volume 22400 mL at 273 K and 1 atm.
    Every worked percentage was recomputed: Liebig 21.95% C and 4.58% H, Dumas 17.46% N, Kjeldahl 56.0% N, Carius 34.04% Br and 42.10% S. */
 (function () {
   var F = window.SX_FIG, C = F.C, PBLUE = '#1f4fa8', BRED = '#a3122a', PALEY = '#f4ecb8', YEL = '#e8c43a', ANIL = '#f3e2b3';
@@ -236,7 +236,7 @@
       boxes: [
         { kind: 'trick', title: 'Quick tricks', items: ['Count σ bonds for hybridisation: 4, 3, 2 give sp³, sp², sp', 'Count α-H to rank carbocations and radicals by hyperconjugation', '"12 in 44, 2 in 18, 28 in 22400" for Liebig and Dumas'] },
         { kind: 'mistake', title: 'Common mistakes', items: ['Adding locants instead of comparing at the first point of difference', 'Naming CH₂=CHCH₂OH prop-1-en-3-ol', 'Using the carbocation order for carbanions', 'Measuring $R_f$ from the edge of the plate', 'Forgetting the 2 for H₂SO₄ in Kjeldahl, or using 14 instead of 28 for N₂ in Dumas'] },
-        { kind: 'key', title: 'Values to know', items: ['109.5°, 120°, 180° for sp³, sp², sp', 'AgCl 143.5, AgBr 188, BaSO₄ 233, Mg₂P₂O₇ 222 g/mol', '22400 mL of N₂ at STP weighs 28 g'] },
+        { kind: 'key', title: 'Values to know', items: ['109.5°, 120°, 180° for sp³, sp², sp', 'AgCl 143.5, AgBr 188, BaSO₄ 233, Mg₂P₂O₇ 222 g/mol', '22400 mL of N₂ at 273 K and 1 atm (760 mm Hg) weighs 28 g'] },
         { kind: 'tip', title: 'Exam focus', items: ['CBSE: IUPAC names, effects with reasons, Lassaigne equations and Liebig, Dumas, Kjeldahl and Carius numericals', 'JEE Main and NEET: stability of intermediates, electronic effects, functional group priority and analysis numericals'] }
       ]
     },
@@ -294,7 +294,7 @@
       ],
       links: [[0, 1, 'the family sets the suffix in'], [1, 2, 'gives each structure its own name in'], [3, 5, 'heterolysis gives'], [4, 5, 'stabilise or destabilise'], [4, 3, 'polarise bonds before'], [6, 7, 'a pure sample goes on to']],
       flow: { title: 'From crude product to formula', steps: ['Purify: crystallise, distil or use chromatography', 'Check purity: sharp melting or boiling point, one spot', 'Detect C, H, N, S, halogens (Lassaigne)', 'Estimate each element; oxygen by difference', 'Turn the percentages into the empirical formula'] },
-      numbers: [['109.5°', 'sp³ bond angle'], ['14 u', 'gap between homologues'], ['9', 'α-H in the tert-butyl cation'], ['3', 'chain isomers of C₅H₁₂'], ['22400 mL', 'molar volume at STP'], ['188', 'g/mol of AgBr']],
+      numbers: [['109.5°', 'sp³ bond angle'], ['14 u', 'gap between homologues'], ['9', 'α-H in the tert-butyl cation'], ['3', 'chain isomers of C₅H₁₂'], ['22400 mL', 'molar volume at 273 K and 1 atm (22.7 L at 1 bar)'], ['188', 'g/mol of AgBr']],
       connect: { before: ['Chapter 4: hybridisation and resonance', 'Chapter 1: percentage composition and empirical formula'], after: ['Chapter 9: Hydrocarbons', 'Class 12: haloalkanes, alcohols, carbonyls, amines'] }
     }
   };
