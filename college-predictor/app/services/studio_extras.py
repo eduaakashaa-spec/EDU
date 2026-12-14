@@ -13,6 +13,10 @@ Tips and tricks and the Infographic."""
 import os
 
 _JS = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'static', 'js', 'sx')
+# Thinking lab tab (static/js/studio_think.js): one data file per chapter, static/js/think/<studio>_<id>.js, setting window.TK. The tab shows
+# only when that file exists, in any studio listed in STUDIOS. Shape and checks: tools/studio_think/check.js (tests/test_studio_think.py).
+_THINK = os.path.join(os.path.dirname(_JS), 'think')
+THINK_LABEL = '🎯 Thinking lab'
 
 # studio key: (parts this add-on draws, short subject line for the sheet headers, footer name of the studio, word for a chapter)
 STUDIOS = {
@@ -39,13 +43,22 @@ def path(studio, cid):
     return os.path.join(_JS, '%s_%s.js' % (studio, cid))
 
 
+def think_path(studio, cid):
+    return os.path.join(_THINK, '%s_%s.js' % (studio, cid))
+
+
 def tabs(studio, ch):
     """What the chapter page needs to draw the add-on tabs: {} when the chapter has no data file yet, so the page shows nothing extra."""
     cfg = STUDIOS.get(studio)
     cid = ch.get('id') if isinstance(ch, dict) else None
-    if not cfg or not cid or not os.path.exists(path(studio, cid)):
+    if not cfg or not cid:
+        return {}
+    has_sx, has_think = os.path.exists(path(studio, cid)), os.path.exists(think_path(studio, cid))
+    if not has_sx and not has_think:
         return {}
     parts, subject, name, word = cfg
-    return {'studio': studio, 'id': cid, 'parts': list(parts), 'labels': [(p, LABELS[p]) for p in parts],
+    parts = list(parts) if has_sx else []
+    return {'studio': studio, 'id': cid, 'parts': parts, 'labels': [(p, LABELS[p]) for p in parts] + ([('think', THINK_LABEL)] if has_think else []),
             'eye': '%s %s' % (word, ch.get('n', '')), 'subject': subject, 'name': name,
-            'title': '%s %s: %s' % (word, ch.get('n', ''), ch.get('title', '')), 'file': 'js/sx/%s_%s.js' % (studio, cid)}
+            'title': '%s %s: %s' % (word, ch.get('n', ''), ch.get('title', '')), 'file': 'js/sx/%s_%s.js' % (studio, cid) if has_sx else '',
+            'think': 'js/think/%s_%s.js' % (studio, cid) if has_think else ''}

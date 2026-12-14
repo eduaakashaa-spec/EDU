@@ -1,3 +1,6 @@
-{# Panels for the Quick sheet, Tips and tricks and Infographic tabs, drawn by static/js/studio_extras.js. Needs sx = sx_tabs('<studio>', ch). #}
-{% if sx %}<link rel="stylesheet" href="{{ url_for('static', filename='css/studio_extras.css') }}">{% for key in sx.parts %}
-    <section class="oc-panel sx-panel" data-panel="{{ key }}" id="p-{{ key }}" data-sx-eye="{{ sx.eye }}" data-sx-subject="{{ sx.subject }}" data-sx-name="{{ sx.name }}" data-sx-title="{{ sx.title }}" hidden></section>{% endfor %}{% endif %}
+{# Panels for the Quick sheet, Tips and tricks and Infographic tabs, drawn by static/js/studio_extras.js, and the Thinking lab panel, drawn by
+   static/js/studio_think.js. Needs sx = sx_tabs('<studio>', ch). #}
+{% if sx %}{% if sx.parts %}<link rel="stylesheet" href="{{ url_for('static', filename='css/studio_extras.css') }}">{% endif %}{% for key in sx.parts %}
+    <section class="oc-panel sx-panel" data-panel="{{ key }}" id="p-{{ key }}" data-sx-eye="{{ sx.eye }}" data-sx-subject="{{ sx.subject }}" data-sx-name="{{ sx.name }}" data-sx-title="{{ sx.title }}" hidden></section>{% endfor %}{% if sx.think %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/studio_think.css') }}">
+    <section class="oc-panel tk-panel" data-panel="think" id="p-think" data-sx-eye="{{ sx.eye }}" data-sx-subject="{{ sx.subject }}" data-sx-name="{{ sx.name }}" data-sx-title="{{ sx.title }}" hidden></section>{% endif %}{% endif %}
