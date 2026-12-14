@@ -84,7 +84,7 @@
     },
     slit: function () {
       var s = fringes(10, 8, 180, 24, 5, 1) + F.plot(function (t) { return sinc2(t * 5); }, { x: [-0.5, 0.5], y: [0, 1.05], bx: 10, by: 40, bw: 180, bh: 56 }) + F.line(10, 96, 190, 96, { c: C.mut, w: 1 }) +
-        F.arrow(64, 104, 136, 104, { c: C.navy, w: 1, both: 1, h: 4 }) + T(100, 113, '2λD/a', { s: 10, c: C.navy }) + T(64, 88, '−λ/a', { s: 9.5, c: C.ink, b: 0 }) + T(136, 88, 'λ/a', { s: 9.5, c: C.ink, b: 0 });
+        F.arrow(64, 104, 136, 104, { c: C.navy, w: 1, both: 1, h: 4 }) + T(100, 113, '2λD/a', { s: 10, c: C.navy }) + T(62, 86, 'x = −λD/a', { s: 9.5, c: C.ink, b: 0, a: 'end' }) + T(138, 86, 'x = λD/a', { s: 9.5, c: C.ink, b: 0, a: 'start' });
       return F.svg(200, 120, s, 'single slit diffraction: a wide bright central maximum, twice as wide as the others, with fainter side maxima; minima at angles that are multiples of lambda over a');
     },
     compare: function () {
