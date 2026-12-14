@@ -6,6 +6,13 @@
   var F = window.SX_FIG, C = F.C, SOL = '#ffe9d6';
   function T(x, y, t, o) { return F.lab(x, y, t, Object.assign({ s: 11, c: C.navy, b: 1 }, o || {})); }
   function M(x, y, t, o) { return F.mlab(x, y, t, o); }
+  // a label with one subscript letter written _x ('ΔT_f = 0.40 K'): Unicode has no subscript b, f or H, so the letter goes in a smaller, lowered tspan
+  function TS(x, y, t, o) {
+    var s = (o && o.s) || 11, d = Math.round(s * 0.3);
+    return T(x, y, t, o).replace(/_(.)([^<]*)<\/text>$/, function (m, c, rest) {
+      return '<tspan font-size="' + Math.round(s * 0.75) + '" dy="' + d + '">' + c + '</tspan>' + (rest ? '<tspan dy="-' + d + '">' + rest + '</tspan>' : '') + '</text>';
+    });
+  }
   // solute particles (orange) at the given points
   function dots(pts, r, c) { return pts.map(function (p) { return F.dot(p[0], p[1], c || C.or, r || 3.2); }).join(''); }
   // a beaker of solution with solute particles, its top-left corner at (x, y)
@@ -24,8 +31,8 @@
   }
   function fHenry() {
     return F.axes({ w: 190, h: 124, ox: 30, oy: 100, x: 'x (gas in solution)', y: 'p of gas', label: 'Henry law: the partial pressure of a gas is proportional to its mole fraction in solution; a gas with a larger K_H is less soluble',
-      extra: F.line(30, 100, 120, 18, { c: C.bad, w: 2 }) + F.line(30, 100, 176, 52, { c: C.navy, w: 2 }) + T(126, 26, 'large K_H', { a: 'start', c: C.bad, s: 10 }) + T(124, 40, 'less soluble', { a: 'start', c: C.bad, s: 9.5, b: 0 }) +
-        T(176, 78, 'small K_H', { a: 'end', s: 10 }) });
+      extra: F.line(30, 100, 120, 18, { c: C.bad, w: 2 }) + F.line(30, 100, 176, 52, { c: C.navy, w: 2 }) + TS(126, 26, 'large K_H', { a: 'start', c: C.bad, s: 10 }) + T(124, 40, 'less soluble', { a: 'start', c: C.bad, s: 9.5, b: 0 }) +
+        TS(176, 78, 'small K_H', { a: 'end', s: 10 }) });
   }
   function fRaoult() {
     return F.axes({ w: 190, h: 124, ox: 30, oy: 100, x: 'x₂ (0 to 1)', y: 'pressure', label: 'Raoult law for two volatile liquids: each partial pressure and the total pressure are straight lines against composition',
@@ -53,7 +60,7 @@
     var y1 = 104 - 0.7 / 1.2 * 94;
     return F.axes({ w: 190, h: 128, ox: 30, oy: 104, x: 'T', y: 'vapour pressure', label: 'vapour pressure against temperature: the solution curve lies below the solvent curve, so it reaches 1 atm at a higher temperature',
       extra: vpBox(1, C.navy) + vpBox(0.6, C.or) + F.line(30, y1, 176, y1, { c: C.mut, w: 1, dash: 1 }) + T(34, y1 - 8, '1 atm', { a: 'start', s: 10, c: C.mut }) +
-        F.line(145, y1, 145, 104, { c: C.navy, w: 1, dash: 1 }) + F.line(167, y1, 167, 104, { c: C.or, w: 1, dash: 1 }) + F.arrow(147, 98, 165, 98, { c: C.bad, w: 1.3, h: 4, both: 1 }) + T(156, 116, 'ΔT_b', { c: C.bad, s: 10.5 }) +
+        F.line(145, y1, 145, 104, { c: C.navy, w: 1, dash: 1 }) + F.line(167, y1, 167, 104, { c: C.or, w: 1, dash: 1 }) + F.arrow(147, 98, 165, 98, { c: C.bad, w: 1.3, h: 4, both: 1 }) + TS(156, 116, 'ΔT_b', { c: C.bad, s: 10.5 }) +
         F.line(36, 14, 48, 14, { c: C.navy, w: 2 }) + T(52, 14, 'solvent', { s: 10, a: 'start' }) + F.line(36, 26, 48, 26, { c: C.or, w: 2 }) + T(52, 26, 'solution', { s: 10, c: C.or, a: 'start' }) });
   }
   function fFreeze() {
@@ -64,7 +71,7 @@
       extra: F.plot(function (x) { var p = Math.exp(6 * (x - 1)); return p > 1.6 ? Infinity : p; }, Object.assign({ c: C.teal }, o)) + F.plot(function (x) { return Math.exp(3 * (x - 1)); }, Object.assign({ c: C.navy }, o)) +
         F.plot(function (x) { return 0.6 * Math.exp(3 * (x - 1)); }, Object.assign({ c: C.or }, o)) +
         F.line(bx(1), by(1), bx(1), 104, { c: C.navy, w: 1, dash: 1 }) + F.line(bx(xf), by(Math.exp(6 * (xf - 1))), bx(xf), 104, { c: C.or, w: 1, dash: 1 }) +
-        F.arrow(bx(xf) + 2, 98, bx(1) - 2, 98, { c: C.bad, w: 1.3, h: 4, both: 1 }) + T(108, 116, 'ΔT_f', { c: C.bad, s: 10.5 }) +
+        F.arrow(bx(xf) + 2, 98, bx(1) - 2, 98, { c: C.bad, w: 1.3, h: 4, both: 1 }) + TS(108, 116, 'ΔT_f', { c: C.bad, s: 10.5 }) +
         F.line(36, 14, 48, 14, { c: C.teal, w: 2 }) + T(52, 14, 'solid', { c: C.teal, s: 10, a: 'start' }) + F.line(36, 26, 48, 26, { c: C.navy, w: 2 }) + T(52, 26, 'solvent', { s: 10, a: 'start' }) +
         F.line(36, 38, 48, 38, { c: C.or, w: 2 }) + T(52, 38, 'solution', { s: 10, c: C.or, a: 'start' }) });
   }
@@ -92,7 +99,7 @@
   function fThermo() {
     var s = F.rect(56, 10, 14, 92, { fill: '#ffffff', c: C.navy, w: 1.4, r: 7 }) + F.circ(63, 108, 11, { fill: '#e46a6a', c: C.navy, w: 1.4 }) + F.rect(60, 50, 6, 56, { fill: '#e46a6a', c: 'none', w: 0 }) +
       F.line(72, 36, 86, 36, { c: C.navy, w: 1.4 }) + F.line(72, 50, 86, 50, { c: C.or, w: 1.4 }) + T(90, 36, 'benzene 5.50 °C', { a: 'start', s: 10 }) + T(90, 50, 'solution 5.10 °C', { a: 'start', s: 10, c: C.or }) +
-      F.arrow(80, 38, 80, 48, { c: C.bad, w: 1.2, h: 4, both: 1 }) + T(90, 70, 'ΔT_f = 0.40 K', { a: 'start', c: C.bad, s: 10.5 });
+      F.arrow(80, 38, 80, 48, { c: C.bad, w: 1.2, h: 4, both: 1 }) + TS(90, 70, 'ΔT_f = 0.40 K', { a: 'start', c: C.bad, s: 10.5 });
     return F.svg(190, 124, s, 'a thermometer showing the freezing point of benzene falling by 0.40 K when a solute is dissolved in it');
   }
   function fParticles() {
@@ -105,7 +112,7 @@
     return F.svg(190, 90, s + T(30, 74, 'i = 1', { c: C.bad }) + T(95, 74, 'i = 2', { c: C.bad }) + T(160, 74, 'i = 3', { c: C.bad }), 'one formula unit gives 1 particle for glucose, 2 ions for NaCl and 3 ions for K2SO4');
   }
   function fHub() {
-    var s = solnBeaker(80, 26, 72, 92, 10) + T(70, 44, 'p₁ falls', { a: 'end' }) + T(70, 98, 'T_f falls', { a: 'end' }) + T(162, 44, 'T_b rises', { a: 'start' }) + T(162, 98, 'π builds', { a: 'start' }) +
+    var s = solnBeaker(80, 26, 72, 92, 10) + T(70, 44, 'p₁ falls', { a: 'end' }) + TS(70, 98, 'T_f falls', { a: 'end' }) + TS(162, 44, 'T_b rises', { a: 'start' }) + T(162, 98, 'π builds', { a: 'start' }) +
       F.arrow(72, 52, 84, 60, { c: C.or, w: 1.3, h: 4 }) + F.arrow(72, 90, 84, 84, { c: C.or, w: 1.3, h: 4 }) + F.arrow(160, 52, 148, 60, { c: C.or, w: 1.3, h: 4 }) + F.arrow(160, 90, 148, 84, { c: C.or, w: 1.3, h: 4 }) +
       T(115, 140, 'set by the number of particles', { s: 10.5, c: C.mut });
     return F.svg(230, 150, s, 'a solution with solute particles: its vapour pressure and freezing point fall, its boiling point rises and an osmotic pressure builds');
