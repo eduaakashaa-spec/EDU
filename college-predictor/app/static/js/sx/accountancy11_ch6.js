@@ -74,7 +74,7 @@
   }
 
   // ---- figures (each a function, so every place gets its own copy)
-  // a balance with the two totals on its pans
+  // a balance with the two totals under its pans
   function figScale(o) {
     o = o || {}; var w = o.w || 200, cx = w / 2, s = '';
     s += F.poly([[cx, 30], [cx - 12, 96], [cx + 12, 96]], { fill: C.f2 }) + F.line(cx - 34, 98, cx + 34, 98, { c: C.navy, w: 2.4 });
@@ -83,7 +83,7 @@
       var px = cx + p[0];
       s += F.line(px, 30, px - 22, 58, { c: C.mut, w: 1 }) + F.line(px, 30, px + 22, 58, { c: C.mut, w: 1 }) +
         F.path('M' + (px - 28) + ' 58 Q' + px + ' 76 ' + (px + 28) + ' 58 Z', { fill: p[3] === C.navy ? C.f1 : C.or2, c: p[3], w: 1.4 }) +
-        F.lab(px, 64, p[2], { s: 10.5, b: 1, c: p[3] }) + F.lab(px, 86, p[1], { s: 9, c: C.ink });
+        F.lab(px, 77, p[1], { s: 9, c: C.ink }) + F.lab(px, 91, p[2], { s: 10.5, b: 1, c: p[3] });
     });
     return F.svg(w, o.h || 112, s + T(cx, 12, o.cap || 'Debit total = Credit total', { s: 10.5, c: o.cc || C.ok }) + (o.extra || ''), o.label || 'a balance with the total of debit balances on one pan and the total of credit balances on the other, level');
   }

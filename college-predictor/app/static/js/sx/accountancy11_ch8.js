@@ -66,10 +66,10 @@
       return [/^To /.test(l[0]) ? { t: l[0], dx: 12 } : l[0] + ' …Dr', l[1] || '', l[2] || ''];
     }), { s: o.s || 9, rh: o.rh });
   }
-  // a rounded box with centred lines of text
+  // a rounded box with centred lines of text (o.tc first-line colour, o.tc2 colour of the other lines)
   function bx(x, y, w, h, lines, o) {
     o = o || {}; var s = F.rect(x, y, w, h, { r: 7, fill: o.fill || C.f1, c: o.c || C.navy, w: 1.3 }), lh = o.lh || 12, y0 = y + h / 2 - (lines.length - 1) * lh / 2;
-    lines.forEach(function (t, i) { s += F.lab(x + w / 2, y0 + i * lh + 0.5, t, { s: i === 0 ? (o.s || 10) : (o.s2 || 9), b: i === 0 ? 1 : 0, c: i === 0 ? (o.tc || C.navy) : C.ink }); });
+    lines.forEach(function (t, i) { s += F.lab(x + w / 2, y0 + i * lh + 0.5, t, { s: i === 0 ? (o.s || 10) : (o.s2 || 9), b: i === 0 ? 1 : 0, c: i === 0 ? (o.tc || C.navy) : (o.tc2 || C.ink) }); });
     return s;
   }
 
@@ -89,7 +89,7 @@
   // ---- figures (each a function, so every place gets its own copy)
   function figFlow(o) {
     o = o || {}; var w = o.w || 206, s = '';
-    s += bx(4, 40, 46, 36, ['Trial', 'balance'], { lh: 12, s: 9.5, s2: 9.5, fill: C.navy, tc: '#ffffff' });
+    s += bx(4, 40, 46, 36, ['Trial', 'balance'], { lh: 12, s: 9.5, s2: 9.5, fill: C.navy, tc: '#ffffff', tc2: '#ffffff' });
     s += bx(64, 6, 66, 34, ['Trading A/c', 'gross profit'], { lh: 13, s: 9.5, s2: 8.5 }) + bx(64, 76, 66, 34, ['P&L A/c', 'net profit'], { lh: 13, s: 9.5, s2: 8.5, fill: C.or2, c: C.or, tc: C.or });
     s += bx(w - 62, 40, 58, 36, ['Balance', 'sheet'], { lh: 12, s: 9.5, s2: 9.5, fill: C.ok2, c: C.ok, tc: C.ok });
     s += F.arrow(50, 52, 63, 28, { c: C.mut, w: 1.2, h: 4 }) + F.arrow(50, 64, 63, 88, { c: C.mut, w: 1.2, h: 4 }) + F.arrow(97, 40, 97, 75, { c: C.or, w: 1.6, h: 5 }) + F.lab(101, 49, 'GP', { s: 9, b: 1, c: C.or, a: 'start' });

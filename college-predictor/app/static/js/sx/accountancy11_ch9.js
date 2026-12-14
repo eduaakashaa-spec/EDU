@@ -95,8 +95,8 @@
   }
   function figHub(o) {
     o = o || {};
-    return F.svg(212, 100, tbl(3, 4, [[84, 'l', 'Adjustment'], [54, 'c', 'P&L'], [68, 'c', 'Balance sheet']], [['Outstanding exp.', '+ expense', 'liability'], ['Prepaid expense', '− expense', 'asset'], ['Accrued income', '+ income', 'asset'], ['Income in advance', '− income', 'liability'], ['Depreciation', 'expense', '− from asset'], ['Doubtful debts', 'charge', '− from debtors']], { s: 8.5, rh: 13 }) +
-      F.lab(106, 96, 'outside the trial balance: two places', { s: 8.5, b: 1, c: C.or }),
+    return F.svg(212, 112, tbl(3, 4, [[84, 'l', 'Adjustment'], [54, 'c', 'P&L'], [68, 'c', 'Balance sheet']], [['Outstanding exp.', '+ expense', 'liability'], ['Prepaid expense', '− expense', 'asset'], ['Accrued income', '+ income', 'asset'], ['Income in advance', '− income', 'liability'], ['Depreciation', 'expense', '− from asset'], ['Doubtful debts', 'charge', '− from debtors']], { s: 8.5, rh: 13 }) +
+      F.lab(106, 106, 'outside the trial balance: two places', { s: 8.5, b: 1, c: C.or }),
       o.label || 'six common adjustments and their two effects: outstanding expense adds to the expense and is a liability; prepaid expense is taken off and is an asset; accrued income is added and is an asset; income in advance is taken off and is a liability; depreciation is an expense taken off the asset; a provision for doubtful debts is a charge taken off debtors');
   }
   function figStock() {
