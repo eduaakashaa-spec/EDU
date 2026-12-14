@@ -139,7 +139,7 @@
         ['Δo < P', 'weak field: high spin, e.g. d⁴ is t₂g³ e_g¹ with 4 unpaired electrons (2021-22 Q5 OR)'],
         ['Δo > P', 'strong field: low spin, e.g. d⁴ is t₂g⁴ with 2 unpaired electrons'],
         ['t₂g³ e_g²', 'd⁵ high spin (Δo < P): 5 unpaired electrons, as in 2024-25 Q31 (b)'],
-        ['CFSE = (−0.4 a + 0.6 b) Δo', '(enrichment, beyond CBSE 2025-26) octahedral crystal field stabilisation energy for a electrons in t₂g and b in e_g; d⁶ low spin gives −2.4 Δo'],
+        ['CFSE = (−0.4 a + 0.6 b) Δo', '(enrichment, beyond CBSE 2025-26) octahedral crystal field stabilisation energy for a electrons in t₂g and b in e_g; d⁶ low spin gives −2.4 Δo. TN State Board adds the pairing term: −2.4 Δo + 2P.'],
         ['CFSE = (−0.6 a + 0.4 b) Δt', '(enrichment, beyond CBSE 2025-26) tetrahedral, for a electrons in e and b in t₂; d⁷ gives −1.2 Δt']],
       rules: [['Octahedral d⁴ to d⁷ can be high spin or low spin; d¹ to d³ and d⁸ to d¹⁰ have only one arrangement', 'The choice between pairing and going up to e_g arises only when t₂g already holds three electrons and e_g is still empty or partly filled.'],
         ['Strong-field ligands (large Δo) give low spin; weak-field ligands (small Δo) give high spin', 'Δo also rises with the oxidation state of the metal and from 3d to 4d and 5d metals. Most Co³⁺ complexes are low spin, but [CoF₆]³⁻ is high spin.'],

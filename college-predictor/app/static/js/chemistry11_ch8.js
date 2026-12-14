@@ -3,7 +3,7 @@
    Syllabus (CBSE 2025-26, Unit 8): general introduction, methods of purification, qualitative and quantitative analysis, classification and IUPAC nomenclature,
    electronic displacements in a covalent bond (inductive, electromeric, resonance, hyperconjugation), homolytic and heterolytic fission, free radicals, carbocations,
    carbanions, electrophiles and nucleophiles, types of organic reactions. Anything beyond it is marked JEE.
-   Atomic masses used: H 1, C 12, N 14, O 16, S 32, P 31, Cl 35.5, Br 80, I 127, Ag 108, Ba 137, Mg 24. Molar volume at STP 22400 mL.
+   Atomic masses used: H 1, C 12, N 14, O 16, S 32, P 31, Cl 35.5, Br 80, I 127, Ag 108, Ba 137, Mg 24. Molar volume at 273 K and 1 atm 22400 mL.
    In formula strings, text between « and » is a chemical species and is typeset upright. Apostrophes use ’. */
 (function () {
   'use strict';
@@ -203,7 +203,7 @@
         ['H₂SO₄ is dibasic: 1 mol neutralises 2 mol NH₃', 'That factor 2 is why the formula has 2(V − V₁/2). With HCl it would be 1.4 × M × V / m.'],
         ['Use the molar mass of the weighed compound, not the element', 'AgBr is 188 g/mol (108 + 80), BaSO₄ is 233 g/mol.']],
       hooks: [['“12 in 44, 2 in 18”', 'Fraction of C in CO₂ is 12/44; fraction of H in H₂O is 2/18.'],
-        ['“28 in 22400”', 'Dumas: 22400 mL of N₂ at STP weighs 28 g.']],
+        ['“28 in 22400”', 'Dumas: 22400 mL of N₂ at 273 K and 1 atm (760 mm Hg) weighs 28 g, the basis of NCERT’s Dumas formula. Chapter 1 takes STP as 1 bar (22.7 L mol⁻¹); Dumas questions use 760 mm Hg, so keep 22400 here.']],
       mist: ['Using 14 instead of 28 for N₂ in Dumas.', 'Forgetting the factor 2 for H₂SO₄ in Kjeldahl.', 'Mixing mg and g in the same formula.', 'Not subtracting aqueous tension.'],
       board: 'Numericals on Liebig, Dumas, Kjeldahl and Carius methods, with the principle and a sketch of the apparatus; empirical formula from percentages.',
       jee: 'Carius and Kjeldahl numericals are frequent (the 2026 shifts include “carius method sulphur percentage”).', sim: 'quant' },
@@ -664,7 +664,7 @@
       T.map(function (t) { return t.f.map(function (f, i) { return '<tr><td>' + (i ? '' : '<b>' + t.icon + ' ' + rich(t.name) + '</b>') + '</td><td class="oc-mono" style="font-weight:600;color:var(--navy)">' + fx(f[0]) + '</td><td>' + rich(f[1]) + '</td></tr>'; }).join(''); }).join('') + '</table></div>' +
       '<h3 class="oc-sub">Functional groups as suffix and prefix</h3><div class="oc-scroll"><table class="oc-tbl"><tr><th>Group</th><th>Suffix (when principal)</th><th>Prefix (when not)</th></tr>' + [['–COOH', '-oic acid', 'carboxy'], ['–SO₃H', '-sulphonic acid', 'sulpho'], ['–COOR', 'alkyl -oate', 'alkoxycarbonyl'], ['–COCl', '-oyl chloride', 'chlorocarbonyl'], ['–CONH₂', '-amide', 'carbamoyl'], ['–CN', '-nitrile', 'cyano'], ['–CHO', '-al', 'formyl (or oxo)'], ['>C=O', '-one', 'oxo'], ['–OH', '-ol', 'hydroxy'], ['–NH₂', '-amine', 'amino'], ['–X, –NO₂, –OR', 'never a suffix', 'halo, nitro, alkoxy']].map(function (r) { return '<tr><td><b>' + r[0] + '</b></td><td>' + r[1] + '</td><td>' + r[2] + '</td></tr>'; }).join('') + '</table></div>' +
       '<h3 class="oc-sub">Lassaigne’s test results</h3><div class="oc-scroll"><table class="oc-tbl"><tr><th>Element</th><th>In the extract</th><th>Reagent</th><th>Positive result</th></tr>' + [['N', 'NaCN', 'FeSO₄, boil, cool, conc. H₂SO₄', 'Prussian blue'], ['S', 'Na₂S', 'lead acetate (with ethanoic acid)', 'black PbS'], ['S', 'Na₂S', 'sodium nitroprusside', 'violet'], ['N and S', 'NaSCN', 'FeCl₃ (Fe³⁺)', 'blood red'], ['Cl', 'NaCl', 'boil with HNO₃, then AgNO₃', 'white AgCl, soluble in NH₃'], ['Br', 'NaBr', 'boil with HNO₃, then AgNO₃', 'pale yellow AgBr, sparingly soluble'], ['I', 'NaI', 'boil with HNO₃, then AgNO₃', 'yellow AgI, insoluble'], ['P', 'phosphate (Na₂O₂ fusion)', 'HNO₃, ammonium molybdate', 'yellow precipitate']].map(function (r) { return '<tr><td><b>' + r[0] + '</b></td><td>' + r[1] + '</td><td>' + r[2] + '</td><td>' + r[3] + '</td></tr>'; }).join('') + '</table></div>' +
-      '<h3 class="oc-sub">Values used</h3><div class="oc-grid oc-g4">' + [['Molar masses', 'CO₂ 44, H₂O 18, N₂ 28, BaSO₄ 233, Mg₂P₂O₇ 222 g/mol'], ['Silver halides', 'AgCl 143.5, AgBr 188, AgI 235 g/mol'], ['STP', '273 K, 760 mm Hg; 22400 mL per mol of gas'], ['Kjeldahl factor', '1.4 = 14 × 100 / 1000']].map(function (c) { return '<div class="oc-card"><b class="oc-mono">' + c[0] + '</b><p>' + c[1] + '</p></div>'; }).join('') + '</div><div class="oc-btns" style="margin-top:14px"><button type="button" class="oc-btn ghost" onclick="window.print()">🖨️ Print this sheet</button></div>';
+      '<h3 class="oc-sub">Values used</h3><div class="oc-grid oc-g4">' + [['Molar masses', 'CO₂ 44, H₂O 18, N₂ 28, BaSO₄ 233, Mg₂P₂O₇ 222 g/mol'], ['Silver halides', 'AgCl 143.5, AgBr 188, AgI 235 g/mol'], ['273 K and 1 atm', '760 mm Hg; 22400 mL per mol of gas (22700 mL at 1 bar)'], ['Kjeldahl factor', '1.4 = 14 × 100 / 1000']].map(function (c) { return '<div class="oc-card"><b class="oc-mono">' + c[0] + '</b><p>' + c[1] + '</p></div>'; }).join('') + '</div><div class="oc-btns" style="margin-top:14px"><button type="button" class="oc-btn ghost" onclick="window.print()">🖨️ Print this sheet</button></div>';
   }
 
   function renderSims() {

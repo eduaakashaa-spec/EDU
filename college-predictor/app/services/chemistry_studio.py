@@ -20,7 +20,7 @@ BY_SLUG = {c['slug']: c for c in CHAPTERS if c['live']}
 # the five organic chapters live in the Organic Chemistry Studio: (title, unit, icon, marks, what it holds)
 ORGANIC = [
     ('Haloalkanes and Haloarenes', 'Unit VI', '🧴', 6, 'Nucleophilic substitution SN1 and SN2, elimination, reactions of haloarenes.'),
-    ('Alcohols, Phenols and Ethers', 'Unit VII', '🍷', 6, 'Preparation, acidity, dehydration, oxidation, Lucas test, Williamson synthesis.'),
+    ('Alcohols, Phenols and Ethers', 'Unit VII', '⚗️', 6, 'Preparation, acidity, dehydration, oxidation, Lucas test, Williamson synthesis.'),
     ('Aldehydes, Ketones and Carboxylic Acids', 'Unit VIII', '🧫', 8, 'Nucleophilic addition, aldol and Cannizzaro, oxidation tests, acidity of acids.'),
     ('Amines', 'Unit IX', '🧬', 6, 'Basicity, Hinsberg and carbylamine tests, diazonium salts.'),
     ('Biomolecules', 'Unit X', '🍬', 7, 'Carbohydrates, proteins, vitamins, nucleic acids.'),
