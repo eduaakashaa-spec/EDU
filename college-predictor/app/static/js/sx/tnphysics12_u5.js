@@ -17,12 +17,19 @@
 
   // ---- figures (each a function: call it where it is shown)
   function figWave(big) {
-    var w = big ? 230 : 200, h = big ? 140 : 112, oy = big ? 66 : 56, a = big ? 36 : 30, L = w - 34, d1 = 'M', d2 = 'M', i, t, s;
-    for (i = 0; i <= 80; i++) { t = i / 80; s = Math.sin(4 * Math.PI * t); d1 += (i ? ' L' : '') + n(14 + L * t) + ' ' + n(oy - a * s); d2 += (i ? ' L' : '') + n(14 + L * t - 10 * s) + ' ' + n(oy + 14 * s); }
-    return F.svg(w, h, F.arrow(10, oy, w - 8, oy, { c: C.mut, w: 1.1, h: 6 }) + '<path d="' + d1 + '" fill="none" stroke="' + C.or + '" stroke-width="2"/>' + '<path d="' + d2 + '" fill="none" stroke="' + C.navy + '" stroke-width="2"/>' +
-      T(14 + L * 0.125, oy - a - 8, 'E', { c: C.or }) + T(14 + L * 0.125 - 14, oy + 26, 'B', { c: C.navy }) + T(w - 10, oy - 10, 'c', { c: C.mut, a: 'end' }) +
-      S(w / 2, h - 6, 'E ⊥ B ⊥ direction, in phase'),
-      'an electromagnetic wave: the electric field E and the magnetic field B oscillate in phase at right angles to each other and to the direction of travel');
+    var w = big ? 230 : 200, h = big ? 132 : 120, oy = big ? 58 : 50, a = big ? 34 : 28, zx = big ? -16 : -14, zy = big ? 20 : 18, x0 = 26, L = w - 44, d1 = 'M', d2 = 'M', st = '', i, t, s;
+    function plane(pts, fill) { return '<polygon points="' + pts.map(function (p) { return n(p[0]) + ',' + n(p[1]); }).join(' ') + '" fill="' + fill + '" fill-opacity="0.55" stroke="none"/>'; }
+    for (i = 0; i <= 80; i++) { t = i / 80; s = Math.sin(4 * Math.PI * t); d1 += (i ? ' L' : '') + n(x0 + L * t) + ' ' + n(oy - a * s); d2 += (i ? ' L' : '') + n(x0 + L * t + zx * s) + ' ' + n(oy + zy * s); }
+    for (i = 1; i < 32; i++) { t = i / 32; s = Math.sin(4 * Math.PI * t); if (Math.abs(s) > 0.2) st += F.line(x0 + L * t, oy, x0 + L * t, oy - a * s, { c: C.or, w: 0.7 }) + F.line(x0 + L * t, oy, x0 + L * t + zx * s, oy + zy * s, { c: C.navy, w: 0.7 }); }
+    var px = x0 + L * 0.125;
+    return F.svg(w, h, plane([[x0 - zx, oy - zy], [x0 + L - zx, oy - zy], [x0 + L + zx, oy + zy], [x0 + zx, oy + zy]], C.f2) + plane([[x0, oy - a], [x0 + L, oy - a], [x0 + L, oy + a], [x0, oy + a]], C.or2) +
+      st + F.arrow(x0, oy, w - 6, oy, { c: C.mut, w: 1.1, h: 6 }) + F.arrow(x0, oy, x0, oy - a - 10, { c: C.mut, w: 1.1, h: 5 }) + F.arrow(x0, oy, x0 + 1.5 * zx, oy + 1.5 * zy, { c: C.mut, w: 1.1, h: 5 }) +
+      S(w - 6, oy + 10, 'z', { a: 'end' }) + S(x0 - 6, oy - a - 6, 'x') + S(x0 + 1.5 * zx + 8, oy + 1.5 * zy + 4, 'y') +
+      '<path d="' + d1 + '" fill="none" stroke="' + C.or + '" stroke-width="2"/>' + '<path d="' + d2 + '" fill="none" stroke="' + C.navy + '" stroke-width="2"/>' +
+      F.line(px, oy, px, oy - a, { c: C.ink, w: 1.1, dash: 1 }) + F.line(px, oy, px + zx, oy + zy, { c: C.ink, w: 1.1, dash: 1 }) + F.dot(px, oy, C.ink, 2) +
+      T(px + 9, oy - a - 4, 'E', { c: C.or }) + T(px + zx - 6, oy + zy + 6, 'B', { c: C.navy }) +
+      S(w / 2, h - 18, 'E ⊥ B ⊥ direction of travel') + S(w / 2, h - 6, 'E and B peak together'),
+      'an electromagnetic wave travelling along z: the electric field E oscillates along x in a vertical plane and the magnetic field B along y in a horizontal plane; E, B and the direction of travel are mutually perpendicular, and E and B peak at the same place and time, in phase');
   }
   function figPair() {
     var s = '', p;
