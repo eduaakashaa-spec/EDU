@@ -2,18 +2,20 @@
    static/js/sx/<studio>_<id>.js and drawn by static/js/studio_extras.js. Built from the TN Class 12 Chemistry and TN Class 10 Maths kits.
    Every wrapped function returns one SVG string; the small helpers return SVG fragments to compose inside FIG.svg(w, h, body, label).
    Colours are in FIG.C. Labels: lab(x, y, text, { c, s, a: 'start'|'middle'|'end', b: bold, it: italic }) in the sans face, and
-   mlab(...) for maths measurements in orange italic serif. Text is plain, so write formulas with Unicode (H₂O, x², θ, √, π); & and < are escaped for you.
+   mlab(...) for maths measurements in orange italic serif (orange text is drawn in the darker C.ort). Text is plain, so write formulas with Unicode (H₂O, x², θ, √, π); & and < are escaped for you.
    Wrapped figures: axes, beaker, cell (galvanic), unitCell, levels, scheme, benzene, and the solids cuboid, cube, cylinder, cone, sphere, hemisphere,
    frustum, hollowCylinder, coneOnHemisphere, capsule, triangle. Fragments: line, lab, mlab, dot, circ, rect, poly, path, ell, arrow, curly, bond,
    atom, ring, curve, beakerFrag, resistor, cellSym, capacitor, spring, wave, lens, block, ground, vec, angle, plot, grid. FIG.uid() gives a fresh id
    for a gradient. FIG.icon(name, col) draws a round tip icon (names in FIG.ICONS, colours in FIG.ICOLS). */
 (function () {
-  var C = { navy: '#0E3A8A', ink: '#14213d', or: '#FF6B0A', mut: '#5b6785', f1: '#eef3fd', f2: '#c9d8f5', f3: '#9fb8e8', paper: '#FFFDF7',
+  var C = { navy: '#0E3A8A', ink: '#14213d', or: '#FF6B0A', ort: '#B04600', mut: '#5b6785', f1: '#eef3fd', f2: '#c9d8f5', f3: '#9fb8e8', paper: '#FFFDF7',
     or2: '#ffe2cc', ok: '#1a8f5a', ok2: '#dff3e8', bad: '#c23a3a', vio: '#6b4fd6', teal: '#0f8a8a', amber: '#d98a00', blue: '#2f6fd6', water: '#d7e9fb' };
   var uid = 0;
   function n(v) { return Math.round(v * 10) / 10; }
   function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'); }
   function L(o, k, d) { return o && o[k] != null ? o[k] : d; }
+  // text colour: orange text is drawn in the darker text-safe orange C.ort (5.5:1 on paper; #FF6B0A is 2.8:1). Fills and strokes keep C.or.
+  function tc(c) { return String(c).toLowerCase() === C.or.toLowerCase() ? C.ort : c; }
   function svg(w, h, body, label) {
     return '<svg viewBox="0 0 ' + w + ' ' + h + '" width="' + w + '" height="' + h + '" role="img" aria-label="' + esc(label || 'figure') + '" xmlns="http://www.w3.org/2000/svg" font-family="Plus Jakarta Sans,Arial,sans-serif">' + body + '</svg>';
   }
@@ -29,7 +31,7 @@
   }
   function lab(x, y, t, o) {
     o = o || {};
-    return '<text x="' + n(x) + '" y="' + n(y) + '" fill="' + (o.c || C.ink) + '" font-size="' + (o.s || 12) + '" font-style="' + (o.it ? 'italic' : 'normal') + '" font-weight="' + (o.b ? 700 : 500) + '"' +
+    return '<text x="' + n(x) + '" y="' + n(y) + '" fill="' + tc(o.c || C.ink) + '" font-size="' + (o.s || 12) + '" font-style="' + (o.it ? 'italic' : 'normal') + '" font-weight="' + (o.b ? 700 : 500) + '"' +
       ' text-anchor="' + (o.a || 'middle') + '" dominant-baseline="middle">' + esc(t) + '</text>';
   }
   function dot(x, y, c, r) { return '<circle cx="' + n(x) + '" cy="' + n(y) + '" r="' + (r || 2.6) + '" fill="' + (c || C.navy) + '"/>'; }
@@ -167,10 +169,10 @@
     return svg(w, h, s, L(o, 'label', 'reaction scheme'));
   }
 
-  // a measurement label in the maths style: orange italic serif (o.plain for upright sans, o.c for another colour)
+  // a measurement label in the maths style: text-safe orange (C.ort) italic serif (o.plain for upright sans, o.c for another colour)
   function mlab(x, y, t, o) {
     o = o || {};
-    return '<text x="' + n(x) + '" y="' + n(y) + '" fill="' + (o.c || C.or) + '" font-size="' + (o.s || 13) + '" font-style="' + (o.plain ? 'normal' : 'italic') + '" font-weight="' + (o.b ? 700 : 600) + '"' +
+    return '<text x="' + n(x) + '" y="' + n(y) + '" fill="' + tc(o.c || C.or) + '" font-size="' + (o.s || 13) + '" font-style="' + (o.plain ? 'normal' : 'italic') + '" font-weight="' + (o.b ? 700 : 600) + '"' +
       ' text-anchor="' + (o.a || 'middle') + '" dominant-baseline="middle" font-family="' + (o.plain ? 'Plus Jakarta Sans,Arial,sans-serif' : 'Georgia,serif') + '">' + esc(t) + '</text>';
   }
   function body(id) { return lin(id, [[0, C.f2], [0.35, C.f1], [0.75, C.f2], [1, C.f3]]); }
