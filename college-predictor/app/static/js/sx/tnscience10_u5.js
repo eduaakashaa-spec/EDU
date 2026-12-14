@@ -21,11 +21,18 @@
     if (big) s += S(100, 120, 'C: compression   R: rarefaction', { s: 9.5, b: 1, c: C.ink });
     return F.svg(200, big ? 128 : 114, s, 'a longitudinal sound wave: layers of air crowd together at compressions C and spread out at rarefactions R; one wavelength lambda is the distance from one compression to the next');
   }
-  function figTrans() {
-    var s = F.line(14, 54, 186, 54, { c: C.mut, w: 1, dash: 1 }) + F.wave(20, 54, 180, 22, { cycles: 2, c: C.or });
-    s += F.line(40, 32, 40, 14, { c: C.mut, w: 1, dash: 1 }) + F.line(120, 32, 120, 14, { c: C.mut, w: 1, dash: 1 }) + F.arrow(40, 18, 120, 18, { c: C.navy, w: 1.3, h: 5, both: 1 }) + T(80, 10, 'λ', { s: 11 });
-    s += S(62, 30, 'crest', { s: 9.5, b: 1, c: C.navy, a: 'start' }) + S(80, 88, 'trough', { s: 9.5, b: 1, c: C.navy }) + F.dot(162, 54 - 22 * Math.sin(4 * Math.PI * (162 - 20) / 160), C.ok, 3) + F.arrow(170, 66, 170, 92, { c: C.ok, w: 1.4, h: 4, both: 1 }) + S(156, 106, 'particles up and down', { a: 'end', s: 9.5, c: C.ok });
-    return F.svg(200, 112, s, 'a transverse wave on a string: particles move up and down, at right angles to the direction of the wave; lambda from crest to crest');
+  // the two kinds side by side: transverse on the left, longitudinal on the right (the same C/R spacing as figLong, lambda 60 px)
+  function figCompare() {
+    var s = T(76, 9, 'transverse', { s: 10 }) + T(226, 9, 'longitudinal', { s: 10 }) + F.line(151, 6, 151, 108, { c: C.f2, w: 1, dash: 1 }), u;
+    s += F.line(14, 46, 138, 46, { c: C.mut, w: 1, dash: 1 }) + F.wave(14, 46, 138, 16, { cycles: 2, c: C.or }) + S(30, 22, 'crest', { s: 9, c: C.navy }) + S(61, 72, 'trough', { s: 9, c: C.navy });
+    s += F.arrow(18, 84, 62, 84, { c: C.navy, w: 1.4, h: 5 }) + S(40, 94, 'travel', { s: 9, c: C.navy }) + F.arrow(112, 72, 112, 94, { c: C.ok, w: 1.4, h: 4, both: 1 });
+    s += S(76, 106, 'particles across travel', { s: 9.5, b: 1, c: C.ok });
+    for (u = 0; u <= 120; u += 5) { var x = 166 + u + 4 * Math.sin(2 * Math.PI * u / 60); s += F.line(x, 30, x, 66, { c: C.navy, w: 1.2 }); }
+    [30, 90].forEach(function (u) { s += T(166 + u, 22, 'C', { s: 9, c: C.bad }); });
+    s += T(226, 22, 'R', { s: 9, c: C.ok });
+    s += F.arrow(170, 84, 214, 84, { c: C.navy, w: 1.4, h: 5 }) + S(192, 94, 'travel', { s: 9, c: C.navy }) + F.arrow(248, 84, 280, 84, { c: C.ok, w: 1.4, h: 4, both: 1 });
+    s += S(226, 106, 'particles along travel', { s: 9.5, b: 1, c: C.ok });
+    return F.svg(300, 112, s, 'the two kinds of wave compared: in a transverse wave the particles move up and down, across the direction of travel, making crests and troughs; in a longitudinal wave such as sound the particles move to and fro along the direction of travel, making compressions C and rarefactions R');
   }
   // log scale of frequency: x = 10 + 30 log10(f)
   function figRanges() {
@@ -89,7 +96,7 @@
       example: { text: 'A boy stands $170$ m from a cliff and claps; the speed of sound is $340$ m/s. The sound goes to the cliff and back, so $2d = vt$ gives $t = \\dfrac{2 \\times 170}{340} = 1$ s. This is more than $0.1$ s, so he hears a clear echo.', fig: figEcho() },
       remember: ['Frequency is set by the source: in a new medium only $v$ and $\\lambda$ change', 'Echo and SONAR: always divide the there-and-back distance by 2', 'In Doppler sums $v_S$ goes in the denominator and $v_L$ in the numerator'],
       tips: [
-        { icon: 'wave', col: 'navy', title: 'v = nλ: very nice lambs', how: 'Know any two of speed, frequency and wavelength and you have the third. $\\lambda$ runs from one compression to the next, not to the next rarefaction. $T = \\dfrac{1}{n}$.', fig: figTrans(),
+        { icon: 'wave', col: 'navy', title: 'v = nλ: very nice lambs', how: 'Know any two of speed, frequency and wavelength and you have the third. $\\lambda$ runs from one compression to the next, not to the next rarefaction. $T = \\dfrac{1}{n}$.', fig: figLong(),
           ex: ['$512$ Hz in air at $340$ m/s: $\\lambda = \\dfrac{340}{512} \\approx 0.664$ m', 'The same fork in water at $1500$ m/s: $\\lambda = \\dfrac{1500}{512} \\approx 2.93$ m, still $512$ Hz'] },
         { icon: 'ruler', col: 'ok', title: 'Infra is under, ultra is over', how: 'Below $20$ Hz is infrasonic, $20$ Hz to $20$ kHz is audible, above $20$ kHz is ultrasonic. Supersonic is a <b>speed</b> faster than sound, not a frequency.', fig: figRanges(),
           ex: ['At $340$ m/s, $20$ Hz has $\\lambda = 17$ m and $20$ kHz has $\\lambda = 0.017$ m $= 1.7$ cm', 'A $25$ kHz whistle is ultrasonic: dogs hear it, we do not'] },
@@ -109,7 +116,7 @@
       types: { title: 'How the unit is asked in the SSLC paper', items: [
         { name: '1 mark (Part I)', note: 'Audible range, kind of wave sound is, where sound is fastest, minimum echo distance' },
         { name: '2 marks (Part II)', note: 'Define echo or the Doppler effect; why we see lightning first; two uses of ultrasound' },
-        { name: '4 marks (Part III)', note: 'Longitudinal and transverse waves compared; factors that change the speed; echo and SONAR sums', fig: figTrans() },
+        { name: '4 marks (Part III)', note: 'Longitudinal and transverse waves compared; factors that change the speed; echo and SONAR sums', fig: figCompare() },
         { name: '7 marks (Part IV)', note: 'Doppler cases with formulas and sums; reflection of sound and its uses', fig: figDoppler() }
       ] },
       checklist: ['Can you draw a longitudinal wave with C, R and $\\lambda$ marked?', 'Can you give the audible range and two uses of ultrasound?', 'Can you explain how temperature, density and humidity change the speed?', 'Can you solve echo and SONAR sums with $2d = vt$?', 'Can you choose and use the right Doppler formula?'],
@@ -122,7 +129,7 @@
       big: 'A vibrating body pushes on the medium around it and sends out compressions and rarefactions: a longitudinal wave with $v = n\\lambda$. How fast it travels depends on the medium and its temperature. Sound reflects from hard surfaces, which gives echoes and SONAR, and its pitch rises or falls when the source and listener move closer or apart.',
       hub: { name: 'Compressions and rarefactions', fig: figLong(1), f: ['$v = n\\lambda$', '$2d = vt$', '$n\' = \\dfrac{v}{v - v_S}\\,n$'] },
       nodes: [
-        { name: 'Wave terms', fig: figTrans(), key: '$v = n\\lambda$', note: 'Amplitude sets loudness; frequency sets pitch.' },
+        { name: 'Wave terms', fig: figLong(), key: '$v = n\\lambda$', note: 'Amplitude sets loudness; frequency sets pitch.' },
         { name: 'Hearing ranges', fig: figRanges(), key: '$20$ Hz to $20{,}000$ Hz', note: 'Infrasonic below, ultrasonic above.' },
         { name: 'Speed in media', fig: figSpeed(), key: 'solid > liquid > gas', note: 'No sound in a vacuum.' },
         { name: 'Temperature and density', key: '$v_T = v_0 + 0.61\\,T$', note: '$v \\propto \\sqrt{T}$, $v \\propto \\dfrac{1}{\\sqrt{d}}$; pressure has no effect.' },
