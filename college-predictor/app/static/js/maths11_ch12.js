@@ -121,8 +121,8 @@
       { tag: 'Class 11 exam, 2 marks', q: 'Evaluate $\\lim_{x\\to 0}\\dfrac{1-\\cos 2x}{x^2}$.',
         steps: ['$1-\\cos 2x=2\\sin^2 x$', '$\\dfrac{2\\sin^2 x}{x^2}=2\\left(\\dfrac{\\sin x}{x}\\right)^2$', 'As $x\\to 0$ this tends to $2\\cdot 1^2$'],
         ans: '$2$' },
-      { tag: 'Class 11 exam, 3 marks', q: 'Evaluate $\\lim_{x\\to 0}(\\csc x-\\cot x)$.',
-        steps: ['$\\csc x-\\cot x=\\dfrac{1-\\cos x}{\\sin x}$', '$=\\dfrac{2\\sin^2\\frac{x}{2}}{2\\sin\\frac{x}{2}\\cos\\frac{x}{2}}=\\tan\\dfrac{x}{2}$', 'As $x\\to 0$, $\\tan\\dfrac{x}{2}\\to 0$'],
+      { tag: 'Class 11 exam, 3 marks', q: 'Evaluate $\\lim_{x\\to 0}(\\operatorname{cosec} x-\\cot x)$.',
+        steps: ['$\\operatorname{cosec} x-\\cot x=\\dfrac{1-\\cos x}{\\sin x}$', '$=\\dfrac{2\\sin^2\\frac{x}{2}}{2\\sin\\frac{x}{2}\\cos\\frac{x}{2}}=\\tan\\dfrac{x}{2}$', 'As $x\\to 0$, $\\tan\\dfrac{x}{2}\\to 0$'],
         ans: '$0$' }
     ],
     rules: [
@@ -134,7 +134,7 @@
       ['Sandwich.', 'Trapped between two functions that meet at $1$, the middle one has nowhere else to go.']
     ],
     mist: ['Writing $\\lim_{x\\to 0}\\dfrac{\\sin 2x}{x}=1$. It is $2$.', 'Cancelling “sin” as if it were a number: $\\dfrac{\\sin 4x}{\\sin 2x}=\\dfrac{4x}{2x}$. The answer happens to be right, but the step earns no marks.', 'Using a calculator in degree mode to check a radian limit.'],
-    board: 'Short questions on $\\dfrac{\\sin ax}{\\sin bx}$, $\\dfrac{1-\\cos ax}{x^2}$, $\\dfrac{\\tan ax}{x}$ types and $\\csc x-\\cot x$ type expressions reduced with identities.',
+    board: 'Short questions on $\\dfrac{\\sin ax}{\\sin bx}$, $\\dfrac{1-\\cos ax}{x^2}$, $\\dfrac{\\tan ax}{x}$ types and $\\operatorname{cosec} x-\\cot x$ type expressions reduced with identities.',
     jee: 'Trigonometric limits combined with algebra, limits of the form $\\dfrac{\\tan x-\\sin x}{x^3}$, and limits that need an identity before the standard result applies.',
     sim: 'sinx', sim2: 'method'
   });
@@ -588,9 +588,9 @@
         ['$\\sin x$', '$\\cos x$', 'from first principles'],
         ['$\\cos x$', '$-\\sin x$', 'note the minus sign'],
         ['$\\tan x$', '$\\sec^2 x$', 'quotient rule on $\\dfrac{\\sin x}{\\cos x}$'],
-        ['$\\cot x$', '$-\\csc^2 x$', ''],
+        ['$\\cot x$', '$-\\operatorname{cosec}^2 x$', ''],
         ['$\\sec x$', '$\\sec x\\tan x$', ''],
-        ['$\\csc x$', '$-\\csc x\\cot x$', '']
+        ['$\\operatorname{cosec} x$', '$-\\operatorname{cosec} x\\cot x$', '']
       ], note: 'With the sum, product and quotient rules these give the derivative of any polynomial and trigonometric expression in the syllabus.' }
     ],
     exam: {
