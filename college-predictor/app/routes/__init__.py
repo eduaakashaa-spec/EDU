@@ -1459,7 +1459,7 @@ def answer_writing(studio):
     from flask import abort
     from app.services import answer_writing as aw
     pg = aw.page(studio) or abort(404)
-    return render_template('answer_writing.html', aw=pg)
+    return render_template('answer_writing.html', aw=pg, links=aw.links(studio, url_for))
 
 
 @main_bp.route('/physics-studio')

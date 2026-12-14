@@ -9,20 +9,28 @@
 {% block content %}
 <div class="oc aw" id="oc" data-no-rail>
   <div class="oc-wrap">
-    <header class="oc-hero">
+    <header class="oc-hero aw-hero">
+      <div class="aw-htext">
       <div class="oc-eyebrow">Members · {{ aw.eye }} · Answer writing</div>
       <h1>Answer <em>wisely</em>, score fully.</h1>
       <p>Four students can study the same chapter and still end up marks apart. The difference is on the answer sheet: what the question asked, which steps were shown, and the small slips. Here the same questions are answered four ways, with the examiner's marks beside each line.</p>
       <div class="oc-btns">
-        <a class="oc-btn or" href="#aw-sheets">✍️ See the four answer sheets</a>
+        <a class="oc-btn or" href="#aw-guide">🧭 Choose a chapter</a>
+        <a class="oc-btn" href="#aw-sheets">✍️ The four answer sheets</a>
         <a class="oc-btn" href="#aw-pattern">📋 How the paper is marked</a>
         <a class="oc-btn" href="#aw-tips">💡 Exam tips</a>
         <a class="oc-btn" href="#aw-mistakes">⚠️ Mistakes</a>
         <a class="oc-btn" href="#aw-info">🧠 Infographic</a>
         <a class="oc-btn ghost" href="{{ url_for(aw.hub) }}">← {{ aw.name }}</a>
       </div>
+      </div>
+      <figure class="aw-hm">
+        <img src="{{ url_for('static', filename=aw.mascot) }}" width="720" height="720" alt="The EduAakashaA mascot, an orange cube with a graduation cap, holding a pen" loading="eager">
+        <figcaption class="aw-bub">Hi! I will guide you chapter by chapter. Start with <a href="#aw-guide">the chapter guide</a> below.</figcaption>
+      </figure>
     </header>
-    <main class="oc-main" id="aw-root" data-aw-name="{{ aw.name }}" data-aw-eye="{{ aw.eye }}" data-aw-board="{{ aw.board }}">
+    <main class="oc-main" id="aw-root" data-aw-name="{{ aw.name }}" data-aw-eye="{{ aw.eye }}" data-aw-board="{{ aw.board }}"
+          data-aw-mascot="{{ url_for('static', filename=aw.mascot) }}" data-aw-links='{{ links|tojson }}'>
       <noscript><p class="oc-lead">This page needs JavaScript to draw the answer sheets.</p></noscript>
     </main>
     {% if aw.others %}<nav class="aw-others" aria-label="Answer writing in other studios"><span>Answer writing in other studios:</span>{% for k, n in aw.others %} <a href="{{ url_for('main.answer_writing', studio=k) }}">{{ n }}</a>{% if not loop.last %} ·{% endif %}{% endfor %}</nav>{% endif %}

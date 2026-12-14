@@ -1,6 +1,8 @@
 """Answer writing pages (app/services/answer_writing.py): one members page per learning studio at /answer-writing/<studio>, each with its data
 file passing tools/answer_writing/check.js (marks add up, scores rise from Poor to Excellent, Excellent gets full marks, no dashes, no script),
-every studio hub links to its page, and so do the chapter pages with the add-on tabs. Run from college-predictor/:  python tests/test_answer_writing.py"""
+every studio hub links to its page, and so do the chapter pages with the add-on tabs. The mascot guides the student through the chapters: every
+question's chapter links to that chapter in its studio (Chemistry Class 12's organic chapters to the Organic Chemistry Studio), and each link opens. Run from college-predictor/:  python tests/test_answer_writing.py"""
+import json
 import os
 import re
 import shutil
@@ -69,12 +71,35 @@ with app.app_context():
         page = r.get_data(as_text=True)
         assert 'id="aw-root"' in page and 'js/aw/%s.js' % key in page and 'js/answer_writing.js' in page, key
         assert 'css/answer_writing.css' in page and aw.STUDIOS[key][1] in page, key
+        assert page.count('img/mascot/eduaakashaa-cube.webp') == 2 and "data-aw-links='" in page, key
     assert mem.get('/answer-writing/no-such-studio').status_code == 404
     hub = mem.get('/physics-studio').get_data(as_text=True)
     assert '/answer-writing/physics' in hub
     ch1 = next(c for c in physics_studio.CHAPTERS if c['id'] == 'ch1')
     chap = mem.get('/physics-studio/' + ch1['slug']).get_data(as_text=True)
     assert '/answer-writing/physics' in chap
+
+# the mascot's chapter guide: each question's chapter ('Chapter 6 · ...') matches a live chapter of its studio by number and title, as
+# static/js/answer_writing.js matches it, and that chapter page opens for a member; only Chemistry Class 12's organic chapters go elsewhere
+norm = lambda t: re.sub(r'[^a-z0-9]+', ' ', re.sub(r'<[^>]*>', ' ', t.lower())).strip()  # noqa: E731
+if shutil.which('node'):
+    from flask import url_for
+    with app.test_request_context():
+        links = {k: aw.links(k, url_for) for k in aw.STUDIOS}
+    with app.app_context():
+        for key in aw.STUDIOS:
+            js = "global.window={};require(%s);console.log(JSON.stringify(window.AW.questions.map(q=>q.ch)))" % json.dumps(aw.path(key))
+            lines = json.loads(subprocess.run(['node', '-e', js], capture_output=True, text=True, check=True).stdout)
+            L = links[key]
+            assert L['chapters'] and L['other'][1], key
+            for line in lines:
+                n = re.search(r'\d+', line.split(' · ')[0]).group(0)
+                e = L['chapters'].get(n)
+                if e and norm(e[0]) in norm(line):
+                    assert mem.get(e[1]).status_code == 200, (key, line, e[1])
+                else:
+                    assert key == 'chemistry' and n in ('7', '8'), (key, line)
+        assert links['chemistry']['other'][0] == 'Organic Chemistry Studio' and mem.get(links['chemistry']['other'][1]).status_code == 200
 
 if shutil.which('node'):
     r = subprocess.run(['node', os.path.join(ROOT, 'tools', 'answer_writing', 'check.js')], capture_output=True, text=True)
