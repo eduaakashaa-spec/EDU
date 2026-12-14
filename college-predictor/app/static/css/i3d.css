@@ -1,0 +1,35 @@
+/* EduAakashaA 3D icon tiles (templates/_i3d.html + _i3d_sprite.html).
+   A clay-style tile (navy, orange or cream) with a tilted perspective, a gloss on top and a thick lower edge,
+   holding a shaded SVG glyph. Glyph parts take their colours from the tile: --g main, --a accent, --d ink drawn on main. */
+.i3d{ --s:64px; --g:#FFFDF7; --a:#FF7A1F; --d:#0E3A8A;
+  position:relative; display:inline-grid; place-items:center; flex:none; width:var(--s); height:var(--s);
+  border-radius:calc(var(--s) * .28);
+  background:radial-gradient(120% 95% at 28% 12%, #3D6BCC 0%, #0E3A8A 50%, #0A2560 100%);
+  box-shadow:inset 0 1.5px 0 rgba(255,255,255,.38), inset 0 -6px 12px rgba(4,14,40,.38),
+             0 calc(var(--s) * .07) 0 #071A44, 0 calc(var(--s) * .2) calc(var(--s) * .32) calc(var(--s) * -.06) rgba(14,27,61,.38);
+  transform:perspective(440px) rotateX(12deg) rotateY(-14deg);
+  transition:transform .3s cubic-bezier(.2,.7,.2,1), box-shadow .3s; }
+.i3d::before{ content:""; position:absolute; left:7%; right:7%; top:5%; height:44%; border-radius:calc(var(--s) * .24) calc(var(--s) * .24) 40% 40%;
+  background:linear-gradient(180deg, rgba(255,255,255,.26), rgba(255,255,255,0)); pointer-events:none; }
+.i3d svg{ position:relative; width:70%; height:70%; overflow:visible; filter:drop-shadow(0 calc(var(--s) * .04) calc(var(--s) * .03) rgba(4,14,40,.4)); }
+.i3d--orange{ --g:#FFFDF7; --a:#0E3A8A; --d:#C2500A;
+  background:radial-gradient(120% 95% at 28% 12%, #FFB476 0%, #FF6B0A 52%, #D4500A 100%);
+  box-shadow:inset 0 1.5px 0 rgba(255,255,255,.5), inset 0 -6px 12px rgba(120,40,0,.3),
+             0 calc(var(--s) * .07) 0 #A3400A, 0 calc(var(--s) * .2) calc(var(--s) * .32) calc(var(--s) * -.06) rgba(163,64,10,.38); }
+.i3d--orange svg{ filter:drop-shadow(0 calc(var(--s) * .04) calc(var(--s) * .03) rgba(110,36,0,.4)); }
+.i3d--cream{ --g:#0E3A8A; --a:#FF6B0A; --d:#FFFDF7;
+  background:radial-gradient(120% 95% at 28% 12%, #FFFFFF 0%, #FBF7EE 55%, #EDE2C6 100%);
+  box-shadow:inset 0 1.5px 0 #fff, inset 0 -6px 12px rgba(14,27,61,.07), 0 0 0 1px #E8DFC8,
+             0 calc(var(--s) * .07) 0 #DCCDA4, 0 calc(var(--s) * .2) calc(var(--s) * .32) calc(var(--s) * -.06) rgba(14,27,61,.25); }
+.i3d--cream svg{ filter:drop-shadow(0 calc(var(--s) * .04) calc(var(--s) * .03) rgba(14,27,61,.25)); }
+.i3d--sm{ --s:44px; } .i3d--lg{ --s:88px; } .i3d--xl{ --s:112px; }
+a:hover .i3d, a:focus-visible .i3d, .i3d:hover{ transform:perspective(440px) rotateX(0) rotateY(0) translateY(-3px); }
+.i3d--float{ animation:i3dFloat 6s ease-in-out infinite; }
+@keyframes i3dFloat{ 0%,100%{ transform:perspective(440px) rotateX(12deg) rotateY(-14deg) translateY(0); }
+  50%{ transform:perspective(440px) rotateX(4deg) rotateY(-4deg) translateY(-10px); } }
+@media (prefers-reduced-motion:reduce){ .i3d, a:hover .i3d, .i3d:hover{ transition:none; transform:none; } .i3d--float{ animation:none; } }
+/* glyph parts (classes used inside the sprite's symbols) */
+.g3m{ fill:var(--g); } .g3a{ fill:var(--a); } .g3d{ fill:var(--d); }
+.g3h{ fill:#fff; opacity:.45; } .g3s{ fill:#000; opacity:.18; }
+.g3lm,.g3la,.g3ld{ fill:none; stroke-linecap:round; stroke-linejoin:round; }
+.g3lm{ stroke:var(--g); } .g3la{ stroke:var(--a); } .g3ld{ stroke:var(--d); }

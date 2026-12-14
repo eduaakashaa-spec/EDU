@@ -4,7 +4,7 @@ from functools import lru_cache
 
 from flask import Blueprint, redirect, render_template, request, url_for, Response, jsonify
 
-from app.decorators import admin_required, premium_required
+from app.decorators import admin_required, premium_required, public_sample
 from app.extensions import db
 
 main_bp = Blueprint('main', __name__)
@@ -58,15 +58,21 @@ def render_reference_page(filename: str, fallback_template: str, **context):
 # =============================================================
 # Core pages
 # =============================================================
+def _home_context():
+    # Chapter 01 of the homepage: the free Organic Chemistry Studio and the premium studios
+    from app.services.home_studios import FEATURED, STUDIOS, FILTERS
+    return {'home_featured': FEATURED, 'home_studios': STUDIOS, 'home_studio_filters': FILTERS}
+
+
 @main_bp.route('/')
 def home():
-    return render_reference_page('homepage.html', 'home.html')
+    return render_reference_page('homepage.html', 'home.html', **_home_context())
 
 
 # URL parity with the legacy Hostinger site
 @main_bp.route('/homepage')
 def homepage_alias():
-    return render_reference_page('homepage.html', 'home.html')
+    return render_reference_page('homepage.html', 'home.html', **_home_context())
 
 
 @main_bp.route('/nri-admissions-guide')
@@ -1427,18 +1433,18 @@ def jee_studio_img(paper, n):
 
 
 @main_bp.route('/organic-chemistry-studio')
-@premium_required
+@public_sample
 def organic_studio():
-    # members hub: the Study Guide (tips, memory hooks, thumb rules, simulations) and the six Organic Chemistry Studio tools (services/organic_studio.py)
+    # public sample studio (open to everyone; every other studio is Premium): the Study Guide (tips, memory hooks, thumb rules, simulations) and the six Organic Chemistry Studio tools (services/organic_studio.py)
     from app.services import organic_studio as os_
     from app.services import jee_studio
     return render_template('organic_studio.html', tools=os_.TOOLS, jee=jee_studio.organic_links(url_for), course=os_.course(url_for))
 
 
 @main_bp.route('/organic-chemistry-studio/guide')
-@premium_required
+@public_sample
 def organic_guide():
-    # members page: the whole organic course (Class 11 GOC and Hydrocarbons, then the five Class 12 units) with chapter thumb rules, memory hooks, tips and ten simulations (static/js/organic_guide.js)
+    # public sample page: the whole organic course (Class 11 GOC and Hydrocarbons, then the five Class 12 units) with chapter thumb rules, memory hooks, tips and ten simulations (static/js/organic_guide.js)
     # plus past-paper analytics: CBSE sample papers tagged in data/organic_papers.py and the JEE Main 2026 chapter file
     from app.data import organic_papers
     from app.services import organic_studio as os_
@@ -1993,7 +1999,7 @@ def chemistry_chapter(slug):
 
 
 @main_bp.route('/organic-chemistry-studio/<slug>')
-@premium_required
+@public_sample
 def organic_tool(slug):
     from flask import abort
     from app.services import organic_studio as os_
@@ -2002,7 +2008,7 @@ def organic_tool(slug):
 
 
 @main_bp.route('/organic-chemistry-studio/<slug>/raw')
-@premium_required
+@public_sample
 def organic_tool_raw(slug):
     """One self-contained Organic Chemistry Studio tool (app/data/organic/). Sandboxed in its own opaque origin, like the atlases,
     so its scripts cannot read this site's cookies or pages; its flags and progress then last for the visit only."""

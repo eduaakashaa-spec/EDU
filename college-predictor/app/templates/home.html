@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% from "_i3d.html" import i3d %}
 {% block title %}EduAakashaa — Luck is not an admissions strategy. Data is.{% endblock %}
 {% block meta_description %}<meta name="description" content="12,000+ verified cut-off records across JOSAA, TNEA and DASA — read by mentors who turn them into one right decision for your child.">{% endblock %}
 
@@ -6,6 +7,8 @@
 
 {% block head %}
 <link rel="stylesheet" href="{{ url_for('static', filename='css/home_carousel.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/i3d.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/home_studios.css') }}">
 <style>
 /* ═══════════════════════════════════════════════════════════════════
    EDUAAKASHAA HOMEPAGE — "NIGHT INSTRUMENT"
@@ -181,7 +184,7 @@
 .aw-index{ margin-top:56px; border-top:1.5px solid var(--hairl); }
 .aw-new{ padding-top:20px; }
 .aw-new .aw-sub{ font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:.2em; text-transform:uppercase; color:var(--laser); margin:46px 0 0; font-weight:600; }
-.aw-ix{ display:grid; grid-template-columns:110px 1fr auto 40px; gap:26px; align-items:center;
+.aw-ix{ display:grid; grid-template-columns:52px 110px 1fr auto 40px; gap:22px; align-items:center;
   padding:26px 6px; border-bottom:1.5px solid var(--hairl); text-decoration:none; color:inherit;
   position:relative; transition:padding .3s; }
 .aw-ix:hover{ padding-left:18px; }
@@ -261,7 +264,7 @@
   .aw-steps{ grid-template-columns:1fr 1fr; }
   .aw-stats{ grid-template-columns:1fr 1fr; gap:26px 0; }
   .aw-stat:nth-child(3){ border-left:none; padding-left:0; }
-  .aw-ix{ grid-template-columns:1fr 30px; }
+  .aw-ix{ grid-template-columns:48px 1fr 30px; gap:16px; }
   .aw-ix .tg,.aw-ix .ds{ display:none; }
   .aw-hero .meta{ display:none; }
 }
@@ -278,6 +281,7 @@
 
 {% block content %}
 <div class="aw" id="aw">
+  {% include "_i3d_sprite.html" %}
   <div class="aw-grain" aria-hidden="true"></div>
   <div class="aw-cur" aria-hidden="true"></div><div class="aw-ring" aria-hidden="true"></div>
 
@@ -392,20 +396,77 @@
 
   <!-- progress rail -->
   <nav class="aw-rail" aria-label="Page chapters">
-    <a href="#awHero" class="on" data-ch="awHero" title="Thesis" aria-label="Chapter 1 — Thesis">01</a>
+    <a href="#awStudios" class="on" data-ch="awStudios" title="Learning studios" aria-label="Chapter 1 — Learning studios">01</a>
     <div class="bar"><i id="awRailBar"></i></div>
-    <a href="#awDemo" data-ch="awDemo" title="The demo" aria-label="Chapter 2 — Demo">02</a>
+    <a href="#awHero" data-ch="awHero" title="Thesis" aria-label="Chapter 2 — Thesis">02</a>
     <a href="#awLight" data-ch="awLight" title="What we do" aria-label="Chapter 3 — Services">03</a>
     <a href="#awEng" data-ch="awEng" title="The engines" aria-label="Chapter 4 — Engines">04</a>
-    <a href="#awFin" data-ch="awFin" title="Begin" aria-label="Chapter 5 — Begin">05</a>
+    <a href="#awDemo" data-ch="awDemo" title="The demo" aria-label="Chapter 5 — Demo">05</a>
+    <a href="#awFin" data-ch="awFin" title="Begin" aria-label="Chapter 6 — Begin">06</a>
   </nav>
 
-  <!-- ═══════ CH·01 THESIS ═══════ -->
+  <!-- ═══════ CH·01 LEARNING STUDIOS ═══════ -->
+  <section class="aw-studios" id="awStudios" aria-labelledby="awStudiosH">
+    <div class="wrap">
+      <div class="st-head">
+        <div>
+          <div class="aw-chico">{{ i3d('cap', 'sm', 'orange') }}<p class="eb">Chapter 01 · Learning studios</p></div>
+          <h2 id="awStudiosH">Every chapter, <span class="it">made visual.</span></h2>
+          <p class="lead">{{ home_studios|length + 1 }} studios for Class 7 to 12 and JEE Main: ideas you can see, simulations you can run, and answers written the way the paper is marked. Start with the Organic Chemistry Studio, open to everyone.</p>
+        </div>
+        <div class="st-cluster" aria-hidden="true">
+          {{ i3d('atom', 'lg', '', True) }}{{ i3d('rflask', 'xl', 'orange', True) }}{{ i3d('graph', 'lg', 'cream', True) }}
+        </div>
+      </div>
+
+      <article class="st-feature">
+        <div class="st-fcopy">
+          <div class="st-ftop">{{ i3d(home_featured.icon, 'lg', 'orange') }}<span class="st-free">Free sample · open to everyone</span></div>
+          <p class="st-meta">{{ home_featured.meta }}</p>
+          <h3>{{ home_featured.title }}</h3>
+          <p class="ds">{{ home_featured.desc }}</p>
+          <ul class="st-chips">{% for c in home_featured.chips %}<li>{{ c }}</li>{% endfor %}</ul>
+          <div class="ctas">
+            <a href="{{ url_for(home_featured.endpoint) }}" class="bt bt-solid" data-mag>Open the free studio <span class="a">→</span></a>
+            <a href="{{ url_for(home_featured.guide_endpoint) }}" class="bt bt-ghost" data-mag>Study Guide</a>
+          </div>
+        </div>
+        <div class="st-fart"><img src="{{ url_for('static', filename='img/studio/' ~ home_featured.banner) }}" width="1800" height="450" alt="" loading="lazy" decoding="async"></div>
+      </article>
+
+      <div class="st-bar">
+        <div class="st-tabs" role="group" aria-label="Show studios for">
+          {% for key, label in home_studio_filters %}<button type="button" data-f="{{ key }}" aria-pressed="{{ 'true' if key == 'all' else 'false' }}">{{ label }}</button>{% endfor %}
+        </div>
+        <p class="st-note">{{ i3d('crown', 'sm', 'cream') }}<span>{{ home_studios|length }} more studios for Premium members. <a href="{{ url_for('main.members_registration') }}">See membership →</a></span></p>
+      </div>
+
+      <div class="st-grid" id="awStudioGrid">
+        {% for st in home_studios %}
+        <a class="st-card" href="{{ url_for(st.endpoint) }}" data-cls="{{ st.cls }}">
+          <div class="st-ban{% if not st.banner %} st-ban-plain{% endif %}">
+            {% if st.banner %}<img src="{{ url_for('static', filename='img/studio/' ~ st.banner) }}" width="1800" height="450" alt="" loading="lazy" decoding="async">{% endif %}
+            <span class="st-lock"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="1.6" fill="currentColor"/><path d="M5.2 7V5.2a2.8 2.8 0 0 1 5.6 0V7" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>Premium</span>
+          </div>
+          <div class="st-body">
+            {{ i3d(st.icon, '', st.tone) }}
+            <p class="st-meta">{{ st.meta }}</p>
+            <h3>{{ st.title }}</h3>
+            <p>{{ st.desc }}</p>
+            <span class="go">Open →</span>
+          </div>
+        </a>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════ CH·02 THESIS ═══════ -->
   <header class="aw-hero" id="awHero">
     <div class="halo"></div><div class="halo2"></div>
     <canvas id="awSky" aria-hidden="true"></canvas>
     <div class="wrap">
-      <p class="eb" data-in>EduAakashaa · Admissions intelligence · 2026–27</p>
+      <p class="eb" data-in>Chapter 02 · Admissions intelligence · 2026–27</p>
       <h1 style="margin-top:30px;">
         <span class="ln"><span>Luck is not</span></span>
         <span class="ln"><span>an admissions</span></span>
@@ -422,6 +483,7 @@
         <a href="#awDemo" class="bt bt-ghost" data-mag>Watch the data work <span class="a">↓</span></a>
       </div>
     </div>
+    <div class="h3d" aria-hidden="true">{{ i3d('target', 'xl', 'orange', True) }}{{ i3d('chart', 'lg', '', True) }}{{ i3d('cap', 'lg', 'cream', True) }}</div>
     <div class="meta" data-in>Coimbatore<br>JOSAA — TNEA — DASA/CIWG<br>EST. 6+ years</div>
     <div class="hint" data-in><span>Scroll</span><i></i></div>
   </header>
@@ -434,72 +496,39 @@
     </div>
   </div>
 
-  <!-- ═══════ CH·02 THE RANK SCRUBBER ═══════ -->
-  <section class="aw-demo" id="awDemo">
-    <div class="stage">
-      <div class="wrap">
-        <div class="grid">
-          <div>
-            <p class="eb">Chapter 02 · The demo</p>
-            <h2 style="margin-top:22px;">Watch a rank<br>find its <span class="it">seat.</span></h2>
-            <p class="cap">Scroll, and the rank improves. Every threshold it crosses is a <b>real
-              DASA–CIWG 2025 closing rank</b> from our dataset — the same numbers a mentor reads with you, live.</p>
-            <div class="legend">
-              <span><i style="background:var(--dim)"></i>Dream</span>
-              <span><i style="background:var(--amber)"></i>Reach</span>
-              <span><i style="background:var(--green)"></i>Safe</span>
-            </div>
-          </div>
-          <div>
-            <div class="aw-rank"><small>JEE Main CRL · CIWG pool</small><span id="awRank">5,50,000</span></div>
-            <div class="aw-track"><i id="awTrackBar"></i></div>
-            <div class="aw-rows" id="awRows">
-              <div class="aw-row" data-close="515477"><span class="nm">MIT Manipal · CSE</span><span class="cl">closes 5,15,477</span><span class="st">DREAM</span></div>
-              <div class="aw-row" data-close="77929"><span class="nm">NIT Calicut · CSE</span><span class="cl">closes 77,929</span><span class="st">DREAM</span></div>
-              <div class="aw-row" data-close="38176"><span class="nm">NIT Warangal · CSE</span><span class="cl">closes 38,176</span><span class="st">DREAM</span></div>
-              <div class="aw-row" data-close="22657"><span class="nm">NIT Surathkal · CSE</span><span class="cl">closes 22,657</span><span class="st">DREAM</span></div>
-              <div class="aw-row" data-close="16522"><span class="nm">NIT Trichy · CSE</span><span class="cl">closes 16,522</span><span class="st">DREAM</span></div>
-            </div>
-            <p class="after" id="awAfter">This is one pool, one year. <a href="{{ url_for('main.dasa_guide') }}">Run your own rank →</a></p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <!-- ═══════ CH·03 LIGHT CHAPTER ═══════ -->
   <section class="aw-light" id="awLight">
     <div class="wrap">
-      <p class="eb">Chapter 03 · What we do</p>
+      <div class="aw-chico">{{ i3d('compass', 'sm', '') }}<p class="eb">Chapter 03 · What we do</p></div>
       <h2 style="margin-top:20px;">Everything between<br>your marks and <span class="it">a seat.</span></h2>
       <p class="lead">Six instruments, one goal — an admission decided by evidence, not anxiety.</p>
 
       <div class="aw-index">
         <a class="aw-ix" href="{{ url_for('main.nri_guide') }}">
-          <span class="tg">Guide</span><span class="tt">NRI Admission Guide</span>
+          <span class="ic">{{ i3d('compass', 'sm', 'cream') }}</span><span class="tg">Guide</span><span class="tt">NRI Admission Guide</span>
           <span class="ds">DASA &amp; CIWG, chapter by chapter, for families in the Gulf and beyond.</span><span class="ar">→</span></a>
         <a class="aw-ix" href="{{ url_for('main.josaa') }}">
-          <span class="tg">Predict</span><span class="tt">JOSAA Predictor</span>
+          <span class="ic">{{ i3d('target', 'sm', '') }}</span><span class="tg">Predict</span><span class="tt">JOSAA Predictor</span>
           <span class="ds">NITs, IIITs &amp; GFTIs — seven years of cut-off history behind every call.</span><span class="ar">→</span></a>
         <a class="aw-ix" href="{{ url_for('main.dasa_guide') }}">
-          <span class="tg">Predict</span><span class="tt">DASA Predictor</span>
+          <span class="ic">{{ i3d('target', 'sm', '') }}</span><span class="tg">Predict</span><span class="tt">DASA Predictor</span>
           <span class="ds">Safe / reach / dream across 324 real DASA programs.</span><span class="ar">→</span></a>
         <a class="aw-ix" href="{{ url_for('main.tnea2026') }}">
-          <span class="tg">Analyse</span><span class="tt">TNEA 2026</span>
+          <span class="ic">{{ i3d('chart', 'sm', '') }}</span><span class="tg">Analyse</span><span class="tt">TNEA 2026</span>
           <span class="ds">Tamil Nadu seat matrix, category analysis and cut-off trends.</span><span class="ar">→</span></a>
         <a class="aw-ix" href="{{ url_for('main.nirf_ranking') }}">
-          <span class="tg">Rank</span><span class="tt">NIRF Explorer</span>
+          <span class="ic">{{ i3d('trophy', 'sm', 'orange') }}</span><span class="tg">Rank</span><span class="tt">NIRF Explorer</span>
           <span class="ds">300 institutes, mapped to real admission data.</span><span class="ar">→</span></a>
         <a class="aw-ix" href="{{ url_for('main.professional_exam') }}">
-          <span class="tg">Compare</span><span class="tt">Professional Exams</span>
+          <span class="ic">{{ i3d('scales', 'sm', 'cream') }}</span><span class="tg">Compare</span><span class="tt">Professional Exams</span>
           <span class="ds">CA, CS, CMA and certification routes beside engineering.</span><span class="ar">→</span></a>
       </div>
 
       <div class="aw-steps">
-        <div class="aw-step"><span class="n">01</span><h3>Profile assessment</h3><p>Marks, eligibility, budget and goals — student and parents, assessed together.</p></div>
-        <div class="aw-step"><span class="n">02</span><h3>Shortlisting</h3><p>NIRF, cut-off trends, seat matrices, placements. No brochure talk.</p></div>
-        <div class="aw-step"><span class="n">03</span><h3>Strategy</h3><p>Choice filling, documents and round-by-round decisions, planned in advance.</p></div>
-        <div class="aw-step"><span class="n">04</span><h3>Confirmation</h3><p>Fees, reporting, hostel, onboarding — we stay until you're in.</p></div>
+        <div class="aw-step">{{ i3d('user', 'sm', '') }}<br><span class="n">01</span><h3>Profile assessment</h3><p>Marks, eligibility, budget and goals — student and parents, assessed together.</p></div>
+        <div class="aw-step">{{ i3d('search', 'sm', 'orange') }}<br><span class="n">02</span><h3>Shortlisting</h3><p>NIRF, cut-off trends, seat matrices, placements. No brochure talk.</p></div>
+        <div class="aw-step">{{ i3d('route', 'sm', '') }}<br><span class="n">03</span><h3>Strategy</h3><p>Choice filling, documents and round-by-round decisions, planned in advance.</p></div>
+        <div class="aw-step">{{ i3d('shield', 'sm', 'orange') }}<br><span class="n">04</span><h3>Confirmation</h3><p>Fees, reporting, hostel, onboarding — we stay until you're in.</p></div>
       </div>
 
       <div class="aw-stats">
@@ -514,98 +543,98 @@
   <!-- ═══════ LATEST ADDITIONS ═══════ -->
   <section class="aw-light aw-new" id="awNew">
     <div class="wrap">
-      <p class="eb">New on EduAakashaA</p>
+      <div class="aw-chico">{{ i3d('rocket', 'sm', 'orange') }}<p class="eb">New on EduAakashaA</p></div>
       <h2 style="margin-top:20px;">Practise it. <span class="it">Then analyse it.</span></h2>
       <p class="lead">New for the 2027 admissions: college predictors for TNEA, KEAM, MHT CET and JAC Delhi, NIRF rankings beyond engineering, and an exam schedule checked against official sources on 28 November 2026. EduPulse mock tests add a daily review for every wrong or unsure answer. Try the free samples first.</p>
 
       <h3 class="aw-sub">State admissions: analytics and predictors</h3>
       <div class="aw-index" style="margin-top:18px;">
         <a class="aw-ix" href="{{ url_for('main.jac_delhi_analytics') }}">
-          <span class="tg">Predict</span><span class="tt">JAC Delhi Analytics</span>
+          <span class="ic">{{ i3d('target', 'sm', '') }}</span><span class="tg">Predict</span><span class="tt">JAC Delhi Analytics</span>
           <span class="ds">DTU, NSUT, IIIT-Delhi, IGDTUW and DSEU: 2027 dates, the 85% Delhi / 15% outside split, closing ranks to 2026 Round 4 and a predictor.</span><span class="ar">→</span></a>
         <a class="aw-ix" href="{{ url_for('main.tnea_analytics') }}">
-          <span class="tg">Predict</span><span class="tt">TNEA Analytics</span>
+          <span class="ic">{{ i3d('target', 'sm', '') }}</span><span class="tg">Predict</span><span class="tt">TNEA Analytics</span>
           <span class="ds">419 Tamil Nadu colleges on a district map, a cut-off calculator, 2026 Round 1 to 3 closing marks and a Safe / Likely / Reach predictor.</span><span class="ar">→</span></a>
         <a class="aw-ix" href="{{ url_for('main.keam_analytics') }}">
-          <span class="tg">Predict</span><span class="tt">KEAM Analytics</span>
+          <span class="ic">{{ i3d('target', 'sm', '') }}</span><span class="tg">Predict</span><span class="tt">KEAM Analytics</span>
           <span class="ds">142 Kerala colleges, the 50:50 rank formula, official CEE last ranks for 2025 and 2026 and a predictor.</span><span class="ar">→</span></a>
         <a class="aw-ix" href="{{ url_for('main.mhtcet_analytics') }}">
-          <span class="tg">Predict</span><span class="tt">MHT CET Analytics</span>
+          <span class="ic">{{ i3d('target', 'sm', '') }}</span><span class="tg">Predict</span><span class="tt">MHT CET Analytics</span>
           <span class="ds">CAP Round I cut-offs 2023 to 2026, a percentile-to-rank calculator, a Maharashtra college map and a predictor.</span><span class="ar">→</span></a>
       </div>
 
       <h3 class="aw-sub">EduPulse practice</h3>
       <div class="aw-index" style="margin-top:18px;">
         <a class="aw-ix" href="{{ url_for('free_mock.home') }}">
-          <span class="tg">Free</span><span class="tt">Free Sample Mock Tests</span>
+          <span class="ic">{{ i3d('gift', 'sm', 'orange') }}</span><span class="tg">Free</span><span class="tt">Free Sample Mock Tests</span>
           <span class="ds">Nine free 10-question samples: JEE Main, NEET, SAT, Olympiads, UCEED, NID, NIFT, IAT and TN Class 10. Phone and email only.</span><span class="ar">→</span></a>
         <a class="aw-ix" href="{{ url_for('jeep2_mock.home') }}">
-          <span class="tg">Members</span><span class="tt">EduPulse-JEE Paper 2</span>
+          <span class="ic">{{ i3d('crown', 'sm', 'orange') }}</span><span class="tg">Members</span><span class="tt">EduPulse-JEE Paper 2</span>
           <span class="ds">JEE Main Paper 2A (B.Arch) and 2B (B.Planning) papers with the official NTA key, as timed mocks and section sets.</span><span class="ar">→</span></a>
         <a class="aw-ix" href="{{ url_for('bitsat_mock.home') }}">
-          <span class="tg">Members</span><span class="tt">EduPulse-BITSAT</span>
+          <span class="ic">{{ i3d('crown', 'sm', 'orange') }}</span><span class="tg">Members</span><span class="tt">EduPulse-BITSAT</span>
           <span class="ds">Previous-year BITSAT papers as timed mocks, full 130-question mocks and subject sets, with a confidence report.</span><span class="ar">→</span></a>
         <a class="aw-ix" href="{{ url_for('neet_mock.home') }}">
-          <span class="tg">Members</span><span class="tt">EduPulse-NEET</span>
+          <span class="ic">{{ i3d('crown', 'sm', 'orange') }}</span><span class="tg">Members</span><span class="tt">EduPulse-NEET</span>
           <span class="ds">Full 180-question mocks, questions from the 2018 to 2026 papers and a daily review that brings mistakes back.</span><span class="ar">→</span></a>
         <a class="aw-ix" href="{{ url_for('sat_mock.home') }}">
-          <span class="tg">Members</span><span class="tt">EduPulse-SAT</span>
+          <span class="ic">{{ i3d('crown', 'sm', 'orange') }}</span><span class="tg">Members</span><span class="tt">EduPulse-SAT</span>
           <span class="ds">A full practice SAT, domain sets and fresh Math numbers every attempt, with a daily review.</span><span class="ar">→</span></a>
         <a class="aw-ix" href="{{ url_for('olympiad_mock.home') }}">
-          <span class="tg">Members</span><span class="tt">EduPulse-Olympiad</span>
+          <span class="ic">{{ i3d('crown', 'sm', 'orange') }}</span><span class="tg">Members</span><span class="tt">EduPulse-Olympiad</span>
           <span class="ds">Subject mocks and official IOQM, PRMO, INBO and INJSO questions, with a daily review.</span><span class="ar">→</span></a>
       </div>
 
       <h3 class="aw-sub">Guides and planners</h3>
       <div class="aw-index" style="margin-top:18px;">
         <a class="aw-ix" href="{{ url_for('main.hybrid_courses') }}">
-          <span class="tg">Members</span><span class="tt">Hybrid Engineering Courses</span>
+          <span class="ic">{{ i3d('crown', 'sm', 'orange') }}</span><span class="tg">Members</span><span class="tt">Hybrid Engineering Courses</span>
           <span class="ds">18 hybrid B.Tech branches such as CSE with AI, ECE with VLSI and EEE with EV against their parent branch: packages, fees, verdicts and a trap checker.</span><span class="ar">→</span></a>
         <a class="aw-ix" href="{{ url_for('main.exam_schedule') }}">
-          <span class="tg">Guide</span><span class="tt">Exam Schedule 2026–27</span>
+          <span class="ic">{{ i3d('compass', 'sm', 'cream') }}</span><span class="tg">Guide</span><span class="tt">Exam Schedule 2026–27</span>
           <span class="ds">60+ entrance exams with dates and deadlines, each marked Confirmed, Tentative or Expected; checked 28 Nov 2026.</span><span class="ar">→</span></a>
         <a class="aw-ix" href="{{ url_for('main.jee_registration') }}">
-          <span class="tg">Guide</span><span class="tt">JEE Main 2027 Registration</span>
+          <span class="ic">{{ i3d('compass', 'sm', 'cream') }}</span><span class="tg">Guide</span><span class="tt">JEE Main 2027 Registration</span>
           <span class="ds">Dates, documents and file sizes, the steps, fees in India and abroad, and a checklist for NRI and Indian families.</span><span class="ar">→</span></a>
         <a class="aw-ix" href="{{ url_for('main.elite_mentorship') }}">
-          <span class="tg">School</span><span class="tt">Elite Mentorship: Grade 11 and 12</span>
+          <span class="ic">{{ i3d('cap', 'sm', 'cream') }}</span><span class="tg">School</span><span class="tt">Elite Mentorship: Grade 11 and 12</span>
           <span class="ds">A one-minute self-check, Grade 11 and Grade 12 roadmaps, the two tracks with fees and the brochure.</span><span class="ar">→</span></a>
         <a class="aw-ix" href="{{ url_for('main.tn_board_analytics') }}">
-          <span class="tg">School</span><span class="tt">TN Board Class 12 vs JEE and NEET</span>
+          <span class="ic">{{ i3d('cap', 'sm', 'cream') }}</span><span class="tg">School</span><span class="tt">TN Board Class 12 vs JEE and NEET</span>
           <span class="ds">TN Class 11 and 12 chapters mapped to JEE Main and NEET, the gaps, a study plan and the +2 exam calendar (3 to 29 Mar 2027).</span><span class="ar">→</span></a>
         <a class="aw-ix" href="{{ url_for('main.bitsat') }}">
-          <span class="tg">Guide</span><span class="tt">BITSAT Guide</span>
+          <span class="ic">{{ i3d('compass', 'sm', 'cream') }}</span><span class="tg">Guide</span><span class="tt">BITSAT Guide</span>
           <span class="ds">Pattern and marking, eligibility, campuses, fees, syllabus and a preparation plan, each fact tagged by source.</span><span class="ar">→</span></a>
         <a class="aw-ix" href="{{ url_for('main.bplanning_planner') }}">
-          <span class="tg">Guide</span><span class="tt">B.Planning Planner (Paper 2B)</span>
+          <span class="ic">{{ i3d('compass', 'sm', 'cream') }}</span><span class="tg">Guide</span><span class="tt">B.Planning Planner (Paper 2B)</span>
           <span class="ds">A priority map of every topic, a 20-question starter check, a goal-gap calculator and a nine-week plan.</span><span class="ar">→</span></a>
         <a class="aw-ix" href="{{ url_for('pcm12.hub') }}">
-          <span class="tg">Analyse</span><span class="tt">Class 12 PCM Analytics</span>
+          <span class="ic">{{ i3d('chart', 'sm', '') }}</span><span class="tg">Analyse</span><span class="tt">Class 12 PCM Analytics</span>
           <span class="ds">Your marks against 11 routes plus Maharashtra, Delhi, Kerala, Andhra Pradesh and NRI rules, board playbook, thumb rules, study plan.</span><span class="ar">→</span></a>
         <a class="aw-ix" href="{{ url_for('pcb12.hub') }}">
-          <span class="tg">Analyse</span><span class="tt">Class 12 PCB Analytics</span>
+          <span class="ic">{{ i3d('chart', 'sm', '') }}</span><span class="tg">Analyse</span><span class="tt">Class 12 PCB Analytics</span>
           <span class="ds">NEET and state medical routes, Biology thumb rules, answer sheets and a study plan counted back from your exam.</span><span class="ar">→</span></a>
       </div>
 
       <h3 class="aw-sub">Rankings and trends</h3>
       <div class="aw-index" style="margin-top:18px;">
         <a class="aw-ix" href="{{ url_for('main.neet_trends') }}">
-          <span class="tg">Analyse</span><span class="tt">NEET Trends 2023–2025</span>
+          <span class="ic">{{ i3d('chart', 'sm', '') }}</span><span class="tg">Analyse</span><span class="tt">NEET Trends 2023–2025</span>
           <span class="ds">Three years of NEET scores and cut-offs, MBBS seats by state and MCC closing ranks, with an Excel download.</span><span class="ar">→</span></a>
         <a class="aw-ix" href="{{ url_for('main.nirf_medical') }}">
-          <span class="tg">Analyse</span><span class="tt">NIRF Medical Ranking</span>
+          <span class="ic">{{ i3d('chart', 'sm', '') }}</span><span class="tg">Analyse</span><span class="tt">NIRF Medical Ranking</span>
           <span class="ds">The top 50 medical institutes in NIRF 2025: heatmap, state view and compare.</span><span class="ar">→</span></a>
         <a class="aw-ix" href="{{ url_for('main.nirf_management') }}">
-          <span class="tg">Analyse</span><span class="tt">NIRF Management Ranking</span>
+          <span class="ic">{{ i3d('chart', 'sm', '') }}</span><span class="tg">Analyse</span><span class="tt">NIRF Management Ranking</span>
           <span class="ds">The top 100 management institutes and the IIMs in NIRF 2025, parameter by parameter.</span><span class="ar">→</span></a>
         <a class="aw-ix" href="{{ url_for('main.nirf_law') }}">
-          <span class="tg">Analyse</span><span class="tt">NIRF Law Ranking</span>
+          <span class="ic">{{ i3d('chart', 'sm', '') }}</span><span class="tg">Analyse</span><span class="tt">NIRF Law Ranking</span>
           <span class="ds">The 40 ranked law institutes and the National Law Universities in NIRF 2025.</span><span class="ar">→</span></a>
         <a class="aw-ix" href="{{ url_for('main.nirf_architecture') }}">
-          <span class="tg">Analyse</span><span class="tt">NIRF Architecture Ranking</span>
+          <span class="ic">{{ i3d('chart', 'sm', '') }}</span><span class="tg">Analyse</span><span class="tt">NIRF Architecture Ranking</span>
           <span class="ds">The 40 ranked architecture and planning institutes in NIRF 2025, with the dedicated schools.</span><span class="ar">→</span></a>
         <a class="aw-ix" href="{{ url_for('main.josaa_2026_analytics') }}">
-          <span class="tg">Analyse</span><span class="tt">JoSAA 2026 Analytics</span>
+          <span class="ic">{{ i3d('chart', 'sm', '') }}</span><span class="tg">Analyse</span><span class="tt">JoSAA 2026 Analytics</span>
           <span class="ds">Seat allotment and closing ranks for 138 institutes, in charts and a college explorer.</span><span class="ar">→</span></a>
       </div>
     </div>
@@ -615,27 +644,35 @@
   <section class="aw-eng" id="awEng">
     <div class="stage">
       <div class="wrap head">
-        <p class="eb">Chapter 04 · Interactive tools</p>
+        <div class="aw-chico">{{ i3d('stopwatch', 'sm', '') }}<p class="eb">Chapter 04 · Interactive tools</p></div>
         <h2 style="margin-top:20px;">Try the <span class="it">engines.</span></h2>
         <p class="lead">Built on official releases. The same data our counsellors use — open, searchable, free.</p>
       </div>
       <div class="wrap trackwrap">
         <div class="aw-etrack" id="awTrack">
           <a class="aw-ecard" href="{{ url_for('main.josaa') }}"><span class="no">ENG·01</span>
+            {{ i3d('target', '', '') }}
             <h3>JOSAA Predictor</h3><p>NITs, IIITs &amp; GFTIs by rank, category and preference — seven years deep.</p><span class="go">Open →</span></a>
           <a class="aw-ecard" href="{{ url_for('main.dasa_guide') }}"><span class="no">ENG·02</span>
-            <h3>DASA / CIWG</h3><p>The NRI pathway with real 2025 closing ranks — the scrubber above runs on it.</p><span class="go">Open →</span></a>
+            {{ i3d('globe', '', 'orange') }}
+            <h3>DASA / CIWG</h3><p>The NRI pathway with real 2025 closing ranks — the rank scrubber further down runs on it.</p><span class="go">Open →</span></a>
           <a class="aw-ecard" href="{{ url_for('main.tneamatrix') }}"><span class="no">ENG·03</span>
+            {{ i3d('table', '', '') }}
             <h3>TNEA Seat Matrix</h3><p>Every Tamil Nadu seat, cut-off and category — sliced and searchable.</p><span class="go">Open →</span></a>
           <a class="aw-ecard" href="{{ url_for('main.nirf_ranking') }}"><span class="no">ENG·04</span>
+            {{ i3d('trophy', '', 'orange') }}
             <h3>NIRF Explorer</h3><p>300 ranked institutes mapped to admission reality, not press releases.</p><span class="go">Open →</span></a>
           <a class="aw-ecard" href="{{ url_for('main.free_report') }}"><span class="no">ENG·05</span>
+            {{ i3d('doc', '', '') }}
             <h3>Free TNEA Report</h3><p>3,448 college × branch cut-off rows — yours, free, no sign-up.</p><span class="go">Open →</span></a>
           <a class="aw-ecard" href="{{ url_for('pcm12.hub') }}"><span class="no">ENG·06</span>
+            {{ i3d('graph', '', 'orange') }}
             <h3>Class 12 PCM Analytics</h3><p>Marks against 11 entrance routes, state and NRI rules, and a study plan counted back from your exam.</p><span class="go">Open →</span></a>
           <a class="aw-ecard" href="{{ url_for('pcb12.hub') }}"><span class="no">ENG·07</span>
+            {{ i3d('dna', '', '') }}
             <h3>Class 12 PCB Analytics</h3><p>NEET and state medical routes with sources, Biology thumb rules, answer sheets and a study plan.</p><span class="go">Open →</span></a>
           <a class="aw-ecard" href="{{ url_for('free_mock.home') }}"><span class="no">ENG·08</span>
+            {{ i3d('stopwatch', '', 'orange') }}
             <h3>Free Sample Mock Tests</h3><p>Ten questions each for nine exams, scored with an explanation for every answer.</p><span class="go">Open →</span></a>
         </div>
       </div>
@@ -644,7 +681,7 @@
 
   <!-- ═══════ CH·05 PROOF ═══════ -->
   <section class="aw-proof" id="awProof">
-    <div class="wrap"><div class="box" id="awQs">
+    <div class="wrap"><div class="aw-chico">{{ i3d('quote', 'lg', 'orange') }}</div><div class="box" id="awQs">
       <figure class="aw-q on">
         <div class="mark">&ldquo;</div>
         <blockquote>EduAakashaa made the DASA process clear and stress-free. My son got into NIT Trichy through CIWG — we couldn&rsquo;t have done it without them.</blockquote>
@@ -688,6 +725,7 @@
   <!-- ═══════ HIRING ═══════ -->
   <section class="aw-hire" id="awHire">
     <div class="wrap">
+      <div class="aw-chico">{{ i3d('briefcase', '', '') }}</div>
       <h2>Teach. Mentor. <span class="it">Grow with us.</span></h2>
       <p class="lead">We are hiring tutors and career counsellors to guide students across CBSE, State Boards, JEE, NEET and more. Work online, from anywhere.</p>
       <div class="cards">
@@ -698,9 +736,43 @@
     </div>
   </section>
 
+  <!-- ═══════ CH·05 THE RANK SCRUBBER ═══════ -->
+  <section class="aw-demo" id="awDemo">
+    <div class="stage">
+      <div class="wrap">
+        <div class="grid">
+          <div>
+            <div class="aw-chico">{{ i3d('chart', 'sm', 'orange') }}<p class="eb">Chapter 05 · The demo</p></div>
+            <h2 style="margin-top:22px;">Watch a rank<br>find its <span class="it">seat.</span></h2>
+            <p class="cap">Scroll, and the rank improves. Every threshold it crosses is a <b>real
+              DASA–CIWG 2025 closing rank</b> from our dataset — the same numbers a mentor reads with you, live.</p>
+            <div class="legend">
+              <span><i style="background:var(--dim)"></i>Dream</span>
+              <span><i style="background:var(--amber)"></i>Reach</span>
+              <span><i style="background:var(--green)"></i>Safe</span>
+            </div>
+          </div>
+          <div>
+            <div class="aw-rank"><small>JEE Main CRL · CIWG pool</small><span id="awRank">5,50,000</span></div>
+            <div class="aw-track"><i id="awTrackBar"></i></div>
+            <div class="aw-rows" id="awRows">
+              <div class="aw-row" data-close="515477"><span class="nm">MIT Manipal · CSE</span><span class="cl">closes 5,15,477</span><span class="st">DREAM</span></div>
+              <div class="aw-row" data-close="77929"><span class="nm">NIT Calicut · CSE</span><span class="cl">closes 77,929</span><span class="st">DREAM</span></div>
+              <div class="aw-row" data-close="38176"><span class="nm">NIT Warangal · CSE</span><span class="cl">closes 38,176</span><span class="st">DREAM</span></div>
+              <div class="aw-row" data-close="22657"><span class="nm">NIT Surathkal · CSE</span><span class="cl">closes 22,657</span><span class="st">DREAM</span></div>
+              <div class="aw-row" data-close="16522"><span class="nm">NIT Trichy · CSE</span><span class="cl">closes 16,522</span><span class="st">DREAM</span></div>
+            </div>
+            <p class="after" id="awAfter">This is one pool, one year. <a href="{{ url_for('main.dasa_guide') }}">Run your own rank →</a></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- ═══════ CH·06 FINALE ═══════ -->
   <section class="aw-fin" id="awFin">
     <div class="wrap">
+      <div class="aw-chico">{{ i3d('trophy', 'xl', 'orange', True) }}</div>
       <h2>Same marks.<br><span class="it">Different futures.</span></h2>
       <p>Predictors get you close. A mentor turns 12,000 data points into the one decision that fits your student.</p>
       <div class="ctas">
@@ -812,6 +884,17 @@ window.addEventListener('DOMContentLoaded', function () {
     b.addEventListener('mouseleave', function () { b.style.transform = ''; });
   });
 
+  /* ── engines: horizontal scrub on desktop ── */
+  var track = document.getElementById('awTrack');
+  if (gs && desktop && track) {
+    var dist = function () { return Math.max(0, track.scrollWidth - innerWidth + 120); };
+    gsap.to(track, {
+      x: function () { return -dist(); }, ease: 'none',
+      scrollTrigger: { trigger: '#awEng', start: 'top top', end: function () { return '+=' + (dist() + 200); },
+        pin: '.aw-eng .stage', scrub: 0.4, invalidateOnRefresh: true }
+    });
+  }
+
   /* ── THE RANK SCRUBBER ── */
   var rankEl = document.getElementById('awRank'), bar = document.getElementById('awTrackBar');
   var rows = Array.prototype.slice.call(document.querySelectorAll('#awRows .aw-row'));
@@ -858,16 +941,17 @@ window.addEventListener('DOMContentLoaded', function () {
     }
   }
 
-  /* ── engines: horizontal scrub on desktop ── */
-  var track = document.getElementById('awTrack');
-  if (gs && desktop && track) {
-    var dist = function () { return Math.max(0, track.scrollWidth - innerWidth + 120); };
-    gsap.to(track, {
-      x: function () { return -dist(); }, ease: 'none',
-      scrollTrigger: { trigger: '#awEng', start: 'top top', end: function () { return '+=' + (dist() + 200); },
-        pin: '.aw-eng .stage', scrub: 0.4, invalidateOnRefresh: true }
+  /* ── studios: class filter ── */
+  var stBtns = Array.prototype.slice.call(document.querySelectorAll('.st-tabs button'));
+  var stCards = Array.prototype.slice.call(document.querySelectorAll('#awStudioGrid .st-card'));
+  stBtns.forEach(function (b) {
+    b.addEventListener('click', function () {
+      var f = b.getAttribute('data-f');
+      stBtns.forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+      stCards.forEach(function (c) { c.hidden = !(f === 'all' || c.getAttribute('data-cls') === f); });
+      if (gs) ScrollTrigger.refresh();
     });
-  }
+  });
 
   /* ── counters (light chapter) ── */
   var cio = new IntersectionObserver(function (es) {

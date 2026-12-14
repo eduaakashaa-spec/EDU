@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 {% block title %}Organic Chemistry Studio: CBSE Class 11 and 12 and JEE · EduAakashaA{% endblock %}
-{% block meta_description %}<meta name="description" content="Organic Chemistry Studio for CBSE Class 11 and 12 and JEE Main: the whole organic course from GOC and Hydrocarbons to Biomolecules, a study guide with thumb rules, memory hooks, tips and simulations, plus mechanism labs, reaction maps, wheels, a mind map and a study roadmap. Members only.">{% endblock %}
+{% block meta_description %}<meta name="description" content="Organic Chemistry Studio for CBSE Class 11 and 12 and JEE Main: the whole organic course from GOC and Hydrocarbons to Biomolecules, a study guide with thumb rules, memory hooks, tips and simulations, plus mechanism labs, reaction maps, wheels, a mind map and a study roadmap. Free for everyone as a sample of the EduAakashaA studios.">{% endblock %}
 {% block premium_notice %}{% endblock %}
 {% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='css/organic_guide.css') }}">{% endblock %}
 {% block content %}
@@ -8,7 +8,7 @@
   <div class="oc-wrap">
     <img class="oc-banner" src="{{ url_for('static', filename='img/studio/organic-studio-banner.webp') }}" width="1800" height="450" alt="EduAakashaA Organic Chemistry Studio banner, CBSE Class 11 and 12 and JEE Main: a benzene ring model, a carbon chain model and a distillation flask" decoding="async">
     <header class="oc-hero">
-      <div class="oc-eyebrow">Members · CBSE Class 11 &amp; 12 · JEE Main · Organic Chemistry</div>
+      <div class="oc-eyebrow">Free sample · CBSE Class 11 &amp; 12 · JEE Main · Organic Chemistry</div>
       <h1>Organic chemistry, <em>simplified</em>: see it, remember it, score it.</h1>
       <p>The whole organic course in one place: General Organic Chemistry and Hydrocarbons from Class 11, then the five Class 12 units worth 33 of the 70 theory marks. Together they are a large share of JEE Main chemistry. Start with the Study Guide, then use the Studio tools to practise every reaction.</p>
       <div class="oc-kpis">
@@ -25,6 +25,9 @@
         <a class="oc-btn" href="{{ url_for('main.organic_tool', slug='roadmap') }}">🪜 Study Roadmap →</a>
       </div>
     </header>
+    {% if not (current_user.is_authenticated and current_user.is_premium) %}
+    <p class="oc-sample" role="note"><b>Free for everyone.</b> This studio is a sample of how every EduAakashaA studio works. The Physics, Chemistry, Maths, Science, Accountancy and JEE Main studios are for Premium members, and some links here open member pages. <a href="{{ url_for('main.members_registration') }}">See membership →</a></p>
+    {% endif %}
 
     <main class="oc-main">
       {% if course %}

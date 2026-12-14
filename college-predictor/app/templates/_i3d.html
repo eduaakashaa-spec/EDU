@@ -1,0 +1,5 @@
+{# 3D icon tile. name: a symbol in _i3d_sprite.html (include the sprite once per page). size: '' (64px), sm (44), lg (88), xl (112).
+   tone: '' navy, orange, cream. float: a slow bob, for one or two hero tiles per page. #}
+{% macro i3d(name, size='', tone='', float=False) -%}
+<span class="i3d{% if size %} i3d--{{ size }}{% endif %}{% if tone %} i3d--{{ tone }}{% endif %}{% if float %} i3d--float{% endif %}" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false"><use href="#i3d-{{ name }}"/></svg></span>
+{%- endmacro %}

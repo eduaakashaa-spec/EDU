@@ -1,4 +1,4 @@
-"""Members pages /organic-chemistry-studio: access control, the hub, the study guide, every tool wrapper and its sandboxed raw file,
+"""Public sample studio /organic-chemistry-studio: open to everyone while the other studios stay Premium, the hub, the study guide, every tool wrapper and its sandboxed raw file,
 the tile and the menu link. Run from college-predictor/:  python tests/test_organic_studio.py"""
 import os
 import re
@@ -45,9 +45,23 @@ URLS = ['/organic-chemistry-studio', '/organic-chemistry-studio/guide'] + ['/org
 anon, free, mem = app.test_client(), login('f@x.com'), login('m@x.com')
 for u in URLS:
     with app.app_context():
-        assert anon.get(u).status_code in (302, 401, 403), u          # visitors are sent to log in
+        assert anon.get(u).status_code == 200, u                       # the free sample: visitors open it without signing in
     with app.app_context():
-        assert free.get(u).status_code in (302, 403), u                # free members see the upgrade page
+        assert free.get(u).status_code == 200, u                       # and so do free members
+with app.app_context():
+    hub = anon.get('/organic-chemistry-studio').get_data(as_text=True)
+    assert 'class="oc-sample"' in hub and 'Free sample' in hub        # visitors are told the other studios are Premium
+with app.app_context():
+    assert 'class="oc-sample"' not in mem.get('/organic-chemistry-studio').get_data(as_text=True)
+# every other studio, answer writing and the chemistry map stay Premium
+GATED = ['/physics-studio', '/physics-studio-11', '/maths-studio-11', '/maths-studio-12', '/maths-studio', '/science-studio', '/accountancy-studio-11',
+         '/science-studio-10', '/maths-studio-10', '/tn-maths-studio-10', '/tn-science-studio-10', '/tn-physics-studio-12', '/tn-chemistry-studio-12',
+         '/chemistry-studio-11', '/chemistry-studio', '/chemistry-studio/content-map', '/jee-main-studio', '/answer-writing/chemistry']
+for u in GATED:
+    with app.app_context():
+        assert anon.get(u).status_code in (302, 401, 403), u
+    with app.app_context():
+        assert free.get(u).status_code in (302, 403), u
 with app.app_context():
     assert mem.get('/organic-chemistry-studio/nope').status_code == 404
 with app.app_context():

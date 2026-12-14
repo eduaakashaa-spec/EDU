@@ -104,6 +104,20 @@ def mentor_required(f):
     return wrapped
 
 
+def public_sample(f):
+    """Open to everyone: a free sample of a members' tool (the Organic Chemistry Studio).
+
+    Visitors and free members get the page. A signed-in person whom an admin has
+    switched off this tool (Admin -> Users -> Tool access) still gets the blocked page.
+    """
+    @wraps(f)
+    def wrapped(*args, **kwargs):
+        if current_user.is_authenticated and _tool_off():
+            return render_template('tool_blocked.html'), 403
+        return f(*args, **kwargs)
+    return wrapped
+
+
 def premium_required(f):
     """Allow only Premium (or admin) members.
 
