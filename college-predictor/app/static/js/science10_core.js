@@ -282,7 +282,7 @@
       '<div class="oc-ctl"><label>Topic</label><button type="button" class="oc-pill" data-qf="all" aria-pressed="' + (state.qf === 'all') + '">All topics</button>' + tops.map(function (t) { return '<button type="button" class="oc-pill" data-qf="' + t.id + '" aria-pressed="' + (state.qf === t.id) + '">' + t.icon + ' ' + esc(t.name) + '</button>'; }).join('') + '</div>' +
       (list.length ? list.map(function (i) {
         var q = QZ[i], p = store.q[i], o = qOpts(q);
-        return '<div class="oc-card" style="margin-top:12px"><span class="oc-chip">Q' + (i + 1) + ' · ' + TYPE[q.t] + '</span>' + (q.topic ? ' <span class="oc-tag">' + esc(topicName(q.topic)) + '</span>' : '') +
+        return '<div class="oc-card" style="margin-top:12px"><span class="oc-chip">Q' + (i + 1) + ' · ' + TYPE[q.t] + '</span>' + (q.topic ? ' <span class="oc-tag">' + esc(topicName(q.topic)) + '</span>' : '') + (q.topic && T.some(function (t) { return t.id === q.topic && t.formative; }) ? ' ' + FORM : '') +
           (q.passage ? '<div class="oc-out" style="margin-top:10px;color:var(--ink)">' + q.passage + '</div>' : '') +
           (q.t === 'AR' ? '<p style="margin-top:10px;color:var(--ink)"><b>Assertion (A):</b> ' + q.as + '</p><p style="margin-top:4px;color:var(--ink)"><b>Reason (R):</b> ' + q.re + '</p>' : '<p style="margin-top:10px;color:var(--ink)"><b>' + q.q + '</b></p>') +
           '<div class="oc-list" style="margin-top:8px">' + o.map(function (x, k) {

@@ -28,7 +28,7 @@ window.TS10S = {
           '<g fill="#0E3A8A"><circle cx="95" cy="45" r="4"/><circle cx="150" cy="45" r="4"/><circle cx="205" cy="45" r="4"/></g><text x="222" y="88" font-size="10.5" fill="#0E3A8A" text-anchor="middle">air molecules</text>' +
           '<g fill="none" stroke="#0E1B3D" stroke-width="1.8"><circle cx="150" cy="106" r="6"/><path d="M150 112V130L144 144M150 130L156 144M142 118H158"/></g><text x="166" y="124" font-size="10.5" font-weight="700" fill="#1E73E8">you see blue</text>' +
           '<text x="62" y="128" font-size="12" font-weight="800" fill="#0E3A8A" text-anchor="middle">S ∝ 1/λ⁴</text></svg>',
-        box: ['$S \\propto \\dfrac{1}{\\lambda^4}$', 'violet and blue are scattered most, red least'],
+        box: ['$S \\propto \\dfrac{1}{\\lambda^4}$', 'violet and blue are scattered most, red least', 'Violet is scattered even more than blue, but sunlight contains less violet and our eyes are more sensitive to blue, so the sky looks blue.'],
         pts: ['So the sky looks <b>blue</b> by day.', 'At sunrise and sunset light crosses a much thicker layer of air, the blue is scattered away, and the sun looks <b>red</b>.'] },
       { t: 'Types of scattering', given: 'Elastic: frequency unchanged. Inelastic: frequency changes',
         head: ['Type', 'Caused by', 'Example'],
