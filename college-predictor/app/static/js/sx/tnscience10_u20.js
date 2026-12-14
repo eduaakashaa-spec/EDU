@@ -127,11 +127,11 @@
     return F.svg(210, 124, s, 'a DNA fingerprint: every band of the child matches a band of the mother or of man 1, so man 1 is the father; man 2 shares none of the child’s other bands');
   }
   function figGreen() {
-    var s = F.line(40, 98, 200, 98, { c: C.mut, w: 1.2 }) + F.line(40, 98, 40, 8, { c: C.mut, w: 1.2 }), k;
-    for (k = 0; k <= 70; k += 20) s += S(32, 98 - k * 1.2, String(k), { s: 9, a: 'end', c: C.mut });
-    s += F.rect(66, 98 - 12 * 1.2, 40, 12 * 1.2, { fill: C.f2, c: C.navy, w: 1.1 }) + F.rect(134, 98 - 70 * 1.2, 40, 70 * 1.2, { fill: C.ok2, c: C.ok, w: 1.2 });
-    s += S(86, 74, '12', { b: 1, c: C.navy }) + S(154, 8, '70', { b: 1, c: C.ok }) + S(86, 110, '1960s', { s: 9.5 }) + S(154, 110, 'after', { s: 9.5 });
-    return F.svg(214, 118, s, 'wheat production in India drawn to scale, in million tonnes: about 12 in the 1960s and about 70 after the green revolution');
+    var s = S(118, 9, 'Wheat production in India (million tonnes)', { b: 1, s: 9.5, c: C.navy }) + F.line(40, 108, 200, 108, { c: C.mut, w: 1.2 }) + F.line(40, 108, 40, 24, { c: C.mut, w: 1.2 }), k;
+    for (k = 0; k <= 80; k += 20) s += S(32, 108 - k, String(k), { s: 9, a: 'end', c: C.mut });
+    s += F.rect(66, 108 - 12, 40, 12, { fill: C.f2, c: C.navy, w: 1.1 }) + F.rect(134, 108 - 70, 40, 70, { fill: C.ok2, c: C.ok, w: 1.2 });
+    s += S(86, 88, '12', { b: 1, c: C.navy }) + S(154, 30, '70', { b: 1, c: C.ok }) + S(86, 120, '1960s', { s: 9.5 }) + S(154, 120, '2000s', { s: 9.5 });
+    return F.svg(236, 128, s, 'bar chart of wheat production in India, in million tonnes, drawn to scale: about 12 in the 1960s and about 70 in the 2000s, after the green revolution');
   }
 
   window.SX = {
