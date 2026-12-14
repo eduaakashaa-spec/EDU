@@ -184,8 +184,8 @@
   }
   function fHub() {
     var g = frame([-0.9, 8.6], [-0.9, 8.4], 16, 8, 198, 128), s = feas(g, K1, SH) + axes2(g) + ln(g, 1, 2, 10, { c: C.f3, w: 1.4 }) + ln(g, 3, 1, 15, { c: C.f3, w: 1.4 });
-    s += ln(g, 3, 2, 18, { c: C.or, w: 1.8, dash: 1 }) + pt(g, 0, 0, '', 0, 0) + pt(g, 5, 0, '15', 2, 12, { s: 10 }) + pt(g, 0, 5, '10', -14, 0, { s: 10 }) + pt(g, 4, 3, 'Z = 18, the best', 52, -6, { c: C.or, tc: C.or, b: 1, r: 3.8, s: 10.5 });
-    return F.svg(230, 150, s + T(g.px(1.9), g.py(1.6), 'feasible', { s: 10.5, c: C.or }), 'the feasible region with the value of Z equals 3x plus 2y at each corner; the best value 18 sits at the corner (4, 3)');
+    s += ln(g, 3, 2, 18, { c: C.or, w: 1.8, dash: 1 }) + pt(g, 0, 0, '', 0, 0) + pt(g, 5, 0, '(5, 0)', -18, 12, { s: 10 }) + pt(g, 0, 5, '(0, 5)', 22, -4, { s: 10 }) + pt(g, 4, 3, 'Z = 18, the best', 52, -6, { c: C.or, tc: C.or, b: 1, r: 3.8, s: 10.5 });
+    return F.svg(230, 150, s + T(g.px(1.9), g.py(1.6), 'feasible', { s: 10.5, c: C.or }), 'the feasible region with its corners (0, 5) and (5, 0); the best value of Z equals 3x plus 2y, 18, sits at the corner (4, 3)');
   }
 
   window.SX = {
